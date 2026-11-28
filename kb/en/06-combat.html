@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 Combat · Before Moscow: Frozen Dead, Scorched Earth · Rules Library</title>
+<meta name="description" content="Announcing battles, the odds, column shifts, the combat results table, retreats and the advance after combat.">
+<link rel="icon" href="../../icons/icon-152x152.png">
+<link rel="stylesheet" href="../assets/kb.css">
+<script src="../assets/nav.js"></script>
+<script src="../assets/kb.js"></script>
+</head>
+<body>
+<main id="main" class="doc">
+
+<h1><span class="rn">6</span> Combat</h1>
+
+<aside class="c key">
+  <ul>
+    <li>All the battles of the phase are announced first, then fought one by one in the order announced; a unit attacks once at most, an enemy unit is attacked once at most (<a class="x">6.1</a>).</li>
+    <li>Odds = the attackers' total strength ÷ the defender's strength, rounded down, 6:1 at most; panzer corps in the mud and exhausted attackers count half (<a class="x">6.2</a>).</li>
+    <li>A defender in forest or in a major city, a Russian defender on a fortified line and an attack wholly across a river each shift one column left, the Russian garrison of Moscow one more, partisans guiding the attack one right; shifts come after the cap, and a battle that ends below 1:1 cannot be announced (<a class="x">6.3</a>).</li>
+    <li>Roll one die on the combat results table (<a class="x">6.4</a>); a full-strength defender in a major city, the Russian garrison of Moscow and full-strength Germans in a city under the stand-fast order do not retreat on a DR (<a class="x">6.6</a>).</li>
+    <li>A retreat is two hexes and may not end in an enemy zone of control; once the defender's hex is empty, the attacker may advance one unit into it (<a class="x">6.7</a>, <a class="x">6.8</a>).</li>
+  </ul>
+</aside>
+
+<section class="rule" id="6.1">
+  <h2><span class="rn">6.1</span> Announcing Battles</h2>
+  <p class="brief">In the combat phase all the battles are announced first, each an attack by adjacent friendly units on one enemy unit, and only then are they fought one by one in the order announced.</p>
+  <ul>
+    <li>Attacking is voluntary. A side may fight no battle at all and go straight to the movement phase (see <a class="x">3</a>).</li>
+    <li>Each battle is against one enemy unit. All the attacking units must be next to it; there is no limit to their number.</li>
+    <li>A unit attacks at most once per combat phase; an enemy unit is attacked at most once per combat phase.</li>
+    <li>A unit at <a class="t" href="glossary.html#fatigue">fatigue</a> level 3 (broken) cannot attack (see <a class="x">7</a>). Being cut off from its lines of communication does not stop a unit from attacking.</li>
+    <li><a class="t" href="glossary.html#partisans">Partisans</a> are not combat units: they take no part in battles and cannot be attacked in combat (see <a class="x">9</a>).</li>
+    <li>A battle whose <a class="t" href="glossary.html#odds">odds</a> are below 1:1 after the <a class="t" href="glossary.html#column-shift">shifts</a> cannot be added to the list (<a class="x">6.2</a>, <a class="x">6.3</a>).</li>
+  </ul>
+  <p>Controls: click the enemy unit to attack; every friendly unit next to it that can still attack joins in, and the panel shows both strengths, the shifts and the odds. Click one of the attackers to leave it out, click it again to bring it back; then press + to add the battle to the list. Until the battles are fought, the − in the list removes an announced battle; once the fighting has begun, nothing can be changed.</p>
+  <figure>
+    <img src="../../img/help_add_battles.png" alt="The combat phase panel: a Russian defender is chosen, the panel shows an attack strength of 14 against 4, the forest marker (one column left) and odds of 2:1, a red arrow points at the button that adds the battle" width="400" height="223" loading="lazy">
+    <figcaption>Figure 6-1&emsp;Announcing a battle: click the enemy unit to attack, the units that can attack it are chosen, and the panel shows both strengths and the odds; press + to add the battle to the list to resolve.</figcaption>
+  </figure>
+  <aside class="c design">
+    <p>All the battles are announced before any is fought: the attacker cannot see how one battle went before committing the units of the next.</p>
+  </aside>
+</section>
+
+<section class="rule" id="6.2">
+  <h2><span class="rn">6.2</span> Odds</h2>
+  <p class="brief">The odds are the total strength of all the attacking units divided by the strength of the defender, rounded down, 6:1 at most.</p>
+  <p>A unit at <a class="t" href="glossary.html#full-strength">full strength</a> fights with its full strength, a <a class="t" href="glossary.html#reduced">reduced</a> unit with its reduced strength (see <a class="x">2</a>). The attackers' strengths are added up first and then divided, never unit by unit. The <a class="t" href="glossary.html#mud">mud</a> (<a class="x">6.2.1</a>) and fatigue (<a class="x">6.2.2</a>) change the strengths before the odds are worked out; terrain and other conditions then shift the odds by columns (<a class="x">6.3</a>).</p>
+  <aside class="c ex">
+    <p>VII and IX Corps (7 each at full strength, 14 together) attack a Russian army at full strength (8): 14 ÷ 8 = 1.75, rounded down to 1:1. With XXIV Panzer Corps (12 at full strength) as well, 26 in all: 26 ÷ 8 = 3.25, so 3:1.</p>
+  </aside>
+  <aside class="c note">
+    <p>Halved strengths may have fractions; nothing is dropped until the total has been divided. In the battle panel, a side weakened by fatigue shows its normal strength struck through, then, in orange, the strength it really fights with; the halving for the mud is not marked this way, it is simply part of the attack strength shown.</p>
+  </aside>
+  <aside class="c design">
+    <p>The odds stop at 6:1: piling more strength into one battle does not pay, the extra units are better used in another attack.</p>
+  </aside>
+
+  <section class="rule" id="6.2.1">
+    <h3><span class="rn">6.2.1</span> Panzers in the Mud</h3>
+    <p class="brief">On the mud turns (3 and 4) a German panzer corps attacks at half strength; it defends at full strength.</p>
+    <p>Infantry corps and all Russian units are not affected. Fractions are kept. An exhausted panzer corps attacking in the mud is halved for the mud and halved again for fatigue: a quarter of its strength. The other effects of the mud are in <a class="x">8</a>.</p>
+    <aside class="c ex">
+      <p>On turn 3, XXIV Panzer Corps (12 at full strength, halved to 6) and VII Corps (7) attack a Russian army at full strength (8): (6 + 7) ÷ 8 = 1.625, so 1:1. The same attack on turn 5: (12 + 7) ÷ 8 = 2.375, so 2:1.</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="6.2.2">
+    <h3><span class="rn">6.2.2</span> Fatigue</h3>
+    <p class="brief">An attacker at fatigue level 2 (exhausted) counts half its strength; a unit at level 3 (broken) cannot attack, and defends at half strength.</p>
+    <table class="chart">
+      <caption>Table 6-1&emsp;Fatigue and strength</caption>
+      <thead>
+        <tr><th class="num">Level</th><th>State</th><th>Attacking</th><th>Defending</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">0</td><td>Fresh</td><td>Full</td><td>Full</td></tr>
+        <tr><td class="num">1</td><td>Tired</td><td>Full</td><td>Full</td></tr>
+        <tr><td class="num">2</td><td>Exhausted</td><td>Half</td><td>Full</td></tr>
+        <tr><td class="num">3</td><td>Broken</td><td>Cannot attack</td><td>Half</td></tr>
+      </tbody>
+    </table>
+    <p>How fatigue points are gained and lost: see <a class="x">7</a>. Fatigue also changes some combat results: see <a class="x">6.5</a>.</p>
+    <aside class="c ex">
+      <p>An exhausted XLVII Panzer Corps (9 at full strength, counted as 4.5) and a fresh V Corps (6) attack a reduced Russian army (4): 10.5 ÷ 4 = 2.625, so 2:1; were XLVII Panzer Corps not exhausted, (9 + 6) ÷ 4 = 3.75, so 3:1. A broken Russian army at full strength defends with only 4.</p>
+    </aside>
+    <aside class="c design">
+      <p>Defence stands fatigue better than attack: exhausted troops can still hold their positions but no longer attack; broken ones cannot even hold.</p>
+    </aside>
+  </section>
+</section>
+
+<section class="rule" id="6.3">
+  <h2><span class="rn">6.3</span> Column Shifts</h2>
+  <p class="brief">The defender's terrain and a few other conditions move the odds by columns: one column left for each, one right when partisans guide the attack; the shifts come after the 6:1 cap, and a battle below 1:1 after the shifts cannot be announced.</p>
+  <p>Column shifts add up. Above 6:1 after the shifts, a battle is still fought at 6:1.</p>
+  <table class="chart">
+    <caption>Table 6-2&emsp;Column shifts (−1: one column left, +1: one column right)</caption>
+    <thead>
+      <tr><th>Condition</th><th class="num">Shift</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Defender in a forest hex</td><td class="num">−1</td><td>Not in winter when <a class="t" href="glossary.html#ski">ski troops</a> take part in the attack (<a class="x">6.3.4</a>)</td></tr>
+      <tr><td>Russian defender in a <a class="t" href="glossary.html#fortified-line">fortified line</a></td><td class="num">−1</td><td>A German defender in a fortified line does not get it</td></tr>
+      <tr><td>Defender in a <a class="t" href="glossary.html#major-city">major city</a></td><td class="num">−1</td><td>Tula, Smolensk, and <a class="t" href="glossary.html#moscow">Moscow</a> until it is a <a class="t" href="glossary.html#ruin">ruin</a>; for both sides (see <a class="x">11</a>)</td></tr>
+      <tr><td>Every attacker across a river</td><td class="num">−1</td><td><a class="x">6.3.1</a></td></tr>
+      <tr><td>Russian garrison of Moscow, not yet a ruin</td><td class="num">−1</td><td>The <a class="t" href="glossary.html#capital-defences">defences of the capital</a>: two columns with the major city (<a class="x">6.3.2</a>)</td></tr>
+      <tr><td>Partisans guiding a Russian attack</td><td class="num">+1</td><td><a class="x">6.3.3</a></td></tr>
+    </tbody>
+  </table>
+  <aside class="c ex">
+    <p>XXIV and LVII Panzer Corps (24 together) attack a reduced Russian army (4) in a forest: 24 ÷ 4 = 6, so 6:1; the forest shifts it one column left, to 5:1.</p>
+    <p>The Tula hex is both a major city and a fortified line. XXIV and XLVII Panzer Corps (12 + 9 = 21) attack the Russian 50th Army at full strength (8) in Tula: 21 ÷ 8 = 2.625, so 2:1, below 1:1 after two shifts left: the battle cannot be announced. With XLI Panzer Corps (12) as well, 33 ÷ 8 = 4.125, so 4:1, and 2:1 after the two shifts.</p>
+  </aside>
+  <aside class="c warn">
+    <p>Cap first, then shift: an 8:1 attack into a forest is fought at 5:1, not 6:1.</p>
+  </aside>
+
+  <section class="rule" id="6.3.1">
+    <h3><span class="rn">6.3.1</span> Across a River</h3>
+    <p class="brief">The odds shift one column left only when every attacking unit attacks across a river.</p>
+    <p>Rivers run along the sides of the hexes; only the sides of the defender's hex count. If a single attacker has no river on the hexside between it and the defender, there is no shift, whatever the others have. Rivers do not affect movement (see <a class="x">5</a>).</p>
+  </section>
+
+  <section class="rule" id="6.3.2">
+    <h3><span class="rn">6.3.2</span> The Defences of the Capital</h3>
+    <p class="brief">An attack on the Russian garrison of Moscow, while the city is not a ruin, shifts one more column left on top of the major city: two columns in all.</p>
+    <p>The Russian garrison of Moscow also never retreats (<a class="x">6.6.2</a>). Once the Germans have taken Moscow it is a ruin for good (see <a class="x">11</a>): whoever holds it afterwards holds an ordinary town, with no major-city column and no defences of the capital.</p>
+    <aside class="c ex">
+      <p>XXIV, XLI and LVII Panzer Corps (36 together) attack a Russian army at full strength (8) in Moscow: 36 ÷ 8 = 4.5, so 4:1; one column left for the major city and one for the defences of the capital: 2:1. If all three corps attack across a river, one more column left: 1:1.</p>
+    </aside>
+    <aside class="c hist">
+      <p>On 19 October 1941 the State Defence Committee put Moscow and the districts next to it under a state of siege from 20 October. The decision ends:</p>
+      <p lang="ru">«Государственный Комитет Обороны призывает всех трудящихся столицы соблюдать порядок и спокойствие и оказывать Красной Армии, обороняющей Москву, всяческое содействие».</p>
+      <p>“The State Defence Committee calls on all the working people of the capital to keep order and calm and to give the Red Army defending Moscow every assistance.”</p>
+      <p class="src">Source: decision of the State Defence Committee of 19 October 1941, «On the introduction of a state of siege in Moscow and the adjacent districts».</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="6.3.3">
+    <h3><span class="rn">6.3.3</span> Partisans Guiding the Attack</h3>
+    <p class="brief">In a turn when a partisan band guides the Red Army, Russian attacks on German units in the band's hex or next to it shift one column right.</p>
+    <ul>
+      <li>Guiding is one of the actions a partisan band may take in the Russian reinforcement step; it lasts for that turn only (see <a class="x">9</a>).</li>
+      <li>Several bands guiding the same battle still give one column.</li>
+      <li>The 6:1 cap still holds: a 6:1 attack guided by partisans stays at 6:1.</li>
+    </ul>
+    <aside class="c ex">
+      <p>1st Guards Cavalry Corps (6) and the 49th Army (8), 14 together, attack a reduced German IX Corps (3): 14 ÷ 3 ≈ 4.67, so 4:1; with partisans guiding, one column right: 5:1.</p>
+    </aside>
+    <aside class="c note">
+      <p>An attack below 1:1 after rounding (rounded down to 0) is shifted too: with partisans guiding, the reduced 2nd Guards Cavalry Corps (3) attacking the German XL Panzer Corps at full strength (8) gives 3 ÷ 8, rounded down to 0, shifted right to 1:1: it can be announced.</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="6.3.4">
+    <h3><span class="rn">6.3.4</span> Ski Troops in Winter</h3>
+    <p class="brief">In winter (turns 8 and 9), if at least one army reinforced with ski battalions takes part in the attack, the defender's forest gives no shift.</p>
+    <p>The ski battalions arrive on turn 8 and join Russian infantry armies that are in communication; an army loses its ski battalions when it is eliminated (see <a class="x">9</a>). Skis cancel only the forest column: fortified lines, major cities and rivers shift as usual.</p>
+  </section>
+</section>
+
+<section class="rule" id="6.4">
+  <h2><span class="rn">6.4</span> Combat Results Table</h2>
+  <p class="brief">For each battle one die is rolled; the roll and the odds give the result on the combat results table, which is applied at once.</p>
+  <table class="chart matrix">
+    <caption>Table 6-3&emsp;<a class="t" href="glossary.html#crt">Combat results table</a></caption>
+    <thead>
+      <tr><th>Die</th><th>1:1</th><th>2:1</th><th>3:1</th><th>4:1</th><th>5:1</th><th>6:1</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>1</th><td>DR</td><td>DR</td><td>DR</td><td>DR</td><td>DR</td><td>DRL</td></tr>
+      <tr><th>2</th><td>EX</td><td>DR</td><td>DR</td><td>DR</td><td>DRL</td><td>DRL</td></tr>
+      <tr><th>3</th><td>EX</td><td>EX</td><td>DR</td><td>EX</td><td>DRL</td><td>DE</td></tr>
+      <tr><th>4</th><td>NE</td><td>EX</td><td>EX</td><td>DRL</td><td>DRL</td><td>DE</td></tr>
+      <tr><th>5</th><td>NE</td><td>NE</td><td>EX</td><td>DRL</td><td>DE</td><td>DE</td></tr>
+      <tr><th>6</th><td>AL</td><td>NE</td><td>DRL</td><td>DE</td><td>DE</td><td>DE</td></tr>
+    </tbody>
+  </table>
+  <p>A battle is fought in this order:</p>
+  <ol>
+    <li>Roll the die and read the result.</li>
+    <li>Fatigue and Moscow change the result: a broken defender's DR becomes DRL (<a class="x">6.5.2</a>), the Russian garrison of Moscow turns a DR into NE (<a class="x">6.6.2</a>).</li>
+    <li>On DE or DRL, exhausted attackers pay a price (<a class="x">6.5.1</a>).</li>
+    <li>The units that fought gain fatigue (<a class="x">6.5.3</a>).</li>
+    <li>The result is applied (<a class="x">6.4.1</a>–<a class="x">6.4.6</a>); the defender <a class="t" href="glossary.html#retreat">retreats</a> if it must (<a class="x">6.7</a>).</li>
+    <li>If the defender's hex is empty, the attacker may <a class="t" href="glossary.html#advance">advance</a> (<a class="x">6.8</a>); then the next battle is fought.</li>
+  </ol>
+  <p>A unit that loses one <a class="t" href="glossary.html#step">step</a> goes from full strength to reduced, or from reduced to eliminated (see <a class="x">2</a>). Eliminated units can be rebuilt with replacements (see <a class="x">12</a>). The same table is in <a class="x">R2</a>.</p>
+
+  <section class="rule" id="6.4.1">
+    <h3><span class="rn">6.4.1</span> NE: No Effect</h3>
+    <p class="brief">Neither side loses anything, and the defender stays where it is.</p>
+    <p>The attackers still gain fatigue, the defender does not (<a class="x">6.5.3</a>). There is no advance.</p>
+  </section>
+
+  <section class="rule" id="6.4.2">
+    <h3><span class="rn">6.4.2</span> DR: Defender Retreats</h3>
+    <p class="brief">The defender retreats two hexes (<a class="x">6.7</a>) and loses nothing.</p>
+    <p>Exceptions: a full-strength defender in a major city, and a full-strength German garrison of a city under the <a class="t" href="glossary.html#stand-fast-order">stand-fast order</a>, lose one step instead and do not retreat; a DR has no effect on the Russian garrison of Moscow (<a class="x">6.6</a>). A broken defender's DR becomes DRL (<a class="x">6.5.2</a>).</p>
+  </section>
+
+  <section class="rule" id="6.4.3">
+    <h3><span class="rn">6.4.3</span> DRL: Defender Loses a Step and Retreats</h3>
+    <p class="brief">The defender first loses one step, then retreats two hexes; a reduced defender is eliminated outright.</p>
+    <p>No one stands fast against a DRL: a full-strength defender in a major city and the Germans under the stand-fast order lose the step and retreat like everyone else. Only the Russian garrison of Moscow loses its step and stays (<a class="x">6.6.2</a>).</p>
+    <aside class="c warn">
+      <p>A full-strength defender loses its step before it retreats, so it is already reduced and can no longer pay a step to pass through an <a class="t" href="glossary.html#ezoc">enemy zone of control</a> (<a class="x">6.7.1</a>).</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="6.4.4">
+    <h3><span class="rn">6.4.4</span> DE: Defender Eliminated</h3>
+    <p class="brief">The defender is eliminated, whether at full or reduced strength.</p>
+  </section>
+
+  <section class="rule" id="6.4.5">
+    <h3><span class="rn">6.4.5</span> EX: Exchange</h3>
+    <p class="brief">The defender loses one step and retreats two hexes; then the attacker loses, from the units that attacked, at least as much strength as the defender's reduced strength.</p>
+    <ol>
+      <li>The defender: a reduced one is eliminated; a full-strength one is reduced, then retreats (the Russian garrison of Moscow does not retreat, <a class="x">6.6.2</a>). If it is eliminated because it has no retreat, the next step still follows.</li>
+      <li>The points the attacker must lose = the defender's reduced strength, whether the defender was at full or reduced strength.</li>
+      <li>The attacker picks the attacking units that take the loss, one at a time: a reduced unit is eliminated and counts its reduced strength; a full-strength unit is only reduced, and counts that step (full minus reduced strength), if the step covers the points still owed; otherwise it is eliminated and counts its full strength. Units are picked until the points are covered.</li>
+      <li>With a single attacker there is no choice: it is eliminated if it is reduced or its step does not cover the points, otherwise it is reduced.</li>
+    </ol>
+    <p>Losses are counted with the strengths printed on the counters, not with the values halved for the mud or for fatigue. If an attacker is left and the defender's hex is empty, the attacker may advance (<a class="x">6.8</a>).</p>
+    <aside class="c ex">
+      <p>XXIV Panzer Corps (12 at full strength, 6 reduced) and VII Corps (7 full, 3 reduced) attack the Russian 16th Army at full strength (8 full, 4 reduced); the result is EX. The 16th Army is reduced to 4 and retreats; the Germans must lose at least 4 points. Picking VII Corps: its step is 7 − 3 = 4, enough, and it is reduced to 3. Picking XXIV Panzer Corps instead: its step is 12 − 6 = 6, and it is reduced to 6.</p>
+    </aside>
+    <aside class="c note">
+      <p>For most units the reduced strength is exactly half the full strength, and so equal to the step lost. Not so for the German XLVII and LVI Panzer Corps (9 full, 4 reduced), VII, VIII and IX Corps (7 full, 3 reduced) and VI and XII Corps (5 full, 2 reduced): defending against an EX they lose a step of 5, 4 or 3 points, while the attacker only has to lose 4, 3 or 2.</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="6.4.6">
+    <h3><span class="rn">6.4.6</span> AL: Attacker Loss</h3>
+    <p class="brief">The attacker picks one of the attacking units to lose one step; the defender is not affected, and the attackers do not retreat.</p>
+    <p>With a single attacker it is that one. A reduced unit is eliminated. There is no advance.</p>
+  </section>
+</section>
+
+<section class="rule" id="6.5">
+  <h2><span class="rn">6.5</span> Fatigue in Battle</h2>
+  <p class="brief">Every battle tires the units that fight it, and units worn out by fatigue change the result.</p>
+
+  <section class="rule" id="6.5.1">
+    <h3><span class="rn">6.5.1</span> Exhausted Attackers Pay a Price</h3>
+    <p class="brief">On a DE or DRL, the strongest of the exhausted attackers (fatigue level 2) loses one step.</p>
+    <ul>
+      <li>Only one unit per battle takes the loss; a reduced one is eliminated. Without exhausted attackers nothing happens.</li>
+      <li>Strengths are compared as printed on the counters (full or reduced side), not halved.</li>
+      <li>It happens before the result is applied: an attacker eliminated this way cannot advance.</li>
+      <li>It also applies when a broken defender turns a DR into a DRL (<a class="x">6.5.2</a>). It does not apply on DR, EX, AL or NE.</li>
+    </ul>
+    <aside class="c ex">
+      <p>An exhausted LVII Panzer Corps (12 at full strength, counted as 6) and a fresh XX Corps (6) attack a reduced Russian army (4): 12 ÷ 4 = 3, so 3:1. The die shows 6: DRL. The reduced Russian army is eliminated, and LVII Panzer Corps loses a step as well, down to its reduced side (6).</p>
+    </aside>
+    <aside class="c design">
+      <p>Exhausted troops pay for a victory even when they win it.</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="6.5.2">
+    <h3><span class="rn">6.5.2</span> Broken Defenders</h3>
+    <p class="brief">A DR against a defender at fatigue level 3 (broken) becomes a DRL.</p>
+    <p>Broken units cannot stand fast: in a major city or under the stand-fast order they too lose a step and retreat. A broken garrison of Moscow loses a step and does not retreat (<a class="x">6.6.2</a>).</p>
+  </section>
+
+  <section class="rule" id="6.5.3">
+    <h3><span class="rn">6.5.3</span> Fatigue from Battle</h3>
+    <p class="brief">After each battle every attacking unit gains 1 fatigue point, and the defender 1 as well, except on NE.</p>
+    <p>When the garrison of Moscow turns a DR into NE, it gains nothing either. A unit that fought (attacked or was attacked) cannot rest at the start of its side's next turn (see <a class="x">7</a>). A retreating unit may also be bombed and gain 2 fatigue at once (see <a class="x">10</a>).</p>
+  </section>
+</section>
+
+<section class="rule" id="6.6">
+  <h2><span class="rn">6.6</span> Standing Fast</h2>
+  <p class="brief">A full-strength defender in a major city, the Russian garrison of Moscow and, from turn 9, full-strength German garrisons of cities under the stand-fast order all hold their ground on a DR.</p>
+  <p>Standing fast is automatic: there is no choice to make. A defender that stands fast stays in its hex, and the attacker cannot advance. Broken units cannot stand fast (<a class="x">6.5.2</a>).</p>
+
+  <section class="rule" id="6.6.1">
+    <h3><span class="rn">6.6.1</span> Major Cities</h3>
+    <p class="brief">A full-strength defender in the major cities of Tula or Smolensk loses one step instead of retreating on a DR, and stays where it is.</p>
+    <p>This applies to both sides. A reduced defender retreats as usual. Only a DR is changed; on DRL and EX the defender retreats as usual. The Russian garrison of Moscow follows <a class="x">6.6.2</a> instead: a DR has no effect on it.</p>
+    <aside class="c hist">
+      <p lang="ru">«На юго-западных подступах к столице, как уже отмечалось, 2-я танковая армия Гудериана подошла к Туле, но этот город так и остался недосягаемым для гитлеровцев».</p>
+      <p>“On the south-western approaches to the capital, as already noted, Guderian’s 2nd Panzer Army came up to Tula, but the city remained out of the Hitlerites’ reach.”</p>
+      <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945» (The Collapse of Fascist Aggression), 2nd ed., Moscow: Nauka, 1980, ch. 7, «Первое стратегическое поражение третьего рейха» (The First Strategic Defeat of the Third Reich) (<a href="http://militera.lib.ru/h/samsonov2/07.html">militera.lib.ru/h/samsonov2</a>).</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="6.6.2">
+    <h3><span class="rn">6.6.2</span> The Garrison of Moscow</h3>
+    <p class="brief">The Russian garrison of Moscow, while the city is not a ruin, never retreats: a DR has no effect, and a DRL or an EX costs it one step without a retreat.</p>
+    <ul>
+      <li>The DR becomes NE, and the garrison gains no fatigue.</li>
+      <li>A reduced garrison is still eliminated by a DRL or an EX; a DE eliminates the garrison as usual.</li>
+      <li>On an EX the attacker still takes its loss (<a class="x">6.4.5</a>).</li>
+      <li>A broken garrison's DR becomes DRL: it loses a step and does not retreat.</li>
+      <li>Once the Germans have taken Moscow the city is a ruin, and none of this applies any more (<a class="x">6.3.2</a>).</li>
+    </ul>
+    <aside class="c design">
+      <p>Moscow is the hardest city to take: with two columns left and a garrison that never gives ground, the Germans can only wear it down step by step with DRL, EX and DE results.</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="6.6.3">
+    <h3><span class="rn">6.6.3</span> Hitler’s Stand-Fast Order</h3>
+    <p class="brief">From turn 9, unless the Germans chose to pull back in the dispatch “Hitler’s stand-fast order”, a full-strength German unit defending in any city loses one step instead of retreating on a DR.</p>
+    <ul>
+      <li>Any city counts: a town, a major city, and Moscow once it is a ruin.</li>
+      <li>Only German units, only at full strength, only on a DR.</li>
+      <li>If the Germans choose “Pull back, as Guderian urges” there is no stand-fast order: German units retreat as usual, and the choice has other effects (see <a class="x">13</a>). The computer, playing the Germans, always obeys.</li>
+      <li>The introductory scenario “Vyazma and Bryansk” ends with turn 2 and never reaches this rule.</li>
+    </ul>
+    <aside class="c hist">
+      <p>“The Fuehrer has ordered: Larger evasive movements cannot be made. They will lead to a total loss of heavy weapons and equipment. Commanding generals, commanders, and officers are to intervene in person to compel the troops to fanatical resistance in their positions without regard to enemy broken through on the flanks or to the rear.”</p>
+      <p class="src">Source: teletype to Army Group Centre, 18 December 1941 (as translated in the US Army official history).</p>
+    </aside>
+  </section>
+</section>
+
+<section class="rule" id="6.7">
+  <h2><span class="rn">6.7</span> Retreat</h2>
+  <p class="brief">A retreating defender moves two hexes away from its hex, each hex farther from it than the one before; it must end in an empty hex that is not in an enemy zone of control.</p>
+  <ul>
+    <li>It may not enter a hex held by an enemy unit or leave the map; it may pass through friendly units.</li>
+    <li>If the second hex holds a friendly unit or lies in an enemy zone of control, the retreat goes on one more hex (again farther away), until a valid end hex is found.</li>
+    <li>A route that avoids enemy zones of control comes first, even if it is longer; then the shortest route. When several routes are equally good, the attacker picks the end hex on the map (the computer picks when it attacks); when there is only one, the unit retreats by itself.</li>
+    <li>Cities passed through during a retreat do not change hands; if the retreat ends in a city, the city goes to the retreating side (see <a class="x">11</a>).</li>
+    <li>A retreating unit may be bombed (see <a class="x">10</a>). When a German unit ends its retreat, or advances after combat, in a partisan band's hex, it sweeps the band at once: it destroys the band if the full sweep leaves it no worse than fatigue level 1, otherwise it drives the band off (see <a class="x">9</a>).</li>
+  </ul>
+
+  <section class="rule" id="6.7.1">
+    <h3><span class="rn">6.7.1</span> Through an Enemy Zone of Control</h3>
+    <p class="brief">A whole retreat may pass through at most one hex in an enemy zone of control, and only a full-strength unit may, at the cost of one step.</p>
+    <p>A reduced unit (including one just reduced by a DRL or an EX) may only take a route that avoids enemy zones of control. A route through two or more such hexes cannot be used. Partisans have no zone of control (see <a class="x">4</a>).</p>
+  </section>
+
+  <section class="rule" id="6.7.2">
+    <h3><span class="rn">6.7.2</span> No Retreat</h3>
+    <p class="brief">A defender with no valid retreat route is eliminated.</p>
+    <p>Its hex is then empty and the attacker may advance (<a class="x">6.8</a>). On an EX the attacker still takes its loss (<a class="x">6.4.5</a>).</p>
+    <aside class="c ex">
+      <p>The Russian 43rd Army, at full strength, gets a DR, and every retreat route passes through a hex in a German zone of control: it is reduced to 4 and retreats along one of them. Had it got a DRL, it would have been reduced first and could no longer pass through the German zone of control: it would be eliminated.</p>
+    </aside>
+  </section>
+</section>
+
+<section class="rule" id="6.8">
+  <h2><span class="rn">6.8</span> Advance after Combat</h2>
+  <p class="brief">When the defender's hex is empty, the attacker may move one of the units that attacked into it at once; advancing is voluntary.</p>
+  <ul>
+    <li>The hex is empty after a DE; when the defender is eliminated by a DRL or an EX; when it retreats; and when it is eliminated for want of a retreat. There is no advance after NE, AL, or when the defender stands fast (<a class="x">6.6</a>).</li>
+    <li>One unit only, one of this battle's attackers still on the map, and only into the defender's hex. The advance ignores zones of control, is never bombed, and does not stop the unit from moving in the following movement phase.</li>
+    <li>A German unit advancing into a Russian-held city takes it (see <a class="x">11</a>).</li>
+    <li>When a Russian attack eliminates or drives out the garrison of a German-held city, the city is Russian again at once, whether or not a unit advances into it. This counts as a <a class="t" href="glossary.html#liberation">liberation</a> (+1 replacement step next turn), but no unit loses fatigue for it (see <a class="x">11</a>).</li>
+  </ul>
+  <p>Controls: click the attacking unit that advances; to stay put, just press “Next”.</p>
+</section>
+
+</main>
+<footer class="doc-foot">
+  <p>This chapter last revised: <time datetime="2026-11-29">2026-11-29</time></p>
+</footer>
+</body>
+</html>

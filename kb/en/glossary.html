@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G Glossary · Before Moscow: Frozen Dead, Scorched Earth · Rules Library</title>
+<meta name="description" content="Every term and place name of the rules library in English and Chinese: a one-sentence definition and the rules it belongs to.">
+<link rel="icon" href="../../icons/icon-152x152.png">
+<link rel="stylesheet" href="../assets/kb.css">
+<script src="../assets/nav.js"></script>
+<script src="../assets/kb.js"></script>
+</head>
+<body>
+<!-- Each entry <div class="term" id="...">: the id in lower case with hyphens, the same in both languages; <dfn> the name in this language, the first .alt the other language (the tooltip takes it), a Russian .alt as well for the place names; .def one sentence, .see the rules. A new term is added to both languages at once. -->
+<main id="main" class="doc">
+
+<h1><span class="rn">G</span> Glossary</h1>
+<p class="lede">Every term and place name used in the library, in English and Chinese. Each entry gives a one-sentence definition and the chapters it belongs to; the term links and their tooltips in the text all come from this page. The place names also have their Russian form.</p>
+
+<section id="terms-map">
+  <h2>Map and Units</h2>
+  <dl class="glossary">
+    <div class="term" id="hex">
+      <dt><dfn>Hex</dfn><span class="alt" lang="zh-CN">六角格</span></dt>
+      <dd><p class="def">The basic space of the map; the map has 14 columns and 11 rows.</p><p class="see">See <a class="x">2.1</a></p></dd>
+    </div>
+    <div class="term" id="stacking">
+      <dt><dfn>One unit per hex</dfn><span class="alt" lang="zh-CN">一格一支部队</span></dt>
+      <dd><p class="def">There is never more than one unit in a hex.</p><p class="see">See <a class="x">2.6</a></p></dd>
+    </div>
+    <div class="term" id="terrain">
+      <dt><dfn>Terrain</dfn><span class="alt" lang="zh-CN">地形</span></dt>
+      <dd><p class="def">The open ground, forest or fortified line of a hex, with the city in it and the rivers along its sides; it affects movement, combat, air cover and the recovery of fatigue.</p><p class="see">See <a class="x">2.2</a>, <a class="x">R1</a></p></dd>
+    </div>
+    <div class="term" id="open-ground">
+      <dt><dfn>Open ground</dfn><span class="alt" lang="zh-CN">开阔地</span></dt>
+      <dd><p class="def">A hex with no forest and no fortified line: entering it costs 1 movement point, and it has no effect on combat.</p><p class="see">See <a class="x">2.2</a>, <a class="x">5.2</a></p></dd>
+    </div>
+    <div class="term" id="forest">
+      <dt><dfn>Forest</dfn><span class="alt" lang="zh-CN">森林</span></dt>
+      <dd><p class="def">Entering it costs 2 movement points (1 hex in the mud, for ski troops in winter and in Russian rail movement); a defender in a forest shifts the odds one column left; air cover 1; partisan bands live only in forest hexes.</p><p class="see">See <a class="x">5.2</a>, <a class="x">6.3</a>, <a class="x">10.3</a>, <a class="x">9.5</a></p></dd>
+    </div>
+    <div class="term" id="fortified-line">
+      <dt><dfn>Fortified line</dfn><span class="alt" lang="zh-CN">筑垒地带</span></dt>
+      <dd><p class="def">The hexes of the Russian defence lines: a Russian unit defending in one shifts the odds one column left and has air cover 1; a German unit in one gets neither.</p><p class="see">See <a class="x">2.2.2</a>, <a class="x">6.3</a>, <a class="x">10.3</a></p></dd>
+    </div>
+    <div class="term" id="river">
+      <dt><dfn>River</dfn><span class="alt" lang="zh-CN">河流</span></dt>
+      <dd><p class="def">Drawn along the sides of the hexes; the odds shift one column left when every attacker attacks across one; no effect on movement.</p><p class="see">See <a class="x">2.2.3</a>, <a class="x">6.3.1</a></p></dd>
+    </div>
+    <div class="term" id="railway">
+      <dt><dfn>Railway</dfn><span class="alt" lang="zh-CN">铁路</span></dt>
+      <dd><p class="def">The Russians move along it in their special movement phase; the Germans do not move by rail, but draw their supplies from the railheads, and the partisans can blow up the line.</p><p class="see">See <a class="x">2.2.3</a>, <a class="x">5.4</a>, <a class="x">7.8</a>, <a class="x">7.11</a></p></dd>
+    </div>
+    <div class="term" id="city">
+      <dt><dfn>City</dfn><span class="alt" lang="zh-CN">城市</span></dt>
+      <dd><p class="def">The 11 cities on the map: Moscow, Tula and Smolensk are major cities (Moscow not once it has fallen), the others are towns; the victory points at the end are counted from who holds them.</p><p class="see">See <a class="x">2.2.1</a>, <a class="x">11.1</a>, <a class="x">11.12</a></p></dd>
+    </div>
+    <div class="term" id="town">
+      <dt><dfn>Town</dfn><span class="alt" lang="zh-CN">城镇</span></dt>
+      <dd><p class="def">A city that is not a major city: 1 victory point, air cover 1, and a unit of its owner recovers 1 more fatigue point a turn in it.</p><p class="see">See <a class="x">11.1</a>, <a class="x">7.6</a></p></dd>
+    </div>
+    <div class="term" id="major-city">
+      <dt><dfn>Major city</dfn><span class="alt" lang="zh-CN">大城市</span></dt>
+      <dd><p class="def">Tula, Smolensk, and Moscow until it is a ruin: an attack on the defender shifts the odds one column left, a full-strength defender takes a step loss instead of a DR and does not retreat; air cover 2.</p><p class="see">See <a class="x">11.4</a>, <a class="x">6.3</a>, <a class="x">6.6.1</a></p></dd>
+    </div>
+    <div class="term" id="combat-strength">
+      <dt><dfn>Combat strength</dfn><span class="alt" lang="zh-CN">战斗力</span></dt>
+      <dd><p class="def">The first number of a counter such as “8-4”; a reduced unit uses the smaller number on its other side; it counts in attack and in defence.</p><p class="see">See <a class="x">2.4.1</a>, <a class="x">6.2</a></p></dd>
+    </div>
+    <div class="term" id="movement-allowance">
+      <dt><dfn>Movement allowance (MP)</dfn><span class="alt" lang="zh-CN">移动力</span></dt>
+      <dd><p class="def">The second number of the counter, the movement points a unit may spend in one move: 6 for the German panzer corps and the Russian cavalry, 4 for every other unit.</p><p class="see">See <a class="x">2.4.1</a>, <a class="x">5.1</a></p></dd>
+    </div>
+    <div class="term" id="step">
+      <dt><dfn>Step</dfn><span class="alt" lang="zh-CN">级</span></dt>
+      <dd><p class="def">The measure of a unit's losses: a full-strength unit has 2 steps; losing 1 makes it reduced, losing the second eliminates it.</p><p class="see">See <a class="x">2.5</a></p></dd>
+    </div>
+    <div class="term" id="full-strength">
+      <dt><dfn>Full strength</dfn><span class="alt" lang="zh-CN">满编</span></dt>
+      <dd><p class="def">A unit that has not lost a step: it fights with its full strength, and becomes reduced when it loses 1 step.</p><p class="see">See <a class="x">2.5</a></p></dd>
+    </div>
+    <div class="term" id="reduced">
+      <dt><dfn>Reduced</dfn><span class="alt" lang="zh-CN">减员</span></dt>
+      <dd><p class="def">A unit that has lost 1 step: its strength is about half its full strength, and one more step lost eliminates it.</p><p class="see">See <a class="x">2.5</a></p></dd>
+    </div>
+    <div class="term" id="eliminated">
+      <dt><dfn>Eliminated</dfn><span class="alt" lang="zh-CN">被消灭</span></dt>
+      <dd><p class="def">A unit that loses its last step leaves the map; a replacement step can later bring it back at reduced strength.</p><p class="see">See <a class="x">2.5</a>, <a class="x">12.2</a></p></dd>
+    </div>
+    <div class="term" id="men">
+      <dt><dfn>Manpower</dfn><span class="alt" lang="zh-CN">兵力</span></dt>
+      <dd><p class="def">The estimated men of a unit, used only to count the losses: 25,000 for a German corps, 40,000 for a Russian army, 50,000 for a shock army, 15,000 for a Guards cavalry corps; each step lost counts half.</p><p class="see">See <a class="x">2.4</a>, <a class="x">1.3.6</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-units">
+  <h2>Kinds of Units and Special Units</h2>
+  <dl class="glossary">
+    <div class="term" id="panzer-corps">
+      <dt><dfn>Panzer corps</dfn><span class="alt" lang="zh-CN">装甲军</span></dt>
+      <dd><p class="def">The German armoured units (8 to 12 at full strength), movement allowance 6; they move first in the special movement phase, and attack at half strength in the mud.</p><p class="see">See <a class="x">2.4</a>, <a class="x">5.3</a>, <a class="x">6.2.1</a></p></dd>
+    </div>
+    <div class="term" id="army-corps">
+      <dt><dfn>Army corps</dfn><span class="alt" lang="zh-CN">步兵军</span></dt>
+      <dd><p class="def">The German infantry units (4 to 8 at full strength), movement allowance 4.</p><p class="see">See <a class="x">2.4</a></p></dd>
+    </div>
+    <div class="term" id="army">
+      <dt><dfn>Army</dfn><span class="alt" lang="zh-CN">集团军</span></dt>
+      <dd><p class="def">The basic Russian unit; an infantry army is 8 at full strength and 4 reduced, movement allowance 4; the 14 armies on the map at the start are all reduced, and the 49th and 50th Armies begin off the map.</p><p class="see">See <a class="x">2.4</a>, <a class="x">12.2</a></p></dd>
+    </div>
+    <div class="term" id="shock-army">
+      <dt><dfn>Shock army</dfn><span class="alt" lang="zh-CN">突击集团军</span></dt>
+      <dd><p class="def">A stronger Russian army (10 at full strength, 5 reduced): the 1st Shock Army arrives on turn 4, and an army that takes in the NKVD brigade becomes a shock army too.</p><p class="see">See <a class="x">9.1</a>, <a class="x">12.8.1</a>, <a class="x">9.4</a></p></dd>
+    </div>
+    <div class="term" id="guards-cavalry">
+      <dt><dfn>Guards cavalry corps</dfn><span class="alt" lang="zh-CN">近卫骑兵军</span></dt>
+      <dd><p class="def">The 1st and 2nd Guards Cavalry Corps (6-6), arriving on turn 8; in a phase it may go on moving after it enters its first hex in an enemy zone of control, and stops only at the second.</p><p class="see">See <a class="x">9.2</a>, <a class="x">5.6</a>, <a class="x">12.8.2</a></p></dd>
+    </div>
+    <div class="term" id="ski">
+      <dt><dfn>Ski battalions</dfn><span class="alt" lang="zh-CN">滑雪营</span></dt>
+      <dd><p class="def">The 3 battalions that reinforce Russian infantry armies in communication on turn 8 (a pair of skis left of the unit symbol): in winter the army enters a forest for 1 movement point, and the forest gives no shift when it takes part in an attack; they are lost with the army.</p><p class="see">See <a class="x">9.3</a>, <a class="x">5.7</a>, <a class="x">6.3.4</a></p></dd>
+    </div>
+    <div class="term" id="nkvd">
+      <dt><dfn>NKVD troops</dfn><span class="alt" lang="zh-CN">内务人民委员部部队</span></dt>
+      <dd><p class="def">The Independent Motorised Rifle Brigade of Special Purpose of the NKVD, in the decision of turn 3: either it joins a reduced Russian infantry army in communication, which becomes a shock army, or it is dropped behind the German lines as 2 partisan bands of strength 2.</p><p class="see">See <a class="x">9.4</a>, <a class="x">13.2.1</a></p></dd>
+    </div>
+    <div class="term" id="partisans">
+      <dt><dfn>Partisan band</dfn><span class="alt" lang="zh-CN">游击队</span></dt>
+      <dd><p class="def">A Russian force in a forest hex behind the German lines (strength 1 to 3, at most 6 bands on the map): it has no zone of control, does not fight battles, and may take one action at the start of each Russian turn.</p><p class="see">See <a class="x">9.5</a>, <a class="x">9.5.3</a></p></dd>
+    </div>
+    <div class="term" id="stay-behind">
+      <dt><dfn>Stay-behind group</dfn><span class="alt" lang="zh-CN">预先留下的游击队</span></dt>
+      <dd><p class="def">When the Germans take Bryansk (strength 2), Vyazma, Rzhev or Mozhaisk (strength 1), the group left behind in the town goes into a forest within 2 hexes and acts from the next turn.</p><p class="see">See <a class="x">9.5.2</a></p></dd>
+    </div>
+    <div class="term" id="raid">
+      <dt><dfn>Raid</dfn><span class="alt" lang="zh-CN">伏击</span></dt>
+      <dd><p class="def">A partisan action: a German unit within 2 hexes gains 2 fatigue for each strength point of the band, and recovers none at the start of the next German turn.</p><p class="see">See <a class="x">9.5.4</a></p></dd>
+    </div>
+    <div class="term" id="rail-sabotage">
+      <dt><dfn>Rail sabotage</dfn><span class="alt" lang="zh-CN">破坏铁路</span></dt>
+      <dd><p class="def">A partisan action: the railway is cut in a hex within 1 hex; for the next two German turns the German units within 2 hexes of the cut gain 1 fatigue at the start of their turn and recover none.</p><p class="see">See <a class="x">9.5.4</a>, <a class="x">7.11</a></p></dd>
+    </div>
+    <div class="term" id="guide">
+      <dt><dfn>Guiding the army</dfn><span class="alt" lang="zh-CN">带路</span></dt>
+      <dd><p class="def">A partisan action: this turn, Russian attacks on German units within 1 hex of the band shift the odds one column right.</p><p class="see">See <a class="x">9.5.4</a>, <a class="x">6.3.3</a></p></dd>
+    </div>
+    <div class="term" id="rising">
+      <dt><dfn>Rising</dfn><span class="alt" lang="zh-CN">起义</span></dt>
+      <dd><p class="def">A partisan action: a German-held city within 2 hexes (not Smolensk) with no German unit in it or next to it, when the bands within 2 hexes of it total 3 strength or more; a die roll up to their total strength (5 at most) takes the city, otherwise every band taking part loses 1 strength.</p><p class="see">See <a class="x">9.5.4</a>, <a class="x">11.2</a></p></dd>
+    </div>
+    <div class="term" id="recruit">
+      <dt><dfn>Recruit</dfn><span class="alt" lang="zh-CN">扩编</span></dt>
+      <dd><p class="def">A partisan action: +1 strength (3 at most), only with no German unit within 2 hexes.</p><p class="see">See <a class="x">9.5.4</a></p></dd>
+    </div>
+    <div class="term" id="sweep">
+      <dt><dfn>Anti-partisan sweep</dfn><span class="alt" lang="zh-CN">清剿</span></dt>
+      <dd><p class="def">A German unit moving into a band's hex must stop there, and a German unit that ends in it (a retreat or an advance included) sweeps the band: a full sweep destroys the band and costs the unit 4 fatigue for each strength point of the band; driving it off costs only 2, and the band loses 1 strength and slips into a forest within 2 hexes.</p><p class="see">See <a class="x">9.5.5</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-turn">
+  <h2>Turns, Movement and Zones of Control</h2>
+  <dl class="glossary">
+    <div class="term" id="game-turn">
+      <dt><dfn>Game turn</dfn><span class="alt" lang="zh-CN">回合</span></dt>
+      <dd><p class="def">The Germans play first, then the Russians, each in four phases; a turn is one to two weeks, and the campaign has 9 turns (2 October to 15 December 1941).</p><p class="see">See <a class="x">3.1</a>, <a class="x">3.2</a></p></dd>
+    </div>
+    <div class="term" id="phase">
+      <dt><dfn>Phase</dfn><span class="alt" lang="zh-CN">阶段</span></dt>
+      <dd><p class="def">The four steps of each side's turn: replacements, special movement, combat, movement.</p><p class="see">See <a class="x">3.2</a></p></dd>
+    </div>
+    <div class="term" id="special-movement">
+      <dt><dfn>Special movement</dfn><span class="alt" lang="zh-CN">特殊移动</span></dt>
+      <dd><p class="def">The second phase of each side's turn: only the German panzer corps move, and only the Russian units that start the phase on a railway, along it.</p><p class="see">See <a class="x">3.5</a></p></dd>
+    </div>
+    <div class="term" id="panzer-movement">
+      <dt><dfn>Panzer movement</dfn><span class="alt" lang="zh-CN">装甲部队特殊移动</span></dt>
+      <dd><p class="def">The German special movement: the panzer corps move once before the combat phase, and may move again in the movement phase.</p><p class="see">See <a class="x">5.3</a></p></dd>
+    </div>
+    <div class="term" id="rail-movement">
+      <dt><dfn>Rail movement</dfn><span class="alt" lang="zh-CN">铁路机动</span></dt>
+      <dd><p class="def">The Russian special movement: the units on a railway at the start of the phase move along it, any number of them, and the mud does not hold them back.</p><p class="see">See <a class="x">5.4</a></p></dd>
+    </div>
+    <div class="term" id="zoc">
+      <dt><dfn>Zone of Control (ZOC)</dfn><span class="alt" lang="zh-CN">控制区</span></dt>
+      <dd><p class="def">The six hexes next to a unit. A unit entering an enemy zone of control must stop; a retreat may not end in one; a line of communication cannot pass through one. Partisan bands have no zone of control.</p><p class="see">See <a class="x">4.1</a>, <a class="x">4.2</a>, <a class="x">4.3</a>, <a class="x">4.4</a>, <a class="x">4.5</a></p></dd>
+    </div>
+    <div class="term" id="ezoc">
+      <dt><dfn>Enemy zone of control</dfn><span class="alt" lang="zh-CN">敌方控制区</span></dt>
+      <dd><p class="def">A hex next to an enemy unit: a unit entering it stops (a Guards cavalry corps may pass through one), and no line of communication passes through it.</p><p class="see">See <a class="x">4.1</a>, <a class="x">4.2</a>, <a class="x">7.1</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-combat">
+  <h2>Combat</h2>
+  <dl class="glossary">
+    <div class="term" id="announce">
+      <dt><dfn>Announcing battles</dfn><span class="alt" lang="zh-CN">宣告战斗</span></dt>
+      <dd><p class="def">The first step of the combat phase: every battle of the phase and its attackers are settled first, then the battles are fought one by one.</p><p class="see">See <a class="x">6.1</a>, <a class="x">3.6.1</a></p></dd>
+    </div>
+    <div class="term" id="odds">
+      <dt><dfn>Odds</dfn><span class="alt" lang="zh-CN">兵力比</span></dt>
+      <dd><p class="def">The total strength of the attacking units divided by the strength of the defender, rounded down, 6:1 at most: the column of the combat results table.</p><p class="see">See <a class="x">6.2</a></p></dd>
+    </div>
+    <div class="term" id="column-shift">
+      <dt><dfn>Column shift</dfn><span class="alt" lang="zh-CN">移栏</span></dt>
+      <dd><p class="def">Moving the odds one column left (worse for the attacker) or right because of the terrain or other conditions, for example one column left for a defender in a forest; it comes after the 6:1 cap.</p><p class="see">See <a class="x">6.3</a></p></dd>
+    </div>
+    <div class="term" id="crt">
+      <dt><dfn>Combat results table (CRT)</dfn><span class="alt" lang="zh-CN">战斗结果表</span></dt>
+      <dd><p class="def">The table that gives the result of a battle from the odds (1:1 to 6:1) and one die, printed to the right of the map.</p><p class="see">See <a class="x">6.4</a>, <a class="x">R2</a></p></dd>
+    </div>
+    <div class="term" id="ne">
+      <dt><dfn>NE</dfn><span class="alt" lang="zh-CN">无效果</span></dt>
+      <dd><p class="def">A combat result: no effect; the defender gains no fatigue either.</p><p class="see">See <a class="x">6.4.1</a></p></dd>
+    </div>
+    <div class="term" id="dr">
+      <dt><dfn>DR</dfn><span class="alt" lang="zh-CN">守方后撤</span></dt>
+      <dd><p class="def">A combat result: the defender retreats 2 hexes. A full-strength defender in a major city takes a step loss instead and stays (on turn 9, if the Germans obey the stand-fast order, so does a full-strength German unit in any city), the Russian garrison of Moscow ignores it, and a broken defender gets a DRL.</p><p class="see">See <a class="x">6.4.2</a>, <a class="x">6.6</a>, <a class="x">6.5.2</a></p></dd>
+    </div>
+    <div class="term" id="drl">
+      <dt><dfn>DRL</dfn><span class="alt" lang="zh-CN">守方损失一级并后撤</span></dt>
+      <dd><p class="def">A combat result: the defender loses 1 step and retreats 2 hexes; a reduced defender is eliminated.</p><p class="see">See <a class="x">6.4.3</a></p></dd>
+    </div>
+    <div class="term" id="de">
+      <dt><dfn>DE</dfn><span class="alt" lang="zh-CN">守方被消灭</span></dt>
+      <dd><p class="def">A combat result: the defender is eliminated.</p><p class="see">See <a class="x">6.4.4</a></p></dd>
+    </div>
+    <div class="term" id="ex">
+      <dt><dfn>EX (exchange)</dfn><span class="alt" lang="zh-CN">交换</span></dt>
+      <dd><p class="def">A combat result: the defender loses 1 step and retreats 2 hexes (a reduced defender is eliminated); then the attackers lose at least the combat strength of the defender's reduced side.</p><p class="see">See <a class="x">6.4.5</a></p></dd>
+    </div>
+    <div class="term" id="al">
+      <dt><dfn>AL</dfn><span class="alt" lang="zh-CN">攻方损失一级</span></dt>
+      <dd><p class="def">A combat result: one attacking unit loses 1 step.</p><p class="see">See <a class="x">6.4.6</a></p></dd>
+    </div>
+    <div class="term" id="retreat">
+      <dt><dfn>Retreat</dfn><span class="alt" lang="zh-CN">撤退</span></dt>
+      <dd><p class="def">After a DR, DRL or EX the defender falls back 2 hexes: it may not end in an enemy zone of control; the cities it passes through do not change hands; a retreating unit may be bombed.</p><p class="see">See <a class="x">6.7</a>, <a class="x">4.3</a>, <a class="x">10.2.1</a></p></dd>
+    </div>
+    <div class="term" id="advance">
+      <dt><dfn>Advance after combat</dfn><span class="alt" lang="zh-CN">战斗后推进</span></dt>
+      <dd><p class="def">When the defender has retreated or been eliminated, one attacker may move into the hex it left; advancing into a city takes it, and an advance is never bombed.</p><p class="see">See <a class="x">6.8</a>, <a class="x">11.2</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-supply">
+  <h2>Supply and Fatigue</h2>
+  <dl class="glossary">
+    <div class="term" id="communication">
+      <dt><dfn>Line of communication</dfn><span class="alt" lang="zh-CN">交通线</span></dt>
+      <dd><p class="def">A unit is “in communication” when a hex next to it is linked to its own map edge (the west edge for the Germans, the red-bordered east edge for the Russians) through hexes with no enemy unit in them or next to them; a German line cannot pass through a partisan band's hex, and a Russian unit in or next to a band's hex is in communication.</p><p class="see">See <a class="x">7.1</a>, <a class="x">7.1.1</a></p></dd>
+    </div>
+    <div class="term" id="supply">
+      <dt><dfn>Supply</dfn><span class="alt" lang="zh-CN">补给</span></dt>
+      <dd><p class="def">Two layers: both sides must be in communication, and the Germans must also be within 6 hexes of a railhead (4 in the mud). Supply changes neither movement nor combat strength; it decides how fatigue rises and falls and whether a unit can be restored.</p><p class="see">See <a class="x">7.1</a>, <a class="x">7.8</a></p></dd>
+    </div>
+    <div class="term" id="cut-off">
+      <dt><dfn>Cut off</dfn><span class="alt" lang="zh-CN">被切断</span></dt>
+      <dd><p class="def">Not in communication: +3 fatigue at the start of each of its side's turns, no recovery, and no return to full strength; the supply layer frames it in red dashes.</p><p class="see">See <a class="x">7.2</a></p></dd>
+    </div>
+    <div class="term" id="surrounded">
+      <dt><dfn>Completely surrounded</dfn><span class="alt" lang="zh-CN">完全合围</span></dt>
+      <dd><p class="def">Every hex around the unit is an enemy unit or in an enemy zone of control: a cut-off unit gains 2 more fatigue a turn; the supply layer frames it in solid red.</p><p class="see">See <a class="x">7.2.1</a></p></dd>
+    </div>
+    <div class="term" id="railhead">
+      <dt><dfn>Railhead</dfn><span class="alt" lang="zh-CN">铁路卸载站</span></dt>
+      <dd><p class="def">The stations where the German trains unloaded and the truck columns took over: Smolensk, Roslavl, and from turn 4 Vyazma (the last two while German-held and in communication); a German unit more than 6 hexes from the nearest one (4 in the mud of turns 3 and 4) recovers no fatigue.</p><p class="see">See <a class="x">7.8</a></p></dd>
+    </div>
+    <div class="term" id="supply-base">
+      <dt><dfn>Supply base</dfn><span class="alt" lang="zh-CN">补给基地</span></dt>
+      <dd><p class="def">Smolensk, the main forward base of Army Group Centre: while it is lost or cut off from the west edge, no German unit recovers fatigue and the Germans get no replacements.</p><p class="see">See <a class="x">7.9</a>, <a class="x">11.10</a></p></dd>
+    </div>
+    <div class="term" id="depot">
+      <dt><dfn>Depot</dfn><span class="alt" lang="zh-CN">补给仓库</span></dt>
+      <dd><p class="def">The German depots of Smolensk, Roslavl and (from turn 4) Vyazma; when the Russians take one they capture its stocks: 1 more replacement step in the next Russian replacement phase, −4 fatigue for the Russian units in and next to the city, +2 for the German units that drew on it and are now beyond the reach of every railhead.</p><p class="see">See <a class="x">7.10</a>, <a class="x">13.4.3</a></p></dd>
+    </div>
+    <div class="term" id="regulating-station">
+      <dt><dfn>Regulating station</dfn><span class="alt" lang="zh-CN">调配站</span></dt>
+      <dd><p class="def">Moscow as the hub that distributed the supplies of the fronts: while it is Russian and in communication, Russian units in it recover 3 more fatigue a turn, and those 1 or 2 hexes from it 1 more.</p><p class="see">See <a class="x">11.6</a></p></dd>
+    </div>
+    <div class="term" id="stocks">
+      <dt><dfn>Stocks</dfn><span class="alt" lang="zh-CN">储备</span></dt>
+      <dd><p class="def">The supplies Moscow (up to 4) and Tula (up to 3) hold for their garrison: a cut-off garrison living on them gains only 1 fatigue a turn (2 if completely surrounded) and uses as many stock points; a city that changes hands loses them.</p><p class="see">See <a class="x">7.7</a></p></dd>
+    </div>
+    <div class="term" id="fatigue">
+      <dt><dfn>Fatigue</dfn><span class="alt" lang="zh-CN">疲劳</span></dt>
+      <dd><p class="def">The points (0 to 12) a unit gathers by fighting, being cut off, being bombed, the cold and the like; every 4 points make a level: level 1 tired, level 2 exhausted, level 3 broken.</p><p class="see">See <a class="x">7.3</a>, <a class="x">7.5</a>, <a class="x">7.6</a></p></dd>
+    </div>
+    <div class="term" id="fresh">
+      <dt><dfn>Fresh</dfn><span class="alt" lang="zh-CN">精力充沛</span></dt>
+      <dd><p class="def">0 to 3 fatigue points: no effect at all.</p><p class="see">See <a class="x">7.3</a></p></dd>
+    </div>
+    <div class="term" id="tired">
+      <dt><dfn>Tired</dfn><span class="alt" lang="zh-CN">疲劳（第 1 级）</span></dt>
+      <dd><p class="def">4 to 7 fatigue points: no effect yet in attack or in defence, only a warning.</p><p class="see">See <a class="x">7.3</a></p></dd>
+    </div>
+    <div class="term" id="exhausted">
+      <dt><dfn>Exhausted</dfn><span class="alt" lang="zh-CN">疲惫</span></dt>
+      <dd><p class="def">8 to 11 fatigue points (level 2): the unit attacks at half strength and defends as usual; when a battle with exhausted attackers ends in DE or DRL, the strongest of the exhausted attackers loses 1 step.</p><p class="see">See <a class="x">7.3</a>, <a class="x">7.4</a>, <a class="x">6.5.1</a></p></dd>
+    </div>
+    <div class="term" id="broken">
+      <dt><dfn>Broken</dfn><span class="alt" lang="zh-CN">崩溃</span></dt>
+      <dd><p class="def">12 fatigue points (level 3, the maximum): the unit cannot attack, defends at half strength, and a DR against it becomes a DRL.</p><p class="see">See <a class="x">7.3</a>, <a class="x">7.4</a>, <a class="x">6.5.2</a></p></dd>
+    </div>
+    <div class="term" id="rest">
+      <dt><dfn>Rest</dfn><span class="alt" lang="zh-CN">休整</span></dt>
+      <dd><p class="def">A unit that has neither fought nor moved since its previous turn: −2 fatigue at the start of its turn (−1 if it moved without fighting); only units in communication recover.</p><p class="see">See <a class="x">7.6</a></p></dd>
+    </div>
+    <div class="term" id="rear">
+      <dt><dfn>Rear</dfn><span class="alt" lang="zh-CN">后方</span></dt>
+      <dd><p class="def">A position with no enemy unit within 3 hexes (and, for the Germans, no partisan band within 2): a unit that has not fought recovers 1 more fatigue point a turn there.</p><p class="see">See <a class="x">7.6</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-weather">
+  <h2>Weather and Air Power</h2>
+  <dl class="glossary">
+    <div class="term" id="weather">
+      <dt><dfn>Weather</dfn><span class="alt" lang="zh-CN">天气</span></dt>
+      <dd><p class="def">The turn bar shows the typical weather around Moscow on that date in 1941; only the mud (turns 3 and 4) and the winter (turns 8 and 9) change the rules.</p><p class="see">See <a class="x">8.1</a></p></dd>
+    </div>
+    <div class="term" id="mud">
+      <dt><dfn>Mud (rasputitsa)</dfn><span class="alt" lang="zh-CN">泥泞</span></dt>
+      <dd><p class="def">Turns 3 and 4: outside rail movement a unit moves only 1 hex per move, the panzer corps attack at half strength, the German railheads reach only 4 hexes, and the Russians get 4 replacement steps a turn.</p><p class="see">See <a class="x">8.2</a></p></dd>
+    </div>
+    <div class="term" id="frozen-ground">
+      <dt><dfn>Frozen ground</dfn><span class="alt" lang="zh-CN">冻土</span></dt>
+      <dd><p class="def">Turn 5: the ground freezes hard, the mud is over and movement is as usual.</p><p class="see">See <a class="x">8.3</a></p></dd>
+    </div>
+    <div class="term" id="snow">
+      <dt><dfn>Snow</dfn><span class="alt" lang="zh-CN">积雪</span></dt>
+      <dd><p class="def">Turns 6 and 7: the winter map comes in; the rules do not change.</p><p class="see">See <a class="x">8.4</a></p></dd>
+    </div>
+    <div class="term" id="winter">
+      <dt><dfn>Winter</dfn><span class="alt" lang="zh-CN">冬季</span></dt>
+      <dd><p class="def">Turns 8 and 9: German units without winter clothing gain fatigue every turn, and Russian armies with ski battalions cross the forests freely.</p><p class="see">See <a class="x">8.5</a></p></dd>
+    </div>
+    <div class="term" id="winter-clothing">
+      <dt><dfn>Winter clothing</dfn><span class="alt" lang="zh-CN">冬装</span></dt>
+      <dd><p class="def">The German decision of turn 5, “winter clothing or ammunition”: with the clothing, no winter fatigue, but no replacements on turns 6 and 7; without it, +2 fatigue a turn outside the towns and +1 in a town (none in a major city) in winter, and no rest or rear recovery outside the towns.</p><p class="see">See <a class="x">8.6</a>, <a class="x">8.5.1</a>, <a class="x">13.2.3</a></p></dd>
+    </div>
+    <div class="term" id="air-strength">
+      <dt><dfn>Air strength</dfn><span class="alt" lang="zh-CN">空中力量</span></dt>
+      <dd><p class="def">The strength of each air force over the Moscow direction in a turn, shown under the date in the turn bar: Luftwaffe 3 against 1 on turns 1 and 2, 1 against 4 on turn 9.</p><p class="see">See <a class="x">10.1</a></p></dd>
+    </div>
+    <div class="term" id="air-superiority">
+      <dt><dfn>Air superiority</dfn><span class="alt" lang="zh-CN">制空权</span></dt>
+      <dd><p class="def">The side with the greater air strength holds the sky; with equal strengths it is “contested”.</p><p class="see">See <a class="x">10.1</a></p></dd>
+    </div>
+    <div class="term" id="interdiction">
+      <dt><dfn>Air interdiction</dfn><span class="alt" lang="zh-CN">空中遮断</span></dt>
+      <dd><p class="def">A unit that moves in a movement phase (rail and panzer movement included) or retreats after a battle is bombed on a die roll up to the enemy air strength less its air cover, and gains 2 fatigue at once.</p><p class="see">See <a class="x">10.2</a>, <a class="x">10.2.1</a></p></dd>
+    </div>
+    <div class="term" id="air-cover">
+      <dt><dfn>Air cover</dfn><span class="alt" lang="zh-CN">对空防护</span></dt>
+      <dd><p class="def">Taken from the most exposed hex of the unit's march: 1 in a forest, a town and (for the Russians) a fortified line; 2 in a major city and (for the Russians) within 2 hexes of a Russian Moscow; the Russian garrison of Moscow is never bombed.</p><p class="see">See <a class="x">10.3</a>, <a class="x">10.4</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-cities">
+  <h2>Cities, Replacements and Victory</h2>
+  <dl class="glossary">
+    <div class="term" id="city-control">
+      <dt><dfn>City control</dfn><span class="alt" lang="zh-CN">城市归属</span></dt>
+      <dd><p class="def">A city generally belongs to the side whose unit last entered it, by moving or advancing into or through it, or by ending a retreat there; passing through in a retreat does not count; when a Russian attack eliminates or drives out its German garrison, the city is Russian again even if no Russian unit enters it.</p><p class="see">See <a class="x">11.2</a>, <a class="x">11.2.1</a></p></dd>
+    </div>
+    <div class="term" id="liberation">
+      <dt><dfn>Liberation</dfn><span class="alt" lang="zh-CN">解放</span></dt>
+      <dd><p class="def">The Russians take back a German-held city in their own turn: 1 more replacement step in the next Russian replacement phase, and −4 fatigue for the unit that moves in (not when the city is freed by driving out its garrison in combat).</p><p class="see">See <a class="x">11.3</a>, <a class="x">12.6</a></p></dd>
+    </div>
+    <div class="term" id="capital-defences">
+      <dt><dfn>Defences of the capital</dfn><span class="alt" lang="zh-CN">首都的防御</span></dt>
+      <dd><p class="def">Until Moscow falls, an attack on its Russian garrison shifts the odds one more column left (two with the major city), a DR has no effect on the garrison, and a DRL or an exchange costs it a step without a retreat.</p><p class="see">See <a class="x">11.5.1</a>, <a class="x">6.3.2</a>, <a class="x">6.6.2</a></p></dd>
+    </div>
+    <div class="term" id="ruin">
+      <dt><dfn>Ruin</dfn><span class="alt" lang="zh-CN">废墟</span></dt>
+      <dd><p class="def">Once the Germans have taken Moscow it is a ruin for good: an ordinary town for whoever holds it, with no defences of the capital, no air defence, no stocks and no depots, where German units recover nothing from the city, but still worth 5 victory points.</p><p class="see">See <a class="x">11.7</a></p></dd>
+    </div>
+    <div class="term" id="replacements">
+      <dt><dfn>Replacements</dfn><span class="alt" lang="zh-CN">补充兵员</span></dt>
+      <dd><p class="def">The steps a side may spend in the first phase of its turn: a step brings an eliminated unit back at reduced strength, restores a reduced unit to full strength, or clears all the fatigue of a full-strength unit in communication.</p><p class="see">See <a class="x">12.1</a>, <a class="x">12.2</a>, <a class="x">12.3</a>, <a class="x">12.4</a></p></dd>
+    </div>
+    <div class="term" id="reinforcements">
+      <dt><dfn>Reinforcements</dfn><span class="alt" lang="zh-CN">增援</span></dt>
+      <dd><p class="def">The new Russian units and reinforcements that arrive on schedule: the NKVD special brigade (turn 3); the 1st Shock Army (turn 4); the 1st and 2nd Guards Cavalry Corps, 3 ski battalions and 2 partisan bands (turn 8); 1 partisan band (turn 9).</p><p class="see">See <a class="x">12.8</a></p></dd>
+    </div>
+    <div class="term" id="red-edge">
+      <dt><dfn>Red-bordered map edge</dfn><span class="alt" lang="zh-CN">红边地图边缘</span></dt>
+      <dd><p class="def">The hexes along the east edge of the map marked in red: the Russian lines of communication end there, and the Russian replacements and reinforcements come in there.</p><p class="see">See <a class="x">2.1.1</a>, <a class="x">12.2.1</a></p></dd>
+    </div>
+    <div class="term" id="victory-points">
+      <dt><dfn>Victory points (VP)</dfn><span class="alt" lang="zh-CN">胜利点</span></dt>
+      <dd><p class="def">What the cities are worth: Moscow 5, Tula 3, Smolensk 3, every other town 1; counted from who holds them at the end of the game.</p><p class="see">See <a class="x">14.1</a>, <a class="x">11.12</a></p></dd>
+    </div>
+    <div class="term" id="historical-result">
+      <dt><dfn>Historical result</dfn><span class="alt" lang="zh-CN">历史结果</span></dt>
+      <dd><p class="def">The result when the Russian victory points equal what the Red Army really held on that date in 1941: 9 points on 15 December for the campaign, 10 points on 17 October for the introductory scenario.</p><p class="see">See <a class="x">14.2</a>, <a class="x">14.3</a></p></dd>
+    </div>
+    <div class="term" id="decisive-victory">
+      <dt><dfn>Decisive victory</dfn><span class="alt" lang="zh-CN">决定性胜利</span></dt>
+      <dd><p class="def">A German army holding Moscow at the end wins a decisive victory; Russian victory points 3 or more above history are a decisive victory of the Red Army.</p><p class="see">See <a class="x">14.3</a>, <a class="x">14.4</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-decisions">
+  <h2>Command Decisions and Events</h2>
+  <dl class="glossary">
+    <div class="term" id="command-decision">
+      <dt><dfn>Command decision</dfn><span class="alt" lang="zh-CN">指挥决策</span></dt>
+      <dd><p class="def">A choice offered in a full-screen dispatch before a side's turn begins: rest the mouse on an order (or tap it once) to see exactly what it does to the game; a side played by the computer takes the historical choice.</p><p class="see">See <a class="x">13.1</a>, <a class="x">13.2</a></p></dd>
+    </div>
+    <div class="term" id="dispatch">
+      <dt><dfn>Dispatch</dfn><span class="alt" lang="zh-CN">文书</span></dt>
+      <dd><p class="def">The full-screen page of a command decision or a turning point, written like an order, a telegram or a broadcast of the time, with the documents and broadcasts quoted in their own words and the key phrases underlined in red pencil.</p><p class="see">See <a class="x">13.1</a></p></dd>
+    </div>
+    <div class="term" id="event">
+      <dt><dfn>Event</dfn><span class="alt" lang="zh-CN">事件</span></dt>
+      <dd><p class="def">A dispatch or a banner shown to one side or both at a turning point of the campaign, such as the pockets, the fall of Moscow, a depot lost or Tula relieved; a few change fatigue and replacements, most only announce and leave the rules as they are.</p><p class="see">See <a class="x">13.3</a>, <a class="x">13.4</a>, <a class="x">13.5</a></p></dd>
+    </div>
+    <div class="term" id="stavka-reserves">
+      <dt><dfn>Stavka reserves</dfn><span class="alt" lang="zh-CN">大本营预备队</span></dt>
+      <dd><p class="def">The Russian decision of turn 7: commit them now (+2 replacement steps this turn) or keep them for the counteroffensive (+2 steps on turn 8).</p><p class="see">See <a class="x">13.2.4</a></p></dd>
+    </div>
+    <div class="term" id="stand-fast-order">
+      <dt><dfn>Stand-fast order</dfn><span class="alt" lang="zh-CN">死守令</span></dt>
+      <dd><p class="def">The German decision of turn 9: if it is obeyed, a German unit at full strength defending in any city takes a step loss instead of a DR and does not retreat.</p><p class="see">See <a class="x">13.2.6</a>, <a class="x">6.6.3</a></p></dd>
+    </div>
+    <div class="term" id="elastic-defence">
+      <dt><dfn>Elastic defence</dfn><span class="alt" lang="zh-CN">弹性防御</span></dt>
+      <dd><p class="def">The other choice of the German decision of turn 9: no stand-fast rule and −2 fatigue for every German unit, but Hitler sacks the generals: +1 Russian victory point.</p><p class="see">See <a class="x">13.2.6</a>, <a class="x">14.1</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-ui">
+  <h2>Interface</h2>
+  <dl class="glossary">
+    <div class="term" id="turn-bar">
+      <dt><dfn>Turn bar</dfn><span class="alt" lang="zh-CN">回合栏</span></dt>
+      <dd><p class="def">The bar at the top of the map with the date, the turn, the weather and the air strengths; click it to open the turn report.</p><p class="see">See <a class="x">1.3.7</a></p></dd>
+    </div>
+    <div class="term" id="turn-report">
+      <dt><dfn>Turn report</dfn><span class="alt" lang="zh-CN">回合报告</span></dt>
+      <dd><p class="def">Opened from the turn bar: the victory points, the losses of both sides and their ratio, the command decisions taken and the history note of the turn, with the control of the cities marked on the map.</p><p class="see">See <a class="x">1.3.7</a></p></dd>
+    </div>
+    <div class="term" id="chronicle">
+      <dt><dfn>Chronicle</dfn><span class="alt" lang="zh-CN">回合记事</span></dt>
+      <dd><p class="def">A note on what happened at the same time in 1941, one for each turn, shown in the turn report.</p><p class="see">See <a class="x">1.3.7</a>, <a class="x">H</a></p></dd>
+    </div>
+    <div class="term" id="layers">
+      <dt><dfn>Layers</dfn><span class="alt" lang="zh-CN">图层</span></dt>
+      <dd><p class="def">The Layers bar at the top left: supply (key S), fatigue (key F), men (key P), sound (key M), the map style and the language; a status is not shown on the map while its box is unticked.</p><p class="see">See <a class="x">1.3.6</a></p></dd>
+    </div>
+    <div class="term" id="golden-frame">
+      <dt><dfn>Golden frame</dfn><span class="alt" lang="zh-CN">金色光框</span></dt>
+      <dd><p class="def">The breathing frame around each of your units that can still act in the phase; it goes when the unit has acted.</p><p class="see">See <a class="x">1.3.4</a></p></dd>
+    </div>
+    <div class="term" id="losses">
+      <dt><dfn>Losses</dfn><span class="alt" lang="zh-CN">损失</span></dt>
+      <dd><p class="def">The casualties of both sides, counted from the manpower of the units, shown under the battle table, in the turn report and at the end of the game.</p><p class="see">See <a class="x">1.3.7</a></p></dd>
+    </div>
+    <div class="term" id="hotseat">
+      <dt><dfn>Two players at one screen</dfn><span class="alt" lang="zh-CN">双人轮流</span></dt>
+      <dd><p class="def">Two players take turns at one computer, one for each side: the dispatches of both sides are shown, and the achievements of both sides can be earned.</p><p class="see">See <a class="x">1.3.1</a></p></dd>
+    </div>
+    <div class="term" id="achievements">
+      <dt><dfn>Achievements</dfn><span class="alt" lang="zh-CN">成就</span></dt>
+      <dd><p class="def">19 achievements, each with the photograph of a decoration or certificate of the time, kept in the browser from one game to the next; they change no rule.</p><p class="see">See <a class="x">14.6</a>, <a class="x">1.3.10</a>, <a class="x">D14.2</a></p></dd>
+    </div>
+    <div class="term" id="closing-scene">
+      <dt><dfn>Closing scene</dfn><span class="alt" lang="zh-CN">片尾</span></dt>
+      <dd><p class="def">What can be played after the result: the newsreels of your side run without their sound, the ending music goes on, and the titles roll with the films, music, recordings, pictures and sources of the game.</p><p class="see">See <a class="x">14.5</a>, <a class="x">1.3.11</a>, <a class="x">D14.3</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-history">
+  <h2>History and Commands</h2>
+  <dl class="glossary">
+    <div class="term" id="typhoon">
+      <dt><dfn>Operation Typhoon</dfn><span class="alt" lang="zh-CN">“台风”行动</span></dt>
+      <dd><p class="def">The German offensive on Moscow that began on 2 October 1941, resumed on 15–16 November (its second stage) and failed before Moscow early in December.</p><p class="see">See <a class="x">H1</a>, <a class="x">H5</a></p></dd>
+    </div>
+    <div class="term" id="counteroffensive">
+      <dt><dfn>Counteroffensive</dfn><span class="alt" lang="zh-CN">反攻</span></dt>
+      <dd><p class="def">The Soviet counteroffensive before Moscow of 5–6 December 1941: turns 8 and 9 of the game.</p><p class="see">See <a class="x">H8</a>, <a class="x">13.2.5</a></p></dd>
+    </div>
+    <div class="term" id="front">
+      <dt><dfn>Front</dfn><span class="alt" lang="zh-CN">方面军</span></dt>
+      <dd><p class="def">A Soviet strategic formation of several armies; in October 1941 the Western, Reserve and Bryansk Fronts covered Moscow, and the Kalinin Front was formed on 17 October.</p><p class="see">See <a class="x">H</a></p></dd>
+    </div>
+    <div class="term" id="army-group-centre">
+      <dt><dfn>Army Group Centre</dfn><span class="alt" lang="zh-CN">中央集团军群</span></dt>
+      <dd><p class="def">The German army group that attacked Moscow, under Field Marshal von Bock.</p><p class="see">See <a class="x">H</a></p></dd>
+    </div>
+    <div class="term" id="panzer-group">
+      <dt><dfn>Panzer group</dfn><span class="alt" lang="zh-CN">装甲集群</span></dt>
+      <dd><p class="def">The large German armoured formations, the 2nd, 3rd and 4th Panzer Groups; the 2nd was renamed the 2nd Panzer Army on 5 October 1941.</p><p class="see">See <a class="x">H</a></p></dd>
+    </div>
+    <div class="term" id="stavka">
+      <dt><dfn>Stavka</dfn><span class="alt" lang="zh-CN">最高统帅部大本营</span></dt>
+      <dd><p class="def">The Soviet Supreme High Command, which held the strategic reserves.</p><p class="see">See <a class="x">13.2.4</a>, <a class="x">H</a></p></dd>
+    </div>
+    <div class="term" id="gko">
+      <dt><dfn>State Defence Committee (GKO)</dfn><span class="alt" lang="zh-CN">国防委员会</span></dt>
+      <dd><p class="def">The supreme authority of the Soviet state in the war, chaired by Stalin; on 15 October 1941 it decided to evacuate the capital, and on 19 October it decided to put Moscow under a state of siege from the 20th.</p><p class="see">See <a class="x">11.7</a>, <a class="x">H3</a></p></dd>
+    </div>
+    <div class="term" id="okh">
+      <dt><dfn>OKH</dfn><span class="alt" lang="zh-CN">德国陆军总司令部</span></dt>
+      <dd><p class="def">The High Command of the German Army, under Field Marshal von Brauchitsch, with Colonel General Halder as Chief of the General Staff.</p><p class="see">See <a class="x">H</a></p></dd>
+    </div>
+    <div class="term" id="sovinformburo">
+      <dt><dfn>Soviet Information Bureau</dfn><span class="alt" lang="zh-CN">苏联情报局</span></dt>
+      <dd><p class="def">The Soviet agency that issued the war communiqués; most Russian dispatches and banners of the game take the form of its bulletins.</p><p class="see">See <a class="x">13.1</a>, <a class="x">H</a></p></dd>
+    </div>
+    <div class="term" id="mozhaisk-line">
+      <dt><dfn>Mozhaisk defence line</dfn><span class="alt" lang="zh-CN">莫扎伊斯克防线</span></dt>
+      <dd><p class="def">The defence belt west of Moscow from Volokolamsk through Mozhaisk and Maloyaroslavets to Kaluga; on the map, the column of fortified-line hexes with Mozhaisk and Kaluga.</p><p class="see">See <a class="x">2.2.2</a>, <a class="x">H3</a></p></dd>
+    </div>
+    <div class="term" id="state-of-siege">
+      <dt><dfn>State of siege</dfn><span class="alt" lang="zh-CN">戒严</span></dt>
+      <dd><p class="def">The state of siege the State Defence Committee decided on 19 October 1941 for Moscow and the districts next to it, in force from the 20th.</p><p class="see">See <a class="x">11.5.1</a>, <a class="x">H3</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="places">
+  <h2>Place Names</h2>
+  <p>The 11 cities on the map first, then the places that appear only in the history.</p>
+  <dl class="glossary">
+    <div class="term" id="moscow">
+      <dt><dfn>Moscow</dfn><span class="alt" lang="zh-CN">莫斯科</span><span class="alt" lang="ru">Москва</span></dt>
+      <dd><p class="def">The capital of the Soviet Union, a major city in the north-east of the map, 5 victory points; the regulating station of the fronts, with 4 stock points; a ruin for good once it has fallen.</p><p class="see">See <a class="x">11.5</a>, <a class="x">11.6</a>, <a class="x">11.7</a>, <a class="x">14.1</a></p></dd>
+    </div>
+    <div class="term" id="tula">
+      <dt><dfn>Tula</dfn><span class="alt" lang="zh-CN">图拉</span><span class="alt" lang="ru">Тула</span></dt>
+      <dd><p class="def">The major city south of Moscow, in a fortified line, 3 victory points, with 3 stock points; Guderian never took it in 1941.</p><p class="see">See <a class="x">11.9</a>, <a class="x">7.7</a>, <a class="x">H7</a></p></dd>
+    </div>
+    <div class="term" id="smolensk">
+      <dt><dfn>Smolensk</dfn><span class="alt" lang="zh-CN">斯摩棱斯克</span><span class="alt" lang="ru">Смоленск</span></dt>
+      <dd><p class="def">The major city in the west of the map, 3 victory points; the supply base and railhead of Army Group Centre, where partisans cannot rise.</p><p class="see">See <a class="x">11.10</a>, <a class="x">7.9</a></p></dd>
+    </div>
+    <div class="term" id="roslavl">
+      <dt><dfn>Roslavl</dfn><span class="alt" lang="zh-CN">罗斯拉夫利</span><span class="alt" lang="ru">Рославль</span></dt>
+      <dd><p class="def">The town south-east of Smolensk, 1 victory point; the depot and railhead of the German southern wing. In Chinese the banners and the end-of-game table of the game write it 罗斯拉夫尔.</p><p class="see">See <a class="x">7.8</a>, <a class="x">7.10</a></p></dd>
+    </div>
+    <div class="term" id="vyazma">
+      <dt><dfn>Vyazma</dfn><span class="alt" lang="zh-CN">维亚济马</span><span class="alt" lang="ru">Вязьма</span></dt>
+      <dd><p class="def">A town in the north of the map, south of Rzhev, 1 victory point; a German railhead and depot from turn 4; four Soviet armies were cut off west of it in October 1941.</p><p class="see">See <a class="x">7.8</a>, <a class="x">7.10</a>, <a class="x">9.5.2</a>, <a class="x">H2</a></p></dd>
+    </div>
+    <div class="term" id="bryansk">
+      <dt><dfn>Bryansk</dfn><span class="alt" lang="zh-CN">布良斯克</span><span class="alt" lang="ru">Брянск</span></dt>
+      <dd><p class="def">A town in the south-west of the map, 1 victory point; it fell on 6 October 1941 and the 3rd, 13th and 50th Armies were cut off around it; a stay-behind group of strength 2 waits in it.</p><p class="see">See <a class="x">9.5.2</a>, <a class="x">H2</a></p></dd>
+    </div>
+    <div class="term" id="rzhev">
+      <dt><dfn>Rzhev</dfn><span class="alt" lang="zh-CN">勒热夫</span><span class="alt" lang="ru">Ржев</span></dt>
+      <dd><p class="def">A town in the north of the map, 1 victory point, the northern end of the Rzhev–Vyazma defence line.</p><p class="see">See <a class="x">9.5.2</a>, <a class="x">H0</a></p></dd>
+    </div>
+    <div class="term" id="mozhaisk">
+      <dt><dfn>Mozhaisk</dfn><span class="alt" lang="zh-CN">莫扎伊斯克</span><span class="alt" lang="ru">Можайск</span></dt>
+      <dd><p class="def">A town of the Mozhaisk line (fortified line, 1 victory point), lost on 18 October 1941; the introductory scenario counts it as Russian on 17 October.</p><p class="see">See <a class="x">9.5.2</a>, <a class="x">SC1.1</a>, <a class="x">H3</a></p></dd>
+    </div>
+    <div class="term" id="kaluga">
+      <dt><dfn>Kaluga</dfn><span class="alt" lang="zh-CN">卡卢加</span><span class="alt" lang="ru">Калуга</span></dt>
+      <dd><p class="def">A town south-west of Moscow (fortified line, 1 victory point), lost in October 1941 and liberated on 30 December.</p><p class="see">See <a class="x">H10</a></p></dd>
+    </div>
+    <div class="term" id="orel">
+      <dt><dfn>Orel</dfn><span class="alt" lang="zh-CN">奥廖尔</span><span class="alt" lang="ru">Орёл</span></dt>
+      <dd><p class="def">A town in the south of the map, 1 victory point; Guderian's panzers took it on 3 October 1941.</p><p class="see">See <a class="x">H1</a></p></dd>
+    </div>
+    <div class="term" id="ryazan">
+      <dt><dfn>Ryazan</dfn><span class="alt" lang="zh-CN">梁赞</span><span class="alt" lang="ru">Рязань</span></dt>
+      <dd><p class="def">A town on the east edge of the map, 1 victory point, on the red-bordered Russian edge; in Soviet hands throughout 1941.</p><p class="see">See <a class="x">12.2.1</a>, <a class="x">14.2</a></p></dd>
+    </div>
+    <div class="term" id="kalinin">
+      <dt><dfn>Kalinin</dfn><span class="alt" lang="zh-CN">加里宁</span><span class="alt" lang="ru">Калинин</span></dt>
+      <dd><p class="def">The city north-west of Moscow (today Tver), lost on 14 October 1941 and liberated by the Kalinin Front on 16 December; off the map.</p><p class="see">See <a class="x">H3</a>, <a class="x">H9</a></p></dd>
+    </div>
+    <div class="term" id="klin">
+      <dt><dfn>Klin</dfn><span class="alt" lang="zh-CN">克林</span><span class="alt" lang="ru">Клин</span></dt>
+      <dd><p class="def">A city north-west of Moscow, lost on 23 November 1941 and liberated on 15 December.</p><p class="see">See <a class="x">H6</a>, <a class="x">H9</a></p></dd>
+    </div>
+    <div class="term" id="solnechnogorsk">
+      <dt><dfn>Solnechnogorsk</dfn><span class="alt" lang="zh-CN">索尔涅奇诺戈尔斯克</span><span class="alt" lang="ru">Солнечногорск</span></dt>
+      <dd><p class="def">A town south-east of Klin, lost late in November 1941 and liberated on 11 December.</p><p class="see">See <a class="x">H6</a>, <a class="x">H8</a></p></dd>
+    </div>
+    <div class="term" id="istra">
+      <dt><dfn>Istra</dfn><span class="alt" lang="zh-CN">伊斯特拉</span><span class="alt" lang="ru">Истра</span></dt>
+      <dd><p class="def">A town west of Moscow; the retreating Germans burned it in December 1941 and blew up the New Jerusalem Monastery next to it.</p><p class="see">See <a class="x">H9</a></p></dd>
+    </div>
+    <div class="term" id="yakhroma">
+      <dt><dfn>Yakhroma</dfn><span class="alt" lang="zh-CN">亚赫罗马</span><span class="alt" lang="ru">Яхрома</span></dt>
+      <dd><p class="def">A town on the Moscow–Volga canal, lost on 28 November 1941; there the 1st Shock Army threw the Germans back across the canal.</p><p class="see">See <a class="x">H6</a></p></dd>
+    </div>
+    <div class="term" id="krasnaya-polyana">
+      <dt><dfn>Krasnaya Polyana</dfn><span class="alt" lang="zh-CN">红波利亚纳</span><span class="alt" lang="ru">Красная Поляна</span></dt>
+      <dd><p class="def">A village north of Moscow, the point some 30 km from the Kremlin that the German northern wing reached; retaken early in December.</p><p class="see">See <a class="x">H7</a></p></dd>
+    </div>
+    <div class="term" id="volokolamsk">
+      <dt><dfn>Volokolamsk</dfn><span class="alt" lang="zh-CN">沃洛科拉姆斯克</span><span class="alt" lang="ru">Волоколамск</span></dt>
+      <dd><p class="def">A town west of Moscow, lost on 27 October 1941; the 16th Army and Panfilov's 316th Rifle Division held this direction.</p><p class="see">See <a class="x">H3</a>, <a class="x">H5</a></p></dd>
+    </div>
+    <div class="term" id="naro-fominsk">
+      <dt><dfn>Naro-Fominsk</dfn><span class="alt" lang="zh-CN">纳罗福明斯克</span><span class="alt" lang="ru">Наро-Фоминск</span></dt>
+      <dd><p class="def">A town on the Nara; the front stopped there late in October 1941, and on 1 December the Germans made their last attempt to break through near it.</p><p class="see">See <a class="x">H4</a>, <a class="x">H7</a></p></dd>
+    </div>
+    <div class="term" id="maloyaroslavets">
+      <dt><dfn>Maloyaroslavets</dfn><span class="alt" lang="zh-CN">小雅罗斯拉韦茨</span><span class="alt" lang="ru">Малоярославец</span></dt>
+      <dd><p class="def">A town on the southern part of the Mozhaisk line, lost on 18 October 1941.</p><p class="see">See <a class="x">H3</a></p></dd>
+    </div>
+    <div class="term" id="kashira">
+      <dt><dfn>Kashira</dfn><span class="alt" lang="zh-CN">卡希拉</span><span class="alt" lang="ru">Кашира</span></dt>
+      <dd><p class="def">A town on the Oka north-east of Tula; on 27–30 November 1941 Belov's cavalry corps struck back there and threw Guderian's troops back 10 to 15 km.</p><p class="see">See <a class="x">H6</a></p></dd>
+    </div>
+    <div class="term" id="mtsensk">
+      <dt><dfn>Mtsensk</dfn><span class="alt" lang="zh-CN">姆岑斯克</span><span class="alt" lang="ru">Мценск</span></dt>
+      <dd><p class="def">A town north-east of Orel; early in October 1941 Katukov's 4th Tank Brigade held up Guderian's panzers there.</p><p class="see">See <a class="x">H2</a></p></dd>
+    </div>
+    <div class="term" id="yelets">
+      <dt><dfn>Yelets</dfn><span class="alt" lang="zh-CN">叶列茨</span><span class="alt" lang="ru">Елец</span></dt>
+      <dd><p class="def">A town far south of Moscow; on 6 December 1941 the right wing of the South-Western Front attacked there.</p><p class="see">See <a class="x">H8</a></p></dd>
+    </div>
+    <div class="term" id="orsha">
+      <dt><dfn>Orsha</dfn><span class="alt" lang="zh-CN">奥尔沙</span><span class="alt" lang="ru">Орша</span></dt>
+      <dd><p class="def">The headquarters of Army Group Centre; on 13 November 1941 the German Army General Staff met the chiefs of staff of the army groups there.</p><p class="see">See <a class="x">13.2.3</a>, <a class="x">H5</a></p></dd>
+    </div>
+    <div class="term" id="borodino">
+      <dt><dfn>Borodino</dfn><span class="alt" lang="zh-CN">博罗季诺</span><span class="alt" lang="ru">Бородино</span></dt>
+      <dd><p class="def">The old battlefield west of Mozhaisk; the 32nd Rifle Division fought there in October 1941, and the Germans burned the Borodino museum when they retreated.</p><p class="see">See <a class="x">H3</a>, <a class="x">H9</a></p></dd>
+    </div>
+    <div class="term" id="kuibyshev">
+      <dt><dfn>Kuibyshev</dfn><span class="alt" lang="zh-CN">古比雪夫</span><span class="alt" lang="ru">Куйбышев</span></dt>
+      <dd><p class="def">A city on the Volga (today Samara); the government and the People's Commissariat of Defence moved there from 15 October 1941.</p><p class="see">See <a class="x">H3</a></p></dd>
+    </div>
+    <div class="term" id="gomel">
+      <dt><dfn>Gomel</dfn><span class="alt" lang="zh-CN">戈梅利</span><span class="alt" lang="ru">Гомель</span></dt>
+      <dd><p class="def">One of the depots the Germans laid in for Typhoon, off the map.</p><p class="see">See <a class="x">7.8</a></p></dd>
+    </div>
+    <div class="term" id="vitebsk">
+      <dt><dfn>Vitebsk</dfn><span class="alt" lang="zh-CN">维捷布斯克</span><span class="alt" lang="ru">Витебск</span></dt>
+      <dd><p class="def">One of the depots the Germans laid in for Typhoon, off the map.</p><p class="see">See <a class="x">7.8</a></p></dd>
+    </div>
+    <div class="term" id="yelnya">
+      <dt><dfn>Yelnya</dfn><span class="alt" lang="zh-CN">耶利尼亚</span><span class="alt" lang="ru">Ельня</span></dt>
+      <dd><p class="def">A small town south-east of Smolensk; in the Soviet counter-blow there in September 1941 the first Guards divisions were born.</p><p class="see">See <a class="x">H0</a></p></dd>
+    </div>
+    <div class="term" id="kiev">
+      <dt><dfn>Kiev</dfn><span class="alt" lang="zh-CN">基辅</span><span class="alt" lang="ru">Киев</span></dt>
+      <dd><p class="def">The capital of Ukraine; the battle of encirclement there in September 1941 turned the German 2nd Army and 2nd Panzer Group south and put off the offensive on Moscow.</p><p class="see">See <a class="x">H0</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+</main>
+<footer class="doc-foot">
+  <p>This page last revised: <time datetime="2026-11-29">2026-11-29</time></p>
+</footer>
+</body>
+</html>

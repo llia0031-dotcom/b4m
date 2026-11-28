@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 Map, Units and Concepts · Before Moscow: Frozen Dead, Scorched Earth · Rules Library</title>
+<meta name="description" content="Hexes and map edges, terrain, the three maps, unit types and strengths, full and reduced strength, one unit per hex, and the marks on the map.">
+<link rel="icon" href="../../icons/icon-152x152.png">
+<link rel="stylesheet" href="../assets/kb.css">
+<script src="../assets/nav.js"></script>
+<script src="../assets/kb.js"></script>
+</head>
+<body>
+<main id="main" class="doc">
+
+<h1><span class="rn">2</span> Map, Units and Concepts</h1>
+
+<aside class="c key">
+  <ul>
+    <li>The map has 147 hexes in 14 columns and 11 rows; each hex has one terrain, rivers run along hexsides and railways through hexes (<a class="x">2.1</a>, <a class="x">2.2</a>).</li>
+    <li>The German map edge is the black-bordered west edge, the Russian one the red-bordered north-east, east and south-east edge: lines of communication, replacements and reinforcements all depend on it (<a class="x">2.1.1</a>).</li>
+    <li>The three map styles each have an autumn and a winter version; only the drawing differs, the hexes and the rules are the same (<a class="x">2.3</a>).</li>
+    <li>Every unit has two steps: a full-strength unit that loses a step becomes reduced, and a reduced unit that loses a step is eliminated (<a class="x">2.5</a>).</li>
+    <li>One unit per hex; partisan bands are not units (<a class="x">2.6</a>).</li>
+  </ul>
+</aside>
+
+<section class="rule" id="2.1" data-rev="0.9.1">
+  <h2><span class="rn">2.1</span> Hexes</h2>
+  <p class="brief">The map is made of 147 hexes in 14 columns and 11 rows; positions, movement and distances are all counted in hexes.</p>
+  <p>Every <a class="t" href="glossary.html#hex">hex</a> has six neighbours. The distance between two hexes is the smallest number of hexes you pass to go from one to the other; neighbouring hexes are 1 hex apart, and “within 2 hexes” means at a distance of 2 or less.</p>
+  <p>Each hex shows a four-digit number at its top: the first two digits are the column, 01 to 14 from west to east; the last two are the row, 01 to 11 from north to south. For example 0101 is the north-west corner of the map, 1103 is Moscow and 1406 is Ryazan.</p>
+  <p>A hex is about 46 km across, and the whole map is drawn at about 1:1,750,000; true north lies about 5° to the right of the top of the map.</p>
+  <aside class="c note">
+    <p>Units can never leave the map. To the right of the map are the charts of terrain, combat results, air power, fatigue and the turns (see <a class="x">R</a>); there are no hexes there.</p>
+  </aside>
+
+  <section class="rule" id="2.1.1">
+    <h3><span class="rn">2.1.1</span> Friendly Map Edge</h3>
+    <p class="brief">The German map edge is column 01, bordered in black on the west; the Russian map edge is the red-bordered hexes on the north-east, east and south-east.</p>
+    <ul>
+      <li>German edge: all 11 hexes of column 01 (0101–0111).</li>
+      <li>Russian edge (the <a class="t" href="glossary.html#red-edge">red-bordered map edge</a>): all 10 hexes of column 14 (1402–1411), plus 1101, 1202 and 1301 in the north-east corner and 1011, 1111, 1211 and 1311 in the south-east corner: 17 hexes in all.</li>
+    </ul>
+    <p>The friendly map edge has three uses: a unit that can trace a path to it is in <a class="t" href="glossary.html#communication">communication</a> (see <a class="x">7.1</a>); eliminated units come back onto the map there with replacements (see <a class="x">12.2.1</a>); and the Russian reinforcements arrive there (see <a class="x">12.8</a>).</p>
+    <aside class="c note">
+      <p>Ryazan (1406) is both on the Russian edge and a city. While the Germans hold Ryazan, the Russians can place neither a replacement nor a reinforcement there.</p>
+    </aside>
+  </section>
+</section>
+
+<section class="rule" id="2.2">
+  <h2><span class="rn">2.2</span> Terrain</h2>
+  <p class="brief">Each hex has one terrain: open ground, forest or fortified line; a city is another property of the hex, rivers run along hexsides and railways through hexes.</p>
+  <p>The map has 93 hexes of open ground, 32 of forest and 22 of fortified line (<a class="t" href="glossary.html#terrain">terrain</a>). A city can lie in a fortified-line hex (Mozhaisk, Kaluga, Tula), and then both count. The table sums up the effects; the full rules are in the chapters it names.</p>
+  <table class="chart">
+    <caption>Table 2-1&emsp;Terrain effects at a glance</caption>
+    <thead>
+      <tr><th>Terrain</th><th>Movement (see <a class="x">5.2</a>)</th><th>Defender in the hex</th><th>Other</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Open ground</td><td>1 MP</td><td>No effect</td><td>—</td></tr>
+      <tr><td>Forest</td><td>2 MP; 1 MP in rail movement and for ski-reinforced armies in winter</td><td>Odds 1 column left; no shift in winter when ski troops take part in the attack (see <a class="x">6.3</a>)</td><td>Air cover 1 (see <a class="x">10.3</a>); partisan bands form and move only in forest hexes (see <a class="x">9.5.1</a>)</td></tr>
+      <tr><td>Fortified line</td><td>1 MP</td><td>1 column left for a Russian defender only</td><td>Air cover 1 for Russian units</td></tr>
+      <tr><td>Town</td><td>1 MP</td><td>No effect</td><td>Friendly units can be placed there (see <a class="x">12.2.1</a>); fatigue recovery (see <a class="x">7.6</a>); air cover 1; 1 victory point</td></tr>
+      <tr><td>Major city (Tula, Smolensk)</td><td>1 MP</td><td>1 column left; a full-strength defender turns a DR into a step loss and does not retreat</td><td>Air cover 2; 3 victory points (see <a class="x">11.4</a>)</td></tr>
+      <tr><td>Moscow</td><td>1 MP</td><td>2 columns left for a Russian defender, and DR has no effect; once fallen, an ordinary town</td><td>The Russian garrison cannot be bombed, and Russian units within 2 hexes of Moscow have air cover 2 (see <a class="x">10.3</a>); 5 victory points (see <a class="x">11.5</a>)</td></tr>
+      <tr><td>River (hexside)</td><td>No extra cost</td><td>1 column left when every attacker is across a river</td><td>Does not block zones of control, lines of communication or retreats</td></tr>
+      <tr><td>Railway</td><td>Used only in Russian rail movement (see <a class="x">5.4</a>)</td><td>No effect</td><td>Partisans can blow up railway hexes, which affects only the Germans (see <a class="x">7.11</a>)</td></tr>
+    </tbody>
+  </table>
+  <aside class="c note">
+    <p>The cost of movement is that of the hex entered, whatever the hex left. Column shifts add up: a Russian defender of Tula gets one column for the fortified line and one for the major city.</p>
+  </aside>
+
+  <section class="rule" id="2.2.1">
+    <h3><span class="rn">2.2.1</span> Cities</h3>
+    <p class="brief">There are 11 cities on the map: Moscow, two major cities and eight towns; a city generally belongs to the side whose unit last entered it (for the exceptions see <a class="x">11.2</a>).</p>
+    <table class="chart">
+      <caption>Table 2-2&emsp;Cities</caption>
+      <thead>
+        <tr><th>City</th><th class="num">Hex</th><th>Class</th><th>Held at start by</th><th class="num">Victory points</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Moscow</td><td class="num">1103</td><td>Moscow</td><td>Russians</td><td class="num">5</td></tr>
+        <tr><td>Tula</td><td class="num">1107</td><td>Major city (fortified line)</td><td>Russians</td><td class="num">3</td></tr>
+        <tr><td>Smolensk</td><td class="num">0205</td><td>Major city, German supply base</td><td>Germans</td><td class="num">3</td></tr>
+        <tr><td>Roslavl</td><td class="num">0307</td><td>Town</td><td>Germans</td><td class="num">1</td></tr>
+        <tr><td>Bryansk</td><td class="num">0509</td><td>Town</td><td>Russians</td><td class="num">1</td></tr>
+        <tr><td>Rzhev</td><td class="num">0602</td><td>Town</td><td>Russians</td><td class="num">1</td></tr>
+        <tr><td>Vyazma</td><td class="num">0604</td><td>Town</td><td>Russians</td><td class="num">1</td></tr>
+        <tr><td>Mozhaisk</td><td class="num">0804</td><td>Town (fortified line)</td><td>Russians</td><td class="num">1</td></tr>
+        <tr><td>Kaluga</td><td class="num">0806</td><td>Town (fortified line)</td><td>Russians</td><td class="num">1</td></tr>
+        <tr><td>Orel</td><td class="num">0810</td><td>Town</td><td>Russians</td><td class="num">1</td></tr>
+        <tr><td>Ryazan</td><td class="num">1406</td><td>Town (Russian map edge)</td><td>Russians</td><td class="num">1</td></tr>
+      </tbody>
+    </table>
+    <p>How cities change hands, and the special rules of Moscow and Smolensk: see <a class="x">11.2</a>, <a class="x">11.5</a>, <a class="x">11.10</a>; how victory is reckoned: see <a class="x">14.1</a>.</p>
+    <aside class="c warn">
+      <p>The map also shows many smaller place names, such as Klin, Istra, Volokolamsk and Serpukhov. They are only there for orientation: they are not cities and have no effect at all. Only the 11 cities of the table count.</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="2.2.2">
+    <h3><span class="rn">2.2.2</span> Fortified Lines</h3>
+    <p class="brief">The three defence lines marked in red on the map, 22 hexes in all, are fortified-line hexes: entering them costs nothing extra, and only a Russian defender benefits from them.</p>
+    <p>From west to east the three lines are the Rzhev–Vyazma defence line (column 05), the Mozhaisk defence line (column 08) and the Moscow defence zone (columns 10, 11 and 12, north and south of Moscow). A Russian unit defending in a <a class="t" href="glossary.html#fortified-line">fortified line</a> shifts the odds one column left (see <a class="x">6.3</a>) and has air cover 1 against air attacks (see <a class="x">10.3</a>). A German unit in a fortified-line hex gets neither the column nor the air cover.</p>
+    <aside class="c note">
+      <p>Each hex has a single terrain, so a fortified-line hex has no forest effect: even where a line runs through woodland, it counts only as a fortified line.</p>
+    </aside>
+    <aside class="c design">
+      <p>The Russians built these lines for themselves, facing west; the Germans cannot turn them to their own use.</p>
+    </aside>
+    <aside class="c hist">
+      <p>In the summer and autumn of 1941 the Rzhev–Vyazma and the Mozhaisk defence lines were built west of Moscow. The Rzhev–Vyazma line ran 50 to 80 km behind the forward edge of the Western Front, and 300,000 to 400,000 people worked on it every day. Yet when Hitler's troops began their offensive on Moscow, the Mozhaisk line was only 40 to 60% complete.</p>
+      <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945» (The Collapse of Fascist Aggression), Moscow: Nauka, 1980, ch. 7, “On the eve of the great battle”.</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="2.2.3">
+    <h3><span class="rn">2.2.3</span> Rivers and Railways</h3>
+    <p class="brief">Rivers run along hexsides and affect only combat; railways run through hexes, serve only Russian rail movement, and are targets for partisan sabotage.</p>
+    <ul>
+      <li>Rivers: crossing a river hexside costs no extra movement; rivers do not block zones of control, lines of communication or retreats. The odds shift one column left only when every attacker attacks across a river (see <a class="x">6.3.1</a>).</li>
+      <li>Railways: the Russians can move by rail in their special movement phase (see <a class="x">5.4</a>); the Germans cannot. The German <a class="t" href="glossary.html#railhead">railheads</a> are fixed at Smolensk, Roslavl and (from turn 4) Vyazma, whatever the railway lines on the map (see <a class="x">7.8</a>); railways blown up by the partisans affect only the Germans (see <a class="x">7.11</a>).</li>
+    </ul>
+  </section>
+</section>
+
+<section class="rule" id="2.3">
+  <h2><span class="rn">2.3</span> The Three Maps</h2>
+  <p class="brief">The same map is drawn three ways, the Red Army General Staff map, the German General Staff map and the painted landscape, each with an autumn and a winter version; only the look differs, the hexes, terrain and rules are the same.</p>
+  <table class="chart">
+    <caption>Table 2-3&emsp;The three maps</caption>
+    <thead>
+      <tr><th>Style</th><th>After</th><th>What it looks like</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Red Army General Staff</td><td>The topographic maps of the Red Army General Staff, 1937–1941</td><td>Layer tints, brown contours, mixed-wood signs, black-and-white railways, the Soviet lines in red</td></tr>
+      <tr><td>German General Staff</td><td>The army map of Eastern Europe of the German General Staff, 1:300 000</td><td>German spellings of the place names (Wjasma, Moshaisk, Moskau), the Soviet positions in red as the enemy</td></tr>
+      <tr><td>Painted landscape</td><td>Air photographs</td><td>The ground as a reconnaissance aircraft saw it</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Which one by default: with “Your side's staff map” chosen under Map in the Layers bar, a game against the computer uses the staff map of the side you play, and two players at one screen get the painted landscape. You can switch to another one at any time in the Layers bar; the choice is remembered.</li>
+    <li>Seasons: turns 1–5 use the autumn version; from turn 6 the snow lies and the winter version comes in. On turns 6 and 7 only the map changes, not the rules (see <a class="x">8.4</a>).</li>
+    <li>Mud: on turns 3 and 4 the whole map is washed brown (see <a class="x">8.2</a>).</li>
+    <li>The hexes a selected unit can reach: a gold rim on the German staff map, a pale white wash on the other two.</li>
+    <li>The charts to the right of the map follow the sides too: against the computer they are the staff tables of your side, for two players a neutral field-manual table; their content is the same.</li>
+  </ul>
+  <figure class="wide">
+    <img src="../../img/map_soviet_autumn.webp" alt="The autumn map in the style of the Red Army General Staff: the westernmost column of hexes has a black border, the north-east, east and south-east hexes a red one; three north–south defence lines are marked in red; forests are green, rivers blue, railways black-and-white lines; red stars and black crosses mark the set-up hexes; on the right, in the margin, the map title “Moscow” and the scale." width="1600" height="1139" loading="lazy">
+    <figcaption>Figure 2-1&emsp;The Red Army General Staff map (autumn). The black border on the west is the German map edge, the red border on the east the Russian map edge; red stars and black crosses are the set-up hexes.</figcaption>
+  </figure>
+  <aside class="c design">
+    <p>All three maps follow real maps or air photographs of the time: whichever side you play, you look at the map on that side's staff table.</p>
+  </aside>
+</section>
+
+<section class="rule" id="2.4">
+  <h2><span class="rn">2.4</span> Units</h2>
+  <p class="brief">The Germans have 22 corps (8 panzer corps and 14 infantry corps), the Russians 16 armies, the 1st Shock Army and two Guards cavalry corps; every unit has two values, a combat strength and a movement allowance.</p>
+  <p><a class="t" href="glossary.html#combat-strength">Combat strength</a> decides the odds in combat (see <a class="x">6.2</a>); the <a class="t" href="glossary.html#movement-allowance">movement allowance</a> is the most a unit can spend in one move (see <a class="x">5</a>). The type of a unit brings some special rules: only panzer corps move in the German special movement phase, and they attack at half strength in the mud; shock armies and Guards cavalry corps have abilities of their own (see <a class="x">9</a>).</p>
+  <table class="chart">
+    <caption>Table 2-4&emsp;The units (full strength / reduced strength / movement allowance)</caption>
+    <thead>
+      <tr><th>Units</th><th>Size</th><th class="num">Full</th><th class="num">Reduced</th><th class="num">MP</th><th>Enters play</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>German XXIV, XLI, LVII Panzer Corps</td><td>Corps</td><td class="num">12</td><td class="num">6</td><td class="num">6</td><td>At start, full strength</td></tr>
+      <tr><td>German XLVI Panzer Corps</td><td>Corps</td><td class="num">10</td><td class="num">5</td><td class="num">6</td><td>At start, full strength</td></tr>
+      <tr><td>German XLVII, LVI Panzer Corps</td><td>Corps</td><td class="num">9</td><td class="num">4</td><td class="num">6</td><td>At start, full strength</td></tr>
+      <tr><td>German XL, XLVIII Panzer Corps</td><td>Corps</td><td class="num">8</td><td class="num">4</td><td class="num">6</td><td>At start, full strength</td></tr>
+      <tr><td>German XXIII, XXXV Corps</td><td>Corps</td><td class="num">8</td><td class="num">4</td><td class="num">4</td><td>At start, full strength</td></tr>
+      <tr><td>German VII, VIII, IX Corps</td><td>Corps</td><td class="num">7</td><td class="num">3</td><td class="num">4</td><td>At start, full strength</td></tr>
+      <tr><td>German V, XIII, XX, XXVII, LIII Corps</td><td>Corps</td><td class="num">6</td><td class="num">3</td><td class="num">4</td><td>At start, full strength</td></tr>
+      <tr><td>German VI, XII Corps</td><td>Corps</td><td class="num">5</td><td class="num">2</td><td class="num">4</td><td>At start, full strength</td></tr>
+      <tr><td>German XXXIV, XLII Corps</td><td>Corps</td><td class="num">4</td><td class="num">2</td><td class="num">4</td><td>At start, full strength</td></tr>
+      <tr><td>Russian 3rd, 5th, 10th, 13th, 16th, 19th, 20th, 24th, 29th, 30th, 32nd, 33rd, 40th, 43rd Armies</td><td>Army</td><td class="num">8</td><td class="num">4</td><td class="num">4</td><td>At start, reduced</td></tr>
+      <tr><td>Russian 49th, 50th Armies</td><td>Army</td><td class="num">8</td><td class="num">4</td><td class="num">4</td><td>Off the map at start, brought on with replacements (see <a class="x">12.2</a>)</td></tr>
+      <tr><td>1st Shock Army</td><td>Army</td><td class="num">10</td><td class="num">5</td><td class="num">4</td><td>Reinforcement on turn 4, full strength (see <a class="x">12.8.1</a>)</td></tr>
+      <tr><td>1st and 2nd Guards Cavalry Corps</td><td>Corps</td><td class="num">6</td><td class="num">3</td><td class="num">6</td><td>Reinforcements on turn 8, full strength (see <a class="x">12.8.2</a>)</td></tr>
+    </tbody>
+  </table>
+  <p>On turn 3 the Russians can use the special-purpose brigade of the NKVD to turn a reduced infantry army in communication into a shock army, with strengths of 10 / 5 (see <a class="x">12.8.5</a>).</p>
+  <aside class="c note">
+    <p>Tick <a class="t" href="glossary.html#men">Men</a> in the Layers bar (key <kbd>P</kbd>) to see the estimated manpower above each unit: about 25,000 men for a German corps, 40,000 for a Russian army, 50,000 for a shock army and 15,000 for a Guards cavalry corps; each step lost is half of them. Manpower only counts the losses of both sides; it changes no rule.</p>
+  </aside>
+
+  <section class="rule" id="2.4.1">
+    <h3><span class="rn">2.4.1</span> Counters</h3>
+    <p class="brief">At the top of a counter are its size and national emblem, in the middle its type symbol and number, at the bottom “combat strength-movement allowance”; the dark side is full strength, the light side reduced.</p>
+    <ul>
+      <li>Size: XXXX is an army, XXX a corps. Size and number hardly matter to the rules; what counts is the type, the combat strength and the movement allowance (the number only decides the order in which eliminated units come back, see <a class="x">12.2.2</a>).</li>
+      <li>Emblem: the hammer and sickle for the Russians, the cross for the Germans.</li>
+      <li>Type symbol: a cross in a box is infantry; an oval in a box is armour; a single diagonal in a box is cavalry; a dot in the middle of the cross is a shock army.</li>
+      <li>The number stands upright to the right of the symbol: Roman numerals for the Germans (XXIV and so on), Arabic ones for the Russians; “1 Уд.” is the 1st Shock Army, “1 Гв.” and “2 Гв.” the 1st and 2nd Guards Cavalry Corps.</li>
+      <li>Figures: 8-4, for example, is a combat strength of 8 and a movement allowance of 4. On panzer corps and Guards cavalry corps the movement allowance is printed in outline: both have movement rules of their own (see <a class="x">5.3</a>, <a class="x">5.6</a>).</li>
+      <li>The figure in the yellow circle at the top left is the turn of arrival: 4 for the 1st Shock Army, 8 for the Guards cavalry corps.</li>
+      <li>Colours: Russian full strength is gold on crimson, reduced red on pink; German full strength is white on field grey, reduced black on light grey.</li>
+      <li>Reinforcement marks: an army with ski battalions has a pair of skis to the left of its symbol (see <a class="x">12.8.3</a>); an army that took in the NKVD brigade has a small blue “NKVD” tab upright on its left edge, and its figures become 10-4 or 5-4 (see <a class="x">12.8.5</a>).</li>
+    </ul>
+    <figure class="small">
+      <img src="../../img/counters_soviets_cavalry.png" alt="Four Russian cavalry counters: the top two crimson, with XXX, the diagonal cavalry symbol, the numbers 1 Гв. and 2 Гв. and the figures 6-6; the bottom two pink, with 3-6; each has a yellow circle with an 8 in its top left corner." width="240" height="240" loading="lazy">
+      <figcaption>Figure 2-2&emsp;The counters of the 1st and 2nd Guards Cavalry Corps: full strength 6-6 on the top row, reduced 3-6 below; the 8 in the yellow circle is the turn of arrival.</figcaption>
+    </figure>
+  </section>
+</section>
+
+<section class="rule" id="2.5">
+  <h2><span class="rn">2.5</span> Full Strength, Reduced and Steps</h2>
+  <p class="brief">Every unit has two steps: full strength is 2 steps, reduced 1; a full-strength unit that loses a step becomes reduced, and a reduced unit that loses a step is eliminated.</p>
+  <p>A <a class="t" href="glossary.html#full-strength">full-strength</a> unit that loses a <a class="t" href="glossary.html#step">step</a> is flipped to its light <a class="t" href="glossary.html#reduced">reduced</a> side; its reduced strength is about half its full strength, rounded down (9 becomes 4, 7 becomes 3), and its movement allowance does not change. A reduced unit that loses a step is <a class="t" href="glossary.html#eliminated">eliminated</a> and taken off the map.</p>
+  <ul>
+    <li>Steps are lost through combat results (see <a class="x">6.4</a>), a retreat that must cross an enemy zone of control (see <a class="x">4.3</a>), and a few events (see <a class="x">13</a>).</li>
+    <li>Steps come back with replacements: one replacement step brings a reduced unit back to full strength, or an eliminated unit back onto the map on its reduced side (see <a class="x">12</a>). An eliminated unit is not gone for good.</li>
+    <li>At the start all German units are at full strength; the 14 Russian armies on the map are all reduced; reinforcements arrive at full strength.</li>
+  </ul>
+  <aside class="c ex">
+    <p>XLVII Panzer Corps is 9-6 at full strength. When it loses a step it is flipped to its reduced side, 4-6; one more step and it is eliminated. Later the Germans can spend a replacement step to bring it back at 4-6 on the west map edge, and next turn another step to restore it to 9-6.</p>
+  </aside>
+  <aside class="c warn">
+    <p>Steps and <a class="t" href="glossary.html#fatigue">fatigue</a> are two different things: fatigue is counted in points of its own, units at full and reduced strength both tire, and fatigue by itself never costs a step (see <a class="x">7.3</a>).</p>
+  </aside>
+  <aside class="c design">
+    <p>The Russian armies all start on their reduced side: in the autumn of 1941 the Soviet armies were generally far below strength. The Russians get 5 replacement steps a turn and the Germans 1: one side keeps receiving drafts and reserves from the rear, the other wears down.</p>
+  </aside>
+</section>
+
+<section class="rule" id="2.6">
+  <h2><span class="rn">2.6</span> One Unit per Hex</h2>
+  <p class="brief">There can only ever be <a class="t" href="glossary.html#stacking">one unit in a hex</a>; a unit may move through a hex holding a friendly unit but may not stop there, and may never enter a hex holding an enemy unit.</p>
+  <ul>
+    <li>Movement, retreats, advances after combat, replacements and reinforcements all follow it: the last hex must be empty. A retreating unit whose second hex holds a friendly unit retreats further (see <a class="x">4.3</a>).</li>
+    <li>Set-up: the Germans place their 22 corps one on each hex marked with a black cross; the 14 Russian armies start on the hexes marked with a red star.</li>
+    <li><a class="t" href="glossary.html#partisans">Partisan bands</a> are not units: they take up no room and have no zone of control. Russian units may enter and stop in a band's hex; a German unit entering a band's hex must stop and sweep it (see <a class="x">5.1</a>, <a class="x">9.5.5</a>).</li>
+  </ul>
+</section>
+
+<section class="rule" id="2.7">
+  <h2><span class="rn">2.7</span> Marks on the Map</h2>
+  <p class="brief">Besides the terrain, the map shows marks for the state of units, partisans, air attacks and the control of cities; the supply, fatigue and manpower layers appear only when they are ticked in the Layers bar at the top left.</p>
+  <p>The Layers bar (<a class="t" href="glossary.html#layers">layers</a>) at the top left of the map also chooses the map style (<a class="x">2.3</a>) and switches to Chinese.</p>
+  <table class="chart">
+    <caption>Table 2-5&emsp;Marks on the map</caption>
+    <thead>
+      <tr><th>Mark</th><th>Meaning</th><th>See</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Red stars and black crosses printed on the map</td><td>The Russian and German set-up hexes</td><td><a class="x">2.6</a></td></tr>
+      <tr><td>A breathing <a class="t" href="glossary.html#golden-frame">golden frame</a> around a counter</td><td>A friendly unit that can still act in this phase (move, move by rail, make a panzer move, or attack)</td><td><a class="x">5.1</a></td></tr>
+      <tr><td>Hexes with a gold rim or a pale white wash</td><td>The hexes the selected unit can reach</td><td><a class="x">5.1</a></td></tr>
+      <tr><td>A tick on a counter</td><td>The unit has moved in this phase, or a replacement step has just been spent there (click again to take it back)</td><td><a class="x">5.1</a>, <a class="x">12.9</a></td></tr>
+      <tr><td>A cross on a counter during set-up</td><td>A German unit just placed; click again to take it back</td><td><a class="x">3.8</a></td></tr>
+      <tr><td>Lit hexes in the replacement phase; orange hexes</td><td>Hexes where a unit can be placed or restored; full-strength units that can rest</td><td><a class="x">12</a></td></tr>
+      <tr><td>Arrows on the hexsides while battles are announced</td><td>The directions of attack</td><td><a class="x">6.1</a></td></tr>
+      <tr><td>A burst right of a counter (with a German cross or a red star)</td><td>A unit bombed by enemy aircraft in this phase</td><td><a class="x">10.2</a></td></tr>
+      <tr><td>A red badge marked “ПАРТИЗАНЫ”, with a figure below</td><td>A partisan band and its strength</td><td><a class="x">9.5</a></td></tr>
+      <tr><td>A red cross on the right of a hex</td><td>A railway blown up by the partisans</td><td><a class="x">7.11</a></td></tr>
+      <tr><td>A small red flag in a city</td><td>A city taken by a partisan rising</td><td><a class="x">9.5.4</a></td></tr>
+      <tr><td>Red stars and black crosses on the cities after a click on the turn bar</td><td>Who holds each city now</td><td><a class="x">11.2</a></td></tr>
+      <tr><td>Supply layer (<kbd>S</kbd>): red dashed frame, hex tinted red</td><td>A unit out of communication</td><td><a class="x">7.2</a></td></tr>
+      <tr><td>Supply layer: solid red frame</td><td>A unit out of communication and completely surrounded</td><td><a class="x">7.2.1</a></td></tr>
+      <tr><td>Supply layer: orange dashed frame, hex tinted orange</td><td>A garrison living on the stocks of its city</td><td><a class="x">7.7</a></td></tr>
+      <tr><td>Supply layer: gold dashed frame</td><td>A German unit in communication but too far from a railhead; while Smolensk is lost or cut off, every German unit in communication</td><td><a class="x">7.8</a></td></tr>
+      <tr><td>Supply layer: labels such as “Stocks 3/4” next to a city, and the railhead and regulating station labels</td><td>The stocks of Moscow and Tula; the German supply base and railheads; Moscow as regulating station</td><td><a class="x">7.7</a>, <a class="x">7.8</a>, <a class="x">11.6</a></td></tr>
+      <tr><td>Fatigue layer (<kbd>F</kbd>): a three-box bar under the counter</td><td>Fatigue, one box per level; points short of a level fill the next box part of the way</td><td><a class="x">7.3</a></td></tr>
+      <tr><td>Manpower layer (<kbd>P</kbd>): “≈40,000” above the counter</td><td>Estimated manpower</td><td><a class="x">2.4</a></td></tr>
+    </tbody>
+  </table>
+  <aside class="c note">
+    <p>Layers only show things: switching them on or off changes no rule. Keys <kbd>S</kbd>, <kbd>F</kbd> and <kbd>P</kbd> switch the three layers, <kbd>M</kbd> the sound; the choices are remembered.</p>
+  </aside>
+</section>
+
+</main>
+<footer class="doc-foot">
+  <p>This chapter last revised: <time datetime="2026-11-29">2026-11-29</time></p>
+</footer>
+</body>
+</html>

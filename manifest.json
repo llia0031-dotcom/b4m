@@ -1,7 +1,7 @@
 {
-  "name": "Battle for Moscow",
-  "short_name": "B4M",
-  "description": "Web-based version of the Battle for Moscow wargame",
+  "name": "Before Moscow: Frozen Dead, Scorched Earth",
+  "short_name": "Before Moscow",
+  "description": "咫尺莫斯科：凌骸焦土 — a wargame of the Battle of Moscow, 1941",
   "start_url": "index.html",
   "display": "standalone",
   "orientation": "landscape",
@@ -71,6 +71,9 @@
       "type": "image/png"
     }
   ],
-  "categories": ["games", "entertainment"],
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "related_applications": []
 }

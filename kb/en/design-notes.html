@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D Designer's Notes · Before Moscow: Frozen Dead, Scorched Earth · Rules Library</title>
+<meta name="description" content="Why the main systems are designed as they are: fatigue, supply and railheads, the weather, the special units, the air, the cities, the replacements, the decisions and dispatches, victory, the achievements and the closing scene.">
+<link rel="icon" href="../../icons/icon-152x152.png">
+<link rel="stylesheet" href="../assets/kb.css">
+<script src="../assets/nav.js"></script>
+<script src="../assets/kb.js"></script>
+</head>
+<body>
+<main id="main" class="doc">
+
+<h1><span class="rn">D</span> Designer's Notes</h1>
+<p class="lede">Why the main systems are designed as they are: which side of the autumn and winter of 1941 before Moscow each one is meant to show, and where its numbers come from. The numbers follow the chapters (D7 goes with chapter 7); the rules themselves are in the chapters.</p>
+
+<aside class="c key">
+  <ul>
+    <li>Fatigue is the heart of the game: it turns “can this unit still fight?” into a resource you can see and count (<a class="x">D7.1</a>).</li>
+    <li>Supply has two layers: the line of communication decides whether a unit can recover, the railheads how far from the railway a German unit still can (<a class="x">D7.2</a>, <a class="x">D7.3</a>).</li>
+    <li>The mud hampers both sides alike; whether the winter hurts the Germans depends on their own choice on turn 5 (<a class="x">D8</a>).</li>
+    <li>The command decisions hand the player what the units on the map cannot decide, with the effect of every order written next to it (<a class="x">D13</a>).</li>
+    <li>Victory is measured against what happened in 1941, not by who holds more cities (<a class="x">D14</a>).</li>
+  </ul>
+</aside>
+
+<section class="rule" id="D2">
+  <h2><span class="rn">D2</span> The Scale of the Map, the Units and the Turns</h2>
+  <p class="brief">The map has only 14 × 11 hexes, a turn is one to two weeks, and the units are Russian armies and German corps: a campaign to be played in an evening, not a division-by-division study.</p>
+  <p>The rules: <a class="x">2.1</a>, <a class="x">2.3</a>, <a class="x">2.4</a>.</p>
+  <p>The 9 turns run from 2 October to 15 December 1941. Their dates follow the turning points of the battle: the mud (turns 3 and 4), the November offensive (turn 5), its culmination (turn 7), the counteroffensive (turns 8 and 9).</p>
+  <p>The same hexes are drawn as three maps: after the topographic maps of the Red Army General Staff of 1937–1941 (layer tints, brown contours, the Soviet lines in red), after the German Army map of Eastern Europe at 1:300,000 (German spellings, the Soviet positions in red as the enemy), and as the country looked from a reconnaissance aircraft. Against the computer you get the staff map of your side, two players at one screen get the painted one, and the Layers bar changes it; from turn 6, when the snow lies, the winter version comes in. The rules are the same on all three: one country, as each general staff saw it.</p>
+  <p>Each unit also has an estimated <a class="t" href="glossary.html#men">manpower</a> (25,000 for a German corps, 40,000 for a Russian army, 50,000 for a shock army, 15,000 for a Guards cavalry corps), used only to count the <a class="t" href="glossary.html#losses">losses</a> and never in a battle.</p>
+</section>
+
+<section class="rule" id="D7">
+  <h2><span class="rn">D7</span> Supply and Fatigue</h2>
+  <p class="brief">Supply in this game does not cut movement or combat strength directly; it works through fatigue: a unit without supply cannot fight on or recover, and after a few turns it falls apart by itself.</p>
+  <p>The rules: <a class="x">7</a>.</p>
+
+  <section class="rule" id="D7.1">
+    <h3><span class="rn">D7.1</span> Fatigue: Wear You Can Plan For</h3>
+    <p class="brief"><a class="t" href="glossary.html#fatigue">Fatigue</a> comes in levels of 4 points: fighting, being cut off, being bombed and the cold raise it, rest, the rear and the cities bring it down; the player sees how much strength each unit has left.</p>
+    <p>The rules: <a class="x">7.3</a>, <a class="x">7.4</a>, <a class="x">7.5</a>, <a class="x">7.6</a>.</p>
+    <p>Each attack costs 1, and so does each defence (not for the defender on an NE). A unit that attacks every turn and never rests is tired after 4 turns and exhausted after 8, as the divisions of Typhoon were by December.</p>
+    <p>The three levels are deliberately uneven. Level 1 is only a warning. Level 2, exhausted, halves the attack but not the defence: worn-out troops still hold their positions but can no longer attack. Level 3 comes only at 12 points, the maximum, and breaks the defence too. Exhausted attackers pay even for a victory: on a DE or DRL the strongest of them loses a step.</p>
+    <p>Recovery is slow at the front (rest −2) and much faster in the rear and in the cities: the player has to rotate units and keep reserves, and the cities are places to rest, not only victory points. Fatigue does not slow movement: a tired unit can still march.</p>
+    <aside class="c hist">
+      <p>Samsonov counts more than 155,000 German killed, wounded and frostbitten and some 800 tanks lost in the second general offensive, from 16 November to 5 December; by the end of November Army Group Centre had no reserves left and could attack no more.</p>
+      <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945», 1980, ch. 7.</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="D7.2">
+    <h3><span class="rn">D7.2</span> Lines of Communication: Pockets That Destroy Without Battle</h3>
+    <p class="brief">A <a class="t" href="glossary.html#cut-off">cut-off</a> unit does not vanish at once: it gains 3 fatigue a turn, cannot recover and cannot be restored to full strength, so a closed pocket wears down the armies inside within a few turns.</p>
+    <p>The rules: <a class="x">7.1</a>, <a class="x">7.1.1</a>, <a class="x">7.2</a>.</p>
+    <p>The <a class="t" href="glossary.html#communication">line of communication</a> runs from a hex next to the unit to its own map edge, through hexes with no enemy unit in them or next to them: the zones of control are the tool that closes a pocket, and a corridor one hex wide is enough. A completely surrounded unit gains 2 more, which makes breaking out urgent.</p>
+    <p>A partisan band has no zone of control, but no German line can pass through its hex, and Russian units next to it are in communication: the partisan regions in the rear both cut the German supply and fed the surrounded Russians.</p>
+    <aside class="c hist">
+      <p>In October 1941 the 19th, 20th, 24th and 32nd Armies were cut off west of Vyazma, and the 3rd, 13th and 50th around Bryansk. Samsonov writes that the fighting of the armies surrounded at Vyazma held down 28 enemy formations and won time to organise the Mozhaisk line. In the game, if the Red Army has lost as many men as seven armies (280,000) when the mud begins (the start of the German turn 3), both sides receive the dispatch of the pockets.</p>
+      <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945», 1980, ch. 7.</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="D7.3">
+    <h3><span class="rn">D7.3</span> Railheads: How Far German Supply Reaches</h3>
+    <p class="brief">A German unit more than 6 hexes from a <a class="t" href="glossary.html#railhead">railhead</a> (4 in the mud) can still move and fight, but cannot recover fatigue: the farther the offensive gets from Smolensk, the harder its divisions find it to recover.</p>
+    <p>The rules: <a class="x">7.8</a>, <a class="x">7.9</a>, <a class="x">5.4</a>.</p>
+    <p>The German standard-gauge railway reached Smolensk on 16 August 1941; the trains unloaded there and truck columns carried everything on, 250 to 300 km by November. For Typhoon the army group laid in depots at Gomel, Roslavl, Smolensk and Vitebsk. The converted line was used as far as Vyazma from 23 October, so Vyazma counts as a railhead only from turn 4 (1 November).</p>
+    <p>The rule is not a wall where supply stops: Typhoon did not halt one day for want of supplies, it wore itself out. Smolensk is the only wall: while it is lost or cut off, no German unit recovers and the Germans get no replacements.</p>
+    <p>The Russians have no railhead limit: Moscow, where ten railway lines met, was the <a class="t" href="glossary.html#regulating-station">regulating station</a> of the fronts, and any number of Russian units may move by rail. Only the Russians move by rail in the game; the German railway matters through supply and through the partisans who blow it up.</p>
+    <aside class="c hist">
+      <p>Samsonov writes that during the battle of Moscow more than 332,000 wagons were used to carry supplies and troops to the three fronts of the Moscow direction, 100 to 120 trains a day, while Army Group Centre could bring up to its front before Moscow only 23 trains a day instead of the 70 it needed.</p>
+      <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945», 1980, ch. 7.</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="D7.4">
+    <h3><span class="rn">D7.4</span> Stocks and Sieges</h3>
+    <p class="brief">Moscow and Tula stockpiled supplies for their garrisons: a surrounded garrison living on its <a class="t" href="glossary.html#stocks">stocks</a> gains only 1 fatigue a turn and can hold for several turns, until a relief force reopens the way.</p>
+    <p>The rules: <a class="x">7.7</a>, <a class="x">11.9</a>.</p>
+    <p>Moscow holds up to 4 stock points and Tula 3; a city in communication with no enemy within 2 hexes gains 1 back each turn; a city that changes hands loses them. When Tula, once cut off, is reached again, Tula is relieved, once: its garrison loses 4 fatigue, the stocks are full again and the Russians get 1 more replacement step.</p>
+    <aside class="c hist">
+      <p>After his check at Kashira, Guderian swung round Tula from the north-east and the north to surround the 50th Army; a strip 5 to 6 km wide was all that was missing, and he never closed it. Tula stayed in Soviet hands.</p>
+      <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945», 1980, ch. 7.</p>
+    </aside>
+  </section>
+</section>
+
+<section class="rule" id="D8">
+  <h2><span class="rn">D8</span> Weather: Mud and Winter</h2>
+  <p class="brief">The weather changes the rules only twice: the <a class="t" href="glossary.html#mud">mud</a> of turns 3 and 4 hampers the movement of both sides alike; whether the frost of turns 8 and 9 hurts the Germans depends on their own choice on turn 5.</p>
+  <p>The rules: <a class="x">8.2</a>, <a class="x">8.5</a>, <a class="x">8.6</a>.</p>
+  <p>In the mud both sides move only 1 hex per move; only Russian rail movement is unaffected: the Russians had the permanent railways. The panzer corps attack at half strength, the German railheads reach only 4 hexes, and the Russian replacements fall to 4 a turn: the roads to the front were mud for the reserves too. Soviet historians stress that the mud hampered both armies and did not decide the battle (see <a class="x">H3</a>), and so does the rule.</p>
+  <p>On turn 5 the ground freezes hard and movement is as usual again; on turns 6 and 7 only the winter map comes in and the rules stay the same: the cold before December did not yet break armies.</p>
+  <p>The frost of turns 8 and 9 was the same for both sides, but the Red Army had its winter clothing. So the winter rule falls only on Germans without <a class="t" href="glossary.html#winter-clothing">winter clothing</a>, and that is the Germans' own choice at the Orsha conference of 13 November: Army Group Centre needed 26 to 30 trains a day and its railheads received 8 to 10; sweaters, gloves, caps and woollen socks for nearly two million men, some 5 kg a man, made some 10,000 tonnes, about 20 trains of 500 tonnes, two days of everything that reached the front. In the game the clothing costs the German replacements of turns 6 and 7. Out in the open the troops cannot rest the cold away; in a town the houses give shelter; in a major city such as Tula or Smolensk they do not freeze at all, while a Moscow in German hands is a ruin and counts only as a town.</p>
+  <p>The ski battalions let the Russians cross the forests in winter, and the forests no longer shelter the Germans from them: deep snow is not the same for both sides, it depends on who knows how to fight in it.</p>
+</section>
+
+<section class="rule" id="D9">
+  <h2><span class="rn">D9</span> Special Units and the Partisan War</h2>
+  <p class="brief">Each special unit has only one or two special rules, each standing for a way of fighting in 1941: the punch of the shock army, the deep raids of the cavalry, the forest movement of the ski troops, the NKVD war behind the lines, and the partisans' blows at the German supply.</p>
+  <p>The rules: <a class="x">9.1</a>, <a class="x">9.2</a>, <a class="x">9.3</a>, <a class="x">9.4</a>, <a class="x">9.5</a>.</p>
+  <ul>
+    <li>The <a class="t" href="glossary.html#shock-army">1st Shock Army</a> (10-4) stands for the new reserve armies of the Stavka; it arrives on turn 4, so the Russians have a strong reserve in hand before the November offensive.</li>
+    <li>The <a class="t" href="glossary.html#guards-cavalry">Guards cavalry corps</a> (Belov's and Dovator's) may pass through one more enemy zone of control: in the winter counteroffensive the cavalry slipped through the forests into the German rear and cut the roads of retreat.</li>
+    <li>The ski battalions work only in winter: the snowbound forest is their battlefield.</li>
+    <li>The NKVD Independent Motorised Rifle Brigade of Special Purpose offers a choice on turn 3: join the line as a shock army, or be dropped behind the lines as 2 partisan bands. In 1941 the brigade did both.</li>
+  </ul>
+  <p>The <a class="t" href="glossary.html#partisans">partisans</a> do not fight battles: they strike at the German supply. A raid tires a German unit and stops its recovery, a cut railway stops the recovery of a whole area for two turns, guiding the army gives a Russian attack a column, a rising takes back an ungarrisoned city; and a band's hex by itself blocks the German lines of communication. Two bands are already fighting when the game begins: the Klintsy detachment in the forests west of Bryansk, in action since 20 August, and the «Alexei» detachment on the border of the Smolensk and Kalinin regions. Bryansk, Rzhev, Vyazma and Mozhaisk left groups behind that go into the forests when their town falls, such as I. Kravtsov's Bryansk city detachment, 150 men in five groups, with its bases chosen in the forests beforehand.</p>
+  <p>A sweep costs the Germans dearly (4 fatigue for each strength point of the band), because combing a forest took whole divisions; and at the start of each German turn a band next to a German unit loses 1 strength, so the bands must keep away from German units.</p>
+  <aside class="c hist">
+    <p>Samsonov counts more than 30,000 partisans in the rear of Army Group Centre during the defensive stage of the battle, and, throughout the battle, up to 900 detachments and groups with more than 40,000 men; in the Moscow region alone the partisan war tied down more than five German divisions. The occupiers answered with mass terror: an order of 16 September 1941 set 50 to 100 executions of hostages for each German soldier killed. The terror only widened the partisan movement.</p>
+    <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945», 1980, ch. 7; the hostage rule from the order of the Wehrmacht High Command of 16 September 1941; the first positions of the bands after the Soviet party-history collections of the 1960s.</p>
+  </aside>
+</section>
+
+<section class="rule" id="D10">
+  <h2><span class="rn">D10</span> Air Power: Only Against Units on the Move</h2>
+  <p class="brief">Air power does not change the odds; it strikes only units that move or retreat: the side that holds the sky makes the enemy pay fatigue for every manoeuvre.</p>
+  <p>The rules: <a class="x">10.1</a>, <a class="x">10.2</a>, <a class="x">10.3</a>.</p>
+  <table class="chart">
+    <caption>Table D-1&emsp;The air strengths and what they rest on</caption>
+    <thead>
+      <tr><th>Turn</th><th class="num">German</th><th class="num">Soviet</th><th>Basis</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1, 2</td><td class="num">3</td><td class="num">1</td><td>Luftflotte 2 flew more than 4,000 sorties in the first five days of Typhoon; on 10 October 537 sorties struck the Western Front breaking out of the Vyazma pocket</td></tr>
+      <tr><td>3, 4</td><td class="num">1</td><td class="num">2</td><td>The German forward airfields sank in the mud, while the Soviet air force flew from the permanent airfields around Moscow</td></tr>
+      <tr><td>5</td><td class="num">2</td><td class="num">2</td><td>Part of Luftflotte 2 left for the Mediterranean in mid-November; the Soviets gathered some 1,000 aircraft around Moscow</td></tr>
+      <tr><td>6, 7</td><td class="num">1</td><td class="num">2</td><td>Only VIII Fliegerkorps was left with Army Group Centre</td></tr>
+      <tr><td>8</td><td class="num">1</td><td class="num">3</td><td>Some 1,000 Soviet aircraft against about 600 at the start of the counteroffensive</td></tr>
+      <tr><td>9</td><td class="num">1</td><td class="num">4</td><td>Soviet accounts speak of operational air superiority from 5 December; the retreating German columns jammed on the roads were bombed day and night</td></tr>
+    </tbody>
+  </table>
+  <p>Aircraft hit columns on the roads far more easily than troops dug in, so <a class="t" href="glossary.html#interdiction">interdiction</a> strikes only units that move or retreat. An advance after combat goes one hex and is not exposed. <a class="t" href="glossary.html#air-cover">Air cover</a> is taken from the most exposed hex of the march: forests, towns and the Russian defence lines hide a unit, the major cities and the air defence of Moscow (the 6th Fighter Air Corps and the guns) protect it better, and the garrison of Moscow is out of reach. In October the German command of the air makes every Russian withdrawal costlier; in December the Soviet command of the air makes the German retreat pay the same price.</p>
+  <aside class="c hist">
+    <p>Zhukov recalled that at the start of the counteroffensive the Western Front, although it had been given three new armies, had no numerical superiority except in aviation, and the enemy still had more tanks and guns.</p>
+    <p class="src">Source: Zhukov's memoirs, quoted by A. M. Samsonov, «Крах фашистской агрессии 1939–1945», 1980, ch. 7.</p>
+  </aside>
+</section>
+
+<section class="rule" id="D11">
+  <h2><span class="rn">D11</span> Cities: Moscow, Tula, Smolensk</h2>
+  <p class="brief">The cities are more than victory points: the major cities are strong defences, Moscow is the capital and the regulating station of the fronts, Smolensk is the German supply base, and the Russians gain replacements by liberating cities.</p>
+  <p>The rules: <a class="x">11.3</a>, <a class="x">11.4</a>, <a class="x">11.5</a>, <a class="x">11.6</a>, <a class="x">11.7</a>.</p>
+  <p>The <a class="t" href="glossary.html#capital-defences">defences of the capital</a> stand for the defence lines on the approaches and inside the city, the barricades, the workers' battalions and the state-of-siege decree of 19 October: one more column, and a garrison that never retreats. The depots and the 57 hospitals of the city let Russian units recover faster in and around it.</p>
+  <p>Once Moscow has fallen it is a <a class="t" href="glossary.html#ruin">ruin</a> for good, because both sides had their orders ready. On 15 October the State Defence Committee ordered the factories, the depots and the electrical equipment of the metro blown up if the enemy reached the gates; Hitler had decided in July to raze Moscow to the ground, and on 12 October the German Army High Command laid down that no capitulation of Moscow would be accepted. So whoever holds Moscow holds an ordinary town. Yet it is still worth 5 victory points, and its loss weighs on the whole Red Army (+1 fatigue a turn) until it is retaken: the war does not end with it.</p>
+  <p>Tula is a major city in a fortified line, so a Russian defender there gets two columns, and it has stocks: the city Guderian never took. Smolensk is the German supply base; it defends as a major city, and partisans cannot rise in it.</p>
+  <p>The Germans hold a city only while their garrison is in it: a Russian attack that eliminates or drives out the garrison makes the city Russian again. A city the Russians liberate gives 1 more replacement step next turn and −4 fatigue to the liberators: the towns retaken brought back men and supplies.</p>
+  <aside class="c hist">
+    <p lang="ru">«В случае появления войск противника у ворот Москвы поручить НКВД — т. Берия и т. Щербакову произвести взрыв предприятий, складов и учреждений, которые нельзя будет эвакуировать, а также все электрооборудование метро (исключая водопровод и канализацию).»</p>
+    <p>Should enemy troops appear at the gates of Moscow, the NKVD (comrades Beria and Shcherbakov) is charged with blowing up the factories, depots and institutions that cannot be evacuated, and all the electrical equipment of the metro (except the water supply and the sewers).</p>
+    <p class="src">Source: Resolution No. 801 of the State Defence Committee «On the evacuation of the capital of the USSR, Moscow», 15 October 1941, point 4.</p>
+  </aside>
+</section>
+
+<section class="rule" id="D12">
+  <h2><span class="rn">D12</span> Replacements: Two Unequal Sides</h2>
+  <p class="brief">The Russians get 5 <a class="t" href="glossary.html#replacements">replacement steps</a> a turn and the Germans 1: the Soviet Union kept raising new armies throughout the battle, while Army Group Centre received almost nothing.</p>
+  <p>The rules: <a class="x">12.1</a>, <a class="x">12.6</a>.</p>
+  <p>So the two sides play differently: the Russians can trade space and men for time and rebuild a destroyed army; every step the Germans lose is hard to win back, and their units must be spared. In the mud the Russians get only 4, because the reserves also had to march through it. Each city liberated, each depot taken, each successful rising and the relief of Tula give the Russians 1 more; losing Smolensk leaves the Germans none at all.</p>
+  <aside class="c hist">
+    <p>Samsonov writes that in the first half of November the Western Front received 100,000 men, 300 tanks and 2,000 guns, while the 1st Shock, 10th and 20th Armies were formed at Zagorsk, at Ryazan and north of Moscow; the German high command threw the whole of Army Group Centre into the offensive and kept no reserves worth the name.</p>
+    <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945», 1980, ch. 7.</p>
+  </aside>
+</section>
+
+<section class="rule" id="D13">
+  <h2><span class="rn">D13</span> Command Decisions and Dispatches</h2>
+  <p class="brief">The <a class="t" href="glossary.html#command-decision">command decisions</a> hand the player what the units on the map cannot decide: the rail capacity, a special brigade, a parade, the strategic reserves, Hitler's orders; the exact effect of every order is written next to it.</p>
+  <p>The rules: <a class="x">13.1</a>, <a class="x">13.2</a>, <a class="x">13.3</a>.</p>
+  <table class="chart">
+    <caption>Table D-2&emsp;The command decisions</caption>
+    <thead>
+      <tr><th class="num">Turn</th><th>Side</th><th>Decision</th><th>Orders</th><th>The choice of 1941</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">3</td><td>Russians</td><td>The special-purpose brigade of the NKVD</td><td>Into the line / Behind the German lines</td><td>Both</td></tr>
+      <tr><td class="num">4</td><td>Russians</td><td>The 24th anniversary of October: a parade on Red Square?</td><td>Hold it / Cancel it</td><td>Held</td></tr>
+      <tr><td class="num">5</td><td>Germans</td><td>Winter clothing or ammunition?</td><td>Ammunition first / Clothing first</td><td>Ammunition first</td></tr>
+      <tr><td class="num">7</td><td>Russians</td><td>The Stavka reserves</td><td>Commit them now / Keep them for the counteroffensive</td><td>Kept</td></tr>
+      <tr><td class="num">8</td><td>Russians</td><td>The counteroffensive</td><td>A single order</td><td>—</td></tr>
+      <tr><td class="num">9</td><td>Germans</td><td>Hitler's stand-fast order</td><td>Obey / Pull back, as Guderian urges</td><td>Obeyed</td></tr>
+      <tr><td class="num">9</td><td>Russians</td><td>“Attention, this is Moscow speaking!”</td><td>A single order</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p>Each decision comes as a full-screen <a class="t" href="glossary.html#dispatch">dispatch</a> in the paperwork of that side in 1941: for the Russians the orders of the State Defence Committee, the Stavka and the NKVD and the broadcasts of the Soviet Information Bureau, with the slogans of the time; for the Germans the secret papers of the Army High Command and the Wehrmacht communiqués. The documents and speeches of the time are quoted in their own words, with a translation and the source, and the key phrases are underlined in red pencil. Once the order is given, the dispatch tells what was actually done in 1941.</p>
+  <p>Every effect is open: rest the mouse on an order to see exactly what it does to the game; there are no hidden consequences. The player decides knowing the price, as the commanders did. A side played by the computer takes the historical choice, and a banner announces it.</p>
+  <p>The <a class="t" href="glossary.html#event">events</a> are the turning points of the battle: the pockets, the second stage of Typhoon, the European crusade, the start of the partisan war, the shock army, the stay-behind groups going into the forests, the first town lost, Moscow fallen or retaken, a German depot taken, Tula relieved, a whole army destroyed. An event announces and never ends the game; only the events of Moscow, of the depots and of Tula change fatigue, stocks or replacements, and what they change is printed at the end of the dispatch.</p>
+  <p>The title screen tells the autumn of 1941 the same way, in four chapters, Kiev, Yelnya, the defence lines and Typhoon: the first two with a Sovinformburo communiqué, the third with the recollection of Artemyev, commander of the Moscow Military District, the fourth with Hitler's order of the day, and each with Samsonov's history, over photographs and films of the time.</p>
+</section>
+
+<section class="rule" id="D14">
+  <h2><span class="rn">D14</span> Victory, Achievements and the Closing Scene</h2>
+  <p class="brief">Victory is measured against what happened in 1941; the achievements are keepsakes that change no rule; the closing scene lists every source, film and piece of music the game uses.</p>
+  <p>The rules: <a class="x">14</a>.</p>
+
+  <section class="rule" id="D14.1">
+    <h3><span class="rn">D14.1</span> Measured Against 1941</h3>
+    <p class="brief">Victory does not depend on who holds more cities, but on whether the Russians do better or worse than the Red Army did on the same date in 1941: holding Moscow is only the historical result; to win, the Russians must hold or retake more than on 15 December.</p>
+    <p>The rules: <a class="x">14.2</a>, <a class="x">14.3</a>, <a class="x">13.2.6</a>.</p>
+    <p>The campaign is measured against Moscow, Tula and Ryazan, the 9 <a class="t" href="glossary.html#victory-points">victory points</a> the Red Army held on 15 December; the introductory scenario against 17 October, with Mozhaisk as well, which the Germans did not break into until the next day: 10 points. So both sides play against history: a German player who does not take Moscow but holds more towns than in 1941 still wins. A German army holding Moscow at the end wins a decisive victory whatever happens elsewhere.</p>
+    <p>The <a class="t" href="glossary.html#elastic-defence">elastic defence</a> of turn 9 gives the Russians 1 more victory point: in December 1941 Bock went on sick leave, Brauchitsch was dismissed and Hitler took over the command of the army himself; Guderian was relieved on 26 December, and Hoepner in January for withdrawing without leave.</p>
+  </section>
+
+  <section class="rule" id="D14.2">
+    <h3><span class="rn">D14.2</span> Achievements</h3>
+    <p class="brief">The 19 <a class="t" href="glossary.html#achievements">achievements</a> are keepsakes, not rules: each comes with the photograph of an order, a medal, a badge, an honorary title or the certificate of a medal of the time.</p>
+    <p>The rules: <a class="x">14.6</a>.</p>
+    <p>Nine are Soviet, seven German and three for both sides. They reward historical feats (Tula held, the pockets of Vyazma and Bryansk) as well as outcomes that rewrite history (Moscow taken, Moscow retaken, every last one). A side's achievements are earned only by a human playing that side, and they are kept in the browser. The German «Winter battle in the East» asks for a game finished without the winter clothing: the soldiers called the medal for that winter “the frozen meat order”.</p>
+  </section>
+
+  <section class="rule" id="D14.3">
+    <h3><span class="rn">D14.3</span> The Closing Scene and the Music</h3>
+    <p class="brief">The result is announced in the communiqué of your side, then the <a class="t" href="glossary.html#closing-scene">closing scene</a> plays as at the end of a film: the newsreels of your side run without their sound, the ending music goes on, and the titles list every film, piece of music, recording, picture and source the game uses.</p>
+    <p>The rules: <a class="x">14.5</a>.</p>
+    <p>The Soviet result is broadcast by the Soviet Information Bureau, the German one issued in the Wehrmacht communiqué; against the computer you get your side's, with two players at one screen that of the side that came out ahead (the Soviet one for the historical result). The Soviet closing scene is cut from the 1942 film «Разгром немецких войск под Москвой»; before its titles stands “Eternal glory to the heroes who fell fighting for the freedom and independence of our Motherland!”, and it ends with «Конец». The German one is cut from the «Deutsche Wochenschau» of November and December 1941 and ends with «Ende».</p>
+    <table class="chart">
+      <caption>Table D-3&emsp;The ending music</caption>
+      <thead>
+        <tr><th>Result</th><th>Soviet paper</th><th>German paper</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Decisive victory of the Red Army</td><td>March of the Defenders of Moscow (Hearts of Iron IV arrangement)</td><td>The Rising Sun Blues</td></tr>
+        <tr><td>Victory of the Red Army</td><td>The Nightingales</td><td>Die Moorsoldaten</td></tr>
+        <tr><td>Historical result</td><td>I Was Killed near Rzhev</td><td>Lili Marleen</td></tr>
+        <tr><td>German victory (every grade)</td><td>Dark Is the Night</td><td>SS marschiert in Feindesland</td></tr>
+      </tbody>
+    </table>
+    <p>The titles of the closing scene are the credits of the game: every film you see and every song you hear can be traced there and in <a class="x">S</a>.</p>
+  </section>
+</section>
+
+</main>
+<footer class="doc-foot">
+  <p>This page last revised: <time datetime="2026-11-29">2026-11-29</time></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 回合顺序 · 咫尺莫斯科：凌骸焦土 · 规则知识库</title>
+<meta name="description" content="9 个回合的日期，德军回合和苏军回合的四个阶段，回合开始时结算什么，第 1 回合和游戏结束。">
+<link rel="icon" href="../../icons/icon-152x152.png">
+<link rel="stylesheet" href="../assets/kb.css">
+<script src="../assets/nav.js"></script>
+<script src="../assets/kb.js"></script>
+</head>
+<body>
+<main id="main" class="doc">
+
+<h1><span class="rn">3</span> 回合顺序</h1>
+
+<aside class="c key">
+  <ul>
+    <li>完整会战 9 个回合，从 1941 年 10 月 2 日到 12 月 15 日（<a class="x">3.1</a>）。</li>
+    <li>每个回合德军先、苏军后；每方依次进行补充兵员、特殊移动、战斗、移动四个阶段（<a class="x">3.2</a>）。</li>
+    <li>每方回合开始时，先出这一回合的指挥决策，再结算回合开始的疲劳（<a class="x">3.3</a>）。</li>
+    <li>战斗阶段先宣告全部战斗，再按宣告的顺序逐场结算（<a class="x">3.6</a>）。</li>
+    <li>第 1 回合德军从部署开始，直接进入战斗阶段（<a class="x">3.8</a>）。</li>
+  </ul>
+</aside>
+
+<section class="rule" id="3.1">
+  <h2><span class="rn">3.1</span> 回合与日期</h2>
+  <p class="brief">完整会战共 9 个回合，从 1941 年 10 月 2 日到 12 月 15 日；每个回合有固定的日期，长短不一。</p>
+  <table class="chart">
+    <caption>表 3-1　回合、日期和天气</caption>
+    <thead>
+      <tr><th class="num">回合</th><th>日期（1941 年）</th><th>回合栏上的天气</th><th>季节</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td>10 月 2 日</td><td>凉爽干燥，约 +5 °C</td><td>“台风”行动开始</td></tr>
+      <tr><td class="num">2</td><td>10 月 10 日</td><td>10 月 7 日初雪，约 0 °C</td><td></td></tr>
+      <tr><td class="num">3</td><td>10 月 17 日</td><td>雨水和深泥（泥泞季），约 +3 °C</td><td>泥泞</td></tr>
+      <tr><td class="num">4</td><td>11 月 1 日</td><td>泥泞，夜间结霜，约 0 °C</td><td>泥泞</td></tr>
+      <tr><td class="num">5</td><td>11 月 16 日</td><td>地面冻硬，约 -8 °C</td><td></td></tr>
+      <tr><td class="num">6</td><td>11 月 23 日</td><td>下雪结冰，约 -10 °C</td><td>换冬季地图</td></tr>
+      <tr><td class="num">7</td><td>12 月 1 日</td><td>严寒，约 -15 °C</td><td></td></tr>
+      <tr><td class="num">8</td><td>12 月 5 日</td><td>酷寒深雪，-25 至 -35 °C</td><td>冬季</td></tr>
+      <tr><td class="num">9</td><td>12 月 15 日</td><td>深雪，约 -20 °C</td><td>冬季</td></tr>
+    </tbody>
+  </table>
+  <p>天气只在泥泞（第 3、4 回合）和冬季（第 8、9 回合）改变规则，见 <a class="x">8</a> 和回合记录表 <a class="x">R5</a>；第 6 回合换成冬季地图，规则不变。双方的空中力量随回合变化，见 <a class="x">10</a>；维亚济马从第 4 回合起可以作德军的铁路卸载站，见 <a class="x">7</a>。入门剧本只打其中两个回合，见 <a class="x">SC</a>。</p>
+  <aside class="c design">
+    <p>回合按会战的几个阶段划分，不是等长的日历：泥泞的第 3、4 回合各约两周，反攻前的第 7 回合只有 4 天。</p>
+  </aside>
+</section>
+
+<section class="rule" id="3.2">
+  <h2><span class="rn">3.2</span> 一回合的结构</h2>
+  <p class="brief">一个回合由德军回合和苏军回合组成，德军在先；每方的回合依次是补充兵员、特殊移动、战斗、移动四个阶段。</p>
+  <table class="chart">
+    <caption>表 3-2　一个回合</caption>
+    <thead>
+      <tr><th>阶段</th><th>德军回合</th><th>苏军回合</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>回合开始</td><td>指挥决策，回合开始的疲劳（<a class="x">3.3</a>）</td><td>指挥决策；增援步骤之后结算回合开始的疲劳（<a class="x">3.3</a>）</td></tr>
+      <tr><td>1　补充兵员</td><td>补充兵员（<a class="x">3.4</a>）</td><td>先增援步骤（<a class="x">3.4.1</a>），再补充兵员</td></tr>
+      <tr><td>2　特殊移动</td><td>只有装甲军移动（<a class="x">3.5</a>）</td><td>只有位于铁路上的部队沿铁路机动（<a class="x">3.5</a>）</td></tr>
+      <tr><td>3　战斗</td><td colspan="2">先宣告全部战斗，再逐场结算（<a class="x">3.6</a>）</td></tr>
+      <tr><td>4　移动</td><td colspan="2">每支部队都可以移动一次（<a class="x">3.7</a>）</td></tr>
+    </tbody>
+  </table>
+  <p>只有当前一方的部队行动。对方的部队在这一方的回合里不移动，只在战斗中防守，按战斗结果损失和撤退。</p>
+  <p>右上角面板的标题写着当前阶段。做完一个阶段，先勾选面板里的选项（如“不再补充”），再点出现的箭头按钮（如“进入特殊移动阶段”）；各阶段的选项和按钮见下面各条。</p>
+  <aside class="c warn">
+    <p>阶段只能按顺序往前走：离开一个阶段就回不去了。“撤销”只让当前阶段从头再来（见 <a class="x">1.3.5</a>）。</p>
+  </aside>
+</section>
+
+<section class="rule" id="3.3">
+  <h2><span class="rn">3.3</span> 回合开始</h2>
+  <p class="brief">每方的回合开始时，先出这一回合的指挥决策文书，再结算这一方全体部队的回合开始疲劳，然后才使用补充兵员；苏军的增援步骤排在决策和疲劳之间。</p>
+  <ol>
+    <li><strong>指挥决策</strong>：这一回合这一方有决策时，先出全屏文书，下达命令后才继续（见 <a class="x">13</a>）。</li>
+    <li><strong>苏军的增援步骤</strong>：只在苏军回合，见 <a class="x">3.4.1</a>。</li>
+    <li><strong>德军后方</strong>：只在德军回合开始时，被炸断满两个德军回合的铁路修复，与德军部队相邻的<a class="t" href="glossary.html#partisans">游击队</a>各损失 1 点力量（见 <a class="x">7.11</a>、<a class="x">9.5.5</a>）。</li>
+    <li><strong>城市储备</strong>：莫斯科和图拉的储备增减（见 <a class="x">7.7</a>）。</li>
+    <li><strong>回合开始的<a class="t" href="glossary.html#fatigue">疲劳</a></strong>：这一方的每支部队按<a class="t" href="glossary.html#communication">交通线</a>、冬季、休整、后方和所在城市增减疲劳（见 <a class="x">7.5</a>、<a class="x">7.6</a>）。</li>
+    <li><strong>决策生效</strong>：多数命令的效果写在各自的规则里，到相应的时候才起作用。当场改变局面的命令只有两道：德军第 9 回合的“按古德里安的建议后撤”（每支德军疲劳 −2），在回合开始的疲劳结算之后执行；苏军第 4 回合的“举行阅兵”（莫斯科城内和相邻的苏军疲劳 −4 等），下达时立即执行，排在增援步骤和回合开始的疲劳之前。</li>
+  </ol>
+  <table class="chart">
+    <caption>表 3-3　指挥决策在哪个回合</caption>
+    <thead>
+      <tr><th class="num">回合</th><th>一方</th><th>文书</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">3</td><td>苏军</td><td>内务人民委员部特种旅</td></tr>
+      <tr><td class="num">4</td><td>苏军</td><td>十月革命 24 周年：在红场阅兵？</td></tr>
+      <tr><td class="num">5</td><td>德军</td><td>冬装还是弹药？</td></tr>
+      <tr><td class="num">7</td><td>苏军</td><td>大本营预备队</td></tr>
+      <tr><td class="num">8</td><td>苏军</td><td>反攻</td></tr>
+      <tr><td class="num">9</td><td>德军</td><td>希特勒的死守令</td></tr>
+      <tr><td class="num">9</td><td>苏军</td><td>注意，这里是莫斯科！</td></tr>
+    </tbody>
+  </table>
+  <p>德军回合开始时还检查三件事件，它们只出文书，不改变规则：第 3 回合，苏军损失是否已达 7 个集团军（维亚济马—布良斯克包围圈）；第 5 回合，莫斯科仍在苏军手里时，“台风”行动第二阶段；第 6 回合，“欧洲十字军”（只有德方文书）。对战电脑时只出你这一方的文书，双人轮流时双方的文书依次出现。其他事件在触发的那一刻随时出现（见 <a class="x">13</a>）。</p>
+  <aside class="c ex">
+    <p>第 5 回合德军回合开始：先出“冬装还是弹药？”的文书，德军下达命令。这道命令当场没有效果：选弹药，第 8、9 回合没有冬装的德军每回合增加冬季疲劳；选冬装，第 6、7 回合德军没有补充兵员（见 <a class="x">13</a>）。接着结算德军各部队的回合开始疲劳，进入补充兵员阶段；莫斯科仍在苏军手里，片刻之后弹出“台风”行动第二阶段的文书。</p>
+  </aside>
+  <aside class="c note">
+    <p>苏军回合没有增援步骤时（<a class="x">3.4.1</a>），苏军的决策也和德军一样，在疲劳结算之后才执行；不过第 4 回合总有增援步骤，所以阅兵总在疲劳之前执行。第 1 回合的德军回合没有回合开始的结算（<a class="x">3.8</a>）。</p>
+  </aside>
+</section>
+
+<section class="rule" id="3.4">
+  <h2><span class="rn">3.4</span> 补充兵员阶段</h2>
+  <p class="brief">这一方使用本回合的<a class="t" href="glossary.html#replacements">补充兵员</a>：在亮起的格子里放回被消灭的部队，把有交通线的减员部队补成满编，或让有交通线的疲劳满编部队休整；没用完的作废。</p>
+  <ul>
+    <li><strong>数量</strong>：德军每回合 1 级；苏军每回合 5 级，泥泞的第 3、4 回合 4 级。解放城市、指挥决策、斯摩棱斯克失守等会增减，见 <a class="x">12</a>。</li>
+    <li><strong>操作</strong>：面板写着还剩几级。点亮起的格子放回一支部队（以减员状态放回，放哪一支由游戏按固定顺序挑选）；点亮起的己方部队把它补成满编，或点橙色的满编部队让它休整：补满和休整都使这支部队的疲劳清零。每次用掉一级。再点一次同一个格子，撤销这一步（<a class="x">1.3.5</a>）。</li>
+    <li><strong>结束</strong>：用完时直接出现“进入特殊移动阶段”；不想用完，勾选“不再补充”，再点这个按钮。</li>
+  </ul>
+  <aside class="c note">
+    <p>补充兵员不能留到下一回合。第 1 回合的德军回合没有补充兵员阶段（<a class="x">3.8</a>）。</p>
+  </aside>
+
+  <section class="rule" id="3.4.1">
+    <h3><span class="rn">3.4.1</span> 苏军的增援步骤</h3>
+    <p class="brief">第 3、4、8、9 回合，以及地图上有游击队的苏军回合，补充兵员阶段先进行增援步骤：留守的游击队进入森林，新部队入场，然后依次是特种旅、滑雪营、新的游击队和游击队的行动。</p>
+    <ol>
+      <li><strong>留守的游击队</strong>：德军攻占布良斯克、维亚济马、勒热夫或莫扎伊斯克以后，该城的游击队这时自动进入附近的森林（见 <a class="x">9.5.2</a>）。</li>
+      <li><strong>新到的部队</strong>：第 4 回合突击第 1 集团军，第 8 回合近卫骑兵第 1、第 2 军，放在地图东缘红边上亮起的格子里。必须放下。</li>
+      <li><strong>内务人民委员部特种旅</strong>：第 3 回合，如果决策是把它编入战线，点一个有交通线的减员步兵集团军，把它改编为突击集团军（见 <a class="x">9.4</a>）。必须完成。</li>
+      <li><strong>滑雪营</strong>：第 8 回合 3 个，加强在交通线上的步兵集团军（见 <a class="x">9.3</a>）。可以不用。</li>
+      <li><strong>新的游击队</strong>：第 8 回合 2 支，第 9 回合 1 支；第 3 回合如果特种旅空降敌后，另有 2 支力量为 2 的游击队。放在德军后方、不与德军部队相邻的森林格里，地图上最多 6 支（见 <a class="x">9.5.1</a>）。可以不放。</li>
+      <li><strong>游击队的行动</strong>：每支游击队（本回合刚组建或刚进入森林的除外）采取一个行动：伏击、破坏铁路、为大军带路、城中起义、转移或扩编，也可以不行动（见 <a class="x">9.5.4</a>）。点地图上的游击队给它下令。</li>
+    </ol>
+    <p>做完点“进入常规补充阶段”，接着是这一回合苏军的回合开始结算（<a class="x">3.3</a>）和补充兵员。各项的规则见 <a class="x">9</a>、<a class="x">12</a>、<a class="x">13</a>。</p>
+    <aside class="c note">
+      <p>游戏开局时德军后方就有 2 支游击队，所以苏军几乎每个回合都有增援步骤。只有在地图上没有游击队、也没有留守游击队等着进森林，而且不是第 3、4、8、9 回合时，才跳过增援步骤。</p>
+    </aside>
+  </section>
+</section>
+
+<section class="rule" id="3.5">
+  <h2><span class="rn">3.5</span> 特殊移动阶段</h2>
+  <p class="brief">德军只有装甲军可以移动；苏军只有本阶段开始时位于铁路上的部队可以沿铁路机动；每支部队最多动一次，移动阶段还能再动。</p>
+  <p>装甲军的特殊移动和铁路机动的规则见 <a class="x">5</a>，泥泞的限制见 <a class="x">8</a>，移动中的空袭见 <a class="x">10</a>。操作和移动阶段相同（<a class="x">1.3.3</a>）。做完勾选“不再进行特殊移动”，点“进入战斗阶段”。</p>
+  <aside class="c note">
+    <p>第 1 回合的德军回合没有特殊移动阶段（<a class="x">3.8</a>）。</p>
+  </aside>
+</section>
+
+<section class="rule" id="3.6">
+  <h2><span class="rn">3.6</span> 战斗阶段</h2>
+  <p class="brief">先宣告本阶段的全部战斗，再按宣告的顺序逐场结算；进攻是自愿的，可以一场也不打。</p>
+  <p>一场也不打：勾选“直接进入移动阶段”，点“进入移动阶段”。这个选项只在待结算的列表为空时出现。</p>
+
+  <section class="rule" id="3.6.1">
+    <h3><span class="rn">3.6.1</span> 宣告战斗</h3>
+    <p class="brief">点要进攻的敌军部队，与它相邻、能进攻的己方部队自动编入；调整参战的部队后按 +，把这场战斗加入待结算的列表。</p>
+    <ul>
+      <li>点一支已编入的部队，把它撤出；再点一次，重新编入。面板随时显示双方战斗力和兵力比。</li>
+      <li>每支敌军部队每个阶段最多被攻击一次；每支己方部队每个阶段最多参加一场战斗。</li>
+      <li>疲劳到第 3 级（崩溃）的部队不能进攻（见 <a class="x">7.4</a>）。</li>
+      <li><a class="t" href="glossary.html#odds">兵力比</a>不到 1:1 的战斗加不进列表（见 <a class="x">6.2</a>、<a class="x">6.3</a>）。宣告战斗的规则见 <a class="x">6.1</a>。</li>
+      <li>结算开始之前，点列表里一场战斗右边的 −，就把它删掉；点这一行，地图上标出这场战斗。</li>
+      <li>宣告完毕：勾选“不再宣布战斗”，点“进入战斗结算”。</li>
+    </ul>
+    <aside class="c ex">
+      <p>第 24 装甲军同时与第 19、第 20 集团军相邻。宣告“第 24 装甲军和第 7 军进攻第 19 集团军”以后，再点第 20 集团军，第 24 装甲军不会被编入：它在本阶段已经有一场战斗了。</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="3.6.2">
+    <h3><span class="rn">3.6.2</span> 逐场结算</h3>
+    <p class="brief">按宣告的顺序一场一场结算：掷一个骰子，按兵力比查战斗结果表，执行结果后点“下一场”。</p>
+    <p>面板上显示骰子和战斗结果表，这一场的兵力比栏和骰点行都标了出来。各种结果见 <a class="x">6.4</a>，撤退见 <a class="x">6.7</a>，战后推进见 <a class="x">6.8</a>。全部结算完，点“进入移动阶段”。</p>
+    <aside class="c warn">
+      <p>点了“进入战斗结算”以后，就不能再宣告新的战斗，也不能撤回已宣告的战斗。</p>
+    </aside>
+  </section>
+
+  <aside class="c design">
+    <p>先宣告、后结算：进攻方要在知道任何一场的结果之前定下全部进攻，不能打一场看一场。</p>
+  </aside>
+</section>
+
+<section class="rule" id="3.7">
+  <h2><span class="rn">3.7</span> 移动阶段</h2>
+  <p class="brief">这一方的每支部队都可以移动一次，特殊移动阶段已经动过的也可以；移动阶段结束，就轮到对方。</p>
+  <p>控制区见 <a class="x">4</a>，移动的规则见 <a class="x">5</a>，泥泞见 <a class="x">8</a>，空袭见 <a class="x">10</a>；德军部队停在游击队所在的格子里时要清剿，见 <a class="x">9.5.5</a>。做完勾选“不再移动”，点“进入对方回合”。</p>
+  <aside class="c note">
+    <p>剧本最后一回合的苏军移动阶段，按钮是“查看最终结果”（<a class="x">3.9</a>）。</p>
+  </aside>
+</section>
+
+<section class="rule" id="3.8">
+  <h2><span class="rn">3.8</span> 第 1 回合</h2>
+  <p class="brief">游戏从德军部署开始：22 个德军军全部满编，在印有黑十字的格子里各放一个；部署完直接进入德军战斗阶段，第 1 回合德军没有补充兵员和特殊移动。</p>
+  <ul>
+    <li><strong>部署</strong>：面板按顺序列出待部署的部队，先装甲军、后步兵军。点一个黑十字格，排在最前面的部队就放上去；点已经放好的部队，把它收回队首。22 个都放好后，点“进入战斗阶段”。</li>
+    <li><strong>苏军</strong>：开局已经在地图上：14 个减员的集团军，以及德军后方的 2 支游击队（0109 格的克林齐游击队和地图西北角 0101 格的“阿列克谢”游击队，力量各 2）。</li>
+    <li><strong>苏军第 1 回合</strong>：照常进行，从增援步骤开始（<a class="x">3.4.1</a>）。</li>
+  </ul>
+  <aside class="c note">
+    <p>电脑扮演德军时，从四套预设的部署中随机选一套。</p>
+  </aside>
+  <aside class="c design">
+    <p>1941 年 10 月 2 日，德军各军已经在出发阵地上展开，突击当天就开始了：所以第 1 回合德军直接从战斗打起。</p>
+  </aside>
+</section>
+
+<section class="rule" id="3.9">
+  <h2><span class="rn">3.9</span> 游戏结束</h2>
+  <p class="brief">剧本最后一回合的苏军移动阶段结束后，游戏结束：勾选“不再移动”，点“查看最终结果”。</p>
+  <p>最后一回合在完整会战是第 9 回合，在入门剧本“维亚济马—布良斯克合围”是第 2 回合（见 <a class="x">SC</a>）。胜负怎样评定见 <a class="x">14</a>，结果画面和片尾见 <a class="x">1.3.11</a>。</p>
+  <aside class="c note">
+    <p>游戏不会提前结束：莫斯科陷落，或者一方的部队在地图上全被消灭，都只弹出文书，照常打到最后一回合。</p>
+  </aside>
+</section>
+
+</main>
+<footer class="doc-foot">
+  <p>本章最后修订：<time datetime="2026-11-29">2026-11-29</time></p>
+</footer>
+</body>
+</html>

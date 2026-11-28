@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Sequence of Play · Before Moscow: Frozen Dead, Scorched Earth · Rules Library</title>
+<meta name="description" content="The dates of the 9 turns, the four phases of the German and Russian turns, what is settled at the start of a turn, turn 1 and the end of the game.">
+<link rel="icon" href="../../icons/icon-152x152.png">
+<link rel="stylesheet" href="../assets/kb.css">
+<script src="../assets/nav.js"></script>
+<script src="../assets/kb.js"></script>
+</head>
+<body>
+<main id="main" class="doc">
+
+<h1><span class="rn">3</span> Sequence of Play</h1>
+
+<aside class="c key">
+  <ul>
+    <li>The campaign has 9 turns, from 2 October to 15 December 1941 (<a class="x">3.1</a>).</li>
+    <li>In every turn the Germans play first and the Russians second; each side goes through four phases: replacements, special movement, combat, movement (<a class="x">3.2</a>).</li>
+    <li>At the start of a side's turn, the command decision of the turn comes first, then the fatigue of the turn start (<a class="x">3.3</a>).</li>
+    <li>In the combat phase every battle is announced first, then they are fought one by one in the order announced (<a class="x">3.6</a>).</li>
+    <li>On turn 1 the Germans set up and go straight to their combat phase (<a class="x">3.8</a>).</li>
+  </ul>
+</aside>
+
+<section class="rule" id="3.1">
+  <h2><span class="rn">3.1</span> Turns and Dates</h2>
+  <p class="brief">The campaign has 9 turns, from 2 October to 15 December 1941; every turn has a fixed date, and the turns are of different lengths.</p>
+  <table class="chart">
+    <caption>Table 3-1&emsp;Turns, dates and weather</caption>
+    <thead>
+      <tr><th class="num">Turn</th><th>Date (1941)</th><th>Weather on the turn bar</th><th>Season</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td>2 October</td><td>Cool and dry, around +5 °C</td><td>Operation Typhoon begins</td></tr>
+      <tr><td class="num">2</td><td>10 October</td><td>First snow on 7 October, around 0 °C</td><td></td></tr>
+      <tr><td class="num">3</td><td>17 October</td><td>Rain and deep mud (rasputitsa), around +3 °C</td><td>Mud</td></tr>
+      <tr><td class="num">4</td><td>1 November</td><td>Mud and frosty nights, around 0 °C</td><td>Mud</td></tr>
+      <tr><td class="num">5</td><td>16 November</td><td>The ground freezes hard, around -8 °C</td><td></td></tr>
+      <tr><td class="num">6</td><td>23 November</td><td>Snow and frost, around -10 °C</td><td>Winter map</td></tr>
+      <tr><td class="num">7</td><td>1 December</td><td>Hard frost, around -15 °C</td><td></td></tr>
+      <tr><td class="num">8</td><td>5 December</td><td>Severe frost and deep snow, -25 to -35 °C</td><td>Winter</td></tr>
+      <tr><td class="num">9</td><td>15 December</td><td>Deep snow, around -20 °C</td><td>Winter</td></tr>
+    </tbody>
+  </table>
+  <p>Of the weather, only the mud (turns 3 and 4) and the winter (turns 8 and 9) change the rules, see <a class="x">8</a> and the turn record <a class="x">R5</a>; on turn 6 the winter map comes in, with no change to the rules. The air strength of both sides changes over the turns, see <a class="x">10</a>; from turn 4 Vyazma can serve as a German railhead, see <a class="x">7</a>. The introductory scenarios play two of these turns, see <a class="x">SC</a>.</p>
+  <aside class="c design">
+    <p>The turns follow the stages of the battle, not an even calendar: the two mud turns, 3 and 4, last about two weeks each, while turn 7, before the counteroffensive, lasts only 4 days.</p>
+  </aside>
+</section>
+
+<section class="rule" id="3.2">
+  <h2><span class="rn">3.2</span> The Structure of a Turn</h2>
+  <p class="brief">A turn is made of a German turn and a Russian turn, the German first; each side's turn goes through four phases in order: replacements, special movement, combat, movement.</p>
+  <table class="chart">
+    <caption>Table 3-2&emsp;One turn</caption>
+    <thead>
+      <tr><th>Phase</th><th>German turn</th><th>Russian turn</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Start of the turn</td><td>Command decision, fatigue of the turn start (<a class="x">3.3</a>)</td><td>Command decision; the fatigue of the turn start after the reinforcement step (<a class="x">3.3</a>)</td></tr>
+      <tr><td>1&emsp;Replacements</td><td>Replacements (<a class="x">3.4</a>)</td><td>First the reinforcement step (<a class="x">3.4.1</a>), then replacements</td></tr>
+      <tr><td>2&emsp;Special movement</td><td>Only the panzer corps move (<a class="x">3.5</a>)</td><td>Only units on a railway move, along it (<a class="x">3.5</a>)</td></tr>
+      <tr><td>3&emsp;Combat</td><td colspan="2">Every battle is announced first, then fought one by one (<a class="x">3.6</a>)</td></tr>
+      <tr><td>4&emsp;Movement</td><td colspan="2">Every unit may move once (<a class="x">3.7</a>)</td></tr>
+    </tbody>
+  </table>
+  <p>Only the units of the side whose turn it is act. The other side's units do not move in that turn; they only defend in battle, and lose steps and retreat as the results say.</p>
+  <p>The title of the panel at the top right names the current phase. When a phase is done, first tick the box in the panel (such as “No more replacement needed”), then press the arrow button that appears (such as “To Special Movement Phase”); the boxes and buttons of each phase are given in the rules below.</p>
+  <aside class="c warn">
+    <p>The phases only go forward: once you leave a phase you cannot go back to it. “Undo” only starts the current phase again (see <a class="x">1.3.5</a>).</p>
+  </aside>
+</section>
+
+<section class="rule" id="3.3">
+  <h2><span class="rn">3.3</span> The Start of a Turn</h2>
+  <p class="brief">At the start of each side's turn, the command decision of that turn comes first, then the fatigue of the turn start is settled for all the units of that side, and only then are the replacements spent; the Russian reinforcement step comes between the decision and the fatigue.</p>
+  <ol>
+    <li><strong>Command decision</strong>: when that side has a decision in that turn, a full-screen dispatch comes first, and the game goes on once the order is given (see <a class="x">13</a>).</li>
+    <li><strong>The Russian reinforcement step</strong>: in the Russian turn only, see <a class="x">3.4.1</a>.</li>
+    <li><strong>Behind the German lines</strong>: at the start of the German turn only, a railway cut for two German turns is repaired, and every <a class="t" href="glossary.html#partisans">partisan band</a> next to a German unit loses 1 strength (see <a class="x">7.11</a>, <a class="x">9.5.5</a>).</li>
+    <li><strong>City stocks</strong>: the stocks of Moscow and Tula go up or down (see <a class="x">7.7</a>).</li>
+    <li><strong><a class="t" href="glossary.html#fatigue">Fatigue</a> of the turn start</strong>: every unit of that side gains or loses fatigue for its <a class="t" href="glossary.html#communication">line of communication</a>, the winter, rest, the rear and the city it is in (see <a class="x">7.5</a>, <a class="x">7.6</a>).</li>
+    <li><strong>The decision takes effect</strong>: most orders work through their own rules, when those rules come into play. Only two orders change the position at once: the German “Pull back, as Guderian urges” on turn 9 (every German unit −2 fatigue), carried out after the fatigue of the turn start has been settled; and the Russian “Hold the parade” on turn 4 (Russian units in and next to Moscow −4 fatigue, and more), carried out as soon as it is given, before the reinforcement step and the fatigue of the turn start.</li>
+  </ol>
+  <table class="chart">
+    <caption>Table 3-3&emsp;The turns of the command decisions</caption>
+    <thead>
+      <tr><th class="num">Turn</th><th>Side</th><th>Dispatch</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">3</td><td>Russian</td><td>The special-purpose brigade of the NKVD</td></tr>
+      <tr><td class="num">4</td><td>Russian</td><td>The 24th anniversary of October: a parade on Red Square?</td></tr>
+      <tr><td class="num">5</td><td>German</td><td>Winter clothing or ammunition?</td></tr>
+      <tr><td class="num">7</td><td>Russian</td><td>The Stavka reserves</td></tr>
+      <tr><td class="num">8</td><td>Russian</td><td>The counteroffensive</td></tr>
+      <tr><td class="num">9</td><td>German</td><td>Hitler's stand-fast order</td></tr>
+      <tr><td class="num">9</td><td>Russian</td><td>Attention, this is Moscow speaking!</td></tr>
+    </tbody>
+  </table>
+  <p>The start of the German turn also checks three events, which only bring dispatches and change no rule: on turn 3, whether the Russian losses have reached seven armies (the pockets of Vyazma and Bryansk); on turn 5, while Moscow is still Russian, the second stage of Typhoon; on turn 6, “the European crusade” (a German dispatch only). Against the computer only the dispatch of your side appears; with two players the dispatches of both sides come one after the other. Other events appear at the moment they happen (see <a class="x">13</a>).</p>
+  <aside class="c ex">
+    <p>The start of the German turn 5: first the dispatch “Winter clothing or ammunition?”, and the Germans give their order. The order does nothing at once: with ammunition, German units without winter clothing gain winter fatigue every turn on turns 8 and 9; with clothing, the Germans get no replacement step on turns 6 and 7 (see <a class="x">13</a>). Then the fatigue of the turn start is settled for the German units and the replacement phase begins; Moscow is still Russian, so a moment later the dispatch of the second stage of Typhoon appears.</p>
+  </aside>
+  <aside class="c note">
+    <p>In a Russian turn without a reinforcement step (<a class="x">3.4.1</a>), a Russian decision too is carried out after the fatigue has been settled, as a German one is; but turn 4 always has a reinforcement step, so the parade always comes before the fatigue. The German turn of turn 1 has none of this (<a class="x">3.8</a>).</p>
+  </aside>
+</section>
+
+<section class="rule" id="3.4">
+  <h2><span class="rn">3.4</span> The Replacement Phase</h2>
+  <p class="brief">The side spends the <a class="t" href="glossary.html#replacements">replacement</a> steps of the turn: it brings eliminated units back in the lit hexes, brings reduced units in communication back to full strength, or rests tired full-strength units in communication; steps not spent are lost.</p>
+  <ul>
+    <li><strong>How many</strong>: the Germans 1 step a turn; the Russians 5 a turn, 4 in the mud of turns 3 and 4. Liberated cities, command decisions, the loss of Smolensk and other things add or take away steps, see <a class="x">12</a>.</li>
+    <li><strong>How</strong>: the panel shows how many steps are left. Click a lit hex to bring a unit back (it comes back reduced, and the game picks which unit in a fixed order); click a lit unit of yours to bring it to full strength, or an orange full-strength unit to rest it: both clear all its fatigue. Each costs one step. Click the same hex again to take the step back (<a class="x">1.3.5</a>).</li>
+    <li><strong>Ending the phase</strong>: when every step is spent, “To Special Movement Phase” appears at once; to stop earlier, tick “No more replacement needed”, then press that button.</li>
+  </ul>
+  <aside class="c note">
+    <p>Replacement steps cannot be kept for a later turn. The German turn of turn 1 has no replacement phase (<a class="x">3.8</a>).</p>
+  </aside>
+
+  <section class="rule" id="3.4.1">
+    <h3><span class="rn">3.4.1</span> The Russian Reinforcement Step</h3>
+    <p class="brief">On turns 3, 4, 8 and 9, and in any Russian turn with partisan bands on the map, the replacement phase begins with a reinforcement step: the stay-behind groups go into the forests, the new units come in, then the NKVD brigade, the ski battalions, the new partisan bands and the actions of the partisans, in that order.</p>
+    <ol>
+      <li><strong>Stay-behind groups</strong>: once the Germans have taken Bryansk, Vyazma, Rzhev or Mozhaisk, the town's partisan group goes into a nearby forest by itself at this point (see <a class="x">9.5.2</a>).</li>
+      <li><strong>Arriving units</strong>: the 1st Shock Army on turn 4, the 1st and 2nd Guards Cavalry Corps on turn 8, placed in lit hexes of the red-bordered east edge of the map. They must be placed.</li>
+      <li><strong>The NKVD brigade</strong>: on turn 3, if the decision was to put it into the line, click a reduced infantry army in communication to turn it into a shock army (see <a class="x">9.4</a>). This must be done.</li>
+      <li><strong>Ski battalions</strong>: 3 on turn 8, each reinforcing an infantry army in communication (see <a class="x">9.3</a>). They may be left unused.</li>
+      <li><strong>New partisan bands</strong>: 2 on turn 8 and 1 on turn 9; on turn 3, if the NKVD brigade was dropped behind the lines, 2 more bands of strength 2. They are placed on forest hexes behind the German lines, not next to a German unit, 6 bands on the map at most (see <a class="x">9.5.1</a>). They may be left out.</li>
+      <li><strong>Partisan actions</strong>: every band (except one formed or gone into the forest this turn) takes one action, Raid, Sabotage rail, Guide the army, Rise in a town, Move or Recruit, or none at all (see <a class="x">9.5.4</a>). Click a band on the map to give it its orders.</li>
+    </ol>
+    <p>When you are done, press “To Standard Replacement Phase”; the start of the Russian turn is then settled (<a class="x">3.3</a>) and the replacements follow. The rules for each item are in <a class="x">9</a>, <a class="x">12</a> and <a class="x">13</a>.</p>
+    <aside class="c note">
+      <p>The game starts with 2 partisan bands behind the German lines, so the Russians have a reinforcement step in almost every turn. It is skipped only when no band is on the map, no stay-behind group is waiting to go into the forests, and the turn is not 3, 4, 8 or 9.</p>
+    </aside>
+  </section>
+</section>
+
+<section class="rule" id="3.5">
+  <h2><span class="rn">3.5</span> The Special Movement Phase</h2>
+  <p class="brief">For the Germans only the panzer corps may move; for the Russians only units on a railway at the start of the phase may move, along the railway; each unit moves once at most, and may move again in the movement phase.</p>
+  <p>The special movement of the panzer corps and rail movement are in <a class="x">5</a>, the limits of the mud in <a class="x">8</a>, air attacks on moving units in <a class="x">10</a>. You move units as in the movement phase (<a class="x">1.3.3</a>). When you are done, tick “No more special movement needed” and press “To Combat Phase”.</p>
+  <aside class="c note">
+    <p>The German turn of turn 1 has no special movement phase (<a class="x">3.8</a>).</p>
+  </aside>
+</section>
+
+<section class="rule" id="3.6">
+  <h2><span class="rn">3.6</span> The Combat Phase</h2>
+  <p class="brief">Every battle of the phase is announced first, then they are fought one by one in the order announced; attacking is voluntary, and a side may fight no battle at all.</p>
+  <p>To fight none: tick “Go straight to movement phase” and press “To Movement Phase”. This box is shown only while the list of battles is empty.</p>
+
+  <section class="rule" id="3.6.1">
+    <h3><span class="rn">3.6.1</span> Announcing Battles</h3>
+    <p class="brief">Click the enemy unit to attack, and every unit of yours next to it that can attack joins in; adjust the attackers, then press + to add the battle to the list to be fought.</p>
+    <ul>
+      <li>Click an attacker to leave it out; click it again to bring it back. The panel shows both strengths and the odds at all times.</li>
+      <li>Each enemy unit can be attacked once at most in a phase; each of your units can take part in one battle at most in a phase.</li>
+      <li>A unit at fatigue level 3 (broken) cannot attack (see <a class="x">7.4</a>).</li>
+      <li>A battle below 1:1 <a class="t" href="glossary.html#odds">odds</a> cannot be added to the list (see <a class="x">6.2</a>, <a class="x">6.3</a>). The rules of announcing are in <a class="x">6.1</a>.</li>
+      <li>Before the resolution begins, press the − right of a battle in the list to delete it; click its row to see the battle marked on the map.</li>
+      <li>When every battle is announced, tick “No more battle to announce” and press “To Battles Resolution”.</li>
+    </ul>
+    <aside class="c ex">
+      <p>XXIV Panzer Corps is next to both the 19th and the 20th Army. Once “XXIV Panzer Corps and VII Corps attack the 19th Army” has been announced, a click on the 20th Army does not bring XXIV Panzer Corps in: it already has its battle in this phase.</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="3.6.2">
+    <h3><span class="rn">3.6.2</span> Fighting the Battles</h3>
+    <p class="brief">The battles are fought one by one in the order announced: a die is rolled, the result is read on the combat results table under the odds, and once it has been carried out you press “Next”.</p>
+    <p>The panel shows the die and the combat results table, with the column of the odds and the row of the die marked. The results are in <a class="x">6.4</a>, retreats in <a class="x">6.7</a>, advances after combat in <a class="x">6.8</a>. When every battle has been fought, press “To Movement Phase”.</p>
+    <aside class="c warn">
+      <p>Once you have pressed “To Battles Resolution”, no new battle can be announced and no announced battle can be withdrawn.</p>
+    </aside>
+  </section>
+
+  <aside class="c design">
+    <p>Announce first, fight later: the attacker commits to all of his attacks before he knows the outcome of any of them, and cannot fight one and see.</p>
+  </aside>
+</section>
+
+<section class="rule" id="3.7">
+  <h2><span class="rn">3.7</span> The Movement Phase</h2>
+  <p class="brief">Every unit of the side may move once, even one that moved in the special movement phase; when the movement phase ends, the other side plays.</p>
+  <p>Zones of control are in <a class="x">4</a>, the rules of movement in <a class="x">5</a>, the mud in <a class="x">8</a>, air attacks in <a class="x">10</a>; a German unit that ends its move in the hex of a partisan band sweeps it, see <a class="x">9.5.5</a>. When you are done, tick “No more movement required” and press “To Other Player Turn”.</p>
+  <aside class="c note">
+    <p>In the Russian movement phase of the last turn of a scenario the button is “To Final Results” (<a class="x">3.9</a>).</p>
+  </aside>
+</section>
+
+<section class="rule" id="3.8">
+  <h2><span class="rn">3.8</span> Turn 1</h2>
+  <p class="brief">The game begins with the German set-up: the 22 German corps, all at full strength, one on each hex marked with a black cross; then the German combat phase follows at once, and on turn 1 the Germans have no replacement or special movement phase.</p>
+  <ul>
+    <li><strong>Set-up</strong>: the panel lists the units to place in order, the panzer corps first, then the infantry corps. Click a black-cross hex and the first unit of the list is placed there; click a unit already placed to put it back at the head of the list. When all 22 are placed, press “To Combat Phase”.</li>
+    <li><strong>Russians</strong>: they start on the map: 14 reduced armies, and 2 partisan bands behind the German lines (the Klintsy detachment in hex 0109 and the «Alexei» detachment in hex 0101, the north-west corner of the map, strength 2 each).</li>
+    <li><strong>The Russian turn 1</strong>: as usual, beginning with the reinforcement step (<a class="x">3.4.1</a>).</li>
+  </ul>
+  <aside class="c note">
+    <p>When the computer plays the Germans, it takes one of four set-ups at random.</p>
+  </aside>
+  <aside class="c design">
+    <p>On 2 October 1941 the German corps were already deployed on their start lines, and the assault began that day: so on turn 1 the Germans go straight into combat.</p>
+  </aside>
+</section>
+
+<section class="rule" id="3.9">
+  <h2><span class="rn">3.9</span> The End of the Game</h2>
+  <p class="brief">The game ends after the Russian movement phase of the last turn of the scenario: tick “No more movement required” and press “To Final Results”.</p>
+  <p>The last turn is turn 9 in the campaign and turn 2 in the introductory scenario “Vyazma and Bryansk” (see <a class="x">SC</a>). How the result is judged is in <a class="x">14</a>, the result screen and the closing scene in <a class="x">1.3.11</a>.</p>
+  <aside class="c note">
+    <p>The game never ends early: if Moscow falls, or if one side has no unit left on the map, a dispatch says so, and the game goes on to the last turn.</p>
+  </aside>
+</section>
+
+</main>
+<footer class="doc-foot">
+  <p>This chapter last revised: <time datetime="2026-11-29">2026-11-29</time></p>
+</footer>
+</body>
+</html>

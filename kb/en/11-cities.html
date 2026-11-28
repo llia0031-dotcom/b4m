@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 Cities and Moscow · Before Moscow: Frozen Dead, Scorched Earth · Rules Library</title>
+<meta name="description" content="City classes, control and liberation; major cities; Moscow the capital and the regulating station of the fronts; the fall and the retaking of Moscow; Tula, Smolensk; the victory points of the cities.">
+<link rel="icon" href="../../icons/icon-152x152.png">
+<link rel="stylesheet" href="../assets/kb.css">
+<script src="../assets/nav.js"></script>
+<script src="../assets/kb.js"></script>
+</head>
+<body>
+<main id="main" class="doc">
+
+<h1><span class="rn">11</span> Cities and Moscow</h1>
+
+<aside class="c key">
+  <ul>
+    <li>The map has 11 cities: Moscow, two major cities (Tula, Smolensk) and 8 towns (<a class="x">11.1</a>).</li>
+    <li>A unit that moves or advances into an enemy city takes it; when a Russian attack eliminates or drives out the German garrison, the city is Russian again at once (<a class="x">11.2</a>).</li>
+    <li>A city liberated by the Russians in their own turn: 1 more replacement step next turn, −4 fatigue for the unit that enters it (<a class="x">11.3</a>).</li>
+    <li>A Moscow that has not fallen costs the attacker one more column, its garrison never retreats, and it has air defence, stocks and depots; once the Germans take it, it is a ruin for good (<a class="x">11.5</a>–<a class="x">11.8</a>).</li>
+    <li>Victory points: Moscow 5, Tula 3, Smolensk 3, each other town 1 (<a class="x">11.12</a>).</li>
+  </ul>
+</aside>
+
+<section class="rule" id="11.1">
+  <h2><span class="rn">11.1</span> City Classes</h2>
+  <p class="brief">There are three classes of city: <a class="t" href="glossary.html#town">towns</a>, <a class="t" href="glossary.html#major-city">major cities</a> (Tula, Smolensk) and the capital, <a class="t" href="glossary.html#moscow">Moscow</a>; they differ in combat, air cover, fatigue recovery and victory points.</p>
+  <table class="chart">
+    <caption>Table 11-1&emsp;City classes</caption>
+    <thead>
+      <tr><th>Class</th><th>Cities</th><th>Defence</th><th class="num">Air cover</th><th class="num">Recovery a turn</th><th class="num">Victory points</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Town</td><td>Roslavl, Bryansk, Rzhev, Vyazma, Mozhaisk, Kaluga, Orel, Ryazan</td><td>No column shift</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+      <tr><td>Major city</td><td>Tula, Smolensk</td><td>1 column left; a full-strength defender takes a step loss instead of a DR and does not retreat (<a class="x">11.4</a>)</td><td class="num">2</td><td class="num">2</td><td class="num">3</td></tr>
+      <tr><td>Moscow (not fallen)</td><td>Moscow</td><td>2 columns left against the Russian garrison, which never retreats (<a class="x">11.5.1</a>)</td><td class="num">Garrison never bombed</td><td class="num">3</td><td class="num">5</td></tr>
+      <tr><td>Moscow (fallen)</td><td>Moscow</td><td>As a town (<a class="x">11.7</a>)</td><td class="num">1</td><td class="num">Russian 1, German 0</td><td class="num">5</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>At the start Smolensk and Roslavl are German-held; the other 9 cities are Russian.</li>
+    <li>The terrain of the city hex counts as usual: Mozhaisk, Kaluga and Tula lie on the fortified lines, so a Russian defender there gains one more column (see <a class="x">6</a>).</li>
+    <li>Replacements can be placed in a city held by their side and in communication (see <a class="x">12</a>).</li>
+    <li>Only Moscow and Tula have stocks (<a class="x">7.7</a>); Smolensk, Roslavl and Vyazma are the German railheads (<a class="x">7.8</a>).</li>
+  </ul>
+  <aside class="c ex">
+    <p>The German XXIV and XLI Panzer Corps (12 each) and the XLVI Panzer Corps (10) attack a Russian army at full strength (8) holding Tula: 34 ÷ 8 = 4.25, 4:1; the major city and the fortified line each shift one column left, to 2:1.</p>
+  </aside>
+</section>
+
+<section class="rule" id="11.2">
+  <h2><span class="rn">11.2</span> Control of the Cities</h2>
+  <p class="brief">A city belongs to the side that entered it last: a unit that enters or passes through an enemy city in a move or an advance after combat, or ends a retreat in it, takes it.</p>
+  <ul>
+    <li>A city passed through in a retreat does not change hands; only the hex where the retreat ends counts.</li>
+    <li>Replacements and reinforcements cannot be placed in a city the enemy holds, not even Ryazan on the east map edge; so a city is taken only by a unit entering it, apart from a garrison driven out (<a class="x">11.2.1</a>) and a partisan rising (see <a class="x">9</a>).</li>
+    <li>A city a side's units leave stays that side's until an enemy unit enters it.</li>
+  </ul>
+  <p>Click the turn bar to open the summary: the map marks who holds each city at the moment; click again to close it.</p>
+
+  <section class="rule" id="11.2.1">
+    <h3><span class="rn">11.2.1</span> A German Garrison Driven Out</h3>
+    <p class="brief">When a Russian attack eliminates or drives out the German garrison of a city, the city is Russian again at once, even if no Russian unit advances into it.</p>
+    <p>From then on the Germans can no longer bring replacements into it. The rule does not work the other way: the Germans must enter a Russian city to take it. A city retaken this way counts as liberated, but brings only the replacement step (<a class="x">11.3</a>).</p>
+  </section>
+</section>
+
+<section class="rule" id="11.3">
+  <h2><span class="rn">11.3</span> Liberated Cities</h2>
+  <p class="brief">A German-held city that the Russians take back in their own turn is <a class="t" href="glossary.html#liberation">liberated</a>: the Russians get 1 more replacement step in their next Replacement Phase, and the unit that enters it loses 4 fatigue.</p>
+  <ul>
+    <li>A city liberated by driving out its garrison (<a class="x">11.2.1</a>) brings only the replacement step, and no unit loses fatigue.</li>
+    <li>A city taken by a partisan rising also brings 1 replacement step; the rising takes place in the Russian reinforcement step, so the step comes in the Replacement Phase of the same Russian turn (see <a class="x">9</a>).</li>
+    <li>A city that becomes Russian again during the German turn (a Russian retreat ending in a German-held city, for example) is not liberated.</li>
+    <li>Liberating Smolensk, Roslavl or Vyazma also captures a depot (<a class="x">7.10</a>); for Moscow see <a class="x">11.8</a>.</li>
+  </ul>
+  <p>A banner announces it: “Our troops have liberated …!”</p>
+  <aside class="c ex">
+    <p>Turn 8: an exhausted (9 points) Russian army enters German-held Kaluga. Its fatigue falls to 5 points (tired), and the Russians get 1 more replacement step in turn 9.</p>
+  </aside>
+</section>
+
+<section class="rule" id="11.4">
+  <h2><span class="rn">11.4</span> Major Cities</h2>
+  <p class="brief">Tula, Smolensk and a Moscow that has not fallen are major cities: an attack on their defender loses one odds column, and a full-strength defender takes a step loss instead of a DR and does not retreat (against the Russian garrison of Moscow a DR has no effect at all, see <a class="x">11.5.1</a>).</p>
+  <ul>
+    <li>The same for both sides: the Germans defending Smolensk, or Tula once they have taken it, get the same benefits.</li>
+    <li>A reduced defender retreats on a DR as usual.</li>
+    <li>A broken defender's DR first becomes a DRL (<a class="x">7.4</a>): it loses a step and retreats as usual, and the major city does not spare it the retreat (a Moscow that has not fallen excepted, see <a class="x">11.5.1</a>).</li>
+    <li>Other effects: air cover 2 (<a class="x">10.3</a>); 2 more fatigue points recovered a turn (3 in Moscow) (<a class="x">7.6</a>); German units without winter clothing gain no frost fatigue in them (<a class="x">8.5.1</a>); 3 victory points (Moscow 5).</li>
+  </ul>
+  <aside class="c note">
+    <p>From turn 9, Hitler's stand-fast order makes a full-strength German unit defending in any city take a step loss instead of a DR and stay, as in a major city, unless the Germans chose an elastic defence (see <a class="x">13</a>).</p>
+  </aside>
+</section>
+
+<section class="rule" id="11.5">
+  <h2><span class="rn">11.5</span> Moscow, the Capital</h2>
+  <p class="brief">While Moscow is Russian and has not fallen, it has the standing of the capital: the defences of the capital, the air defence of the capital, and replacements that need no communication.</p>
+
+  <section class="rule" id="11.5.1">
+    <h3><span class="rn">11.5.1</span> The Defences of the Capital</h3>
+    <p class="brief">An attack on the Russian garrison of Moscow loses one more column besides that of the major city, two in all; a DR has no effect on the garrison, and a DRL or an exchange costs it only a step, without a retreat.</p>
+    <ul>
+      <li>An already reduced garrison is eliminated by a DRL or an exchange as usual; a DE eliminates the garrison as usual.</li>
+      <li>A DR without effect adds no fatigue to the garrison (it counts as NE). A broken garrison is the exception: its DR first becomes a DRL (<a class="x">7.4</a>), and it loses a step without retreating.</li>
+      <li>The battle panel shows “Moscow −1”.</li>
+    </ul>
+    <aside class="c ex">
+      <p>Turn 5: the German XXIV, XLI and LVII Panzer Corps (12 each) and the XLVI Panzer Corps (10), 46 in all, attack a Russian army at full strength (8) holding Moscow: 46 ÷ 8 = 5.75, 5:1; the major city and the defences of the capital each shift one column left, to 3:1. Moscow has a river only on its south, south-west and north-west sides, so four corps cannot all attack across it, and there is no river shift.</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="11.5.2">
+    <h3><span class="rn">11.5.2</span> The Air Defence of the Capital</h3>
+    <p class="brief">The Russian garrison of the city is never bombed, and Russian units within 2 hexes of Moscow have an air cover of 2 (<a class="x">10.4</a>).</p>
+  </section>
+
+  <section class="rule" id="11.5.3">
+    <h3><span class="rn">11.5.3</span> Replacements Without Communication</h3>
+    <p class="brief">The Russians can place replacements in Moscow, and restore or rest a unit in it, without the city being in communication.</p>
+    <p>Moscow can thus go on taking replacements while it is surrounded. See <a class="x">12</a>.</p>
+  </section>
+
+  <aside class="c hist">
+    <p lang="ru">«С 20 октября постановлением Государственного Комитета Обороны Москва и прилегающие к ней районы перешли на осадное положение. […] Главный рубеж обороны проходил в 15 — 20 км от города, он состоял из двух оборонительных полос. В непосредственной близости от столицы, на ее площадях и улицах строился городской оборонительный рубеж, состоявший из трех оборонительных позиций: по Окружной железной дороге, Садовому кольцу и Бульварному кольцу».</p>
+    <p>“By a decision of the State Defence Committee, Moscow and the districts around it were placed under a state of siege from 20 October. […] The main line of defence ran 15 to 20 km from the city and consisted of two defensive belts. Close to the capital, on its squares and streets, a city defence line was built, made up of three defensive positions: along the Circle Railway, the Garden Ring and the Boulevard Ring.”</p>
+    <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945» (The Collapse of Fascist Aggression), Moscow: Nauka, 1980, ch. 7.</p>
+  </aside>
+</section>
+
+<section class="rule" id="11.6">
+  <h2><span class="rn">11.6</span> Moscow, the Regulating Station of the Fronts</h2>
+  <p class="brief">While Moscow is Russian and has not fallen it is the <a class="t" href="glossary.html#regulating-station">regulating station</a> of the fronts: Russian units in it recover 3 more fatigue points a turn, those 1 or 2 hexes from it 1 more; and it holds up to 4 stock points.</p>
+  <ul>
+    <li>The bonus 1 or 2 hexes away needs Moscow itself to be in Russian communication, and the unit must be able to recover (<a class="x">7.6</a>).</li>
+    <li>How the stocks build up and are used: see <a class="x">7.7</a>.</li>
+    <li>The Supply layer labels Moscow “Regulating station”.</li>
+  </ul>
+  <aside class="c hist">
+    <p lang="ru">«За время Московской битвы более 332 тыс. вагонов было использовано для доставки трем фронтам московского направления различного имущества и перевозки войск, что составляло 100 — 120 поездов в сутки. Половина этих перевозок выполнялась для Западного фронта».</p>
+    <p>“During the battle of Moscow more than 332,000 wagons were used to carry supplies of every kind and troops to the three fronts of the Moscow direction, 100 to 120 trains a day. Half of these movements were made for the Western Front.”</p>
+    <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945» (The Collapse of Fascist Aggression), Moscow: Nauka, 1980, ch. 7.</p>
+  </aside>
+</section>
+
+<section class="rule" id="11.7">
+  <h2><span class="rn">11.7</span> The Fall of Moscow</h2>
+  <p class="brief">Once the Germans take Moscow, it is a <a class="t" href="glossary.html#ruin">ruin</a> for good and only an ordinary town for whoever holds it; while it is in German hands, every Russian unit gains 1 fatigue at the start of each Russian turn.</p>
+  <p>The ruined Moscow:</p>
+  <ul>
+    <li>has no defences of the capital and is no longer a major city: no column shift, and a DR works as usual;</li>
+    <li>has no air defence: air cover 1;</li>
+    <li>has no stocks and no recovery bonus of the regulating station;</li>
+    <li>no longer takes Russian replacements out of communication;</li>
+    <li>gives German units in it no city recovery (rest as usual); without winter clothing they gain 1 in winter, as in a town (<a class="x">8.5.1</a>);</li>
+    <li>still counts 5 victory points.</li>
+  </ul>
+  <p>A full-screen dispatch announces the fall to each side; against the computer, to the human side only.</p>
+  <aside class="c design">
+    <p>Moscow is the German objective, but what they take is a city whose factories, depots and metro have been blown up: it is worth nothing to the Germans for recovery, and it is never the same for the Russians after they retake it.</p>
+  </aside>
+  <aside class="c hist">
+    <p lang="ru">«Непоколебимо решение фюрера сравнять Москву и Ленинград с землей, чтобы полностью избавиться от населения городов, которое в противном случае мы потом будем вынуждены кормить в течение зимы. Задачу уничтожения этих городов должна выполнить авиация».</p>
+    <p>“The Führer's decision to raze Moscow and Leningrad to the ground is unshakeable, so as to be rid entirely of the population of these cities, which we would otherwise have to feed through the winter. The task of destroying these cities is to be carried out by the air force.”</p>
+    <p class="src">Source: F. Halder, war diary, 8 July 1941, quoted by A. M. Samsonov, «Крах фашистской агрессии 1939–1945» (The Collapse of Fascist Aggression), Moscow: Nauka, 1980, ch. 4.</p>
+  </aside>
+</section>
+
+<section class="rule" id="11.8">
+  <h2><span class="rn">11.8</span> Moscow Retaken</h2>
+  <p class="brief">When the Russians retake a fallen Moscow (once only), every Russian unit loses 2 fatigue at once and every German unit gains 1; the Red Army no longer wears down each turn, but the city stays a ruin.</p>
+  <ul>
+    <li>Retaking it counts as a liberation as usual (<a class="x">11.3</a>): 1 more Russian replacement step in the next Replacement Phase, and −4 more for the unit that enters it.</li>
+    <li>A full-screen dispatch announces it to each side; against the computer, to the human side only.</li>
+    <li>If the Germans take Moscow again, the Russian +1 a turn starts again; but there is no second dispatch of the fall, and no second bonus for retaking it.</li>
+  </ul>
+</section>
+
+<section class="rule" id="11.9">
+  <h2><span class="rn">11.9</span> Tula</h2>
+  <p class="brief">Tula is a major city with up to 3 stock points; when its Russian garrison has been cut off and its communication is then reopened (once only), Tula is relieved: the unit in the city loses 4 fatigue, the stocks are full again and the Russians get 1 more replacement step in their next Replacement Phase.</p>
+  <ul>
+    <li>Besieged: at the start of a Russian turn Tula is Russian, a Russian unit is in it, and Tula is not in Russian communication.</li>
+    <li>Relieved: later, at the end of a move (by either side), Tula is Russian and back in Russian communication. Communication found again at the start of a turn does not count until the next move.</li>
+    <li>A full-screen dispatch announces it to each side; against the computer, to the human side only.</li>
+    <li>No dispatch announces a German capture of Tula; its effects as a major city: see <a class="x">11.4</a>; its stocks: see <a class="x">7.7</a>.</li>
+  </ul>
+  <aside class="c hist">
+    <p lang="ru">«Фашистам оставалось овладеть узкой полосой территории в 5 — 6 км, но добиться успеха они не смогли. […] Гудериану так и не удалось полностью окружить Тулу, а затем захватить ее. 50-я армия героически удерживала город, поддерживаемая активными действиями 1-го гвардейского кавалерийского корпуса генерала П. А. Белова».</p>
+    <p>“The fascists had only a narrow strip of ground 5 to 6 km wide left to take, but they could not succeed. […] Guderian never managed to encircle Tula completely, let alone take it. The 50th Army held the city heroically, supported by the vigorous action of General P. A. Belov's 1st Guards Cavalry Corps.”</p>
+    <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945» (The Collapse of Fascist Aggression), Moscow: Nauka, 1980, ch. 7.</p>
+  </aside>
+</section>
+
+<section class="rule" id="11.10">
+  <h2><span class="rn">11.10</span> Smolensk</h2>
+  <p class="brief">Smolensk is the German supply base: German-held at the start, it defends as a major city, counts 3 victory points, and the partisans cannot rise in it.</p>
+  <ul>
+    <li>While it is lost or cut off, no German unit recovers fatigue and the Germans get no replacements (<a class="x">7.9</a>).</li>
+    <li>The Russians who take it capture a depot (<a class="x">7.10</a>).</li>
+    <li>German units in it recover 2 more points a turn and gain no frost fatigue in winter (<a class="x">11.4</a>).</li>
+  </ul>
+  <aside class="c hist">
+    <p lang="ru">«Смоленское сражение задержало немецкие войска на рубеже, удаленном от советской столицы на 300 — 350 км».</p>
+    <p>“The battle of Smolensk held up the German troops on a line 300 to 350 km from the Soviet capital.”</p>
+    <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945» (The Collapse of Fascist Aggression), Moscow: Nauka, 1980, ch. 7.</p>
+  </aside>
+</section>
+
+<section class="rule" id="11.11">
+  <h2><span class="rn">11.11</span> The First City Taken</h2>
+  <p class="brief">The first time in a game that the Germans take a city (Moscow apart) from the Russians, a banner appears once; it is only part of the interface and changes no rule.</p>
+  <ul>
+    <li>The German player, and two players at one screen, see the Wehrmacht communiqué, with a German song of the time that changes from game to game.</li>
+    <li>A Russian player against the computer's Germans sees the Soviet Information Bureau's “our troops have abandoned …”, with no music.</li>
+    <li>The fall of Moscow has its own dispatch (<a class="x">11.7</a>).</li>
+  </ul>
+</section>
+
+<section class="rule" id="11.12">
+  <h2><span class="rn">11.12</span> Victory Points of the Cities</h2>
+  <p class="brief">Each city counts <a class="t" href="glossary.html#victory-points">victory points</a> for the side that holds it: Moscow 5, Tula 3, Smolensk 3, each of the other 8 towns 1, 19 in all.</p>
+  <ul>
+    <li>A fallen or retaken Moscow still counts 5.</li>
+    <li>Click the turn bar at any time to see both sides' victory points.</li>
+    <li>Victory compares the Russian points with the situation of 1941; command decisions can also change the points (see <a class="x">13</a>, <a class="x">14</a>).</li>
+  </ul>
+</section>
+
+</main>
+<footer class="doc-foot">
+  <p>Chapter last revised: <time datetime="2026-11-29">2026-11-29</time></p>
+</footer>
+</body>
+</html>

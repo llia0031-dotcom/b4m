@@ -303,7 +303,7 @@ html[lang="zh-CN"] #splash_chronicle .chron_head {
     margin-top: 30px;
 }
 
-#season_overlay, #partisan_markers, #status_markers, #board, #hex_highlights, #counters_highlights, #cities_highlights {
+#season_overlay, #partisan_markers, #status_markers, #board, #ready_markers, #hex_highlights, #counters_highlights, #cities_highlights {
     position: absolute;
     top: 30px;
     left: 6px;
@@ -1509,10 +1509,6 @@ img.die_roll {
 }
 
 /* ---------------------------------------------------------------- Achievements */
-#achievements_button {
-    font-size: 1em;
-    padding: 7px 0;
-}
 
 #achievements_menu {
     position: fixed;
@@ -1655,4 +1651,369 @@ img.die_roll {
     #achievements_panel .ach_box { margin: 12px auto; padding: 12px 14px; }
     #achievements_panel .ach_item { flex-wrap: wrap; }
     #achievements_panel .ach_date { width: 100%; padding-left: 46px; }
+}
+
+#map_loading {
+    color: #f3d27a;
+    font-size: 0.9em;
+}
+
+/* the golden frames around the units that can still act: they breathe */
+#ready_markers {
+    pointer-events: none;
+    animation: ready_breathe 1.6s ease-in-out infinite;
+}
+
+@keyframes ready_breathe {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #ready_markers { animation: none; opacity: 0.85; }
+}
+
+/* ---------------------------------------------------------------- The short help: how to play, on paper */
+#help_content {
+    width: min(720px, calc(100vw - 24px));
+    max-width: none;
+    height: min(86vh, 900px);
+    padding: 0;
+    background: #f3ecd8;
+    color: #1d1712;
+    border: 1px solid #2a1c12;
+    border-radius: 4px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+    font-family: "Georgia", "STZhongsong", "华文中宋", "SimSun", serif;
+    font-size: 15px;
+}
+
+#help_toc, #help_toc_zh {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 12px 22px 10px 22px;
+    background: #8e1d16;
+    color: #f6d77a;
+    border: none;
+    border-radius: 0;
+}
+
+#help_toc .help_title, #help_toc_zh .help_title {
+    font-size: 1.35em;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+}
+
+#help_toc a.help_close, #help_toc_zh a.help_close {
+    color: #f3ecd8;
+    font-weight: normal;
+    font-size: 0.9em;
+}
+
+.help_short {
+    flex: 1;
+    overflow: auto;
+    padding: 6px 24px 18px 24px;
+    line-height: 1.6;
+}
+
+.help_short h3 {
+    margin: 16px 0 6px 0;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #b9a77f;
+    color: #8e1d16;
+    font-size: 1.08em;
+}
+
+.help_short ol, .help_short ul { margin: 6px 0; padding-left: 22px; }
+.help_short li { margin: 3px 0; }
+.help_short dl { margin: 6px 0; }
+.help_short dt { margin-top: 8px; font-weight: bold; color: #3a2c1c; }
+.help_short dd { margin: 2px 0 0 0; }
+
+.help_short kbd {
+    display: inline-block;
+    min-width: 1.1em;
+    padding: 0 4px;
+    border: 1px solid #8a7652;
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    background: #fbf7ea;
+    font-family: "Consolas", monospace;
+    font-size: 0.85em;
+    text-align: center;
+}
+
+.help_short .help_more {
+    margin-top: 18px;
+    font-size: 0.88em;
+    color: #5a4a35;
+}
+
+.help_short .help_more a { color: #8e1d16; }
+
+/* ---------------------------------------------------------------- The closing scene: titles over the newsreels */
+#closing_scene {
+    position: fixed;
+    z-index: 600;
+    inset: 0;
+    overflow: hidden;
+    background: #000;
+    color: #f1e6d0;
+    font-family: "Georgia", "STZhongsong", "华文中宋", "SimSun", serif;
+}
+
+#closing_scene .closing_film {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05) brightness(0.62);
+}
+
+@media (max-aspect-ratio: 3/2) {
+    #closing_scene .closing_film.wide { object-fit: contain; }
+}
+
+#closing_scene .closing_shade {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+#closing_scene .closing_roll {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: min(640px, calc(100vw - 32px));
+    transform: translate(-50%, var(--roll-from, 100vh));
+    text-align: center;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+#closing_scene .closing_roll.rolling {
+    animation-name: closing_roll;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+@keyframes closing_roll {
+    from { transform: translate(-50%, var(--roll-from, 100vh)); }
+    to { transform: translate(-50%, var(--roll-to, -100%)); }
+}
+
+#closing_scene .closing_title { font-size: 2.6em; letter-spacing: 0.12em; margin-bottom: 12px; }
+#closing_scene .closing_title small { display: block; font-size: 0.45em; letter-spacing: 0.4em; color: #e8c872; }
+#closing_scene .closing_motto { margin: 28px 0 50px 0; font-style: italic; color: #f3d9a0; }
+#closing_scene .closing_motto div + div { margin-top: 6px; font-style: normal; font-size: 0.9em; color: #e9dcbc; }
+#closing_scene .closing_section { margin: 46px 0; }
+#closing_scene .closing_section h3 { font-weight: normal; letter-spacing: 0.3em; color: #e8c872; font-size: 1.05em; margin-bottom: 14px; }
+#closing_scene .closing_section p { margin: 9px 0; line-height: 1.5; }
+#closing_scene .closing_end { margin-top: 70vh; font-size: 3em; letter-spacing: 0.3em; }
+#closing_scene .closing_end small { display: block; font-size: 0.4em; letter-spacing: 0.5em; color: #e8c872; }
+
+#closing_scene .closing_close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    padding: 5px 12px;
+    color: #f1e6d0;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(241, 230, 208, 0.5);
+    border-radius: 4px;
+    font: inherit;
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #closing_scene .closing_roll.rolling { animation: none; transform: translate(-50%, 40px); max-height: calc(100vh - 80px); overflow: auto; }
+}
+
+/* ---------------------------------------------------------------- The menus of the title screen */
+#menu_film {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.6) contrast(1.12) brightness(0.62);
+}
+
+.menu_screen {
+    display: none;
+    position: absolute;
+    inset: 0;
+}
+
+.menu_screen.on {
+    display: block;
+}
+
+.menu_button {
+    display: block;
+    box-sizing: border-box;
+    cursor: pointer;
+    width: 300px;
+    margin: 9px auto;
+    padding: 11px 0;
+    text-align: center;
+    text-decoration: none;
+    color: #f4ead7;
+    background: rgba(56, 38, 25, 0.93);
+    border: 2px solid #e6d8bd;
+    outline: 1px solid #2a1c12;
+    border-radius: 5px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+    font-family: "Georgia", "STZhongsong", "华文中宋", "SimSun", serif;
+    font-size: 1.25em;
+    letter-spacing: 0.04em;
+}
+
+.menu_button:hover {
+    background: rgba(84, 58, 38, 0.95);
+}
+
+.menu_button.menu_small {
+    font-size: 1em;
+    padding: 8px 0;
+}
+
+.menu_stack {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 10vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.menu_back {
+    cursor: pointer;
+    margin: 14px auto 0 auto;
+    color: #e6d8bd;
+    font-family: "Georgia", "STZhongsong", "华文中宋", serif;
+    text-align: center;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.menu_back:hover { color: #fff; }
+
+.menu_prompt {
+    margin-bottom: 14px;
+    color: #f1e6d0;
+    font-family: "Georgia", "STZhongsong", "华文中宋", serif;
+    font-size: 1.3em;
+    letter-spacing: 0.12em;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* the language: centred, one button for each language */
+#menu_lang .menu_panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16vh;
+}
+
+.lang_button span { display: block; }
+.lang_button small { display: block; font-size: 0.62em; color: #d8c9ab; margin-top: 2px; }
+.lang_button.current { border-color: #f6d77a; }
+
+/* the scenarios: three cards of the same paper as the buttons */
+/* the scenarios scroll when they are taller than the window: centred when short, from the top when tall */
+#menu_scenarios.on {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.menu_scenarios_inner {
+    box-sizing: border-box;
+    width: 100%;
+    margin: auto 0;
+    padding: 16px;
+}
+
+/* the scenarios take the whole screen: the big title steps aside */
+#splash_title[data-screen="scenarios"] #splash_heading {
+    display: none;
+}
+
+#scenario_cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+}
+
+.scenario_card {
+    box-sizing: border-box;
+    width: min(300px, calc(100vw - 32px));
+    padding: 14px 16px 12px 16px;
+    color: #f4ead7;
+    background: rgba(40, 27, 17, 0.9);
+    border: 2px solid #e6d8bd;
+    outline: 1px solid #2a1c12;
+    border-radius: 5px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    font-family: "Georgia", "STZhongsong", "华文中宋", "SimSun", serif;
+    display: flex;
+    flex-direction: column;
+}
+
+.scenario_card.campaign { border-color: #f6d77a; }
+.scenario_card.pending { opacity: 0.8; }
+.scen_kicker { color: #e8c872; font-size: 0.85em; letter-spacing: 0.12em; }
+.scen_kicker img { height: 15px; vertical-align: -2px; margin-right: 6px; }
+.scen_title { margin-top: 6px; font-size: 1.35em; font-weight: bold; }
+.scen_dates { margin-top: 3px; font-size: 0.82em; color: #d8c9ab; }
+.scen_text { flex: 1; margin: 10px 0; font-size: 0.92em; line-height: 1.5; }
+.scen_buttons .menu_button { width: 100%; margin: 7px 0; font-size: 1em; }
+.scen_buttons .menu_button.menu_small { font-size: 0.88em; }
+.scen_pending { padding: 9px 6px; border: 1px dashed #b9a77f; border-radius: 4px; color: #d8c9ab; font-size: 0.85em; text-align: center; }
+
+/* the campaign keeps the chronicle; its back link sits under the hotseat button */
+#menu_campaign #next_start { bottom: 9vh; }
+
+/* the briefing of an introductory scenario */
+#scenario_briefing {
+    position: fixed;
+    z-index: 300;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#scenario_briefing .brief_box {
+    box-sizing: border-box;
+    width: min(620px, calc(100vw - 24px));
+    padding: 18px 24px 20px 24px;
+    background: #f3ecd8;
+    color: #1d1712;
+    border: 1px solid #2a1c12;
+    border-radius: 4px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+    font-family: "Georgia", "STZhongsong", "华文中宋", "SimSun", serif;
+    line-height: 1.6;
+}
+
+#scenario_briefing .brief_head { color: #8e1d16; letter-spacing: 0.14em; font-size: 0.9em; }
+#scenario_briefing h2 { margin: 4px 0 0 0; font-size: 1.5em; }
+#scenario_briefing .brief_dates { color: #5a4a35; font-size: 0.88em; margin-bottom: 8px; }
+#scenario_briefing button { display: block; margin: 14px auto 0 auto; }
+
+@media (max-width: 800px) {
+    /* the campaign follows the title in the flow instead of covering it */
+    #menu_campaign { position: static; padding-bottom: 20px; }
+}
+
+#closing_scene .closing_still {
+    background-size: cover;
+    background-position: center;
 }

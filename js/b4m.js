@@ -60,13 +60,14 @@ const originalUnitSize = 120,
     { x: 2, y: 1, terrain: "open", rail: ["NW", "NE"] },
     { x: 2, y: 2, terrain: "open" },
     { x: 2, y: 3, terrain: "open" },
-    { x: 2, y: 4, terrain: "open", river: ["SW", "S", "SE"], rail: ["NW", "NE"], germanStart: !0 },
-    { x: 2, y: 5, terrain: "open", river: ["N"], rail: ["NW", "S"], germanStart: !0 },
+    { x: 2, y: 4, terrain: "open", river: ["SW", "S", "SE"], rail: ["NW", "NE", "SE"], germanStart: !0 },
+    { x: 2, y: 5, terrain: "open", river: ["N", "NE", "SE"], rail: ["NW", "S"], germanStart: !0 },
     {
       x: 2,
       y: 6,
       terrain: "open",
       city: "normal",
+      river: ["NE"],
       rail: ["N", "SE"],
       germanStart: !0,
       control: "german",
@@ -79,31 +80,32 @@ const originalUnitSize = 120,
     { x: 3, y: 2, terrain: "open" },
     { x: 3, y: 3, terrain: "open", river: ["SE"] },
     { x: 3, y: 4, terrain: "open", river: ["S", "SE", "NE"], rail: ["SW", "NE"], germanStart: !0 },
-    { x: 3, y: 5, terrain: "forest", river: ["NW", "N"] },
-    { x: 3, y: 6, terrain: "open", germanStart: !0 },
-    { x: 3, y: 7, terrain: "open", rail: ["NW", "SE"], germanStart: !0 },
-    { x: 3, y: 8, terrain: "forest", germanStart: !0 },
-    { x: 3, y: 9, terrain: "forest", rail: ["SW", "NE"], germanStart: !0 },
-    { x: 3, y: 10, terrain: "open", germanStart: !0 },
+    { x: 3, y: 5, terrain: "forest", river: ["NW", "N", "SW"], rail: ["NW", "SE"] },
+    { x: 3, y: 6, terrain: "open", river: ["NW", "SW", "S"], germanStart: !0 },
+    { x: 3, y: 7, terrain: "open", river: ["N", "NE", "SE"], rail: ["NW", "SE", "NE"], germanStart: !0 },
+    { x: 3, y: 8, terrain: "forest", river: ["NE", "SE"], germanStart: !0 },
+    { x: 3, y: 9, terrain: "forest", river: ["NE", "SE"], rail: ["SW", "NE"], germanStart: !0 },
+    { x: 3, y: 10, terrain: "open", river: ["NE"], germanStart: !0 },
     { x: 4, y: 0, terrain: "fortification" },
     { x: 4, y: 1, terrain: "fortification", rail: ["NW", "NE"] },
     { x: 4, y: 2, terrain: "fortification", river: ["S", "SE"] },
     { x: 4, y: 3, terrain: "fortification", river: ["SW", "NW", "N", "SE"], rail: ["SW", "NE"] },
     { x: 4, y: 4, terrain: "fortification", river: ["S", "SE", "NE", "NW"] },
-    { x: 4, y: 5, terrain: "fortification", river: ["N"] },
-    { x: 4, y: 6, terrain: "fortification" },
-    { x: 4, y: 7, terrain: "open", rail: ["NW", "S"] },
+    { x: 4, y: 5, terrain: "fortification", river: ["N"], rail: ["NE", "S", "NW", "SE"] },
+    { x: 4, y: 6, terrain: "fortification", river: ["SW"], rail: ["N", "S", "SW", "NE"] },
+    { x: 4, y: 7, terrain: "open", river: ["NW", "SW"], rail: ["NW", "S", "N"] },
     {
       x: 4,
       y: 8,
       terrain: "open",
       city: "normal",
+      river: ["NW", "SW"],
       rail: ["N", "SW", "S", "SE", "NE"],
       control: "soviet",
     },
-    { x: 4, y: 9, terrain: "forest", rail: ["N", "S"] },
+    { x: 4, y: 9, terrain: "forest", river: ["NW", "SW"], rail: ["N", "S"] },
     { x: 4, y: 10, terrain: "forest", rail: ["N", "S"] },
-    { x: 5, y: 1, terrain: "open", city: "nornal", rail: ["SW", "S", "SE"], control: "soviet" },
+    { x: 5, y: 1, terrain: "open", city: "normal", rail: ["SW", "S", "SE"], control: "soviet" },
     { x: 5, y: 2, terrain: "open", rail: ["N", "S"] },
     {
       x: 5,
@@ -111,30 +113,30 @@ const originalUnitSize = 120,
       terrain: "open",
       city: "normal",
       river: ["NW", "S"],
-      rail: ["SW", "N", "SE"],
+      rail: ["SW", "N", "SE", "S"],
       control: "soviet",
     },
-    { x: 5, y: 4, terrain: "forest", river: ["SW", "NW", "N", "NE", "SE"] },
-    { x: 5, y: 5, terrain: "open", river: ["NW", "NE"] },
-    { x: 5, y: 6, terrain: "open" },
+    { x: 5, y: 4, terrain: "forest", river: ["SW", "NW", "N", "NE", "SE"], rail: ["N", "S"] },
+    { x: 5, y: 5, terrain: "open", river: ["NW", "NE"], rail: ["N", "SW"] },
+    { x: 5, y: 6, terrain: "open", rail: ["NW", "SE", "SW"] },
     { x: 5, y: 7, terrain: "open" },
     { x: 5, y: 8, terrain: "open", rail: ["SW", "NE"] },
     { x: 5, y: 9, terrain: "open", rail: ["NW", "SE"] },
     { x: 5, y: 10, terrain: "open" },
     { x: 6, y: 0, terrain: "forest" },
     { x: 6, y: 1, terrain: "forest", rail: ["NW", "SE"] },
-    { x: 6, y: 2, terrain: "forest" },
-    { x: 6, y: 3, terrain: "forest", river: ["SW"], rail: ["NW", "NE"] },
-    { x: 6, y: 4, terrain: "open", river: ["NW", "SW", "S"] },
+    { x: 6, y: 2, terrain: "forest", river: ["S", "SE"] },
+    { x: 6, y: 3, terrain: "forest", river: ["SW", "N"], rail: ["NW", "NE", "S"] },
+    { x: 6, y: 4, terrain: "open", river: ["NW", "SW", "S"], rail: ["N", "SE"] },
     { x: 6, y: 5, terrain: "open", river: ["N", "NE"] },
-    { x: 6, y: 6, terrain: "open", rail: ["S", "NE"] },
+    { x: 6, y: 6, terrain: "open", rail: ["S", "NE", "NW", "SE"] },
     { x: 6, y: 7, terrain: "forest", rail: ["SW", "N"] },
     { x: 6, y: 8, terrain: "open" },
     { x: 6, y: 9, terrain: "open", rail: ["NW", "NE"] },
     { x: 6, y: 10, terrain: "open" },
-    { x: 7, y: 1, terrain: "fortification" },
-    { x: 7, y: 2, terrain: "fortification", rail: ["NW", "NE"] },
-    { x: 7, y: 3, terrain: "fortification", city: "normal", rail: ["SW", "NE"], control: "soviet" },
+    { x: 7, y: 1, terrain: "fortification", river: ["NE", "SE"] },
+    { x: 7, y: 2, terrain: "fortification", river: ["NE", "S"], rail: ["NW", "NE"] },
+    { x: 7, y: 3, terrain: "fortification", city: "normal", river: ["NW", "N", "NE"], rail: ["SW", "NE"], control: "soviet" },
     { x: 7, y: 4, terrain: "fortification" },
     {
       x: 7,
@@ -142,37 +144,37 @@ const originalUnitSize = 120,
       terrain: "fortification",
       city: "normal",
       river: ["SW", "S"],
-      rail: ["S", "NE"],
+      rail: ["S", "NE", "NW", "SE"],
       control: "soviet",
     },
     { x: 7, y: 6, terrain: "forest", river: ["N", "NE", "SE"], rail: ["N", "SW"] },
-    { x: 7, y: 7, terrain: "open", river: ["NE", "SE"] },
-    { x: 7, y: 8, terrain: "open", river: ["NE"] },
-    { x: 7, y: 9, terrain: "open", city: "normal", rail: ["SW", "NE"], control: "soviet" },
-    { x: 7, y: 10, terrain: "open" },
-    { x: 8, y: 0, terrain: "forest", rail: ["NW", "SE"] },
-    { x: 8, y: 1, terrain: "forest", rail: ["SW", "SE"] },
-    { x: 8, y: 2, terrain: "open", rail: ["SW", "SE"] },
-    { x: 8, y: 3, terrain: "open", river: ["S"], rail: ["S", "NE"] },
+    { x: 7, y: 7, terrain: "open", river: ["NE", "SE"], rail: ["NW", "SE"] },
+    { x: 7, y: 8, terrain: "open", river: ["NE", "SE"] },
+    { x: 7, y: 9, terrain: "open", city: "normal", river: ["NE", "SE"], rail: ["SW", "NE"], control: "soviet" },
+    { x: 7, y: 10, terrain: "open", river: ["NE", "SE"] },
+    { x: 8, y: 0, terrain: "forest", river: ["SW"], rail: ["NW", "SE"] },
+    { x: 8, y: 1, terrain: "forest", river: ["NW", "SW"], rail: ["SW", "SE"] },
+    { x: 8, y: 2, terrain: "open", river: ["SW", "S", "SE"], rail: ["SW", "SE"] },
+    { x: 8, y: 3, terrain: "open", river: ["S", "NE", "SE", "N"], rail: ["S", "NE"] },
     { x: 8, y: 4, terrain: "forest", river: ["N", "NE"], rail: ["SW", "N"] },
-    { x: 8, y: 5, terrain: "forest", river: ["SW", "S", "SE"] },
+    { x: 8, y: 5, terrain: "forest", river: ["SW", "S", "SE"], rail: ["NW", "SE"] },
     { x: 8, y: 6, terrain: "open", river: ["SW", "NW", "N"] },
-    { x: 8, y: 7, terrain: "open", river: ["S", "SW", "NW"] },
-    { x: 8, y: 8, terrain: "open", river: ["N", "NE", "SE"], rail: ["SW", "NE"] },
-    { x: 8, y: 9, terrain: "open", river: ["NE", "SE"] },
-    { x: 8, y: 10, terrain: "open", river: ["NE"] },
+    { x: 8, y: 7, terrain: "open", river: ["S", "SW", "NW"], rail: ["NW", "SE"] },
+    { x: 8, y: 8, terrain: "open", river: ["N", "NE", "SE", "NW", "SW"], rail: ["SW", "NE"] },
+    { x: 8, y: 9, terrain: "open", river: ["NE", "NW", "SW"] },
+    { x: 8, y: 10, terrain: "open", river: ["NW"] },
     { x: 9, y: 1, terrain: "fortification", river: ["NE", "SE"], rail: ["NW", "S"] },
-    { x: 9, y: 2, terrain: "fortification", river: ["NE", "SE"], rail: ["NW", "N", "SE"] },
-    { x: 9, y: 3, terrain: "fortification", river: ["NE"], rail: ["NW", "SW", "NE"] },
-    { x: 9, y: 4, terrain: "fortification", river: ["SW", "S"] },
+    { x: 9, y: 2, terrain: "fortification", river: ["NE", "SE", "S"], rail: ["NW", "N", "SE"] },
+    { x: 9, y: 3, terrain: "fortification", river: ["NE", "SW", "NW", "N"], rail: ["NW", "SW", "NE"] },
+    { x: 9, y: 4, terrain: "fortification", river: ["SW", "S", "NW"] },
     { x: 9, y: 5, terrain: "open", river: ["N", "NE", "SE", "S"] },
-    { x: 9, y: 6, terrain: "open", river: ["NW", "N"] },
+    { x: 9, y: 6, terrain: "open", river: ["NW", "N"], rail: ["NW", "SE"] },
     { x: 9, y: 7, terrain: "open" },
-    { x: 9, y: 8, terrain: "open", river: ["SW"], rail: ["SW", "NE"] },
+    { x: 9, y: 8, terrain: "open", river: ["SW"], rail: ["SW", "NE", "NW"] },
     { x: 9, y: 9, terrain: "open", river: ["NW", "SW"] },
-    { x: 9, y: 10, terrain: "open", river: ["NW", "SW"], sovietReplacement: !0 },
-    { x: 10, y: 0, terrain: "open", river: ["SW"], sovietReplacement: !0 },
-    { x: 10, y: 1, terrain: "fortification", river: ["SW", "NW"], rail: ["S", "NE"] },
+    { x: 9, y: 10, terrain: "open", sovietReplacement: !0 },
+    { x: 10, y: 0, terrain: "open", river: ["SW"], rail: ["S", "N"], sovietReplacement: !0 },
+    { x: 10, y: 1, terrain: "fortification", river: ["SW", "NW"], rail: ["S", "NE", "N"] },
     {
       x: 10,
       y: 2,
@@ -182,10 +184,10 @@ const originalUnitSize = 120,
       rail: ["N", "NE", "SE", "S", "SW", "NW"],
       control: "soviet",
     },
-    { x: 10, y: 3, terrain: "fortification", river: ["N", "NE"], rail: ["S", "N"] },
+    { x: 10, y: 3, terrain: "fortification", river: ["N", "NE"], rail: ["S", "N", "SE"] },
     { x: 10, y: 4, terrain: "fortification", river: ["SW", "S", "SE"], rail: ["S", "N"] },
     { x: 10, y: 5, terrain: "fortification", river: ["NW", "N"], rail: ["S", "N"] },
-    { x: 10, y: 6, terrain: "fortification", city: "major", rail: ["S", "N"], control: "soviet" },
+    { x: 10, y: 6, terrain: "fortification", city: "major", rail: ["S", "N", "SE", "NW"], control: "soviet" },
     { x: 10, y: 7, terrain: "open", rail: ["N", "SW"] },
     { x: 10, y: 8, terrain: "open" },
     { x: 10, y: 9, terrain: "open" },
@@ -193,10 +195,10 @@ const originalUnitSize = 120,
     { x: 11, y: 1, terrain: "forest", rail: ["SW", "SE", "NE"], sovietReplacement: !0 },
     { x: 11, y: 2, terrain: "open", rail: ["SW", "SE"] },
     { x: 11, y: 3, terrain: "fortification", river: ["SW", "S"], rail: ["NW", "S", "SE"] },
-    { x: 11, y: 4, terrain: "open", river: ["S", "SE", "NE", "N"], rail: ["N", "SE"] },
-    { x: 11, y: 5, terrain: "open", river: ["N", "NW"] },
-    { x: 11, y: 6, terrain: "open" },
-    { x: 11, y: 7, terrain: "open" },
+    { x: 11, y: 4, terrain: "open", river: ["S", "SE", "NE", "N"], rail: ["N", "SE", "NW", "S"] },
+    { x: 11, y: 5, terrain: "open", river: ["N", "NW"], rail: ["N", "S", "SE"] },
+    { x: 11, y: 6, terrain: "open", rail: ["N", "S"] },
+    { x: 11, y: 7, terrain: "open", rail: ["N", "NW", "SE"] },
     { x: 11, y: 8, terrain: "open" },
     { x: 11, y: 9, terrain: "open" },
     { x: 11, y: 10, terrain: "open", sovietReplacement: !0 },
@@ -205,9 +207,9 @@ const originalUnitSize = 120,
     { x: 12, y: 2, terrain: "forest", rail: ["NW", "NE"] },
     { x: 12, y: 3, terrain: "open", river: ["S", "SW"], rail: ["NW", "NE"] },
     { x: 12, y: 4, terrain: "open", river: ["NW", "N", "NE"], rail: ["NW", "SE"] },
-    { x: 12, y: 5, terrain: "open" },
-    { x: 12, y: 6, terrain: "open" },
-    { x: 12, y: 7, terrain: "open" },
+    { x: 12, y: 5, terrain: "open", rail: ["NW", "S"] },
+    { x: 12, y: 6, terrain: "open", rail: ["N", "S"] },
+    { x: 12, y: 7, terrain: "open", rail: ["N", "NW", "NE"] },
     { x: 12, y: 8, terrain: "open" },
     { x: 12, y: 9, terrain: "open" },
     { x: 12, y: 10, terrain: "open", sovietReplacement: !0 },
@@ -225,8 +227,8 @@ const originalUnitSize = 120,
       sovietReplacement: !0,
       control: "soviet",
     },
-    { x: 13, y: 6, terrain: "open", rail: ["N", "SE"], sovietReplacement: !0 },
-    { x: 13, y: 7, terrain: "open", sovietReplacement: !0 },
+    { x: 13, y: 6, terrain: "open", rail: ["N", "S"], sovietReplacement: !0 },
+    { x: 13, y: 7, terrain: "open", rail: ["SW", "N"], sovietReplacement: !0 },
     { x: 13, y: 8, terrain: "open", sovietReplacement: !0 },
     { x: 13, y: 9, terrain: "open", sovietReplacement: !0 },
     { x: 13, y: 10, terrain: "open", sovietReplacement: !0 },
@@ -706,8 +708,9 @@ let b4mUnits = [
 const b4mDefaultUnits = JSON.parse(JSON.stringify(b4mUnits));
 
 // ---------------------------------------------------------------- Winter counteroffensive
-const LAST_TURN = 9,
-  WINTER_START = 8,
+// the last turn of the game: 9 for the campaign, 2 for the introductory scenario of Vyazma and Bryansk (setScenario)
+let LAST_TURN = 9;
+const WINTER_START = 8,
   MAX_PARTISANS = 6,
   SPECIAL_ARRIVALS = {
     // turn 3: the NKVD brigade (a command decision)
@@ -2841,6 +2844,10 @@ function townOccupied(hex) {
 // (the 19th, 20th, 24th and 32nd at Vyazma, the 3rd, 13th and 50th at Bryansk). If the Red Army has lost as many men
 // by the time the mud begins (the start of the German turn 3): seven armies of 40,000, a dispatch for each side, once.
 const POCKETS_ARMIES = 7;
+// a scenario that ends before the mud (turn 2) reckons the pockets at its end
+function pocketsAtEnd() {
+  return LAST_TURN < 3 && !decisions.pockets && currentLosses().soviet >= POCKETS_ARMIES * MEN.soviet ? ((decisions.pockets = currentTurn.turn), !0) : !1;
+}
 function pocketsCheck() {
   3 === currentTurn.turn &&
     !decisions.pockets &&
@@ -3342,10 +3349,12 @@ function achievementsCheck() {
 }
 // at the end of the game
 function endingAchievements(grade) {
-  (achievementsCheck(),
-    unlockAchievement("a_first"),
-    "historical" === grade && unlockAchievement("a_history"),
-    decisions.moscowFall || unlockAchievement("s_defence"),
+  // the grades of an introductory scenario are measured against another date: the achievements of the whole battle,
+  // and the sides played to the end, count only in the campaign
+  const campaign = "campaign" === scenarioId;
+  (achievementsCheck(), unlockAchievement("a_first"), "historical" === grade && unlockAchievement("a_history"));
+  if (!campaign) return;
+  (decisions.moscowFall || unlockAchievement("s_defence"),
     ("sovietWin" !== grade && "sovietDecisive" !== grade) || unlockAchievement("s_win"),
     "sovietDecisive" === grade && unlockAchievement("s_decisive"),
     0 === grade.indexOf("german") && unlockAchievement("g_win"),
@@ -3444,6 +3453,135 @@ function openAchievements(e) {
       p.style.display = "none";
     }),
     (p.style.display = "block"));
+}
+// ---------------------------------------------------------------- Units that can still act
+// In the turn of a human player a golden frame breathes around every unit of his that can still do something in
+// the phase: in the movement phase a unit that has not moved and has somewhere to go, in the special movement
+// phase a unit that may move by rail (Russians) or a panzer corps (Germans), in the announcement of battles a unit
+// next to an enemy unit and not yet in a battle. The frame goes as soon as the unit has acted. Checked twice a
+// second, and drawn again only when something has changed.
+let readyCanvas = null,
+  readyKey = "",
+  readyStateLast = "",
+  readyList = [];
+// everything the frames depend on, cheap to compare: the path finding runs again only when this changes
+function readyStateKey() {
+  return [
+    currentTurn.turn, currentTurn.army, currentTurn.phase, currentTurn.subphase, playAIAs, hexSelected ? 1 : 0, unitsMoving,
+    b4mUnits.map(function (u) {
+      return u.id + ":" + (u.position ? u.position.x + "," + u.position.y : "-") + ":" + u.strength + ":" + (u.fatigue || 0) + ":" + (u.ski ? 1 : 0);
+    }).join(";"),
+    (hasMoved || []).map(function (m) {
+      return m.id;
+    }).join(","),
+    (battles || []).map(function (b) {
+      return b.defendingUnit.id + ">" + b.attackingUnits.map(function (x) {
+        return x.id;
+      }).join("+");
+    }).join("|"),
+    (partisans || []).map(function (q) {
+      return q.x + "," + q.y;
+    }).join(";"),
+    (pendingDestinations || []).map(function (q) {
+      return q.x + "," + q.y;
+    }).join(";"),
+  ].join("#");
+}
+function readyUnits() {
+  const army = currentTurn.army;
+  if (!army || !("" === playAIAs || playAIAs !== army)) return [];
+  // while a unit is selected for a move, its destinations are lit: the frames step aside
+  if (hexSelected && ("movement" === currentTurn.phase || "special movement" === currentTurn.phase)) return [];
+  const mine = b4mUnits.filter(function (u) {
+      return u.army === army && u.position;
+    }),
+    free = function (u, dests) {
+      const from = Hex(grid.get(u.position));
+      return dests(from, army, u.movement).some(function (h) {
+        const o = lookupUnit(grid.get(h));
+        return !(o && o.army === army) && !isPendingDestination(h);
+      });
+    },
+    moved = function (u) {
+      return (hasMoved || []).some(function (m) {
+        return m.id === u.id;
+      });
+    };
+  if ("movement" === currentTurn.phase)
+    return mine.filter(function (u) {
+      return !moved(u) && free(u, getValidNormalDestinations);
+    });
+  if ("special movement" === currentTurn.phase)
+    return mine.filter(function (u) {
+      return !moved(u) && free(u, "soviet" === army ? getValidRailDestinations : getValidPanzerDestinations);
+    });
+  if ("combat" === currentTurn.phase && "announce" === currentTurn.subphase) {
+    const inBattle = function (u) {
+        return (battles || []).some(function (b) {
+          return b.attackingUnits.some(function (a) {
+            return a.id === u.id;
+          });
+        });
+      },
+      isDefender = function (o) {
+        return (battles || []).some(function (b) {
+          return b.defendingUnit.id === o.id;
+        });
+      };
+    // as in the announcement itself: a broken unit cannot attack, and an enemy already attacked is out of reach
+    return mine.filter(function (u) {
+      return (
+        !inBattle(u) &&
+        fatigueLevel(u) < 3 &&
+        grid.neighborsOf(grid.get(u.position)).some(function (h) {
+          const o = h && lookupUnit(h);
+          return o && o.army !== army && !isDefender(o);
+        })
+      );
+    });
+  }
+  return [];
+}
+function drawReadyMarkers() {
+  if (!readyCanvas) return;
+  let list = [];
+  if ("game over" !== currentTurn.phase && !(unitsMoving > 0)) {
+    const state = readyStateKey();
+    if (state !== readyStateLast) {
+      readyStateLast = state;
+      try {
+        readyList = readyUnits();
+      } catch (e) {
+        readyList = [];
+      }
+    }
+    list = readyList;
+  }
+  const key = currentTurn.turn + currentTurn.army + currentTurn.phase + currentTurn.subphase + list.map(function (u) {
+    return u.id + u.position.x + "," + u.position.y;
+  }).join(";");
+  if (key === readyKey) return;
+  readyKey = key;
+  const g = readyCanvas.getContext("2d");
+  (g.save(), g.setTransform(1, 0, 0, 1, 0, 0), g.clearRect(0, 0, readyCanvas.width, readyCanvas.height), g.restore());
+  for (const u of list) {
+    const h = Hex(grid.get(u.position)),
+      c = h.center().add(h.toPoint());
+    (g.save(),
+      (g.shadowColor = "rgba(255, 200, 40, 0.95)"),
+      (g.shadowBlur = 14),
+      (g.strokeStyle = "rgba(255, 214, 74, 1)"),
+      (g.lineWidth = 4.5),
+      g.beginPath(),
+      g.roundRect ? g.roundRect(c.x - 34, c.y - 34, 68, 68, 9) : g.rect(c.x - 34, c.y - 34, 68, 68),
+      g.stroke(),
+      g.restore());
+  }
+}
+function startReadyMarkers() {
+  const map = document.getElementById("map");
+  ((readyCanvas = document.getElementById("ready_markers")),
+    readyCanvas && map && (sizeCanvas(readyCanvas, map.width, map.height), (readyKey = ""), setInterval(drawReadyMarkers, 500)));
 }
 // A German unit entering a band's hex sweeps it. The German commander chooses: a full sweep combs the
 // forest until the band is destroyed, at a heavy cost in fatigue (4 points for each strength point of
@@ -3584,7 +3722,9 @@ const CITY_VP = { "10,2": 5, "10,6": 3, "1,4": 3 },
   HALT_ORDER_TURN = 9,
   // Cities the Red Army held when each turn of the game ended, historically
   // (turn 9 ends before Kaluga is retaken on 30 December 1941 and Mozhaisk on 20 January 1942)
-  HISTORICAL_SOVIET_CITIES = { 9: ["10,2", "10,6", "13,5"] },
+  // the cities the Red Army held at the end of a turn that can end a game: 17 October 1941 (Mozhaisk fell on the
+  // 18th: Samsonov, ch. 7) and 15 December 1941
+  HISTORICAL_SOVIET_CITIES = { 2: ["10,2", "10,6", "13,5", "7,3"], 9: ["10,2", "10,6", "13,5"] },
   CHRONICLE = {
     1: '2 October 1941. Operation Typhoon opens. Hitler\'s order of the day: "Today begins the last great, decisive battle of this year."',
     2: '3 October: in a radio speech Hitler claims that the enemy "is already broken and will never recover his strength". 7 October: a directive of the German high command orders that a capitulation of Moscow is not to be accepted, even if offered.',
@@ -3672,6 +3812,13 @@ function standardResult() {
               (r = L("The Wehrmacht held more than it did in 1941.", "国防军守住的地方比 1941 年还多。")))
             : ((o = '<img src="img/german_marker.png" /><span>' + L("German Major Victory!", "德军重大胜利！") + "</span>"),
               (r = L("The Wehrmacht held far more than it did in 1941.", "国防军守住的地方比 1941 年多得多。")));
+  const own = SCENARIO_ENDING_TEXTS[scenarioId];
+  if (own) {
+    const g = standardGrade(),
+      paper = "" !== playAIAs ? ("soviet" === playAIAs ? "german" : "soviet") : 0 === g.indexOf("german") ? "german" : "soviet",
+      T = own[paper] && own[paper][g];
+    T && (r = plainText(L(T[1][0], T[1][1])));
+  }
   let a = "";
   for (const e of b4mGrid) {
     if (!e.city || "none" === e.city) continue;
@@ -3691,7 +3838,17 @@ function standardResult() {
       L("Red Army " + e.soviet + ", Germans " + e.german, "红军 " + e.soviet + "，德军 " + e.german) +
       "</strong>" +
       (null !== t
-        ? L(". In 1941 the Red Army held Moscow, Tula and Ryazan at this date (" + t + " points).", "。1941 年的这个时候，红军控制着莫斯科、图拉和梁赞（" + t + " 点）。")
+        ? (function () {
+            const keys = HISTORICAL_SOVIET_CITIES[LAST_TURN],
+              en = keys.map(function (k) {
+                return CITY_NAMES[k] || "a city";
+              }),
+              enList = en.length > 1 ? en.slice(0, -1).join(", ") + " and " + en[en.length - 1] : en[0],
+              zhList = keys.map(function (k) {
+                return CITY_NAMES_ZH[k] || "城市";
+              }).join("、");
+            return L(". In 1941 the Red Army held " + enList + " at this date (" + t + " points).", "。1941 年的这个时候，红军控制着" + zhList + "（" + t + " 点）。");
+          })()
         : L(".", "。")) +
       '<table class="vp_table">' +
       a +
@@ -3703,14 +3860,17 @@ function standardResult() {
       r +
       "<br /><br />" +
       details +
-      '<div class="chronicle_note">' +
-      L(
-        "The battle of Moscow destroyed the myth of the invincibility of the Hitlerite army. Yet, as Marshal Vasilevsky wrote, the general offensive of the winter of 1942 did not completely destroy any of the main German groupings.",
-        "莫斯科会战打破了希特勒军队不可战胜的神话。但正如华西列夫斯基元帅所写，1942 年冬季的总攻没有彻底歼灭德军的任何一个主要集团。",
-      ) +
-      "</div>" +
+      // the notes of December belong to the campaign only
+      ("campaign" !== scenarioId
+        ? ""
+        : '<div class="chronicle_note">' +
+          L(
+            "The battle of Moscow destroyed the myth of the invincibility of the Hitlerite army. Yet, as Marshal Vasilevsky wrote, the general offensive of the winter of 1942 did not completely destroy any of the main German groupings.",
+            "莫斯科会战打破了希特勒军队不可战胜的神话。但正如华西列夫斯基元帅所写，1942 年冬季的总攻没有彻底歼灭德军的任何一个主要集团。",
+          ) +
+          "</div>") +
       // when Moscow stands: the masthead slogan of the newspapers of 13 December 1941
-      (i >= 0 && "german" !== n.control
+      ("campaign" === scenarioId && i >= 0 && "german" !== n.control
         ? sloganHtml({ original: "Наше дело правое — победа будет за нами!", en: "Our cause is just: victory will be ours! (J. V. Stalin)", zh: "我们的事业是正义的——胜利必将属于我们！（И. В. 斯大林）" })
         : ""),
   };
@@ -4476,15 +4636,77 @@ function mapArtStyle() {
 function mapArtSeason() {
   return currentTurn && currentTurn.turn >= MAP_SNOW_FROM ? "winter" : "autumn";
 }
+// The six maps are loaded in the background soon after the game starts, one after the other (the season in play
+// first), so that switching the map later is at once. A map not loaded yet replaces the old one only when it has
+// arrived: until then the old map stays and the Layers bar says that the new one is loading.
+const mapArtLoads = {};
+function mapArtSrc(style, season) {
+  return "img/map_" + style + "_" + season + ".webp";
+}
+function loadMapArt(src) {
+  if (!mapArtLoads[src]) {
+    const im = new Image();
+    im.decoding = "async";
+    mapArtLoads[src] = new Promise(function (ok) {
+      // loaded is enough; the decoding is started too, but not waited for (a hidden page may never finish it)
+      im.onload = function () {
+        (im.decode && im.decode().catch(function () {}), ok(!0));
+      };
+      im.onerror = function () {
+        (delete mapArtLoads[src], ok(!1));
+      };
+    });
+    im.src = src;
+  }
+  return mapArtLoads[src];
+}
+function preloadMapArt() {
+  const season = mapArtSeason(),
+    other = "autumn" === season ? "winter" : "autumn",
+    list = [mapArtSrc(mapArtStyle(), season)];
+  MAP_ART_STYLES.forEach(function (s) {
+    list.push(mapArtSrc(s, season));
+  });
+  MAP_ART_STYLES.forEach(function (s) {
+    list.push(mapArtSrc(s, other));
+  });
+  list.reduce(function (chain, src) {
+    return chain.then(function () {
+      return loadMapArt(src);
+    });
+  }, Promise.resolve());
+}
+function mapLoadingNote(on, text) {
+  let note = document.getElementById("map_loading");
+  const select = document.getElementById("layer_map");
+  if (!note && select) ((note = document.createElement("span")), (note.id = "map_loading"), select.parentNode.appendChild(note));
+  note && ((note.textContent = on ? text || L(" loading the map…", " 地图加载中…") : ""), (note.style.display = on ? "inline" : "none"));
+}
+let mapArtSlow = 0;
 function applyMapArt() {
   const map = document.getElementById("map");
   if (!map) return;
-  const src = "img/map_" + mapArtStyle() + "_" + mapArtSeason() + ".webp";
-  map.getAttribute("src") !== src && map.setAttribute("src", src);
-  const select = document.getElementById("layer_map");
+  const src = mapArtSrc(mapArtStyle(), mapArtSeason()),
+    select = document.getElementById("layer_map");
   select && (select.value = mapArtChoice);
   // the charts take their terrain samples from the map: they are drawn once it has loaded
-  map.complete && map.naturalWidth ? drawBoardCharts() : map.addEventListener("load", drawBoardCharts, { once: !0 });
+  const show = function () {
+    (map.getAttribute("src") !== src && map.setAttribute("src", src),
+      map.complete && map.naturalWidth ? drawBoardCharts() : map.addEventListener("load", drawBoardCharts, { once: !0 }));
+  };
+  clearTimeout(mapArtSlow);
+  if (map.getAttribute("src") === src) return (mapLoadingNote(!1), void show());
+  mapArtSlow = setTimeout(function () {
+    mapLoadingNote(!0);
+  }, 250);
+  loadMapArt(src).then(function (loaded) {
+    // a newer request has taken over: its own timer and note
+    if (src !== mapArtSrc(mapArtStyle(), mapArtSeason())) return;
+    clearTimeout(mapArtSlow);
+    if (!loaded)
+      return void (mapLoadingNote(!0, L(" the map could not be loaded, it will be tried again online", " 地图加载失败，联网后会自动重试")), window.addEventListener("online", applyMapArt, { once: !0 }));
+    (mapLoadingNote(!1), show());
+  });
 }
 // ---------------------------------------------------------------- The reference charts on the board
 // The game draws its own charts from its rules (the numbers are the constants of the code above), in the language
@@ -4681,7 +4903,7 @@ function renderChartSheetA(look) {
     [icon(5, 2), { text: L("Railway", "铁路"), bold: !0 }, L("Russian rail movement phase: any number of units", "苏军铁路机动阶段：支数不限"), none, L("German supply: within " + RAILHEAD_RANGE + " hexes of a railhead (" + RAILHEAD_RANGE_MUD + " in the mud): Smolensk, Roslavl, from turn " + VYAZMA_RAILHEAD_TURN + " Vyazma", "德军补给：距铁路卸载站 " + RAILHEAD_RANGE + " 格内（泥泞时 " + RAILHEAD_RANGE_MUD + " 格）：斯摩棱斯克、罗斯拉夫利，第 " + VYAZMA_RAILHEAD_TURN + " 回合起加维亚济马")],
     [icon(11, 8, !0), { text: L("Star or cross", "红星或十字"), bold: !0 }, none, none, L("Set-up hexes: Russian (star), German (cross)", "初始部署位置：苏军（红星）、德军（十字）")],
     [badge("3–4"), { text: L("Mud", "泥泞"), bold: !0 }, L("1 hex per move outside the rail phase", "铁路机动以外每次只能走 1 格"), L("Panzer attack strength halved", "装甲部队进攻力减半"), L("Game turns 3 and 4", "第 3、4 回合")],
-    [badge(WINTER_START + "–" + LAST_TURN), { text: L("Winter", "冬季"), bold: !0 }, L("Ski troops cross forests at no extra cost", "滑雪部队穿越森林不额外消耗移动力"), L("Forests give no shift against ski troops", "森林对滑雪部队不左移"), L("Germans without winter clothing: +" + FATIGUE.winterOutsideCity + " fatigue a turn outside towns, where rest does not offset it, +" + FATIGUE.winterInTown + " in towns, none in major cities", "德军若无冬装：城外每回合 +" + FATIGUE.winterOutsideCity + " 疲劳，且休整不能抵消；城镇里 +" + FATIGUE.winterInTown + "，大城市里不加")],
+    [badge(WINTER_START + "–9"), { text: L("Winter", "冬季"), bold: !0 }, L("Ski troops cross forests at no extra cost", "滑雪部队穿越森林不额外消耗移动力"), L("Forests give no shift against ski troops", "森林对滑雪部队不左移"), L("Germans without winter clothing: +" + FATIGUE.winterOutsideCity + " fatigue a turn outside towns, where rest does not offset it, +" + FATIGUE.winterInTown + " in towns, none in major cities", "德军若无冬装：城外每回合 +" + FATIGUE.winterOutsideCity + " 疲劳，且休整不能抵消；城镇里 +" + FATIGUE.winterInTown + "，大城市里不加")],
   ];
   y = chartTable(ctx, look, 0, y, [62, 108, 160, 190, 180], [L("Symbol", "图示"), L("Terrain", "地形"), L("Movement", "移动"), L("Combat", "战斗"), L("Notes", "说明")], rows, 14, 54);
   // combat results
@@ -4788,6 +5010,8 @@ function renderChartSheetB(look) {
       8: [L("Deep frost", "酷寒深雪"), WINTER + L(". Counter-offensive: Guards cavalry, ski battalions, partisans", "。苏军反攻：近卫骑兵、滑雪营、游击队")],
       9: [L("Deep snow", "深雪"), WINTER + L(". German decision: Hitler's halt order. Last turn", "。德军决策：希特勒的死守令。最后一回合")],
     },
+    // the introductory scenario of Vyazma and Bryansk ends with turn 2
+    _scenarioEnd = 2 === LAST_TURN && (TURNS[2] = [L("First snow", "初雪"), L("Last turn of the scenario: the result is judged against the line of 17 October 1941", "剧本最后一回合：回合结束时对照 1941 年 10 月 17 日的战线评定结果")]),
     MUD_BG = "rgba(139, 94, 52, 0.22)",
     WINTER_BG = "rgba(70, 120, 185, 0.2)",
     rowsT = [];
@@ -6021,6 +6245,7 @@ function cleanAndSaveBeforeNewPhase(e) {
     (b4mSave.followingReinforcement = followingReinforcement),
     (b4mSave.function_name = e),
     (b4mSave.play_ai_as = playAIAs),
+    (b4mSave.scenario = scenarioId),
     (b4mSave.partisans = partisans.slice()),
     (b4mSave.liberationBonus = liberationBonus),
     (b4mSave.decisions = JSON.parse(JSON.stringify(decisions))),
@@ -6523,7 +6748,7 @@ function updateDashboardCombat() {
   } else
     ((document.getElementById("step_combat").style.display = "block"),
       (document.getElementById("step_combat_tip").innerText =
-        "Announce all the battles of this turn by selecting each set of defending and attacking units (or skip combat and go to the movement phase)."),
+        "Announce all the battles of this turn: click an enemy unit, and every unit of yours next to it that can attack joins in; click one of them to leave it out or bring it back, then press + (or skip combat and go to the movement phase)."),
       (document.getElementById("step_combat_tip").style.display = "block"),
       (document.getElementById("skip_combat").style.display = "block"),
       (document.getElementById("skip_announce").style.display = "none"),
@@ -6923,7 +7148,7 @@ function combatAnnouncePhase(e) {
     (document.getElementById("step_combat").style.display = "block"),
     "" === playAIAs || playAIAs !== currentTurn.army
       ? ((document.getElementById("step_combat_tip").innerText =
-          "Announce all the battles of this turn by selecting each set of defending and attacking units (or skip combat and go to the movement phase)."),
+          "Announce all the battles of this turn: click an enemy unit, and every unit of yours next to it that can attack joins in; click one of them to leave it out or bring it back, then press + (or skip combat and go to the movement phase)."),
         (document.getElementById("skip_combat").style.display = "block"),
         (document.getElementById("skip_to_movement").onclick = function () {
           ((document.getElementById("next_step_combat").style.display = this.checked
@@ -8658,6 +8883,13 @@ function replacementPhase(e) {
         ? 0
         : Math.max(0, 1 + decisionReplacements(currentTurn.turn, "german"));
   const n = function () {
+    const skipBox = document.getElementById("skip_to_special_movement");
+    t > 0 &&
+      ("" === playAIAs || playAIAs !== currentTurn.army) &&
+      ((document.getElementById("next_step_replacement").style.display = skipBox.checked ? "block" : "none"),
+      (document.getElementById("next_step_replacement").onclick = specialMovementPhase),
+      (document.getElementById("undo_replacement").style.display = skipBox.checked ? "none" : "inline-block"),
+      (document.getElementById("skip_replacement").style.display = "block"));
     t > 0
       ? "" === playAIAs || playAIAs !== currentTurn.army
         ? (document.getElementById("step_replacement_count").innerHTML =
@@ -8771,6 +9003,39 @@ function replacementPhase(e) {
     );
   };
   for (const e of b4mUnits) restable(e) && highlightHex(hexHighlights, Hex(e.position), "rgba(255, 196, 90, 0.35)");
+  // every step taken in this phase, in order: a second click on its hex takes it back (the step returns)
+  const tipEl = document.getElementById("step_replacement_tip");
+  let tipBeforeAllBack = null;
+  const placeHexes = o.slice(),
+    steps = [],
+    stepAt = function (hex) {
+      for (let k = steps.length - 1; k >= 0; k--) if (steps[k].x === hex.x && steps[k].y === hex.y) return k;
+      return -1;
+    },
+    clearCheck = function (hex) {
+      const c = hex.center().add(hex.toPoint());
+      countersHighlights.clearRect(c.x - 40, c.y - 40, 80, 80);
+    },
+    undoStep = function (k) {
+      const s = steps.splice(k, 1)[0],
+        hex = Hex(grid.get({ x: s.x, y: s.y })),
+        c = hex.center().add(hex.toPoint()),
+        u = b4mUnits[s.index];
+      clearCheck(hex);
+      if ("place" === s.kind) {
+        // the unit goes back off the map; the free placement hexes light up again
+        (clearUnit(board, u, c.x - 40, c.y - 40), (u.position = null), (u.strength = s.strength), (u.ski = s.ski), (u.fatigue = s.fatigue));
+        for (const h of o) clearHex(hexHighlights, Hex(h));
+        o = placeHexes.filter(function (h) {
+          return !lookupUnit(Hex(grid.get({ x: h.x, y: h.y })));
+        });
+        for (const h of o) highlightHex(hexHighlights, Hex(h));
+        null !== tipBeforeAllBack && ((tipEl.innerText = tipBeforeAllBack), (tipBeforeAllBack = null));
+      } else if ("restore" === s.kind) {
+        ((u.strength = "reduced"), (u.fatigue = s.fatigue), drawUnit(board, u, c.x - 30, c.y - 30), r.push(u), highlightHex(hexHighlights, hex));
+      } else ((u.fatigue = s.fatigue), highlightHex(hexHighlights, hex, "rgba(255, 196, 90, 0.35)"));
+      (scheduleStatusRefresh(), t++, n());
+    };
   ("" === playAIAs || playAIAs !== currentTurn.army) &&
     (document.getElementById("step_replacement_tip").innerText +=
       (0 === o.length
@@ -8790,9 +9055,10 @@ function replacementPhase(e) {
     );
   });
   const a = function (e) {
-    if (e && e.x >= 0 && e.y >= 0) {
+    if (e && e.x >= 0 && e.y >= 0 && grid.get(e)) {
       const a = Hex(grid.get(e)),
         l = lookupUnit(a);
+      if (a && stepAt(a) > -1) return void undoStep(stepAt(a));
       if (a && t > 0) {
         let e = -1;
         for (let t = 0; t < o.length; t++)
@@ -8803,6 +9069,7 @@ function replacementPhase(e) {
         if (e > -1) {
           let r = i();
           if (r) {
+            steps.push({ kind: "place", x: a.x, y: a.y, index: b4mUnitsIndex(r), strength: r.strength, ski: r.ski, fatigue: r.fatigue });
             clearHex(hexHighlights, a);
             let i = a.center().add(a.toPoint());
             ((r.position = { x: a.x, y: a.y }),
@@ -8820,10 +9087,14 @@ function replacementPhase(e) {
           }
           // the last eliminated unit is back on the map: the placement hexes go out, and the tip says why
           // (out here, i is the function that finds the next unit to rebuild, not the point of the hex)
-          if (r && t > 0 && o.length > 0 && !i()) {
+          if (r && o.length > 0 && !i()) {
             for (const h of o) clearHex(hexHighlights, Hex(h));
-            ((o = []),
-              (document.getElementById("step_replacement_tip").innerText += L(
+            o = [];
+            t > 0 &&
+              null === tipBeforeAllBack &&
+              ("" === playAIAs || playAIAs !== currentTurn.army) &&
+              ((tipBeforeAllBack = tipEl.innerText),
+              (tipEl.innerText += L(
                 " All your eliminated units are back on the map, so no new unit can be placed: the remaining steps can only restore a half-strength unit in communication or rest a tired full-strength one (orange).",
                 "被消灭的部队已经全部重建，没有新部队可以放了：剩下的补充兵员只能补充有补给的减员部队，或者让疲劳的满编部队（橙色）休整。",
               )));
@@ -8836,6 +9107,7 @@ function replacementPhase(e) {
               break;
             }
           if (e > -1) {
+            steps.push({ kind: "restore", x: a.x, y: a.y, index: b4mUnitsIndex(r[e]), fatigue: b4mUnits[b4mUnitsIndex(r[e])].fatigue || 0 });
             ((r[e].strength = "full"), (b4mUnits[b4mUnitsIndex(r[e])].fatigue = 0), clearHex(hexHighlights, a));
             let i = a.center().add(a.toPoint());
             (drawUnit(board, r[e], i.x - 30, i.y - 30),
@@ -8852,6 +9124,7 @@ function replacementPhase(e) {
           } else {
             const e = b4mUnits[b4mUnitsIndex(l)];
             if (e && restable(e)) {
+              steps.push({ kind: "rest", x: a.x, y: a.y, index: b4mUnitsIndex(e), fatigue: e.fatigue || 0 });
               ((e.fatigue = 0), clearHex(hexHighlights, a));
               const i = a.center().add(a.toPoint());
               (countersHighlights.drawImage(document.getElementById("check_counter"), i.x - 40, i.y - 40, 80, 80),
@@ -8864,7 +9137,9 @@ function replacementPhase(e) {
       }
     }
   };
+  // only clicks on the map count (not on the panel, nor on the charts beyond the grid)
   handleReplacementClick = function (e) {
+    if ("counters_highlights" !== e.target.id) return;
     const t = Grid.pointToHex(e.offsetX, e.offsetY);
     a(t);
   };
@@ -9340,8 +9615,13 @@ function finalResults(e) {
   ((document.querySelector("#final_results > div.hud_title").innerHTML = t),
     (document.getElementById("final_results_tip").innerHTML = n + "<br /><br />" + lossesText() + "."));
   // the result on the whole screen, in the paper of the side at the table, with its music
-  const plain = String(t).replace(/<[^>]+>/g, "").trim(),
-    lossesLine = isZh() ? zhText(lossesText()) + "。" : lossesText() + ".";
+  const pockets = pocketsAtEnd(),
+    plain = String(t).replace(/<[^>]+>/g, "").trim(),
+    lossesLine =
+      (isZh() ? zhText(lossesText()) + "。" : lossesText() + ".") +
+      (pockets
+        ? L(" The pockets of Vyazma and Bryansk: the Red Army has lost as much as the seven armies cut off in October 1941.", "维亚济马—布良斯克包围圈：苏军的损失已经和 1941 年 10 月被围的 7 个集团军一样多。")
+        : "");
   showEnding(standardGrade(), plain, standardResult().details + "<br /><br />" + lossesLine);
 }
 // ---------------------------------------------------------------- The end of the game, on the whole screen
@@ -9511,7 +9791,7 @@ function standardGrade() {
 function showEnding(grade, resultLabel, details) {
   const paper = "" !== playAIAs ? ("soviet" === playAIAs ? "german" : "soviet") : 0 === grade.indexOf("german") ? "german" : "soviet",
     won = 0 === grade.indexOf(paper) || ("historical" === grade && "soviet" === paper),
-    T = ENDING_TEXTS[paper][grade],
+    T = ((SCENARIO_ENDING_TEXTS[scenarioId] || ENDING_TEXTS)[paper] || ENDING_TEXTS[paper])[grade] || ENDING_TEXTS[paper][grade],
     soviet = "soviet" === paper,
     photo = soviet
       ? '<figure class="dispatch_photo"><img src="img/splash_kremlin_1941.jpg" alt="" /><figcaption>' +
@@ -9542,7 +9822,9 @@ function showEnding(grade, resultLabel, details) {
     '</div></div><table class="dispatch_meta"><tr><th>' +
     L("Date", "日期") +
     "</th><td>" +
-    L(MOSCOW_FALL_DATES[LAST_TURN] + " 1941", TURN_DATES_ZH[LAST_TURN]) +
+    (scenarioOf(scenarioId).endDate
+      ? L(scenarioOf(scenarioId).endDate[0], scenarioOf(scenarioId).endDate[1])
+      : L(MOSCOW_FALL_DATES[LAST_TURN] + " 1941", TURN_DATES_ZH[LAST_TURN])) +
     "</td></tr><tr><th>" +
     L("Result", "结果") +
     "</th><td>" +
@@ -9561,7 +9843,9 @@ function showEnding(grade, resultLabel, details) {
             : { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "德国占领者必亡！" },
         )
       : "") +
-    '<div class="ending_buttons"><button type="button" class="dispatch_continue ending_new">' +
+    '<div class="ending_buttons"><button type="button" class="dispatch_continue ending_closing">' +
+    L("Closing scene ▶", "片尾 ▶") +
+    '</button><button type="button" class="dispatch_continue ending_new">' +
     L("New game", "新游戏") +
     '</button><button type="button" class="dispatch_continue ending_map">' +
     L("Look at the map", "查看地图") +
@@ -9570,16 +9854,442 @@ function showEnding(grade, resultLabel, details) {
   overlay.querySelector(".ending_new").onclick = function () {
     newGame();
   };
+  overlay.querySelector(".ending_closing").onclick = function () {
+    showClosingScene(paper);
+  };
   overlay.querySelector(".ending_map").onclick = function () {
     ((overlay.style.display = "none"), (overlay.innerHTML = ""));
   };
   (playEndingMusic(endingMusic(paper, grade, won)), endingAchievements(grade));
 }
+// ---------------------------------------------------------------- The name, the languages, the scenarios, the menus
+// The game is called «Before Moscow: Frozen Dead, Scorched Earth» (咫尺莫斯科：凌骸焦土): a neutral place name, and
+// the winter as both sides and the people between them paid for it.
+const GAME_NAME = { en: ["Before Moscow", "Frozen Dead, Scorched Earth"], zh: ["咫尺莫斯科", "凌骸焦土"] };
+function gameName(part) {
+  return (GAME_NAME[lang] || GAME_NAME.en)[part];
+}
+// The languages of the interface, in the order of the language screen. The texts of the game come from L(en, zh) and
+// the dictionaries of the Chinese interface (ZH_WORDS …); a new language (Russian, German …) is added here, with its
+// own column in L() and its own dictionaries, and appears on the language screen by itself.
+const LANGS = [
+  { code: "zh", name: "简体中文", sub: "Chinese" },
+  { code: "en", name: "English", sub: "英语" },
+];
+function setLanguageCode(code) {
+  lang = LANGS.some(function (l) {
+    return l.code === code;
+  })
+    ? code
+    : "en";
+  try {
+    window.localStorage.setItem("b4mLang", lang);
+  } catch (e) {}
+  applyLanguage();
+}
+// Three scenarios. The two introductory ones teach one side each: the Germans close the pockets of Vyazma and
+// Bryansk (turns 1 and 2), the Russians strike back before Moscow (turns 8 and 9, from 5 December). The campaign is the
+// whole battle. A scenario not ready yet is shown, but cannot be started.
+const SCENARIOS = [
+  {
+    id: "typhoon",
+    kind: "intro",
+    side: "german",
+    lastTurn: 2,
+    endDate: ["17 October 1941", "1941 年 10 月 17 日"],
+    ready: !0,
+    title: ["Vyazma and Bryansk", "维亚济马—布良斯克合围"],
+    dates: ["2–17 October 1941 · turns 1–2 · Germans", "1941 年 10 月 2 日至 17 日 · 第 1—2 回合 · 德军"],
+    text: [
+      "Typhoon opens. Break through on both wings, close the panzer pincers behind Vyazma and Bryansk, and destroy the armies inside before the mud comes. Learn the zones of control, the odds, the special panzer movement.",
+      "“台风”行动打响。两翼突破，让装甲钳形在维亚济马和布良斯克后方合拢，赶在泥泞到来前歼灭圈内的集团军。学习控制区、兵力比和装甲部队的特殊移动。",
+    ],
+    briefing: [
+      "2 October 1941. Army Group Centre attacks on the whole front. In two turns, before the autumn rain turns the roads to mud, the panzer corps must break through on both wings and meet behind the Russian armies at Vyazma and around Bryansk. Turn 1 begins with your combat phase: open the gaps. A unit entering an enemy zone of control must stop, so the pincers close in turn 2, in the special panzer movement. Then destroy what is inside. The result compares the towns the Russians still hold with what they held on 17 October 1941 (Moscow, Tula, Ryazan, Mozhaisk); the Russian losses are counted too: historically seven armies were cut off.",
+      "1941 年 10 月 2 日，中央集团军群在整个正面发起进攻。你有两个回合：赶在秋雨把道路变成烂泥之前，装甲军要在两翼突破，在维亚济马和布良斯克一带苏军集团军的背后会师。第 1 回合从你的战斗阶段开始：先打开缺口。部队一进入敌方控制区就必须停下，所以钳形要到第 2 回合的装甲部队特殊移动中才能合拢，然后歼灭圈内之敌。结果按苏军还控制的城市和 1941 年 10 月 17 日的实际情况（莫斯科、图拉、梁赞、莫扎伊斯克）比较，并统计苏军的损失：史实上有 7 个集团军被围。",
+    ],
+  },
+  {
+    id: "counter",
+    kind: "intro",
+    side: "soviet",
+    lastTurn: 9,
+    ready: !1,
+    title: ["The counter-blow before Moscow", "莫斯科城下的反突击"],
+    dates: ["5–15 December 1941 · turns 8–9 · Russians", "1941 年 12 月 5 日至 15 日 · 第 8—9 回合 · 苏军"],
+    text: [
+      "The German offensive has spent itself at the gates of Moscow. Throw the reserves of the Stavka at the exhausted panzer groups north and south of the capital and retake the towns. Learn the winter, fatigue, the ski troops and the cavalry.",
+      "德军的攻势在莫斯科城下耗尽了。把大本营预备队投向首都南北两翼疲惫不堪的装甲集群，收复城镇。学习冬季、疲劳、滑雪部队和骑兵。",
+    ],
+    pending: ["The positions of 5 December are being checked against the maps of the time", "12 月 5 日的部署正在按当年地图考证"],
+  },
+  {
+    id: "campaign",
+    kind: "campaign",
+    lastTurn: 9,
+    ready: !0,
+    title: ["The Battle of Moscow", "莫斯科会战"],
+    dates: ["2 October – 15 December 1941 · nine turns", "1941 年 10 月 2 日至 12 月 15 日 · 九个回合"],
+    text: [
+      "The whole battle: Typhoon, the mud, the November offensive, the frost and the counter-offensive.",
+      "完整的会战：“台风”行动、泥泞、十一月攻势、严寒和反攻。",
+    ],
+  },
+];
+let scenarioId = "campaign",
+  helpAfterBriefing = !1;
+function scenarioOf(id) {
+  return (
+    SCENARIOS.find(function (s) {
+      return s.id === id;
+    }) || SCENARIOS[SCENARIOS.length - 1]
+  );
+}
+function setScenario(id) {
+  const s = scenarioOf(id);
+  ((scenarioId = s.id), (LAST_TURN = s.lastTurn));
+}
+// the briefing of an introductory scenario, on paper, when it begins
+function showScenarioBriefing() {
+  const s = scenarioOf(scenarioId);
+  if (!s.briefing) return;
+  const box = document.createElement("div");
+  ((box.id = "scenario_briefing"),
+    (box.innerHTML =
+      '<div class="brief_box"><div class="brief_head">' +
+      L("Introductory scenario", "入门剧本") +
+      "</div><h2>" +
+      L(s.title[0], s.title[1]) +
+      '</h2><div class="brief_dates">' +
+      L(s.dates[0], s.dates[1]) +
+      "</div><p>" +
+      L(s.briefing[0], s.briefing[1]) +
+      '</p><button type="button" class="dispatch_continue">' +
+      L("To your orders", "开始") +
+      "</button></div>"),
+    document.body.appendChild(box),
+    (box.querySelector("button").onclick = function () {
+      (box.remove(), helpAfterBriefing && ((helpAfterBriefing = !1), (document.getElementById("help_content").style.display = "flex")));
+    }));
+}
+// ---- the screens of the title
+let menuScreen = "";
+function menuText() {
+  const set = function (id, text) {
+    const e = document.getElementById(id);
+    e && (e.textContent = text);
+  };
+  (menuHeading(),
+    (document.title = gameName(0) + (isZh() ? "：" : ": ") + gameName(1)),
+    set("next_continue_button", L("Continue the game", "继续游戏")),
+    set("menu_new_button", L("New game", "新游戏")),
+    set("achievements_button", L("Achievements", "成就")),
+    set("menu_kb_button", L("Rules library", "规则知识库")),
+    set("menu_lang_button", "中文 · English"),
+    set("menu_scenarios_prompt", L("Choose a scenario", "选择剧本")),
+    set("next_solitaire_button", L("Two players at one screen", "双人轮流")));
+  for (const b of document.querySelectorAll(".menu_back")) b.textContent = L("← Back", "← 返回");
+  const sides = [
+    ["next_human_vs_soviet_button", "Play Germany", "扮演德军"],
+    ["next_human_vs_german_button", "Play the Soviet Union", "扮演苏军"],
+  ];
+  for (const s of sides) {
+    const e = document.getElementById(s[0]);
+    e && ((e.querySelector(".side_label").textContent = L(s[1], s[2])), (e.querySelector(".side_sub").textContent = L("against the computer", "对战电脑")));
+  }
+  const list = document.getElementById("menu_lang_list");
+  list &&
+    (list.innerHTML = LANGS.map(function (l) {
+      return '<div class="menu_button lang_button' + (l.code === lang ? " current" : "") + '" data-lang="' + l.code + '"><span>' + l.name + "</span><small>" + l.sub + "</small></div>";
+    }).join(""));
+  const cards = document.getElementById("scenario_cards");
+  cards &&
+    (cards.innerHTML = SCENARIOS.map(function (s) {
+      const sideImg = "german" === s.side ? "img/german_marker.png" : "soviet" === s.side ? "img/soviet_marker.png" : "";
+      let buttons = "";
+      s.ready
+        ? "campaign" === s.kind
+          ? (buttons = '<div class="menu_button scen_go" data-scen="campaign" data-mode="campaign">' + L("Open the campaign", "进入会战") + "</div>")
+          : (buttons =
+              '<div class="menu_button scen_go" data-scen="' + s.id + '" data-mode="ai">' + L("german" === s.side ? "Play Germany against the computer" : "Play the Soviet Union against the computer", "german" === s.side ? "扮演德军（对战电脑）" : "扮演苏军（对战电脑）") + "</div>" +
+              '<div class="menu_button menu_small scen_go" data-scen="' + s.id + '" data-mode="hotseat">' + L("Two players at one screen", "双人轮流") + "</div>")
+        : (buttons = '<div class="scen_pending">' + L(s.pending[0], s.pending[1]) + "</div>");
+      return (
+        '<div class="scenario_card ' + s.kind + (s.ready ? "" : " pending") + '"><div class="scen_kicker">' +
+        (sideImg ? '<img src="' + sideImg + '" alt="" />' : "") +
+        ("intro" === s.kind ? L("Introductory scenario", "入门剧本") : L("Campaign", "完整剧本")) +
+        '</div><div class="scen_title">' + L(s.title[0], s.title[1]) + '</div><div class="scen_dates">' + L(s.dates[0], s.dates[1]) + '</div><p class="scen_text">' + L(s.text[0], s.text[1]) + '</p><div class="scen_buttons">' + buttons + "</div></div>"
+      );
+    }).join(""));
+}
+// the big title: the name of the game on the menus, the name of the battle over the campaign
+function menuHeading() {
+  const main = document.getElementById("splash_main"),
+    band = document.getElementById("splash_band");
+  if (!main || !band) return;
+  "campaign" === menuScreen
+    ? ((main.textContent = L("The Battle of Moscow", "莫斯科会战")), (band.textContent = "Битва за Москву · 1941"))
+    : ((main.textContent = gameName(0)), (band.textContent = gameName(1)));
+}
+function showMenu(screen) {
+  menuScreen = screen;
+  for (const id of ["lang", "main", "scenarios", "campaign"]) {
+    const e = document.getElementById("menu_" + id);
+    e && e.classList.toggle("on", id === screen);
+  }
+  menuHeading();
+  const film = document.getElementById("menu_film"),
+    campaign = "campaign" === screen;
+  if (film) {
+    film.style.display = campaign ? "none" : "";
+    if (campaign) film.pause();
+    else {
+      film.getAttribute("src") || film.setAttribute("src", "video/menu_1941.webm");
+      const p = film.play();
+      p && p.catch && p.catch(function () {});
+    }
+  }
+  // the chronicle of the autumn of 1941 runs only behind the campaign
+  if (campaign) splashScenes.length ? splashGoTo(splashChapter, 0) : startSplashChronicle();
+  else {
+    clearTimeout(splashSceneTimer);
+    for (const s of splashScenes) (s.el.classList.remove("on"), s.video && s.video.pause());
+  }
+  document.getElementById("splash_title").dataset.screen = screen;
+}
+function startScenario(id, mode) {
+  setScenario(id);
+  "campaign" === id ? showMenu("campaign") : ("ai" === mode ? ("german" === scenarioOf(id).side ? startGameVsSovietAI() : startGameVsGermanAI()) : startGame(), setTimeout(showScenarioBriefing, 700));
+}
+function initMenu() {
+  if (!document.getElementById("splash_title")) return;
+  const film = document.getElementById("menu_film");
+  // the film has no length of its own to loop on: it starts again when it ends
+  film &&
+    film.addEventListener("ended", function () {
+      ((film.currentTime = 0), film.play().catch(function () {}));
+    });
+  document.getElementById("splash_title").addEventListener("click", function (e) {
+    const t = e.target.closest("[data-lang], [data-to], .scen_go, #menu_new_button, #menu_lang_button");
+    if (!t) return;
+    t.dataset.lang
+      ? (setLanguageCode(t.dataset.lang), menuText(), showMenu("main"))
+      : t.dataset.to
+        ? showMenu(t.dataset.to)
+        : "menu_new_button" === t.id
+          ? showMenu("scenarios")
+          : "menu_lang_button" === t.id
+            ? showMenu("lang")
+            : startScenario(t.dataset.scen, t.dataset.mode);
+  });
+  let chosen = null;
+  try {
+    chosen = window.localStorage.getItem("b4mLang");
+  } catch (e) {}
+  (menuText(), showMenu(chosen ? "main" : "lang"));
+}
+// The results of the introductory scenario Vyazma and Bryansk (turns 1 and 2), against what the Russians held on
+// 17 October 1941: Moscow, Tula, Ryazan and Mozhaisk (the Germans broke into Mozhaisk on the 18th).
+const SCENARIO_ENDING_TEXTS = {
+  typhoon: {
+    german: {
+      germanDecisive: [
+        ["Moscow has fallen", "莫斯科陷落了"],
+        ["The pockets are closed, and the panzer spearheads did not wait for the rain: they broke into Moscow and held it to 17 October 1941. [[Moscow is in German hands]].", "包围圈已经合拢，装甲先头部队没有等秋雨来，就冲进了莫斯科，并一直守到 1941 年 10 月 17 日。[[莫斯科落入德军手中]]。"],
+      ],
+      germanMajor: [
+        ["The double battle is won", "双重合围战大获全胜"],
+        ["More Russian towns have fallen than by 17 October 1941. The armies in the pockets are destroyed; [[the Mozhaisk line is all that stands before Moscow]].", "陷落的俄国城镇比 1941 年 10 月 17 日还多。圈内的集团军已被歼灭；[[莫斯科前面只剩莫扎伊斯克防线了]]。"],
+      ],
+      germanWin: [
+        ["The pockets are closed", "包围圈合拢了"],
+        ["The army group has taken more than it did by 17 October 1941. The Wehrmacht communiqué counts the prisoners; [[then the rain begins]].", "集团军群拿下的地方比 1941 年 10 月 17 日多。国防军公报在清点俘虏；[[然后秋雨来了]]。"],
+      ],
+      historical: [
+        ["As in October 1941", "和 1941 年 10 月一样"],
+        ["Vyazma and Bryansk are taken and the pockets are being emptied, as in October 1941. But the Russians still hold Mozhaisk, and [[the roads are turning to mud]].", "维亚济马和布良斯克已被攻占，包围圈正在肃清，和 1941 年 10 月一样。但俄国人还守着莫扎伊斯克，[[道路正在变成烂泥]]。"],
+      ],
+      sovietWin: [
+        ["The pockets have leaked", "包围圈漏了"],
+        ["The Russian armies have broken out of the ring, and they hold more than they did on 17 October 1941. [[The decisive battle has not been won.]]", "俄国集团军冲出了包围，他们守住的地方比 1941 年 10 月 17 日还多。[[决定性的会战没有打赢。]]"],
+      ],
+      sovietDecisive: [
+        ["The offensive is stuck", "攻势受阻"],
+        ["The panzer pincers never met. The Russian front stands west of where it stood on 17 October 1941, and [[the mud is coming]].", "装甲钳形始终没有合拢。俄国人的战线还在 1941 年 10 月 17 日那条线以西，[[而泥泞就要来了]]。"],
+      ],
+    },
+    soviet: {
+      germanDecisive: [
+        ["The enemy has broken into the capital", "敌人攻入了首都"],
+        ["The fronts before Moscow have been broken, the armies of Vyazma and Bryansk lost, and the enemy holds the capital. [[The war is not over: the Soviet people will take Moscow back!]]", "莫斯科前面的各方面军被突破，维亚济马和布良斯克的集团军覆没，敌人占领了首都。[[战争还没有结束：苏联人民一定会把莫斯科夺回来！]]"],
+      ],
+      germanMajor: [
+        ["Heavy fighting on the Western direction", "西方向激战"],
+        ["The enemy holds more of our towns than on 17 October 1941. The surrounded armies fight on; [[the reserves are gathering on the Mozhaisk line]].", "敌人占领的我方城镇比 1941 年 10 月 17 日还多。被围的集团军仍在战斗；[[预备队正在莫扎伊斯克防线集结]]。"],
+      ],
+      germanWin: [
+        ["The armies fight in the encirclement", "被围的集团军仍在战斗"],
+        ["The enemy has taken more than by 17 October 1941. Every day the surrounded armies hold [[is a day won for the defence of Moscow]].", "敌人拿下的地方比 1941 年 10 月 17 日多。被围的集团军多坚持一天，[[就为保卫莫斯科多赢得一天]]。"],
+      ],
+      historical: [
+        ["As in October 1941", "和 1941 年 10 月一样"],
+        ["Vyazma and Bryansk have fallen, as in October 1941, but Mozhaisk, Tula and Moscow hold. [[The blood of the surrounded armies was not shed in vain.]]", "维亚济马和布良斯克失守，和 1941 年 10 月一样，但莫扎伊斯克、图拉和莫斯科守住了。[[被围部队流的血没有白流。]]"],
+      ],
+      sovietWin: [
+        ["The enemy is held", "敌人被挡住了"],
+        ["Our armies have broken out of the ring and hold more than they did on 17 October 1941. [[The enemy's plan is failing.]]", "我军冲出了包围，守住的地方比 1941 年 10 月 17 日还多。[[敌人的计划正在破产。]]"],
+      ],
+      sovietDecisive: [
+        ["The enemy's offensive has failed", "敌人的进攻失败了"],
+        ["The fascist pincers never closed. Our front stands west of where it stood on 17 October 1941: [[the road to Moscow is barred]].", "法西斯的钳形攻势始终没有合拢。我们的战线还在 1941 年 10 月 17 日那条线以西：[[通往莫斯科的路被堵死了]]。"],
+      ],
+    },
+  },
+};
+// ---------------------------------------------------------------- The closing scene
+// After the result, as at the end of a film: the newsreels of the side at the table run without their sound, the
+// ending music goes on, and the titles roll over them: the films, the music, the recordings, the pictures and the
+// sources of the game. The Soviet footage is cut from «Разгром немецких войск под Москвой» (1942): the counter-
+// offensive in the snow, the cavalry, the liberated towns. The German footage is cut from «Die Deutsche Wochenschau»
+// Nr. 585 and 588 (November and December 1941): the advance, the mud, the panzers in the snow, the burning villages,
+// the columns of prisoners; the burned-in subtitles and the mark of the copy are cropped away.
+const CLOSING_FILMS = { soviet: "video/ending_soviet_1941.webm", german: "video/ending_german_1941.webm" };
+const CLOSING_CREDITS = [
+  [
+    ["Films", "影像"],
+    [
+      ["«Разгром немецких войск под Москвой» (Moscow Strikes Back), Central Studio of Documentary Films, 1942, directed by L. Varlamov and I. Kopalin: the Soviet closing scene, the title screen and the Soviet artillery", "《莫斯科城下德军的覆灭》，中央新闻纪录片制片厂，1942 年，Л. 瓦尔拉莫夫、И. 科帕林导演：苏方片尾影像、开场画面、苏军炮声"],
+      ["«Die Deutsche Wochenschau» Nr. 585 and 588, November and December 1941: the German closing scene", "《德意志新闻周报》第 585、588 期，1941 年 11—12 月：德方片尾影像"],
+      ["Photographs of 1941 on the title screen and in the dispatches", "开场画面和文书里的 1941 年新闻照片"],
+    ],
+  ],
+  [
+    ["Music", "音乐"],
+    [
+      ["«Песня защитников Москвы» — B. Mokrousov, A. Surkov, recording of 1941; and the Hearts of Iron IV arrangement", "《莫斯科保卫者之歌》——Б. 莫克罗乌索夫曲，А. 苏尔科夫词，1941 年录音；《钢铁雄心 4》改编版"],
+      ["«По долинам и по взгорьям» — Red Army Song and Dance Ensemble, 1939", "《远东游击队之歌》——红军歌舞团，1939 年"],
+      ["«Марш артиллеристов» — T. Khrennikov, V. Gusev", "《炮兵进行曲》——Т. 赫连尼科夫曲，В. 古谢夫词"],
+      ["«Соловьи» — V. Solovyov-Sedoi, A. Fatyanov", "《夜莺》——В. 索洛维约夫-谢多伊曲，А. 法季亚诺夫词"],
+      ["«Я убит подо Ржевом» — A. Tvardovsky, Ivan Karpov", "《我在勒热夫城下阵亡》——А. 特瓦尔多夫斯基词，伊万·卡尔波夫曲"],
+      ["«Тёмная ночь» — N. Bogoslovsky, V. Agatov; Mark Bernes, 1943", "《黑夜》——Н. 博戈斯洛夫斯基曲，В. 阿加托夫词；马克·别尔涅斯演唱，1943 年"],
+      ["„Lili Marleen“ — N. Schultze, H. Leip; Lale Andersen, 1939", "《莉莉·玛莲》——N. 舒尔策曲，H. 莱普词；拉莉·安德森演唱，1939 年"],
+      ["„Russlandlied“, 1941", "《俄罗斯之歌》，1941 年"],
+      ["„Erika“ — Herms Niel", "《Erika》——赫姆斯·尼尔"],
+      ["„SS marschiert in Feindesland“", "《SS marschiert in Feindesland》"],
+      ["„Nach Ostland laßt uns reiten“, „Nach Ostland geht der Ritt“", "《Nach Ostland laßt uns reiten》《Nach Ostland geht der Ritt》"],
+      ["„Himno de la División Azul“", "《Himno de la División Azul》"],
+      ["„Die Moorsoldaten“ — Ernst Busch, 1938", "《沼泽地士兵》——恩斯特·布希演唱，1938 年"],
+      ["“The Rising Sun Blues” — Georgia Turner, 1937", "《日升之屋》——佐治亚·特纳演唱，1937 年录音"],
+    ],
+  ],
+  [
+    ["Recordings", "录音"],
+    [
+      ["The Maybach engine of Tiger 131 at the Tank Museum, Bovington", "博文顿坦克博物馆虎式 131 号的迈巴赫发动机"],
+      ["A Ju 87 diving with its siren, from a film of 1940", "斯图卡（Ju 87）开着警报俯冲，取自 1940 年影片"],
+      ["The AM-38 engine of an Il-2, from «Эксплоатация самолета ИЛ-2», Air Force Research Institute, 1943", "伊尔-2 的 AM-38 发动机，取自苏联空军科学研究所 1943 年影片《伊尔-2 飞机的使用》"],
+    ],
+  ],
+  [
+    ["Pictures", "图片"],
+    [
+      ["The decorations of the achievements: photographs on Wikimedia Commons", "成就的勋章和奖章：维基共享资源上的照片"],
+      ["The three maps: after the Red Army General Staff map of 1941, the Deutsche Heereskarte and air photographs", "三套地图：仿 1941 年苏军总参谋部地图、德军陆军地图和航空照片"],
+    ],
+  ],
+  [
+    ["Sources", "史料"],
+    [
+      ["A. M. Samsonov, «Крах фашистской агрессии 1939–1945», Moscow: Nauka, 1980", "А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，莫斯科：科学出版社，1980 年"],
+      ["B. M. Shaposhnikov (ed.), «Разгром немецких войск под Москвой», General Staff, 1943", "Б. М. 沙波什尼科夫主编《莫斯科城下德军的覆灭》，总参谋部，1943 年"],
+      ["G. K. Zhukov, «Воспоминания и размышления»; K. K. Rokossovsky, «Солдатский долг»", "Г. К. 朱可夫《回忆与思考》；К. К. 罗科索夫斯基《军人的天职》"],
+      ["The communiqués of the Soviet Information Bureau and of the Wehrmacht; «Красная звезда», 1941", "苏联情报局公报和德国国防军公报；《红星报》，1941 年"],
+      ["F. Halder, war diary; H. Guderian, G. Blumentritt (in Russian translation)", "F. 哈尔德的战时日记；H. 古德里安、G. 布卢门特里特的回忆（俄译本）"],
+    ],
+  ],
+];
+function showClosingScene(paper) {
+  let box = document.getElementById("closing_scene");
+  box && box.remove();
+  box = document.createElement("div");
+  box.id = "closing_scene";
+  const soviet = "soviet" === paper,
+    roll =
+      '<div class="closing_title">' +
+      gameName(0) +
+      "<small>" +
+      gameName(1) +
+      "</small></div>" +
+      (soviet
+        ? '<div class="closing_motto"><div>Вечная слава героям, павшим в боях за свободу и независимость нашей Родины!</div><div>' +
+          L("Eternal glory to the heroes who fell fighting for the freedom and independence of our Motherland!", "在为祖国的自由和独立而进行的战斗中牺牲的英雄们永垂不朽！") +
+          "</div></div>"
+        : "") +
+      CLOSING_CREDITS.map(function (s) {
+        return (
+          '<div class="closing_section"><h3>' +
+          L(s[0][0], s[0][1]) +
+          "</h3>" +
+          s[1]
+            .map(function (i) {
+              return "<p>" + L(i[0], i[1]) + "</p>";
+            })
+            .join("") +
+          "</div>"
+        );
+      }).join("") +
+      '<div class="closing_end">' +
+      (soviet ? "Конец" : "Ende") +
+      "<small>" +
+      L("The End", "终") +
+      "</small></div>";
+  box.innerHTML =
+    '<video class="closing_film" muted playsinline autoplay preload="auto"></video><div class="closing_shade"></div><div class="closing_roll">' +
+    roll +
+    '</div><button type="button" class="closing_close">' +
+    L("Close", "关闭") +
+    " ✕</button>";
+  document.body.appendChild(box);
+  const film = box.querySelector(".closing_film"),
+    rollEl = box.querySelector(".closing_roll"),
+    close = function () {
+      (box.remove(), document.removeEventListener("keydown", onKey));
+    },
+    onKey = function (e) {
+      "Escape" === e.key && close();
+    };
+  // the film starts again when it ends (it has no length of its own to loop on); with no film, a black screen
+  ((film.onerror = function () {
+    film.style.display = "none";
+    const still = document.createElement("div");
+    ((still.className = "closing_film closing_still"),
+      (still.style.backgroundImage = "url(" + (soviet ? "img/splash_kremlin_1941.jpg" : "img/menu_poster.jpg") + ")"),
+      film.after(still));
+  }),
+    film.addEventListener("ended", function () {
+      ((film.currentTime = 0), film.play().catch(function () {}));
+    }),
+    // a wide film (the newsreel, cropped to the cinema shape) is letterboxed on a narrow screen, not cut to pieces
+    film.addEventListener("loadedmetadata", function () {
+      film.classList.toggle("wide", film.videoWidth / film.videoHeight > 1.6);
+    }),
+    (film.src = CLOSING_FILMS[paper] || ""),
+    film.play && film.play().catch(function () {}));
+  // the titles roll at an even pace, about 40 pixels a second, and stop on the last card
+  const h = rollEl.scrollHeight,
+    travel = h + window.innerHeight * 0.5;
+  (rollEl.style.setProperty("--roll-from", window.innerHeight + "px"),
+    rollEl.style.setProperty("--roll-to", -(h - window.innerHeight * 0.55) + "px"),
+    (rollEl.style.animationDuration = Math.round(travel / 40) + "s"),
+    rollEl.classList.add("rolling"),
+    (box.querySelector(".closing_close").onclick = close),
+    document.addEventListener("keydown", onKey));
+}
 function newGame() {
   (window.localStorage.removeItem("b4mSave"), window.location.reload(!0));
 }
 function continueGame() {
-  ((b4mSave = JSON.parse(window.localStorage.getItem("b4mSave"))), startGame());
+  ((b4mSave = JSON.parse(window.localStorage.getItem("b4mSave"))), setScenario(b4mSave.scenario || "campaign"), startGame());
 }
 function startGameVsSovietAI() {
   ((playAIAs = "soviet"), startGame());
@@ -9623,8 +10333,8 @@ function continueFromSave() {
     cityChangeQuiet--,
     window[b4mSave.function_name]());
 }
-function restartPhase() {
-  ((b4mSave = JSON.parse(window.localStorage.getItem("b4mSave"))), continueFromSave());
+function restartPhase(e) {
+  (e && e.stopPropagation(), (b4mSave = JSON.parse(window.localStorage.getItem("b4mSave"))), continueFromSave());
 }
 let hudOffset = { x: 0, y: 0 };
 function setHudOffset(e, t) {
@@ -9713,8 +10423,9 @@ function startGame() {
     window.innerWidth < 1e3 &&
       ((document.getElementById("help_content").style.width = "100%"),
       (document.getElementById("help_content").style.height = "100%")),
+    // the help opens by itself in the first game; after the briefing when a scenario has one
     window.localStorage.getItem("b4mStart") ||
-      ((document.getElementById("help_content").style.display = "flex"),
+      (scenarioOf(scenarioId).briefing ? (helpAfterBriefing = !0) : (document.getElementById("help_content").style.display = "flex"),
       window.localStorage.setItem("b4mStart", new Date().toISOString())),
     document.getElementById("turn_info").addEventListener("click", function (e) {
       if ((e.stopPropagation(), "block" === document.getElementById("turn_report").style.display)) {
@@ -9801,6 +10512,8 @@ function startGame() {
   ((arrows = document.getElementById("arrows_counter")),
     (document.getElementById("help_menu").style.display = "block"),
     (document.getElementById("achievements_menu").style.display = "block"),
+    setTimeout(preloadMapArt, 1500),
+    startReadyMarkers(),
     b4mSave
       ? continueFromSave()
       : (drawPositionedUnits(), turn1GermanSetupPhase(board, hexHighlights, countersHighlights)));
@@ -10014,7 +10727,7 @@ function startSplashChronicle() {
   splashGoTo(0, 0);
 }
 window.addEventListener("load", function () {
-  (startSplashChronicle(),
+  (initMenu(),
   setTimeout(function () {
     scrollTo(0, 0);
   }, 100),
@@ -10178,7 +10891,7 @@ const ZH_PHRASES = [
   ["Upon choosing a defending unit, all compatible attacking units are selected. Adjust the ones taking part in this battle by clicking on them. Then, add each battle to the stack.", "选择一个防守部队后，所有能参加进攻的部队都会被选中。点击它们可以调整参加这场战斗的部队，然后把每场战斗加入列表。"],
   ["The enemy is announcing the battles of this turn...", "敌方正在宣布本回合的战斗……"],
   ["The enemy has announced all the battles for this turn. Click below to highlight each battle or proceed to the resolution.", "敌方已宣布本回合的所有战斗。点击下方可以高亮每场战斗，或者进入结算。"],
-  ["Announce all the battles of this turn by selecting each set of defending and attacking units (or skip combat and go to the movement phase).", "选择每一组防守和进攻部队，宣布本回合的所有战斗（也可以跳过战斗，直接进入移动阶段）。"],
+  ["Announce all the battles of this turn: click an enemy unit, and every unit of yours next to it that can attack joins in; click one of them to leave it out or bring it back, then press + (or skip combat and go to the movement phase).", "宣告本回合的全部战斗：点要进攻的敌军，相邻且能进攻的己方部队会自动编入；点其中一支可以撤出，再点一次重新编入，然后按 +（也可以跳过战斗，直接进入移动阶段）。"],
   ["The enemy doesn't announce any battle for this turn and goes straight to the movement phase.", "敌方本回合不宣布任何战斗，直接进入移动阶段。"],
   [" It loses 1 step as it must retreat through an EZOC.", "它必须穿过敌方控制区撤退，因此损失 1 级。"],
   ["Select a valid destination", "选择一个可以撤退到的格子"],
@@ -10315,7 +11028,7 @@ function zhText(s) {
 let zhChanges = [];
 const ZH_INLINE = /^(STRONG|B|I|EM|SPAN|IMG|BR|S|SMALL|U)$/;
 function zhSkip(e) {
-  return !e || /^(SCRIPT|STYLE|CANVAS|TEXTAREA|INPUT)$/.test(e.nodeName) || (e.closest && e.closest("#decision_overlay, .help_zh, #help_body, #help_toc, #splash_chronicle"));
+  return !e || /^(SCRIPT|STYLE|CANVAS|TEXTAREA|INPUT)$/.test(e.nodeName) || (e.closest && e.closest("#decision_overlay, .help_zh, #help_body, #help_toc, #splash_chronicle, #splash_title, #scenario_briefing"));
 }
 function zhTranslate(root) {
   if (!isZh() || !root || zhSkip(root.nodeType === 3 ? root.parentNode : root)) return;
@@ -10367,6 +11080,7 @@ function applyLanguage() {
   currentTurn && currentTurn.turn && document.getElementById("turn_info_title") && setTurnInfo();
   "function" == typeof refreshStatusMarkers && refreshStatusMarkers();
   renderSplashChronicle();
+  "function" == typeof menuText && document.getElementById("splash_title") && menuText();
   // the charts are written in the language of the interface
   "undefined" != typeof board && board && drawBoardCharts();
 }

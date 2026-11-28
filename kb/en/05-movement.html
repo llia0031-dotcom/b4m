@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 Movement · Before Moscow: Frozen Dead, Scorched Earth · Rules Library</title>
+<meta name="description" content="The general rules of movement, terrain costs, panzer special movement, Russian rail movement, mud, Guards cavalry, ski battalions, and undoing moves.">
+<link rel="icon" href="../../icons/icon-152x152.png">
+<link rel="stylesheet" href="../assets/kb.css">
+<script src="../assets/nav.js"></script>
+<script src="../assets/kb.js"></script>
+</head>
+<body>
+<main id="main" class="doc">
+
+<h1><span class="rn">5</span> Movement</h1>
+
+<aside class="c key">
+  <ul>
+    <li>In the movement phase each unit may move once: 1 movement point per hex, 2 for a forest, nothing extra for crossing a river (<a class="x">5.1</a>, <a class="x">5.2</a>).</li>
+    <li>A unit entering an enemy zone of control must stop (<a class="x">4.2</a>); a Guards cavalry corps may pass through one (<a class="x">5.6</a>).</li>
+    <li>From turn 2 the German panzer corps move once more in the special movement phase; the Russians move by rail in theirs (<a class="x">5.3</a>, <a class="x">5.4</a>).</li>
+    <li>In the mud of turns 3 and 4 every move except by rail is one hex at most (<a class="x">5.5</a>).</li>
+    <li>The Undo button puts the whole phase back as it began; a single unit's move cannot be undone alone (<a class="x">5.8</a>).</li>
+  </ul>
+</aside>
+
+<section class="rule" id="5.1">
+  <h2><span class="rn">5.1</span> General Rules of Movement</h2>
+  <p class="brief">In its side's movement phase each unit may move once, hex by hex into neighbouring hexes, spending no more points than its movement allowance.</p>
+  <p>Each side has two chances to move in a turn (see <a class="x">3.2</a>): in the <a class="t" href="glossary.html#special-movement">special movement</a> phase only the German panzer corps (<a class="t" href="glossary.html#panzer-movement">panzer movement</a>, see <a class="x">5.3</a>) or the Russian units moving by rail (see <a class="x">5.4</a>) may move; in the movement phase after combat every unit may move, including those that moved in the special movement phase.</p>
+  <ul>
+    <li>How: click a unit of yours, the hexes it can reach light up, then click one of them. The game finds the route, and the unit makes the whole move at once.</li>
+    <li>Each unit moves only once in a phase and cannot stop and go on later; a unit that has moved gets a tick on its counter. No unit has to move.</li>
+    <li>Unused <a class="t" href="glossary.html#movement-allowance">movement points</a> are lost: they cannot be kept for later or given to another unit.</li>
+    <li>A unit may pass through a hex holding a friendly unit but may not stop there; it may never enter a hex holding an enemy unit (see <a class="x">2.6</a>).</li>
+    <li>A unit entering an enemy zone of control must stop (see <a class="x">4.2</a>).</li>
+    <li>A German unit entering a partisan band's hex must stop and sweep the band (see <a class="x">9.5.5</a>); Russian units may pass through or stop in a band's hex.</li>
+    <li>A unit entering a city held by the enemy takes it, even when it only passes through on its move (see <a class="x">11.2</a>).</li>
+    <li>Fatigue does not restrict movement; but a unit that moved recovers less fatigue at the start of its side's next turn than one that stayed at rest (see <a class="x">7.6</a>).</li>
+    <li>When you are done, tick “No more movement required”, then click “To Other Player Turn”.</li>
+  </ul>
+  <aside class="c note">
+    <p>A breathing <a class="t" href="glossary.html#golden-frame">golden frame</a> surrounds each friendly unit that can still act in the phase; it goes once the unit has moved. An <a class="t" href="glossary.html#advance">advance after combat</a> is not movement: it happens in the combat phase, costs no movement points and is not restricted by zones of control (see <a class="x">6.8</a>).</p>
+  </aside>
+</section>
+
+<section class="rule" id="5.2">
+  <h2><span class="rn">5.2</span> Movement Costs</h2>
+  <p class="brief">Entering open ground, a fortified line or a city costs 1 movement point, entering a forest 2; crossing a river costs nothing extra.</p>
+  <table class="chart">
+    <caption>Table 5-1&emsp;Movement costs (by the hex entered)</caption>
+    <thead>
+      <tr><th>Hex entered</th><th>Movement phase, panzer special movement</th><th>Mud turns (3 and 4)</th><th>Russian rail movement</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Open ground, fortified line, city</td><td class="num">1</td><td rowspan="2">One hex per move (<a class="x">5.5</a>)</td><td rowspan="2">1 per hex along the railway (<a class="x">5.4</a>)</td></tr>
+      <tr><td>Forest</td><td class="num">2</td></tr>
+      <tr><td>Across a river hexside</td><td>Nothing extra</td><td>Nothing extra</td><td>Nothing extra</td></tr>
+      <tr><td>Hex holding an enemy unit</td><td>Cannot enter</td><td>Cannot enter</td><td>Cannot enter</td></tr>
+      <tr><td>Hex in an enemy zone of control</td><td>Stop on entering</td><td>Stop on entering</td><td>Stop on entering</td></tr>
+    </tbody>
+  </table>
+  <p>A unit with fewer than 2 movement points left cannot enter a forest. On winter turns, an army reinforced with ski battalions enters a forest for 1 point (see <a class="x">5.7</a>).</p>
+  <aside class="c ex">
+    <p>The German VI Corps (5-4, movement allowance 4) enters a hex of open ground (1 point) and then a forest (2 points): 3 points in all. The point left is enough for one more hex of open ground, but not for another forest.</p>
+  </aside>
+  <aside class="c warn">
+    <p>A forest only costs 1 point more; it is not “enter a forest and stop”: a unit with a movement allowance of 4 can enter two forest hexes in a row (2 + 2 = 4 points).</p>
+  </aside>
+</section>
+
+<section class="rule" id="5.3">
+  <h2><span class="rn">5.3</span> Panzer Special Movement</h2>
+  <p class="brief">From turn 2, only panzer corps may move in the German special movement phase; they may move once more in the movement phase after combat.</p>
+  <ul>
+    <li>On turn 1 the Germans go straight from their set-up to the combat phase: there is neither a replacement phase nor a special movement phase (see <a class="x">3.8</a>).</li>
+    <li>The general rules apply (<a class="x">5.1</a>, <a class="x">5.2</a>): a movement allowance of 6, the same terrain costs and the same zones of control; in the mud, one hex per move as well (<a class="x">5.5</a>).</li>
+    <li>Infantry corps cannot move in the special movement phase.</li>
+    <li>Each panzer corps moves only once in the special movement phase.</li>
+  </ul>
+  <aside class="c ex">
+    <p>On turn 2, XXIV Panzer Corps moves 6 hexes in the special movement phase, behind a Russian army; in the combat phase it attacks; in the movement phase it moves again, up to 6 hexes once more. VII Corps can move only in the movement phase of that turn.</p>
+  </aside>
+  <aside class="c design">
+    <p>The panzer corps move before and after combat: that is the speed of the armoured formations, first driving into a gap and into position to attack, then exploiting the success after the battle. Since a unit entering an enemy zone of control must stop, the pincers of an encirclement often close only in the next turn's special movement phase.</p>
+  </aside>
+</section>
+
+<section class="rule" id="5.4">
+  <h2><span class="rn">5.4</span> Russian Rail Movement</h2>
+  <p class="brief">In the Russian special movement phase, Russian units that start the phase on a railway hex may move along the railway, 1 movement point per hex whatever the terrain, and the mud does not slow them.</p>
+  <ul>
+    <li>Only units standing on a railway hex when the phase begins may use <a class="t" href="glossary.html#rail-movement">rail movement</a>.</li>
+    <li>They move only along the railway line, from a hex to the next hex the line connects it to.</li>
+    <li>Every hex costs 1 point, forest and fortified line alike; up to the unit's whole movement allowance (4 for armies and shock armies, 6 for the Guards cavalry corps).</li>
+    <li>The mud has no effect on it (see <a class="x">5.5</a>).</li>
+    <li>A unit entering an enemy zone of control must stop; Guards cavalry gets no exception of <a class="x">5.6</a> in rail movement.</li>
+    <li>A unit may not enter a hex holding an enemy unit; it may pass through friendly units but may not stop in their hexes.</li>
+    <li>Any number of units may move by rail.</li>
+    <li>A unit that moved by rail may move again in the movement phase.</li>
+    <li>The Germans cannot move by rail. A railway blown up by the partisans affects only German supply, never Russian rail movement (see <a class="x">7.11</a>).</li>
+  </ul>
+  <aside class="c ex">
+    <p>The 43rd Army (4-4) begins the special movement phase in Mozhaisk (0804). It moves along the railway through 0903 and 1004 into Moscow (1103), spending 3 movement points; 1004 is a fortified-line hex, but by rail it counts 1 point too. If a German unit were next to 0903, the army would have to stop on entering 0903.</p>
+  </aside>
+  <aside class="c design">
+    <p>Only the Russians move by rail: they shift their reserves over their own intact railway network, while the railways behind the German front must first be converted to standard gauge, and all they can carry goes to ammunition, fuel and food (see <a class="x">7.8</a>).</p>
+  </aside>
+  <aside class="c hist">
+    <p>From the night of 7 October 1941 the Stavka of the Supreme High Command moved formations from its own reserve and from the neighbouring fronts to the Mozhaisk defence line: 11 rifle divisions, 16 tank brigades, more than 40 artillery regiments and other units arrived.</p>
+    <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945» (The Collapse of Fascist Aggression), Moscow: Nauka, 1980, ch. 7, “The fighting on the distant approaches to Moscow”.</p>
+  </aside>
+</section>
+
+<section class="rule" id="5.5">
+  <h2><span class="rn">5.5</span> Mud</h2>
+  <p class="brief">Turns 3 and 4 are mud turns: except in Russian rail movement, a move is one hex at most, whatever the terrain and the movement allowance.</p>
+  <ul>
+    <li>This applies to the movement phase and to the German panzer special movement.</li>
+    <li>The one hex may be of any terrain; a forest counts as one hex too.</li>
+    <li>So a panzer corps moves at most 2 hexes in a German turn: one in the special movement phase and one in the movement phase.</li>
+    <li>While the mud lasts, the whole map is washed brown. The other effects of the <a class="t" href="glossary.html#mud">mud</a> (panzer attacks halved, a shorter reach of the German railheads) are in <a class="x">8.2</a>.</li>
+  </ul>
+</section>
+
+<section class="rule" id="5.6">
+  <h2><span class="rn">5.6</span> Guards Cavalry Corps</h2>
+  <p class="brief">In one move, a Guards cavalry corps may carry on after it enters its first hex in an enemy zone of control, and must stop when it enters a second one.</p>
+  <ul>
+    <li>A <a class="t" href="glossary.html#guards-cavalry">Guards cavalry corps</a> has a movement allowance of 6; a forest still costs it 2 points.</li>
+    <li>Each move counts afresh: in the next phase it may pass through one hex in an enemy zone again. Starting in an enemy zone does not count as “entering” one.</li>
+    <li>The exception applies only in the movement phase, not in rail movement (see <a class="x">5.4</a>).</li>
+  </ul>
+  <aside class="c ex">
+    <p>The 2nd Guards Cavalry Corps (6-6) moves one hex of open ground into the zone of control of the German XIII Corps, with 5 points left: it need not stop. It moves 2 more hexes of open ground, neither of them in an enemy zone, 3 points left, then enters another hex in an enemy zone: that is the second one, so it stops, and its 2 remaining points are lost.</p>
+  </aside>
+  <aside class="c design">
+    <p>Cavalry can slip through the gaps of an enemy defence and raid deep into its rear; but it cannot ride past the enemy forever, and stops at the second barrier it meets.</p>
+  </aside>
+</section>
+
+<section class="rule" id="5.7">
+  <h2><span class="rn">5.7</span> Ski-Reinforced Armies</h2>
+  <p class="brief">On winter turns (8 and 9), an army reinforced with ski battalions spends only 1 movement point to enter a forest hex.</p>
+  <ul>
+    <li>The <a class="t" href="glossary.html#ski">ski battalions</a> arrive on turn 8 and reinforce infantry armies in communication (see <a class="x">12.8.3</a>); the counter shows a pair of skis to the left of its type symbol.</li>
+    <li>In an attack, if at least one ski-reinforced army takes part, the defender's forest does not shift the odds to the left (see <a class="x">6.3.4</a>).</li>
+    <li>A reduced army keeps its ski battalion; an eliminated army loses it.</li>
+  </ul>
+  <aside class="c hist">
+    <p>The counteroffensive was fought in deep snow and hard frost. Rokossovsky wrote that the deep snow cover and the severe frosts made it hard for his troops to manoeuvre off the roads and cut the enemy's lines of retreat.</p>
+    <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945» (The Collapse of Fascist Aggression), Moscow: Nauka, 1980, ch. 7, “The counteroffensive and the general offensive of the Red Army”.</p>
+  </aside>
+</section>
+
+<section class="rule" id="5.8">
+  <h2><span class="rn">5.8</span> Undoing Moves</h2>
+  <p class="brief">In the movement phase and the special movement phase, the Undo button puts the whole phase back as it began: every unit returns to where it was, and you can move again.</p>
+  <ul>
+    <li>The move of a single unit cannot be undone on its own: Undo always starts the whole phase again.</li>
+    <li>Everything that happened in the phase is undone with it: the positions of the units, the cities taken, the fatigue from air attacks, the outcome of partisan sweeps. When the units move again, the dice for air attacks are rolled again.</li>
+    <li>Once “No more movement required” (in the special movement phase, “No more special movement needed”) is ticked, the Undo button is hidden; untick the box and it is back. After the next phase has begun, nothing can be undone.</li>
+    <li>There is no undo in the combat phase: battles cannot be changed once they have been announced (see <a class="x">6.1</a>).</li>
+  </ul>
+  <aside class="c note">
+    <p>The replacement phase has an undo of its own, which can take back a single replacement step (see <a class="x">12.9</a>).</p>
+  </aside>
+</section>
+
+<section class="rule" id="5.9">
+  <h2><span class="rn">5.9</span> Movement and Air Attacks</h2>
+  <p class="brief">Units that move in a movement phase, panzer special movement and Russian rail movement included, may be bombed by enemy aircraft; the rules are in <a class="x">10.2</a>.</p>
+  <p>Units retreating after combat may be bombed too; units advancing after combat may not (see <a class="x">10.2.1</a>).</p>
+</section>
+
+</main>
+<footer class="doc-foot">
+  <p>This chapter last revised: <time datetime="2026-11-28">2026-11-28</time></p>
+</footer>
+</body>
+</html>

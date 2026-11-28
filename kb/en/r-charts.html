@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R Charts · Before Moscow: Frozen Dead, Scorched Earth · Rules Library</title>
+<meta name="description" content="Terrain effects, the combat results table, air power by turn, fatigue, the turn record with the weather, replacements and reinforcements.">
+<link rel="icon" href="../../icons/icon-152x152.png">
+<link rel="stylesheet" href="../assets/kb.css">
+<script src="../assets/nav.js"></script>
+<script src="../assets/kb.js"></script>
+</head>
+<body>
+<main id="main" class="doc">
+
+<h1><span class="rn">R</span> Charts</h1>
+<p class="lede">R1–R5 are the five charts printed to the right of the map, and R6 sums up the replacements and reinforcements of each turn, all with exactly the numbers of the game. Only the values are here; the full rules, examples and exceptions are in the chapters.</p>
+
+<aside class="c key">
+  <ul>
+    <li>Before a battle, look up the terrain in <a class="x">R1</a> and the combat results table in <a class="x">R2</a> (rules in <a class="x">6</a>).</li>
+    <li>Units that move or retreat may be bombed: on a die roll up to the enemy air strength less the cover (<a class="x">R3</a>).</li>
+    <li>Every 4 fatigue points make a level: level 2 attacks at half strength, level 3 cannot attack and defends at half (<a class="x">R4</a>).</li>
+    <li>Mud on turns 3 and 4, winter on turns 8 and 9 (<a class="x">R5</a>); the replacements and arrivals of each turn are in <a class="x">R6</a>.</li>
+  </ul>
+</aside>
+
+<section class="rule" id="R1">
+  <h2><span class="rn">R1</span> Terrain Effects</h2>
+  <p class="brief">Terrain affects movement, combat, <a class="t" href="glossary.html#air-cover">cover from aircraft</a> and <a class="t" href="glossary.html#fatigue">fatigue</a> recovery; in combat only the terrain of the defender's hex <a class="t" href="glossary.html#column-shift">shifts</a> the <a class="t" href="glossary.html#odds">odds</a>.</p>
+  <table class="chart">
+    <caption>Table R1-1&emsp;Terrain effects</caption>
+    <thead>
+      <tr><th>Terrain</th><th>Movement</th><th>Combat (defender in the hex)</th><th>Air cover</th><th>Other</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>Open</th><td>1 movement point a hex</td><td>No effect</td><td>0</td><td>—</td></tr>
+      <tr><th>Forest</th><td>2 points a hex; 1 in Russian rail movement, on <a class="t" href="glossary.html#mud">mud</a> turns, and in winter for armies with ski battalions</td><td>1 column left; none in winter when ski troops take part in the attack</td><td>1</td><td>New <a class="t" href="glossary.html#partisans">partisan bands</a> form in forest hexes and only move between forest hexes (see <a class="x">9</a>)</td></tr>
+      <tr><th>Town</th><td>No effect</td><td>No effect</td><td>1</td><td>1 victory point; recovers 1 fatigue point a turn while held by the unit's side; <a class="t" href="glossary.html#replacements">replacements</a> may be placed here (see <a class="x">12</a>)</td></tr>
+      <tr><th><a class="t" href="glossary.html#major-city">Major city</a>: Tula</th><td>No effect</td><td>1 column left; a full-strength defender takes a step loss instead of retreating on a DR</td><td>2</td><td>3 victory points; recovers 2 fatigue points; up to 3 stock points; also a <a class="t" href="glossary.html#fortified-line">fortified line</a></td></tr>
+      <tr><th>Major city: Smolensk</th><td>No effect</td><td>As Tula</td><td>2</td><td>3 victory points; recovers 2 fatigue points; the German supply base: while it is lost or cut off, the Germans get no replacements and recover no fatigue (see <a class="x">7</a>)</td></tr>
+      <tr><th><a class="t" href="glossary.html#moscow">Moscow</a></th><td>No effect</td><td>Russian garrison: 2 columns left in all; a DR has no effect, a DRL or EX costs one step without a retreat. Once fallen: as a town</td><td>The Russian garrison cannot be bombed; Russians within 2 hexes of a Russian Moscow 2; once fallen: as a town</td><td>5 victory points; Russians recover 3 fatigue points a turn in the city and 1 more 1–2 hexes from it; up to 4 stock points; once the Germans take it, a ruin for good (see <a class="x">11</a>)</td></tr>
+      <tr><th>Fortified line</th><td>No effect</td><td>1 column left, Russian defenders only</td><td>Russians 1, Germans 0</td><td>Tula, Mozhaisk and Kaluga all stand in fortified-line hexes</td></tr>
+      <tr><th>River (hexside)</th><td>No effect</td><td>1 column left if every attacker is across it</td><td>—</td><td>—</td></tr>
+      <tr><th>Railway</th><td>Russian rail movement: units that start on a railway move along it at 1 point a hex whatever the terrain, mud or not</td><td>No effect</td><td>—</td><td>German supply: a unit recovers fatigue only within 6 hexes of the nearest <a class="t" href="glossary.html#railhead">railhead</a> (4 in the mud) (see <a class="x">7</a>)</td></tr>
+    </tbody>
+  </table>
+  <aside class="c note">
+    <p>A city does not change the terrain of its hex: a defender in Tula, Mozhaisk or Kaluga also gets the fortified-line column (Russians only). In winter, Germans without <a class="t" href="glossary.html#winter-clothing">winter clothing</a> gain 1 fatigue a turn in a town and none in a major city (<a class="x">R4</a>).</p>
+  </aside>
+</section>
+
+<section class="rule" id="R2">
+  <h2><span class="rn">R2</span> Combat Results Table</h2>
+  <p class="brief">Roll one die and cross the roll with the odds; the odds are capped at 6:1 before the shifts, and a battle below 1:1 cannot be announced.</p>
+  <table class="chart matrix">
+    <caption>Table R2-1&emsp;<a class="t" href="glossary.html#crt">Combat results table</a></caption>
+    <thead>
+      <tr><th>Die</th><th>1:1</th><th>2:1</th><th>3:1</th><th>4:1</th><th>5:1</th><th>6:1</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>1</th><td>DR</td><td>DR</td><td>DR</td><td>DR</td><td>DR</td><td>DRL</td></tr>
+      <tr><th>2</th><td>EX</td><td>DR</td><td>DR</td><td>DR</td><td>DRL</td><td>DRL</td></tr>
+      <tr><th>3</th><td>EX</td><td>EX</td><td>DR</td><td>EX</td><td>DRL</td><td>DE</td></tr>
+      <tr><th>4</th><td>NE</td><td>EX</td><td>EX</td><td>DRL</td><td>DRL</td><td>DE</td></tr>
+      <tr><th>5</th><td>NE</td><td>NE</td><td>EX</td><td>DRL</td><td>DE</td><td>DE</td></tr>
+      <tr><th>6</th><td>AL</td><td>NE</td><td>DRL</td><td>DE</td><td>DE</td><td>DE</td></tr>
+    </tbody>
+  </table>
+  <table class="chart">
+    <caption>Table R2-2&emsp;Combat results</caption>
+    <thead>
+      <tr><th>Result</th><th>Effect</th><th>Rule</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>NE</th><td>No effect: neither side loses anything; the defender gains no fatigue</td><td><a class="x">6.4.1</a></td></tr>
+      <tr><th>DR</th><td>The defender retreats two hexes. A full-strength defender in Tula or Smolensk, or a full-strength German unit in a city under the stand-fast order, loses one step instead and does not retreat; no effect on the Russian garrison of Moscow; a broken defender's DR becomes DRL</td><td><a class="x">6.4.2</a></td></tr>
+      <tr><th>DRL</th><td>The defender loses one step, then retreats two hexes; a reduced defender is eliminated; the Russian garrison of Moscow does not retreat</td><td><a class="x">6.4.3</a></td></tr>
+      <tr><th>DE</th><td>The defender is eliminated</td><td><a class="x">6.4.4</a></td></tr>
+      <tr><th>EX</th><td>Exchange: the defender loses one step and retreats two hexes; the attacker loses at least as much strength as the defender's reduced strength</td><td><a class="x">6.4.5</a></td></tr>
+      <tr><th>AL</th><td>The attacker picks one attacking unit to lose one step</td><td><a class="x">6.4.6</a></td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Odds = the attackers' total strength ÷ the defender's strength, rounded down, 6:1 at most. Panzer corps attack at half strength in the mud; exhausted attackers count half; a broken defender counts half (<a class="x">6.2</a>).</li>
+    <li>Column shifts: defender in a forest −1 (not in winter when ski troops attack); Russian defender in a fortified line −1; defender in a major city −1; every attacker across a river −1; Russian garrison of Moscow another −1; partisans guiding +1 (<a class="x">6.3</a>).</li>
+    <li>On DE or DRL, the strongest exhausted attacker loses one step (<a class="x">6.5.1</a>).</li>
+    <li>Every battle: each attacker gains 1 fatigue point, the defender 1 (except on NE) (<a class="x">6.5.3</a>).</li>
+    <li>A retreat may not end in an enemy zone of control; it may pass through at most one hex in an enemy zone of control, full-strength units only, at the cost of one step (<a class="x">6.7</a>).</li>
+  </ul>
+</section>
+
+<section class="rule" id="R3">
+  <h2><span class="rn">R3</span> Air Power</h2>
+  <p class="brief">A unit that moves in a movement phase, or retreats after a battle, is bombed on a die roll up to the enemy air strength less the cover of the most exposed hex of its march, and gains 2 fatigue points at once.</p>
+  <table class="chart">
+    <caption>Table R3-1&emsp;Air strength by turn, and the rolls that bomb</caption>
+    <thead>
+      <tr><th class="num">Turn</th><th class="num">Luftwaffe</th><th class="num">Soviet air force</th><th>The sky</th><th class="num">Russian unit bombed on<br>cover 0 / 1 / 2</th><th class="num">German unit bombed on<br>cover 0 / 1 / 2</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="num">3</td><td class="num">1</td><td>German</td><td class="num">1–3 / 1–2 / 1</td><td class="num">1 / — / —</td></tr>
+      <tr><td class="num">2</td><td class="num">3</td><td class="num">1</td><td>German</td><td class="num">1–3 / 1–2 / 1</td><td class="num">1 / — / —</td></tr>
+      <tr><td class="num">3</td><td class="num">1</td><td class="num">2</td><td>Soviet</td><td class="num">1 / — / —</td><td class="num">1–2 / 1 / —</td></tr>
+      <tr><td class="num">4</td><td class="num">1</td><td class="num">2</td><td>Soviet</td><td class="num">1 / — / —</td><td class="num">1–2 / 1 / —</td></tr>
+      <tr><td class="num">5</td><td class="num">2</td><td class="num">2</td><td>Contested</td><td class="num">1–2 / 1 / —</td><td class="num">1–2 / 1 / —</td></tr>
+      <tr><td class="num">6</td><td class="num">1</td><td class="num">2</td><td>Soviet</td><td class="num">1 / — / —</td><td class="num">1–2 / 1 / —</td></tr>
+      <tr><td class="num">7</td><td class="num">1</td><td class="num">2</td><td>Soviet</td><td class="num">1 / — / —</td><td class="num">1–2 / 1 / —</td></tr>
+      <tr><td class="num">8</td><td class="num">1</td><td class="num">3</td><td>Soviet</td><td class="num">1 / — / —</td><td class="num">1–3 / 1–2 / 1</td></tr>
+      <tr><td class="num">9</td><td class="num">1</td><td class="num">4</td><td>Soviet</td><td class="num">1 / — / —</td><td class="num">1–4 / 1–3 / 1–2</td></tr>
+    </tbody>
+  </table>
+  <table class="chart">
+    <caption>Table R3-2&emsp;Cover from aircraft</caption>
+    <thead>
+      <tr><th>Cover</th><th>Hex</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>0</th><td>Open; Germans in a fortified line</td></tr>
+      <tr><th>1</th><td>Forest; a town (Moscow too, once fallen); Russians in a fortified line</td></tr>
+      <tr><th>2</th><td>A major city (Tula, Smolensk, and Moscow before it falls); Russians within 2 hexes of a Russian-held Moscow</td></tr>
+      <tr><th>Never bombed</th><td>The Russian garrison of Moscow, before the city falls</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Exposed: units that move in their own movement phases (Russian rail movement and German panzer movement included); units retreating after a battle (both sides). An advance after combat is never bombed.</li>
+    <li>The march counts its hex with the highest number to bomb. When that number is 0 no die is rolled.</li>
+    <li>A bombed unit carries a burst marker until the end of the phase. The full rules are in <a class="x">10</a>.</li>
+  </ul>
+</section>
+
+<section class="rule" id="R4">
+  <h2><span class="rn">R4</span> Fatigue</h2>
+  <p class="brief">Fatigue is counted in points, 4 to a level, 12 at most (level 3); fighting, being cut off and winter add to it, rest, the rear and the cities take it away.</p>
+  <table class="chart">
+    <caption>Table R4-1&emsp;Fatigue levels</caption>
+    <thead>
+      <tr><th class="num">Points</th><th class="num">Level</th><th>State</th><th>Attacking</th><th>Defending</th><th>Other</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">0–3</td><td class="num">0</td><td>Fresh</td><td>Full</td><td>Full</td><td>—</td></tr>
+      <tr><td class="num">4–7</td><td class="num">1</td><td>Tired</td><td>Full</td><td>Full</td><td>A warning only</td></tr>
+      <tr><td class="num">8–11</td><td class="num">2</td><td>Exhausted</td><td>Half</td><td>Full</td><td>On DE or DRL the strongest exhausted attacker loses one step</td></tr>
+      <tr><td class="num">12</td><td class="num">3</td><td>Broken</td><td>Cannot attack</td><td>Half</td><td>A DR becomes DRL</td></tr>
+    </tbody>
+  </table>
+  <table class="chart">
+    <caption>Table R4-2&emsp;Gaining fatigue</caption>
+    <thead>
+      <tr><th>Case</th><th class="num">Fatigue</th><th>When</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Attacking (each attacking unit)</td><td class="num">+1</td><td>Every battle</td></tr>
+      <tr><td>Being attacked (nothing on NE)</td><td class="num">+1</td><td>Every battle</td></tr>
+      <tr><td>Bombed</td><td class="num">+2</td><td>At once</td></tr>
+      <tr><td>Cut off from its map edge (out of <a class="t" href="glossary.html#communication">communication</a>)</td><td class="num">+3</td><td>Start of its side's turn</td></tr>
+      <tr><td>Completely surrounded (on top)</td><td class="num">+2</td><td>Start of its side's turn</td></tr>
+      <tr><td>Cut off in Moscow or Tula while the city has stocks (instead of the two rows above; the stocks lose 1 a turn, 2 when completely surrounded)</td><td class="num">+1 / +2</td><td>Start of its side's turn</td></tr>
+      <tr><td>Germans within 2 hexes of a railway cut by partisans (and no recovery)</td><td class="num">+1</td><td>Start of the next two German turns</td></tr>
+      <tr><td>Germans without winter clothing in winter, outside the towns (and no rest or rear recovery)</td><td class="num">+2</td><td>Start of the German turns 8 and 9</td></tr>
+      <tr><td>The same, in a town (none in a major city; a fallen Moscow counts as a town)</td><td class="num">+1</td><td>Start of the German turns 8 and 9</td></tr>
+      <tr><td>Every Russian unit while Moscow is in German hands</td><td class="num">+1</td><td>Start of the Russian turn, until it is retaken</td></tr>
+      <tr><td>Raided by partisans (no recovery in the next German turn)</td><td class="num">band strength × 2</td><td>At once</td></tr>
+      <tr><td>Sweeping partisans: full sweep / driving them off</td><td class="num">strength × 4 / +2</td><td>At once</td></tr>
+      <tr><td>A German depot taken by the Russians: the Germans that drew on it and are now beyond the reach of every railhead</td><td class="num">+2</td><td>At once</td></tr>
+      <tr><td>Moscow retaken by the Russians: every German unit</td><td class="num">+1</td><td>At once</td></tr>
+      <tr><td>The Red Square parade bombed (a roll of 1): a reduced Russian garrison of Moscow</td><td class="num">+4</td><td>At once</td></tr>
+    </tbody>
+  </table>
+  <table class="chart">
+    <caption>Table R4-3&emsp;Losing fatigue</caption>
+    <thead>
+      <tr><th>Case</th><th class="num">Fatigue</th><th>Condition</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Rest: did not fight and did not move</td><td class="num">−2</td><td rowspan="3">Start of its side's turn, if it neither attacked nor was attacked since its side's previous turn</td></tr>
+      <tr><td>Did not fight, but moved</td><td class="num">−1</td></tr>
+      <tr><td>In the rear (on top): no enemy unit within 3 hexes; for the Germans, no partisan band within 2 either</td><td class="num">−1</td></tr>
+      <tr><td>In a town held by its side</td><td class="num">−1</td><td rowspan="4">Start of its side's turn; also after fighting</td></tr>
+      <tr><td>In a major city held by its side (Tula, Smolensk)</td><td class="num">−2</td></tr>
+      <tr><td>Russians in Moscow before it falls (Germans get no city recovery in Moscow)</td><td class="num">−3</td></tr>
+      <tr><td>Russians 1–2 hexes from Moscow (before it falls, while Russian and in communication)</td><td class="num">−1</td></tr>
+      <tr><td>Replacements: a reduced unit restored to full strength, or a step spent on a full-strength unit in communication</td><td class="num">to 0</td><td>Replacement phase (see <a class="x">12</a>)</td></tr>
+      <tr><td>Liberating a city: the Russian unit that moves into a German-held city (not when the city is freed in combat, see <a class="x">6.8</a>)</td><td class="num">−4</td><td>Russian turn, at once</td></tr>
+      <tr><td>Taking a German depot: Russian units in and next to it</td><td class="num">−4</td><td>At once</td></tr>
+      <tr><td>Tula relieved: the Russian units in it</td><td class="num">−4</td><td>At once</td></tr>
+      <tr><td>Moscow retaken: every Russian unit</td><td class="num">−2</td><td>At once</td></tr>
+      <tr><td>The Red Square parade held: Russian units in and next to Moscow</td><td class="num">−4</td><td>Turn 4</td></tr>
+      <tr><td>Pulling back in the stand-fast dispatch: every German unit</td><td class="num">−2</td><td>Turn 9</td></tr>
+    </tbody>
+  </table>
+  <aside class="c note">
+    <p>Recovery at the start of a turn needs the unit to be in communication; a German unit also needs no cut railway within 2 hexes, no partisan raid on it, a railhead within reach, and Smolensk neither lost nor cut off. Otherwise it recovers nothing that turn. The full rules are in <a class="x">7</a>.</p>
+  </aside>
+</section>
+
+<section class="rule" id="R5">
+  <h2><span class="rn">R5</span> Turn Record and Weather</h2>
+  <p class="brief">The campaign has nine turns, from 2 October to 15 December 1941; turns 3 and 4 are mud, turns 8 and 9 winter.</p>
+  <table class="chart">
+    <caption>Table R5-1&emsp;Turn record</caption>
+    <thead>
+      <tr><th class="num">Turn</th><th>Date</th><th>Weather</th><th>What changes in the rules</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td>2 October</td><td>Cool and dry, around +5 °C</td><td>Typhoon begins. The German turn 1 starts with the combat phase, without replacements or special movement. German railheads: Smolensk, Roslavl</td></tr>
+      <tr><td class="num">2</td><td>10 October</td><td>First snow on 7 October, around 0 °C</td><td>The last turn before the mud. The introductory scenario “Vyazma and Bryansk” is judged when this turn ends</td></tr>
+      <tr><td class="num">3</td><td>17 October</td><td>Rain and deep mud (rasputitsa), around +3 °C</td><td><strong>Mud</strong>. Russian dispatch: the special-purpose brigade of the NKVD</td></tr>
+      <tr><td class="num">4</td><td>1 November</td><td>Mud and frosty nights, around 0 °C</td><td><strong>Mud</strong>. The 1st Shock Army arrives; Vyazma becomes a German railhead while German-held and in communication. Russian dispatch: the Red Square parade</td></tr>
+      <tr><td class="num">5</td><td>16 November</td><td>The ground freezes hard, around −8 °C</td><td>The mud is over. German dispatch: winter clothing or ammunition</td></tr>
+      <tr><td class="num">6</td><td>23 November</td><td>Snow and frost, around −10 °C</td><td>The winter map comes in; the rules do not change</td></tr>
+      <tr><td class="num">7</td><td>1 December</td><td>Hard frost, around −15 °C</td><td>Russian dispatch: the Stavka reserves</td></tr>
+      <tr><td class="num">8</td><td>5 December</td><td>Severe frost and deep snow, −25 to −35 °C</td><td><strong>Winter</strong>. The Russian counteroffensive: 1st and 2nd Guards Cavalry Corps, 3 ski battalions, 2 partisan bands</td></tr>
+      <tr><td class="num">9</td><td>15 December</td><td>Deep snow, around −20 °C</td><td><strong>Winter</strong>. German dispatch: Hitler’s stand-fast order. The last turn</td></tr>
+    </tbody>
+  </table>
+  <table class="chart">
+    <caption>Table R5-2&emsp;Mud and winter</caption>
+    <thead>
+      <tr><th>Season</th><th>Effects</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>Mud<br>turns 3 and 4</th><td>Except in Russian rail movement, a unit moves only 1 hex per move, whatever the terrain; German panzer corps attack at half strength (<a class="x">6.2.1</a>); German supply reaches 4 hexes from a railhead instead of 6; 4 Russian replacement steps (5 otherwise)</td></tr>
+      <tr><th>Winter<br>turns 8 and 9</th><td>Germans without winter clothing: +2 fatigue a turn outside the towns, with no rest and no rear recovery; +1 in a town; none in a major city. None at all if the Germans chose “Winter clothing first” on turn 5. Russian armies with ski battalions enter a forest for 1 movement point, and the forest gives no shift against their attacks (<a class="x">6.3.4</a>)</td></tr>
+    </tbody>
+  </table>
+  <aside class="c note">
+    <p>The introductory scenario “Vyazma and Bryansk” plays turns 1 and 2 only; the introductory scenario “The counter-blow before Moscow” will play turns 8 and 9, but its set-up is still being researched and it cannot be chosen yet (see <a class="x">SC</a>). The weather is in <a class="x">8</a>, the air strength of each turn in <a class="x">R3</a>.</p>
+  </aside>
+</section>
+
+<section class="rule" id="R6">
+  <h2><span class="rn">R6</span> Replacements and Reinforcements</h2>
+  <p class="brief">The Russians get 5 replacement steps a turn (4 on mud turns), the Germans 1; <a class="t" href="glossary.html#reinforcements">reinforcements</a> arrive on set turns, and dispatches and successes add or remove replacement steps.</p>
+  <table class="chart">
+    <caption>Table R6-1&emsp;Replacements and arrivals</caption>
+    <thead>
+      <tr><th class="num">Turn</th><th class="num">Russian</th><th class="num">German</th><th>Russian reinforcements and arrivals</th><th>Changes from the dispatches</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="num">5</td><td class="num">—</td><td>2 partisan bands (strength 2 each) are on the map from the start</td><td>—</td></tr>
+      <tr><td class="num">2</td><td class="num">5</td><td class="num">1</td><td>—</td><td>—</td></tr>
+      <tr><td class="num">3</td><td class="num">4</td><td class="num">1</td><td>The special-purpose brigade of the NKVD: it joins a reduced infantry army in communication, which becomes a shock army (5-4 reduced, 10-4 once restored); or it is dropped behind the lines as 2 partisan bands of strength 2</td><td>—</td></tr>
+      <tr><td class="num">4</td><td class="num">4</td><td class="num">1</td><td>1st Shock Army (10-4, full strength)</td><td>Parade held: +1 Russian this turn</td></tr>
+      <tr><td class="num">5</td><td class="num">5</td><td class="num">1</td><td>—</td><td>—</td></tr>
+      <tr><td class="num">6</td><td class="num">5</td><td class="num">1</td><td>—</td><td>“Winter clothing first” chosen on turn 5: German 0</td></tr>
+      <tr><td class="num">7</td><td class="num">5</td><td class="num">1</td><td>—</td><td>Stavka reserves “Commit them now”: +2 Russian; “Winter clothing first”: German 0</td></tr>
+      <tr><td class="num">8</td><td class="num">5</td><td class="num">1</td><td>1st and 2nd Guards Cavalry Corps (6-6, full strength); 3 ski battalions; 2 partisan bands (strength 1 each)</td><td>Stavka reserves “Keep them for the counteroffensive”: +2 Russian</td></tr>
+      <tr><td class="num">9</td><td class="num">5</td><td class="num">1</td><td>1 partisan band (strength 1)</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>The Russians get 1 more step in their next replacement phase for each city they liberate, each German depot they take, each city taken by a partisan rising, and when Tula is relieved (see <a class="x">11</a>, <a class="x">12.6</a>).</li>
+    <li>While Smolensk is lost or cut off, the Germans get no replacements (see <a class="x">7</a>).</li>
+    <li>Each replacement step brings an eliminated unit back onto the map at reduced strength, or restores a reduced unit in communication to full strength, or clears all the fatigue of a full-strength unit in communication. Steps not used this turn are lost (see <a class="x">12</a>).</li>
+    <li>Reinforcements are placed in the red-bordered hexes of the east map edge: empty, not in an enemy zone of control, and not a German-held city.</li>
+    <li>Ski battalions join Russian infantry armies in communication; they may be left unassigned (see <a class="x">9</a>).</li>
+    <li>Stay-behind partisans: when the Germans take Bryansk (strength 2), Rzhev, Vyazma or Mozhaisk (strength 1), the town's band goes into a nearby forest at the next Russian reinforcement step. There are never more than 6 bands on the map (see <a class="x">9</a>).</li>
+  </ul>
+  <aside class="c note">
+    <p>A rebuilt unit comes back reduced, without ski battalions and with no fatigue. The 1st Shock Army can be rebuilt from turn 5, the Guards cavalry corps from turn 9.</p>
+  </aside>
+</section>
+
+</main>
+<footer class="doc-foot">
+  <p>This chapter last revised: <time datetime="2026-11-29">2026-11-29</time></p>
+</footer>
+</body>
+</html>

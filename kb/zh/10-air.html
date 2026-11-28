@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 航空兵 · 咫尺莫斯科：凌骸焦土 · 规则知识库</title>
+<meta name="description" content="双方每回合的空中力量、移动和撤退时的空中遮断、对空防护和莫斯科防空。">
+<link rel="icon" href="../../icons/icon-152x152.png">
+<link rel="stylesheet" href="../assets/kb.css">
+<script src="../assets/nav.js"></script>
+<script src="../assets/kb.js"></script>
+</head>
+<body>
+<main id="main" class="doc">
+
+<h1><span class="rn">10</span> 航空兵</h1>
+
+<aside class="c key">
+  <ul>
+    <li>双方每回合各有一个固定的空中力量值：头两回合德国空军占优（3 对 1），泥泞起苏联空军渐占上风，第 9 回合 1 对 4（<a class="x">10.1</a>）。</li>
+    <li>在本方的移动阶段和特殊移动阶段移动、或在战斗后撤退的部队要掷一个骰子：点数不超过“敌方空中力量 − 对空防护”就被炸，立即疲劳 +2（<a class="x">10.2</a>）。</li>
+    <li>对空防护按这次行军最暴露的一格计算：森林、城镇 1，大城市 2；苏军在筑垒地带 1，在莫斯科 2 格内 2（<a class="x">10.3</a>）。</li>
+    <li>莫斯科城里的苏军守军不受空袭；莫斯科一旦陷落，防空随之永久消失（<a class="x">10.4</a>）。</li>
+  </ul>
+</aside>
+
+<section class="rule" id="10.1">
+  <h2><span class="rn">10.1</span> 空中力量</h2>
+  <p class="brief">每个回合双方各有一个固定的<a class="t" href="glossary.html#air-strength">空中力量</a>值（表 10-1），数值大的一方掌握制空权；空中力量只用于空中遮断，不影响兵力比。</p>
+  <table class="chart">
+    <caption>表 10-1　各回合的空中力量</caption>
+    <thead>
+      <tr><th class="num">回合</th><th class="num">德国空军</th><th class="num">苏联空军</th><th>制空权</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="num">3</td><td class="num">1</td><td>德军</td></tr>
+      <tr><td class="num">2</td><td class="num">3</td><td class="num">1</td><td>德军</td></tr>
+      <tr><td class="num">3</td><td class="num">1</td><td class="num">2</td><td>苏军</td></tr>
+      <tr><td class="num">4</td><td class="num">1</td><td class="num">2</td><td>苏军</td></tr>
+      <tr><td class="num">5</td><td class="num">2</td><td class="num">2</td><td>双方争夺</td></tr>
+      <tr><td class="num">6</td><td class="num">1</td><td class="num">2</td><td>苏军</td></tr>
+      <tr><td class="num">7</td><td class="num">1</td><td class="num">2</td><td>苏军</td></tr>
+      <tr><td class="num">8</td><td class="num">1</td><td class="num">3</td><td>苏军</td></tr>
+      <tr><td class="num">9</td><td class="num">1</td><td class="num">4</td><td>苏军</td></tr>
+    </tbody>
+  </table>
+  <p>回合栏的日期下面显示当前态势，例如“制空权：德军（3 对 1）”；鼠标停在上面可以看到详细说明。地图右边的航空兵表列出全部回合。</p>
+  <aside class="c design">
+    <p>数值按 1941 年双方在莫斯科方向的态势排定：头两回合第 2 航空队掌握天空；泥泞中德军前进机场陷进烂泥，苏联空军从莫斯科周围的永久机场起飞；11 月中旬第 2 航空队部分兵力调往地中海，双方大致相当；此后天平倒向苏军，反攻时苏联空军掌握天空。</p>
+  </aside>
+  <aside class="c hist">
+    <p lang="ru">«К 1 декабря в группе армий «Центр» вместе с военно-воздушными силами насчитывалось 1708 тыс. человек, около 13500 орудий и минометов, 1170 танков и 615 самолетов. Советские фронты, прикрывавшие столицу, […] имели к этому времени около 1100 тыс. человек, 7652 орудия и миномета, 774 танка […] и 1000 самолетов».</p>
+    <p>“到 12 月 1 日，‘中央’集团军群连同空军共有 170.8 万人、约 13500 门火炮和迫击炮、1170 辆坦克和 615 架飞机。掩护首都的苏军各方面军这时有约 110 万人、7652 门火炮和迫击炮、774 辆坦克和 1000 架飞机。”</p>
+    <p class="src">出处：А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，莫斯科：科学出版社，1980 年，第 7 章。</p>
+  </aside>
+</section>
+
+<section class="rule" id="10.2">
+  <h2><span class="rn">10.2</span> 空中遮断</h2>
+  <p class="brief">部队每完成一次移动或撤退，按它这次行军经过的最暴露的一格掷一个骰子：点数不超过“敌方空中力量 − 该格的对空防护”就被炸（<a class="t" href="glossary.html#interdiction">空中遮断</a>），立即疲劳 +2。</p>
+  <ul>
+    <li>行军经过的格子指它进入的每一格，包括终点，不包括出发格。取其中对空防护最低的一格。</li>
+    <li>所需点数不到 1 时不掷骰，部队安全。</li>
+    <li>被炸的部队旁边标一个爆炸图标（带投弹一方的机徽），到这个阶段结束为止；同时有横幅提示，并播放空袭的声音。</li>
+  </ul>
+  <aside class="c ex">
+    <p>第 1 回合（德国空军 3）：一个苏军集团军战后撤退 2 格，先经开阔地、再进森林。最暴露的一格是开阔地（对空防护 0），3 − 0 = 3，掷出 1 至 3 就被炸，一半机会。</p>
+    <p>第 9 回合（苏联空军 4）：一个德军装甲军在野外后撤，4 − 0 = 4，掷出 1 至 4 被炸；如果全程走森林，4 − 1 = 3。</p>
+    <p>第 3 回合（德国空军 1）：一个苏军集团军只在森林里移动，1 − 1 = 0，不会被炸。</p>
+  </aside>
+
+  <section class="rule" id="10.2.1">
+    <h3><span class="rn">10.2.1</span> 哪些移动会遭空袭</h3>
+    <p class="brief">在本方移动阶段和特殊移动阶段移动的部队（包括苏军铁路机动和德军装甲部队特殊移动），以及任何一方在战斗后撤退的部队；战后推进不会遭空袭。</p>
+    <ul>
+      <li>一支部队在特殊移动阶段和移动阶段各动一次，就要各掷一次。</li>
+      <li>放置补充兵员和增援部队不是移动，不会遭空袭。</li>
+    </ul>
+  </section>
+</section>
+
+<section class="rule" id="10.3">
+  <h2><span class="rn">10.3</span> 对空防护</h2>
+  <p class="brief">每一格按地形和城市给出 0、1 或 2 的<a class="t" href="glossary.html#air-cover">对空防护</a>；苏军在筑垒地带和莫斯科周围另有防护，几项同时成立时取最高的一项。</p>
+  <table class="chart">
+    <caption>表 10-2　对空防护</caption>
+    <thead>
+      <tr><th>所在格</th><th class="num">德军</th><th class="num">苏军</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>开阔地</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>森林</td><td class="num">1</td><td class="num">1</td></tr>
+      <tr><td>城镇（包括陷落后的莫斯科）</td><td class="num">1</td><td class="num">1</td></tr>
+      <tr><td><a class="t" href="glossary.html#fortified-line">筑垒地带</a></td><td class="num">0</td><td class="num">1</td></tr>
+      <tr><td><a class="t" href="glossary.html#major-city">大城市</a>（图拉、斯摩棱斯克）</td><td class="num">2</td><td class="num">2</td></tr>
+      <tr><td>尚未陷落的苏军莫斯科周围 2 格内</td><td class="num">—</td><td class="num">2</td></tr>
+      <tr><td>尚未陷落的苏军莫斯科城内</td><td class="num">—</td><td class="num">不受空袭</td></tr>
+    </tbody>
+  </table>
+  <aside class="c warn">
+    <p>防护看的是行军路线上最暴露的一格，不是终点：从开阔地撤进大城市的部队，按开阔地掷骰。</p>
+  </aside>
+</section>
+
+<section class="rule" id="10.4">
+  <h2><span class="rn">10.4</span> 莫斯科防空</h2>
+  <p class="brief">莫斯科在苏军手中、尚未陷落时，城里的苏军守军不受空袭，离它 2 格以内的苏军对空防护为 2。</p>
+  <p>莫斯科防空不要求交通线。莫斯科一旦陷落，就永久只算普通城镇（对空防护 1），周围不再有防空，苏军夺回以后也一样（<a class="x">11.7</a>）。</p>
+  <aside class="c design">
+    <p>首都有自己的防空体系：歼击航空兵和高射炮兵守着城市和它的接近地，所以守军不受空袭，周围的部队也比在别处安全。</p>
+  </aside>
+  <aside class="c hist">
+    <p lang="ru">«Воздушные подступы к столице охраняли истребительная авиация и зенитная артиллерия Московской зоны противовоздушной обороны (ПВО). За первые два месяца воздушных налетов на Москву советские истребители сбили 110 немецких самолетов, а зенитная артиллерия — около 60».</p>
+    <p>“首都的空中接近地由莫斯科防空区的歼击航空兵和高射炮兵守卫。在空袭莫斯科的头两个月里，苏联歼击机击落德国飞机 110 架，高射炮兵击落约 60 架。”</p>
+    <p class="src">出处：А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，莫斯科：科学出版社，1980 年，第 7 章。</p>
+  </aside>
+</section>
+
+</main>
+<footer class="doc-foot">
+  <p>本章最后修订：<time datetime="2026-11-29">2026-11-29</time></p>
+</footer>
+</body>
+</html>

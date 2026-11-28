@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 Supply and Fatigue · Before Moscow: Frozen Dead, Scorched Earth · Rules Library</title>
+<meta name="description" content="Lines of communication, cut off and completely surrounded units, fatigue levels, gains and recovery, city stocks, and the German railheads, supply base and depots.">
+<link rel="icon" href="../../icons/icon-152x152.png">
+<link rel="stylesheet" href="../assets/kb.css">
+<script src="../assets/nav.js"></script>
+<script src="../assets/kb.js"></script>
+</head>
+<body>
+<main id="main" class="doc">
+
+<h1><span class="rn">7</span> Supply and Fatigue</h1>
+
+<aside class="c key">
+  <ul>
+    <li>A unit is in communication if a chain of hexes free of enemy units and enemy zones of control leads from a neighbouring hex to its own map edge (<a class="x">7.1</a>).</li>
+    <li>A unit cut off gains 3 fatigue at the start of each of its turns, 2 more if completely surrounded, and recovers nothing that turn (<a class="x">7.2</a>).</li>
+    <li>Every 4 fatigue points make a level, 12 points at most: level 2 attacks at half strength, level 3 cannot attack and defends at half strength (<a class="x">7.3</a>, <a class="x">7.4</a>).</li>
+    <li>A unit in communication that did not fight recovers at the start of its turn: 2 points at rest, 1 if it moved, 1 more in the rear; the bonuses of a city of its side and of the Moscow depots come whether it fought or not (<a class="x">7.6</a>).</li>
+    <li>A German unit must also be within 6 hexes of a railhead (4 in the mud), and Smolensk must be held and in communication, for it to recover (<a class="x">7.8</a>, <a class="x">7.9</a>).</li>
+  </ul>
+</aside>
+
+<section class="rule" id="7.1">
+  <h2><span class="rn">7.1</span> Lines of Communication</h2>
+  <p class="brief">A unit is <a class="t" href="glossary.html#communication">in communication</a> if it stands on a hex of its own map edge, or if a chain of hexes with no enemy unit and outside every enemy zone of control leads from one of its neighbouring hexes to its own map edge.</p>
+  <p>The map edges: for the Germans, the first column on the west edge; for the Russians, the red-bordered hexes on the east of the map (the east column, and the easternmost hexes of the north and south edges).</p>
+  <ul>
+    <li>The chain may wind about; only the connection counts. Its length is capped at 10 hexes for each column between the unit and its own map edge, which never matters on this map.</li>
+    <li>Friendly units do not block the chain, but they do not cancel an <a class="t" href="glossary.html#zoc">enemy zone of control</a> either: a hex next to an enemy unit cannot be part of the chain, even if a friendly unit stands in it.</li>
+    <li>Whether the unit's own hex lies in an enemy zone of control does not matter; only the chain from its neighbouring hexes does.</li>
+    <li>The edge hex at the end of the chain must itself be free of enemy units and outside every enemy zone of control.</li>
+  </ul>
+  <p>Communication matters at these moments: when fatigue is settled at the start of a side's turn (<a class="x">7.2</a>, <a class="x">7.6</a>); in the Replacement Phase, to restore a unit, rest it or place a unit in a city (see <a class="x">12</a>); for the stocks of the cities (<a class="x">7.7</a>); and for the German railheads and supply base (<a class="x">7.8</a>, <a class="x">7.9</a>).</p>
+  <p>The Supply layer (the S key) draws the status on the map: a red dashed frame for a unit cut off, a solid red frame for a unit completely surrounded, an orange frame for a garrison living on its city's stocks, a gold dashed frame for a German unit in communication that cannot recover because it is too far from a railhead or Smolensk is lost. The layer bar counts the units cut off on each side.</p>
+  <aside class="c ex">
+    <p>A German panzer corps drives east; two hexes behind it stands a line of Russian armies whose zones of control join and block every way west. Even with all 6 hexes around it empty, the panzer corps is cut off.</p>
+  </aside>
+
+  <section class="rule" id="7.1.1">
+    <h3><span class="rn">7.1.1</span> Partisans and Communication</h3>
+    <p class="brief">A Russian unit in or next to the hex of a <a class="t" href="glossary.html#partisans">partisan band</a> is in communication; a German chain cannot pass through the hex of a band.</p>
+    <p>A band has no zone of control: the hexes around it do not hinder German communication or movement. A German chain cannot pass through the band's own hex; a German unit may enter that hex, but must stop there and sweep the band at once. How bands are formed and act: see <a class="x">9</a>.</p>
+  </section>
+</section>
+
+<section class="rule" id="7.2">
+  <h2><span class="rn">7.2</span> Cut Off</h2>
+  <p class="brief">A unit that is not in communication at the start of its side's turn is <a class="t" href="glossary.html#cut-off">cut off</a>: it gains 3 fatigue and recovers none that turn.</p>
+  <p>While cut off, a unit cannot be restored to full strength or rested with <a class="t" href="glossary.html#replacements">replacements</a>, and no replacement can be placed in a city of its side that is cut off (see <a class="x">12</a>). A Russian unit in a Moscow that has not fallen is exempt (<a class="x">11.5.3</a>).</p>
+  <p>A garrison of Moscow or Tula whose city still has stocks gains less fatigue, as in <a class="x">7.7</a>.</p>
+  <aside class="c note">
+    <p>Being cut off is settled only at the start of the side's turn. A unit cut off during a turn and back in communication before its next turn starts gains nothing.</p>
+  </aside>
+
+  <section class="rule" id="7.2.1">
+    <h3><span class="rn">7.2.1</span> Completely Surrounded</h3>
+    <p class="brief">A unit cut off is <a class="t" href="glossary.html#surrounded">completely surrounded</a> when every hex around it holds an enemy unit or lies in an enemy zone of control: it gains 2 more fatigue a turn, 5 in all.</p>
+    <p>Hexes off the map do not count. In other words, one hex in any direction takes a completely surrounded unit onto an enemy unit or into an enemy zone of control.</p>
+    <aside class="c ex">
+      <p>A fresh (0 points) Russian army is completely surrounded west of Vyazma: at the start of the first Russian turn it gains 5 and has 5 points (tired); after the second turn 10 (exhausted); after the third it reaches the cap of 12 (broken). Every battle on the way adds 1.</p>
+    </aside>
+    <aside class="c hist">
+      <p lang="ru">«Благодаря упорству и стойкости, которые проявили наши войска, дравшиеся в окружении в районе Вязьмы, мы выиграли драгоценное время для организации обороны на можайской линии. Кровь и жертвы, понесенные войсками окруженной группировки, оказались не напрасными».</p>
+      <p>“Thanks to the tenacity and steadfastness of our troops fighting in the encirclement around Vyazma, we gained precious time to organise the defence of the Mozhaisk line. The blood and the sacrifices of the encircled group of forces were not in vain.”</p>
+      <p class="src">Source: G. K. Zhukov, memoirs, quoted by A. M. Samsonov, «Крах фашистской агрессии 1939–1945» (The Collapse of Fascist Aggression), Moscow: Nauka, 1980, ch. 7.</p>
+    </aside>
+  </section>
+</section>
+
+<section class="rule" id="7.3">
+  <h2><span class="rn">7.3</span> Fatigue Points and Levels</h2>
+  <p class="brief"><a class="t" href="glossary.html#fatigue">Fatigue</a> is counted in points, every 4 points make a level, from 0 to 12 points at most; the level decides how the unit fights.</p>
+  <table class="chart">
+    <caption>Table 7-1&emsp;Fatigue levels</caption>
+    <thead>
+      <tr><th class="num">Points</th><th class="num">Level</th><th>State</th><th>Attack</th><th>Defence</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">0–3</td><td class="num">0</td><td>Fresh</td><td>Full</td><td>Full</td></tr>
+      <tr><td class="num">4–7</td><td class="num">1</td><td>Tired</td><td>Full</td><td>Full</td></tr>
+      <tr><td class="num">8–11</td><td class="num">2</td><td>Exhausted</td><td>Half</td><td>Full</td></tr>
+      <tr><td class="num">12</td><td class="num">3</td><td>Broken</td><td>Cannot attack</td><td>Half; DR becomes DRL</td></tr>
+    </tbody>
+  </table>
+  <p>The Fatigue layer (the F key) draws a bar of three boxes under the unit, one box per level; the points towards the next level fill the next box part of the way.</p>
+  <aside class="c design">
+    <p>A turn is one to two weeks. A unit attacking every turn is tired after 4 turns and exhausted after 8, like the Typhoon divisions by December.</p>
+  </aside>
+</section>
+
+<section class="rule" id="7.4">
+  <h2><span class="rn">7.4</span> Fatigue in Combat</h2>
+  <p class="brief">An exhausted unit attacks at half its strength; a broken unit cannot attack, defends at half its strength, and a DR against it becomes a DRL.</p>
+  <ul>
+    <li>Level 1 (tired): no effect on combat; it is a warning.</li>
+    <li>Level 2 (exhausted): attacks at half strength, still defends at full strength.</li>
+    <li>Level 3 (broken): cannot take part in an attack; defends at half strength; a DR result becomes DRL.</li>
+    <li>When a battle ends in DE or DRL (a DRL turned from a DR included) and exhausted units took part in the attack, the one with the highest fatigue level (the strongest one among equals) also loses 1 step; if it is already reduced, it is eliminated.</li>
+  </ul>
+  <p>In the battle panel a side weakened by fatigue shows its full strength struck through, then, in orange, the strength it really fights with; the odds are worked out with the weakened strength (see <a class="x">6</a>).</p>
+  <aside class="c ex">
+    <p>Two exhausted reduced Russian armies (4 each) attack: the panel shows <s>8</s> 4. A broken shock army at full strength (10) defends: it shows <s>10</s> 5.</p>
+  </aside>
+  <aside class="c warn">
+    <p>Exhaustion does not weaken a defender; only a broken unit defends at half strength.</p>
+  </aside>
+</section>
+
+<section class="rule" id="7.5">
+  <h2><span class="rn">7.5</span> Gaining Fatigue</h2>
+  <p class="brief">Battles, air attacks, being cut off, the winter frost and the partisans all add fatigue: battles and air attacks at once, most of the rest at the start of the side's turn.</p>
+  <table class="chart">
+    <caption>Table 7-2&emsp;Fatigue gained</caption>
+    <thead>
+      <tr><th>Cause</th><th class="num">Fatigue</th><th>When</th><th>See</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Attacking</td><td class="num">+1</td><td>When the battle is resolved, each attacking unit</td><td><a class="x">6</a></td></tr>
+      <tr><td>Being attacked (not on an NE)</td><td class="num">+1</td><td>When the battle is resolved</td><td><a class="x">6</a></td></tr>
+      <tr><td>Bombed</td><td class="num">+2</td><td>At the end of the move or retreat</td><td><a class="x">10.2</a></td></tr>
+      <tr><td>Cut off</td><td class="num">+3</td><td>Start of the side's turn</td><td><a class="x">7.2</a></td></tr>
+      <tr><td>Completely surrounded</td><td class="num">+2 more</td><td>Start of the side's turn</td><td><a class="x">7.2.1</a></td></tr>
+      <tr><td>Besieged garrison living on city stocks (instead of the two above)</td><td class="num">+1 or +2</td><td>Start of the side's turn</td><td><a class="x">7.7</a></td></tr>
+      <tr><td>German unit within 2 hexes of a cut railway</td><td class="num">+1</td><td>Start of the German turn</td><td><a class="x">7.11</a></td></tr>
+      <tr><td>German unit without winter clothing in winter</td><td class="num">+2 or +1</td><td>Start of the German turns 8 and 9</td><td><a class="x">8.5.1</a></td></tr>
+      <tr><td>Moscow in German hands, every Russian unit</td><td class="num">+1</td><td>Start of the Russian turn</td><td><a class="x">11.7</a></td></tr>
+      <tr><td>Partisans raid the supply columns</td><td class="num">+2 per point of band strength</td><td>Russian reinforcement step</td><td><a class="x">9</a></td></tr>
+      <tr><td>Germans sweep a partisan band</td><td class="num">+4 per point of strength to wipe it out; +2 to drive it off</td><td>When a German unit enters the band's hex</td><td><a class="x">9</a></td></tr>
+      <tr><td>A depot taken: German units left without supply</td><td class="num">+2</td><td>At once</td><td><a class="x">7.10</a></td></tr>
+      <tr><td>The Russians retake Moscow, every German unit</td><td class="num">+1</td><td>At once</td><td><a class="x">11.8</a></td></tr>
+      <tr><td>The Red Square parade bombed (a roll of 1), a Russian garrison of Moscow already reduced (a full-strength one loses a step instead)</td><td class="num">+4</td><td>The Russian decision of turn 4</td><td><a class="x">13</a></td></tr>
+    </tbody>
+  </table>
+  <p>Fatigue stops at 12 points; anything beyond is lost.</p>
+</section>
+
+<section class="rule" id="7.6">
+  <h2><span class="rn">7.6</span> Recovering from Fatigue</h2>
+  <p class="brief">At the start of its side's turn, a unit in communication recovers fatigue: if it has not fought since its previous turn, 2 points if it did not move, 1 if it moved, 1 more in the rear; in a city of its side and near the Moscow depots it gets more, whether it fought or not.</p>
+  <table class="chart">
+    <caption>Table 7-3&emsp;Recovery each turn</caption>
+    <thead>
+      <tr><th>Condition</th><th class="num">Recovery</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Did not fight and did not move (<a class="t" href="glossary.html#rest">rest</a>)</td><td class="num">2</td></tr>
+      <tr><td>Did not fight, but moved</td><td class="num">1</td></tr>
+      <tr><td>Did not fight, and is in the <a class="t" href="glossary.html#rear">rear</a>: no enemy unit within 3 hexes (for the Germans, no partisan band within 2 either)</td><td class="num">1 more</td></tr>
+      <tr><td>In a town held by its side</td><td class="num">1 more</td></tr>
+      <tr><td>In a major city held by its side (Tula, Smolensk)</td><td class="num">2 more</td></tr>
+      <tr><td>A Russian unit in a Moscow that has not fallen</td><td class="num">3 more</td></tr>
+      <tr><td>A Russian unit 1 or 2 hexes from a Moscow that has not fallen and is in Russian communication</td><td class="num">1 more</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>“Fought” means it attacked or was attacked since the start of its side's previous turn, NE results included. “Moved” includes special movement, retreats and advances after combat.</li>
+    <li>The city and Moscow depot bonuses do not require the unit to have stayed out of battle: a Russian unit in Tula that has just beaten off an attack still recovers 2.</li>
+    <li>At the start of the turn, the points gained and recovered are added together, then held between 0 and 12.</li>
+  </ul>
+  <aside class="c ex">
+    <p>A Russian army resting in Moscow with no German within 3 hexes: 2 + 1 + 3 = 6 points. The same army resting at the front (a German within 3 hexes): 2 + 3 = 5. An army resting at the front 2 hexes from Moscow: 2 + 1 = 3. A German corps resting at the front in the open: 2.</p>
+  </aside>
+  <aside class="c note">
+    <p>German units in Moscow get no city bonus; rest and the rear count as usual (<a class="x">11.7</a>). In winter, German units without winter clothing get no rest or rear recovery outside the towns (<a class="x">8.5.1</a>).</p>
+  </aside>
+
+  <section class="rule" id="7.6.1">
+    <h3><span class="rn">7.6.1</span> No Recovery</h3>
+    <p class="brief">These units recover no fatigue at all at the start of their side's turn, and get no city or depot bonus either.</p>
+    <ul>
+      <li>Units cut off (<a class="x">7.2</a>).</li>
+      <li>German units within 2 hexes of a railway cut by the partisans (<a class="x">7.11</a>).</li>
+      <li>German units whose supply columns the partisans raided in the last Russian turn (see <a class="x">9</a>).</li>
+      <li>German units more than 6 hexes from the nearest railhead (more than 4 in the mud) (<a class="x">7.8</a>).</li>
+      <li>Every German unit while Smolensk is lost or cut off (<a class="x">7.9</a>).</li>
+    </ul>
+  </section>
+
+  <section class="rule" id="7.6.2">
+    <h3><span class="rn">7.6.2</span> Replacements Clear Fatigue</h3>
+    <p class="brief">A replacement that brings a reduced unit back to full strength clears all its fatigue; a replacement step can also be spent on a full-strength unit in communication that has any fatigue, to clear all of it.</p>
+    <p>In the Replacement Phase, the hexes of the full-strength units that can be rested this way light up in orange. A Russian unit in a Moscow that has not fallen needs no communication. A unit rebuilt after being eliminated starts at 0 points. See <a class="x">12</a>.</p>
+  </section>
+
+  <section class="rule" id="7.6.3">
+    <h3><span class="rn">7.6.3</span> One-off Relief</h3>
+    <p class="brief">A few turning points of the campaign take fatigue off at once, whatever the communication and the fighting.</p>
+    <ul>
+      <li>The Russians liberate a city: the unit that enters it −4 (<a class="x">11.3</a>).</li>
+      <li>The Russians take a German depot: Russian units in the city and next to it −4 (<a class="x">7.10</a>).</li>
+      <li>Tula relieved: the unit in the city −4 (<a class="x">11.9</a>).</li>
+      <li>The Russians retake Moscow: every Russian unit −2 (<a class="x">11.8</a>).</li>
+      <li>Command decisions: with the Red Square parade of turn 4, Russian units in and next to Moscow −4; with the elastic defence chosen by the Germans in turn 9, every German unit −2 (see <a class="x">13</a>).</li>
+    </ul>
+  </section>
+</section>
+
+<section class="rule" id="7.7">
+  <h2><span class="rn">7.7</span> The Stocks of Moscow and Tula</h2>
+  <p class="brief">Moscow (up to 4 points) and Tula (up to 3) lay in <a class="t" href="glossary.html#stocks">stocks</a> for their garrison: a garrison cut off and living on the stocks gains only 1 fatigue a turn (2 if completely surrounded) and uses up 1 stock point (2 if completely surrounded).</p>
+  <ul>
+    <li>Building up: at the start of the holder's turn, if the city is in the holder's communication and no enemy unit is within 2 hexes, it gains 1 stock point, up to its cap. Both cities start the game in Russian hands with full stocks.</li>
+    <li>Changing hands: when a city changes hands, its stocks drop to 0 at the start of the new holder's first turn and then build up under the conditions above (1 point may come that same turn). The Germans holding Tula build up stocks there too.</li>
+    <li>Once Moscow has fallen it never has stocks again (<a class="x">11.7</a>).</li>
+    <li>A garrison living on its stocks is still cut off: it recovers no fatigue and cannot be restored to full strength. When the stocks run out it gains fatigue as in <a class="x">7.2</a>.</li>
+  </ul>
+  <p>The Supply layer shows the stocks above both cities, for example “Stocks 2/3”; a garrison living on them gets an orange frame.</p>
+  <aside class="c ex">
+    <p>The Russian garrison of Tula is cut off at the start of turn 6, not completely surrounded, with 3 stock points: it gains 1 fatigue in turns 6, 7 and 8 while the stocks fall to 0; in turn 9 it gains 3. If it is completely surrounded: 2 in each of the first two turns (stocks 3 → 1 → 0), then 5 a turn from the third.</p>
+  </aside>
+</section>
+
+<section class="rule" id="7.8">
+  <h2><span class="rn">7.8</span> Railheads and the German Supply Range</h2>
+  <p class="brief">A German unit recovers fatigue only if it is in communication and no more than 6 hexes from the nearest <a class="t" href="glossary.html#railhead">railhead</a> (no more than 4 in the mud of turns 3 and 4).</p>
+  <p>There are three railheads:</p>
+  <ul>
+    <li>Smolensk, while it is German-held and in German communication (<a class="x">7.9</a>);</li>
+    <li>Roslavl, likewise while German-held and in German communication;</li>
+    <li>Vyazma, from turn 4, on the same conditions.</li>
+  </ul>
+  <p>The distance is counted in hexes in a straight line, whatever the roads and the terrain. A unit out of range is not cut off: it gains no fatigue, it just cannot recover. The Supply layer frames these units in gold dashes and labels the railheads in use “Railhead”.</p>
+  <aside class="c ex">
+    <p>Turn 4 (mud): a German corps at Mozhaisk is 6 hexes from Smolensk and from Roslavl, more than 4; if Vyazma is German-held and in communication, it is only 2 hexes from it and recovers. From turn 5 the range is 6 again, but a German unit in the hex just west of Moscow is 8 hexes from Smolensk and depends on Vyazma, 4 hexes away.</p>
+  </aside>
+  <aside class="c design">
+    <p>The Germans brought their supplies by rail to the railheads, and truck columns carried them on. The farther from the railhead, the less the trucks could keep up, and the units went without what they needed to recover; in the mud the trucks could hardly move, so the range falls to 4.</p>
+  </aside>
+  <aside class="c hist">
+    <p lang="ru">«Интересно отметить, что немецко-фашистская группа армий «Центр» могла подвозить к фронту под Москвой только 23 эшелона в сутки вместо необходимых ей 70».</p>
+    <p>“It is worth noting that the German-fascist Army Group Centre could bring only 23 trains a day to the front before Moscow, instead of the 70 it needed.”</p>
+    <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945» (The Collapse of Fascist Aggression), Moscow: Nauka, 1980, ch. 7.</p>
+  </aside>
+</section>
+
+<section class="rule" id="7.9">
+  <h2><span class="rn">7.9</span> Smolensk, the German Supply Base</h2>
+  <p class="brief">While Smolensk is lost or cut off from the west map edge, no German unit recovers fatigue and the Germans get no replacements.</p>
+  <p>Smolensk is the <a class="t" href="glossary.html#supply-base">supply base</a> of Army Group Centre and starts the game in German hands. While it is German-held and in German communication it is itself a railhead (<a class="x">7.8</a>). Both restrictions are checked at the start of each German turn: if by then the Germans have retaken Smolensk and it is in communication, they no longer apply that turn.</p>
+  <p>While the base is lost, the tip of the German Replacement Phase says why, and the Supply layer labels Smolensk “Supply base lost”. Its defence and victory points: see <a class="x">11.10</a>.</p>
+  <aside class="c hist">
+    <p>On 16 August 1941 the railway, converted to the German standard gauge, reached Smolensk. From then on it was the main forward base of Army Group Centre: the trains unloaded there and trucks carried everything on to the front, 250 to 300 km by November. For Typhoon the army group laid in depots at Gomel, Roslavl, Smolensk and Vitebsk; to fill them it needed 27 trains a day in September and 29 in October, and got 22 at the end of September and in October, 20 in November.</p>
+    <p class="src">Source: K. Reinhardt, Die Wende vor Moskau, 1972.</p>
+  </aside>
+</section>
+
+<section class="rule" id="7.10">
+  <h2><span class="rn">7.10</span> A Depot Taken</h2>
+  <p class="brief">When the Russians take Smolensk, Roslavl or (from turn 4) Vyazma from the Germans, they capture its <a class="t" href="glossary.html#depot">depot</a>: 1 more Russian replacement step in the next Replacement Phase, −4 fatigue for the Russian units in the city and next to it, +2 for the German units left without supply. Each depot counts once.</p>
+  <ul>
+    <li>German units left without supply: those within the current supply range of the city (6 hexes, 4 in the mud) that are now beyond that range from every railhead still in use; they gain 2 at once.</li>
+    <li>This step comes on top of the step for liberating the city (<a class="x">11.3</a>).</li>
+    <li>A full-screen dispatch announces it to each side; against the computer, to the human side only.</li>
+  </ul>
+  <aside class="c ex">
+    <p>Turn 8: a Russian army enters German-held Roslavl. The liberation takes 4 fatigue off it and the captured depot 4 more; the Russians get 2 more replacement steps in turn 9 (1 for the liberation, 1 for the depot).</p>
+  </aside>
+  <aside class="c note">
+    <p>A partisan rising that takes Roslavl or (from turn 4) Vyazma also captures the depot (see <a class="x">9</a>); the rising takes place in the Russian reinforcement step, so its replacement step comes in the Replacement Phase of the same Russian turn. Vyazma changing hands before turn 4 does not count. If the Germans retake the city, it is a railhead again, but its depot never counts a second time.</p>
+  </aside>
+</section>
+
+<section class="rule" id="7.11">
+  <h2><span class="rn">7.11</span> Partisans Cut the Railway</h2>
+  <p class="brief">After a partisan band blows up a railway hex, for the next two German turns every German unit within 2 hexes of the cut gains 1 fatigue at the start of its turn and cannot recover.</p>
+  <p>Partisans act in the reinforcement step of the Russian turn; a band can blow up a railway hex within 1 hex of it with no German unit in it, marked with a red cross on the map; a hex already cut and not yet repaired cannot be cut again. The railway is repaired at the start of the third German turn. The other partisan actions: see <a class="x">9</a>.</p>
+  <p>A cut railway affects only German fatigue: it does not cut communication, it does not affect the railheads, and it does not hinder Russian rail movement.</p>
+  <aside class="c ex">
+    <p>In the Russian turn 5 a band blows up the railway west of Vyazma. At the start of the German turns 6 and 7, German units within 2 hexes of the cut gain 1 fatigue each and recover nothing; at the start of the German turn 8 the line is repaired.</p>
+  </aside>
+  <aside class="c hist">
+    <p lang="ru">«Партизаны разрушали узлы и линии связи, нарушали коммуникации противника».</p>
+    <p>“The partisans destroyed junctions and lines of communication and disrupted the enemy's lines of supply.”</p>
+    <p class="src">Source: A. M. Samsonov, «Крах фашистской агрессии 1939–1945» (The Collapse of Fascist Aggression), Moscow: Nauka, 1980, ch. 7.</p>
+  </aside>
+</section>
+
+</main>
+<footer class="doc-foot">
+  <p>Chapter last revised: <time datetime="2026-11-29">2026-11-29</time></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G 术语表 · 咫尺莫斯科：凌骸焦土 · 规则知识库</title>
+<meta name="description" content="规则知识库里全部术语和地名的中英对照：一句定义，附相关规则号。">
+<link rel="icon" href="../../icons/icon-152x152.png">
+<link rel="stylesheet" href="../assets/kb.css">
+<script src="../assets/nav.js"></script>
+<script src="../assets/kb.js"></script>
+</head>
+<body>
+<!-- 每个条目 <div class="term" id="…">：id 用小写英文和连字符，中英文两版相同；<dfn> 写本语言名称，第一个 .alt 写另一种语言（悬停提示取它），地名再加一个俄文 .alt；.def 写一句定义，.see 列相关规则号。新术语中英两版一起加。 -->
+<main id="main" class="doc">
+
+<h1><span class="rn">G</span> 术语表</h1>
+<p class="lede">知识库里用到的全部术语和地名，中英对照。每个条目一句定义，并指向相关的章；正文里的术语链接和悬停提示都取自本页。地名另附俄文。</p>
+
+<section id="terms-map">
+  <h2>地图与部队</h2>
+  <dl class="glossary">
+    <div class="term" id="hex">
+      <dt><dfn>六角格</dfn><span class="alt" lang="en">Hex</span></dt>
+      <dd><p class="def">地图的基本格子；地图共 14 列 × 11 行。</p><p class="see">见 <a class="x">2.1</a></p></dd>
+    </div>
+    <div class="term" id="stacking">
+      <dt><dfn>一格一支部队</dfn><span class="alt" lang="en">One unit per hex</span></dt>
+      <dd><p class="def">任何时候一个六角格里只能有一支部队。</p><p class="see">见 <a class="x">2.6</a></p></dd>
+    </div>
+    <div class="term" id="terrain">
+      <dt><dfn>地形</dfn><span class="alt" lang="en">Terrain</span></dt>
+      <dd><p class="def">格子的开阔地、森林或筑垒地带，加上格内的城市和格边的河流；影响移动、战斗、对空防护和疲劳恢复。</p><p class="see">见 <a class="x">2.2</a>、<a class="x">R1</a></p></dd>
+    </div>
+    <div class="term" id="open-ground">
+      <dt><dfn>开阔地</dfn><span class="alt" lang="en">Open ground</span></dt>
+      <dd><p class="def">没有森林和筑垒地带的格子：进入耗 1 点移动力，对战斗没有影响。</p><p class="see">见 <a class="x">2.2</a>、<a class="x">5.2</a></p></dd>
+    </div>
+    <div class="term" id="forest">
+      <dt><dfn>森林</dfn><span class="alt" lang="en">Forest</span></dt>
+      <dd><p class="def">进入要 2 点移动力（泥泞回合、冬季的滑雪部队和苏军铁路机动只算 1 格）；守方在森林里兵力比左移一栏；对空防护 1；游击队只在森林格里活动。</p><p class="see">见 <a class="x">5.2</a>、<a class="x">6.3</a>、<a class="x">10.3</a>、<a class="x">9.5</a></p></dd>
+    </div>
+    <div class="term" id="fortified-line">
+      <dt><dfn>筑垒地带</dfn><span class="alt" lang="en">Fortified line</span></dt>
+      <dd><p class="def">地图上的苏军防线格：苏军在其中防守时兵力比左移一栏，对空防护 1；德军部队在其中得不到这两项。</p><p class="see">见 <a class="x">2.2.2</a>、<a class="x">6.3</a>、<a class="x">10.3</a></p></dd>
+    </div>
+    <div class="term" id="river">
+      <dt><dfn>河流</dfn><span class="alt" lang="en">River</span></dt>
+      <dd><p class="def">画在格边；全部进攻部队都隔河进攻时兵力比左移一栏；不影响移动。</p><p class="see">见 <a class="x">2.2.3</a>、<a class="x">6.3.1</a></p></dd>
+    </div>
+    <div class="term" id="railway">
+      <dt><dfn>铁路</dfn><span class="alt" lang="en">Railway</span></dt>
+      <dd><p class="def">苏军在特殊移动阶段沿铁路机动；德军不沿铁路移动，但靠铁路卸载站补给，游击队可以炸断铁路。</p><p class="see">见 <a class="x">2.2.3</a>、<a class="x">5.4</a>、<a class="x">7.8</a>、<a class="x">7.11</a></p></dd>
+    </div>
+    <div class="term" id="city">
+      <dt><dfn>城市</dfn><span class="alt" lang="en">City</span></dt>
+      <dd><p class="def">地图上的 11 座城市：莫斯科、图拉、斯摩棱斯克是大城市（莫斯科陷落后除外），其余是城镇；游戏结束时按城市归属计算胜利点。</p><p class="see">见 <a class="x">2.2.1</a>、<a class="x">11.1</a>、<a class="x">11.12</a></p></dd>
+    </div>
+    <div class="term" id="town">
+      <dt><dfn>城镇</dfn><span class="alt" lang="en">Town</span></dt>
+      <dd><p class="def">大城市以外的城市：1 胜利点，对空防护 1，己方部队在城里每回合多恢复 1 点疲劳。</p><p class="see">见 <a class="x">11.1</a>、<a class="x">7.6</a></p></dd>
+    </div>
+    <div class="term" id="major-city">
+      <dt><dfn>大城市</dfn><span class="alt" lang="en">Major city</span></dt>
+      <dd><p class="def">图拉、斯摩棱斯克和尚未成为废墟的莫斯科：守方兵力比左移一栏，满编守军遇到 DR 改为损失 1 级、不撤退；对空防护 2。</p><p class="see">见 <a class="x">11.4</a>、<a class="x">6.3</a>、<a class="x">6.6.1</a></p></dd>
+    </div>
+    <div class="term" id="combat-strength">
+      <dt><dfn>战斗力</dfn><span class="alt" lang="en">Combat strength</span></dt>
+      <dd><p class="def">棋子上“8-4”这类数字里前面的那个；减员部队用另一面较小的数字；进攻和防守都用它。</p><p class="see">见 <a class="x">2.4.1</a>、<a class="x">6.2</a></p></dd>
+    </div>
+    <div class="term" id="movement-allowance">
+      <dt><dfn>移动力</dfn><span class="alt" lang="en">Movement allowance (MP)</span></dt>
+      <dd><p class="def">棋子上后面的那个数字，部队一次移动最多能用的点数：德军装甲军和苏军骑兵 6，其余部队 4。</p><p class="see">见 <a class="x">2.4.1</a>、<a class="x">5.1</a></p></dd>
+    </div>
+    <div class="term" id="step">
+      <dt><dfn>级</dfn><span class="alt" lang="en">Step</span></dt>
+      <dd><p class="def">部队损失的计量单位：满编部队有 2 级，损失 1 级变为减员，再损失 1 级即被消灭。</p><p class="see">见 <a class="x">2.5</a></p></dd>
+    </div>
+    <div class="term" id="full-strength">
+      <dt><dfn>满编</dfn><span class="alt" lang="en">Full strength</span></dt>
+      <dd><p class="def">部队没有损失过一级的状态，按满编战斗力作战；损失 1 级后变为减员。</p><p class="see">见 <a class="x">2.5</a></p></dd>
+    </div>
+    <div class="term" id="reduced">
+      <dt><dfn>减员</dfn><span class="alt" lang="en">Reduced</span></dt>
+      <dd><p class="def">满编部队损失 1 级后的状态，战斗力约为满编的一半；减员部队再损失 1 级即被消灭。</p><p class="see">见 <a class="x">2.5</a></p></dd>
+    </div>
+    <div class="term" id="eliminated">
+      <dt><dfn>被消灭</dfn><span class="alt" lang="en">Eliminated</span></dt>
+      <dd><p class="def">失去最后一级的部队离开地图；以后可以用补充兵员把它以减员状态放回。</p><p class="see">见 <a class="x">2.5</a>、<a class="x">12.2</a></p></dd>
+    </div>
+    <div class="term" id="men">
+      <dt><dfn>兵力</dfn><span class="alt" lang="en">Manpower</span></dt>
+      <dd><p class="def">部队的估计人数，只用于统计损失：德军一个军 2.5 万人，苏军一个集团军 4 万人，突击集团军 5 万人，近卫骑兵军 1.5 万人；每损失 1 级算一半。</p><p class="see">见 <a class="x">2.4</a>、<a class="x">1.3.6</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-units">
+  <h2>部队类型与特种部队</h2>
+  <dl class="glossary">
+    <div class="term" id="panzer-corps">
+      <dt><dfn>装甲军</dfn><span class="alt" lang="en">Panzer corps</span></dt>
+      <dd><p class="def">德军的装甲部队（满编战斗力 8 至 12），移动力 6；在特殊移动阶段可以先行移动，泥泞回合进攻力减半。</p><p class="see">见 <a class="x">2.4</a>、<a class="x">5.3</a>、<a class="x">6.2.1</a></p></dd>
+    </div>
+    <div class="term" id="army-corps">
+      <dt><dfn>步兵军</dfn><span class="alt" lang="en">Army corps</span></dt>
+      <dd><p class="def">德军的步兵部队（满编战斗力 4 至 8），移动力 4。</p><p class="see">见 <a class="x">2.4</a></p></dd>
+    </div>
+    <div class="term" id="army">
+      <dt><dfn>集团军</dfn><span class="alt" lang="en">Army</span></dt>
+      <dd><p class="def">苏军的基本部队；步兵集团军满编 8、减员 4，移动力 4；开局在地图上的 14 个集团军都是减员，第 49、50 集团军开局不在地图上。</p><p class="see">见 <a class="x">2.4</a>、<a class="x">12.2</a></p></dd>
+    </div>
+    <div class="term" id="shock-army">
+      <dt><dfn>突击集团军</dfn><span class="alt" lang="en">Shock army</span></dt>
+      <dd><p class="def">战斗力更强的苏军集团军（满编 10、减员 5）：突击第 1 集团军第 4 回合到达；编入内务人民委员部旅的集团军也变成突击集团军。</p><p class="see">见 <a class="x">9.1</a>、<a class="x">12.8.1</a>、<a class="x">9.4</a></p></dd>
+    </div>
+    <div class="term" id="guards-cavalry">
+      <dt><dfn>近卫骑兵军</dfn><span class="alt" lang="en">Guards cavalry corps</span></dt>
+      <dd><p class="def">近卫骑兵第 1、第 2 军（6-6），第 8 回合到达；一个阶段里进入第一个敌方控制区格子后还能继续移动，进入第二个时才停下。</p><p class="see">见 <a class="x">9.2</a>、<a class="x">5.6</a>、<a class="x">12.8.2</a></p></dd>
+    </div>
+    <div class="term" id="ski">
+      <dt><dfn>滑雪营</dfn><span class="alt" lang="en">Ski battalions</span></dt>
+      <dd><p class="def">第 8 回合加强给在交通线上的苏军步兵集团军的 3 个营（棋子左边画一副滑雪板）：冬季进入森林只耗 1 点移动力，有它参加进攻时森林不左移；集团军被消灭时一起失去。</p><p class="see">见 <a class="x">9.3</a>、<a class="x">5.7</a>、<a class="x">6.3.4</a></p></dd>
+    </div>
+    <div class="term" id="nkvd">
+      <dt><dfn>内务人民委员部部队</dfn><span class="alt" lang="en">NKVD troops</span></dt>
+      <dd><p class="def">第 3 回合决策里的内务人民委员部独立特种摩托化步兵旅：或者编入一个在交通线上的减员步兵集团军，使它成为突击集团军；或者空投到德军后方，组建 2 支力量为 2 的游击队。</p><p class="see">见 <a class="x">9.4</a>、<a class="x">13.2.1</a></p></dd>
+    </div>
+    <div class="term" id="partisans">
+      <dt><dfn>游击队</dfn><span class="alt" lang="en">Partisan band</span></dt>
+      <dd><p class="def">在德军后方森林格里活动的苏军力量（1 至 3 点，地图上最多 6 支）：没有控制区，不参加战斗，每个苏军回合开始时可以采取一个行动。</p><p class="see">见 <a class="x">9.5</a>、<a class="x">9.5.3</a></p></dd>
+    </div>
+    <div class="term" id="stay-behind">
+      <dt><dfn>预先留下的游击队</dfn><span class="alt" lang="en">Stay-behind group</span></dt>
+      <dd><p class="def">德军攻占布良斯克（力量 2）、维亚济马、勒热夫或莫扎伊斯克（力量 1）后，城里预先留下的游击队进入 2 格内的森林，从下回合起行动。</p><p class="see">见 <a class="x">9.5.2</a></p></dd>
+    </div>
+    <div class="term" id="raid">
+      <dt><dfn>伏击</dfn><span class="alt" lang="en">Raid</span></dt>
+      <dd><p class="def">游击队的行动：2 格内的一支德军部队按游击队每 1 点力量 +2 疲劳，并且下一个德军回合开始时不能恢复。</p><p class="see">见 <a class="x">9.5.4</a></p></dd>
+    </div>
+    <div class="term" id="rail-sabotage">
+      <dt><dfn>破坏铁路</dfn><span class="alt" lang="en">Rail sabotage</span></dt>
+      <dd><p class="def">游击队的行动：炸断 1 格内的铁路；接下来两个德军回合，炸点 2 格内的德军在回合开始时 +1 疲劳，并且不能恢复。</p><p class="see">见 <a class="x">9.5.4</a>、<a class="x">7.11</a></p></dd>
+    </div>
+    <div class="term" id="guide">
+      <dt><dfn>带路</dfn><span class="alt" lang="en">Guiding the army</span></dt>
+      <dd><p class="def">游击队的行动：本回合苏军进攻该游击队 1 格内的德军时，兵力比右移一栏。</p><p class="see">见 <a class="x">9.5.4</a>、<a class="x">6.3.3</a></p></dd>
+    </div>
+    <div class="term" id="rising">
+      <dt><dfn>起义</dfn><span class="alt" lang="en">Rising</span></dt>
+      <dd><p class="def">游击队的行动：2 格内一座德军控制的城市（斯摩棱斯克除外），城里和相邻格都没有德军，周围 2 格内游击队力量合计不少于 3 时，掷骰点数不超过合计力量（最多算 5）即夺取该城，否则参加的游击队各损失 1 点力量。</p><p class="see">见 <a class="x">9.5.4</a>、<a class="x">11.2</a></p></dd>
+    </div>
+    <div class="term" id="recruit">
+      <dt><dfn>扩编</dfn><span class="alt" lang="en">Recruit</span></dt>
+      <dd><p class="def">游击队的行动：2 格内没有德军时力量 +1（最多 3）。</p><p class="see">见 <a class="x">9.5.4</a></p></dd>
+    </div>
+    <div class="term" id="sweep">
+      <dt><dfn>清剿</dfn><span class="alt" lang="en">Anti-partisan sweep</span></dt>
+      <dd><p class="def">德军部队在移动中进入游击队所在格必须停下；停在这一格的德军部队（包括撤退和推进停在这里的）要清剿它：全面清剿消灭游击队，游击队每 1 点力量使部队 +4 疲劳；驱散只 +2 疲劳，游击队损失 1 点力量后逃进 2 格内的森林。</p><p class="see">见 <a class="x">9.5.5</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-turn">
+  <h2>回合、移动与控制区</h2>
+  <dl class="glossary">
+    <div class="term" id="game-turn">
+      <dt><dfn>回合</dfn><span class="alt" lang="en">Game turn</span></dt>
+      <dd><p class="def">德军先走、苏军后走，每方四个阶段；一个回合相当于一到两周，完整会战共 9 个回合（1941 年 10 月 2 日至 12 月 15 日）。</p><p class="see">见 <a class="x">3.1</a>、<a class="x">3.2</a></p></dd>
+    </div>
+    <div class="term" id="phase">
+      <dt><dfn>阶段</dfn><span class="alt" lang="en">Phase</span></dt>
+      <dd><p class="def">每方回合的四个步骤，依次是补充兵员、特殊移动、战斗、移动。</p><p class="see">见 <a class="x">3.2</a></p></dd>
+    </div>
+    <div class="term" id="special-movement">
+      <dt><dfn>特殊移动</dfn><span class="alt" lang="en">Special movement</span></dt>
+      <dd><p class="def">每方回合的第 2 阶段：德军只有装甲军能移动，苏军只有阶段开始时就在铁路上的部队能沿铁路机动。</p><p class="see">见 <a class="x">3.5</a></p></dd>
+    </div>
+    <div class="term" id="panzer-movement">
+      <dt><dfn>装甲部队特殊移动</dfn><span class="alt" lang="en">Panzer movement</span></dt>
+      <dd><p class="def">德军的特殊移动：装甲军在战斗之前移动一次，在移动阶段还能再动一次。</p><p class="see">见 <a class="x">5.3</a></p></dd>
+    </div>
+    <div class="term" id="rail-movement">
+      <dt><dfn>铁路机动</dfn><span class="alt" lang="en">Rail movement</span></dt>
+      <dd><p class="def">苏军的特殊移动：阶段开始时在铁路上的部队沿铁路移动，支数不限，也不受泥泞限制。</p><p class="see">见 <a class="x">5.4</a></p></dd>
+    </div>
+    <div class="term" id="zoc">
+      <dt><dfn>控制区</dfn><span class="alt" lang="en">Zone of Control (ZOC)</span></dt>
+      <dd><p class="def">一支部队相邻的 6 个格子。部队进入敌方控制区必须停止移动；撤退不能停在敌方控制区里；交通线不能经过敌方控制区。游击队没有控制区。</p><p class="see">见 <a class="x">4.1</a>、<a class="x">4.2</a>、<a class="x">4.3</a>、<a class="x">4.4</a>、<a class="x">4.5</a></p></dd>
+    </div>
+    <div class="term" id="ezoc">
+      <dt><dfn>敌方控制区</dfn><span class="alt" lang="en">Enemy zone of control</span></dt>
+      <dd><p class="def">与敌方部队相邻的格子：进入就要停下（近卫骑兵军可以多穿过一个），交通线也不能从这里通过。</p><p class="see">见 <a class="x">4.1</a>、<a class="x">4.2</a>、<a class="x">7.1</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-combat">
+  <h2>战斗</h2>
+  <dl class="glossary">
+    <div class="term" id="announce">
+      <dt><dfn>宣告战斗</dfn><span class="alt" lang="en">Announcing battles</span></dt>
+      <dd><p class="def">战斗阶段的第一步：先把本阶段的全部战斗和参战部队定下来，再逐场掷骰结算。</p><p class="see">见 <a class="x">6.1</a>、<a class="x">3.6.1</a></p></dd>
+    </div>
+    <div class="term" id="odds">
+      <dt><dfn>兵力比</dfn><span class="alt" lang="en">Odds</span></dt>
+      <dd><p class="def">进攻方参战部队的战斗力之和除以守方的战斗力，向下取整，最高 6:1；决定查战斗结果表的哪一栏。</p><p class="see">见 <a class="x">6.2</a></p></dd>
+    </div>
+    <div class="term" id="column-shift">
+      <dt><dfn>移栏</dfn><span class="alt" lang="en">Column shift</span></dt>
+      <dd><p class="def">按地形等条件把兵力比向左（对进攻方不利）或向右移动一栏，例如守方在森林里时左移一栏；在 6:1 封顶之后进行。</p><p class="see">见 <a class="x">6.3</a></p></dd>
+    </div>
+    <div class="term" id="crt">
+      <dt><dfn>战斗结果表</dfn><span class="alt" lang="en">Combat results table (CRT)</span></dt>
+      <dd><p class="def">按兵力比（1:1 至 6:1）和一个骰子查出战斗结果的表，印在地图右边。</p><p class="see">见 <a class="x">6.4</a>、<a class="x">R2</a></p></dd>
+    </div>
+    <div class="term" id="ne">
+      <dt><dfn>NE</dfn><span class="alt" lang="en">No effect</span></dt>
+      <dd><p class="def">战斗结果：无效果；守方也不加疲劳。</p><p class="see">见 <a class="x">6.4.1</a></p></dd>
+    </div>
+    <div class="term" id="dr">
+      <dt><dfn>DR</dfn><span class="alt" lang="en">Defender retreats</span></dt>
+      <dd><p class="def">战斗结果：守方后撤 2 格。满编守军在大城市里改为损失 1 级、不撤退（第 9 回合德军服从死守令时，任何城市里的满编德军也是这样），莫斯科的苏军守军遇到 DR 无效，崩溃的守军改为 DRL。</p><p class="see">见 <a class="x">6.4.2</a>、<a class="x">6.6</a>、<a class="x">6.5.2</a></p></dd>
+    </div>
+    <div class="term" id="drl">
+      <dt><dfn>DRL</dfn><span class="alt" lang="en">Defender retreats and loses a step</span></dt>
+      <dd><p class="def">战斗结果：守方损失 1 级并后撤 2 格；减员守军被消灭。</p><p class="see">见 <a class="x">6.4.3</a></p></dd>
+    </div>
+    <div class="term" id="de">
+      <dt><dfn>DE</dfn><span class="alt" lang="en">Defender eliminated</span></dt>
+      <dd><p class="def">战斗结果：守方被消灭。</p><p class="see">见 <a class="x">6.4.4</a></p></dd>
+    </div>
+    <div class="term" id="ex">
+      <dt><dfn>EX（交换）</dfn><span class="alt" lang="en">Exchange</span></dt>
+      <dd><p class="def">战斗结果：守方损失 1 级并后撤 2 格（减员守军被消灭）；随后攻方从参战部队里损失战斗力，至少等于守方减员一面的战斗力。</p><p class="see">见 <a class="x">6.4.5</a></p></dd>
+    </div>
+    <div class="term" id="al">
+      <dt><dfn>AL</dfn><span class="alt" lang="en">Attacker loses a step</span></dt>
+      <dd><p class="def">战斗结果：一支进攻部队损失 1 级。</p><p class="see">见 <a class="x">6.4.6</a></p></dd>
+    </div>
+    <div class="term" id="retreat">
+      <dt><dfn>撤退</dfn><span class="alt" lang="en">Retreat</span></dt>
+      <dd><p class="def">DR、DRL、EX 之后守方后撤 2 格：不能停在敌方控制区里；途中经过的城市不易手；撤退中的部队可能遭到空袭。</p><p class="see">见 <a class="x">6.7</a>、<a class="x">4.3</a>、<a class="x">10.2.1</a></p></dd>
+    </div>
+    <div class="term" id="advance">
+      <dt><dfn>战斗后推进</dfn><span class="alt" lang="en">Advance after combat</span></dt>
+      <dd><p class="def">守方撤退或被消灭后，一支进攻部队可以进入空出来的格子；推进进入城市即占领它，推进不会遭到空袭。</p><p class="see">见 <a class="x">6.8</a>、<a class="x">11.2</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-supply">
+  <h2>补给与疲劳</h2>
+  <dl class="glossary">
+    <div class="term" id="communication">
+      <dt><dfn>交通线</dfn><span class="alt" lang="en">Line of communication</span></dt>
+      <dd><p class="def">部队相邻的某一格能经由没有敌军、也不与敌军相邻的格子连到己方地图边缘（德军西缘，苏军红边东缘），这支部队就“在交通线上”；德军的交通线不能穿过游击队所在的格子，苏军部队在游击队格或其相邻格里也算在交通线上。</p><p class="see">见 <a class="x">7.1</a>、<a class="x">7.1.1</a></p></dd>
+    </div>
+    <div class="term" id="supply">
+      <dt><dfn>补给</dfn><span class="alt" lang="en">Supply</span></dt>
+      <dd><p class="def">分两层：双方都要在交通线上；德军还要离铁路卸载站不超过 6 格（泥泞时 4 格）。补给不改变移动和战斗力，只决定疲劳的增减和能不能补充。</p><p class="see">见 <a class="x">7.1</a>、<a class="x">7.8</a></p></dd>
+    </div>
+    <div class="term" id="cut-off">
+      <dt><dfn>被切断</dfn><span class="alt" lang="en">Cut off</span></dt>
+      <dd><p class="def">不在交通线上：每个己方回合开始时 +3 疲劳，不能恢复疲劳，也不能补成满编；补给图层用红色虚线框标出。</p><p class="see">见 <a class="x">7.2</a></p></dd>
+    </div>
+    <div class="term" id="surrounded">
+      <dt><dfn>完全合围</dfn><span class="alt" lang="en">Completely surrounded</span></dt>
+      <dd><p class="def">部队周围每一格都是敌军或在敌方控制区里：被切断时每回合再 +2 疲劳；补给图层用红色实线框标出。</p><p class="see">见 <a class="x">7.2.1</a></p></dd>
+    </div>
+    <div class="term" id="railhead">
+      <dt><dfn>铁路卸载站</dfn><span class="alt" lang="en">Railhead</span></dt>
+      <dd><p class="def">德军火车卸车、再由汽车运输纵队前送的车站：斯摩棱斯克、罗斯拉夫利，第 4 回合起还有维亚济马（后两者要在德军手里并在交通线上）；离最近的卸载站超过 6 格（第 3、4 回合泥泞时超过 4 格）的德军不能恢复疲劳。</p><p class="see">见 <a class="x">7.8</a></p></dd>
+    </div>
+    <div class="term" id="supply-base">
+      <dt><dfn>补给基地</dfn><span class="alt" lang="en">Supply base</span></dt>
+      <dd><p class="def">斯摩棱斯克，中央集团军群的主要前进基地：它失守或与西缘断了联系期间，德军全军不能恢复疲劳，也没有补充兵员。</p><p class="see">见 <a class="x">7.9</a>、<a class="x">11.10</a></p></dd>
+    </div>
+    <div class="term" id="depot">
+      <dt><dfn>补给仓库</dfn><span class="alt" lang="en">Depot</span></dt>
+      <dd><p class="def">斯摩棱斯克、罗斯拉夫利和（第 4 回合起）维亚济马的德军仓库；苏军夺取时缴获库存：下一个苏军补充阶段多 1 级补充兵员，城内和相邻格的苏军疲劳 −4，原来靠它补给、现在离所有铁路卸载站都太远的德军 +2 疲劳。</p><p class="see">见 <a class="x">7.10</a>、<a class="x">13.4.3</a></p></dd>
+    </div>
+    <div class="term" id="regulating-station">
+      <dt><dfn>调配站</dfn><span class="alt" lang="en">Regulating station</span></dt>
+      <dd><p class="def">莫斯科作为方面军补给的集散地：莫斯科在苏军手里并在交通线上时，城内苏军每回合多恢复 3 点疲劳，离城 1–2 格的苏军多恢复 1 点。</p><p class="see">见 <a class="x">11.6</a></p></dd>
+    </div>
+    <div class="term" id="stocks">
+      <dt><dfn>储备</dfn><span class="alt" lang="en">Stocks</span></dt>
+      <dd><p class="def">莫斯科（最多 4 点）和图拉（最多 3 点）为守军囤积的物资：被切断的守军靠储备每回合只 +1 疲劳（完全合围时 +2），并消耗同样多的储备；城市易手时清零。</p><p class="see">见 <a class="x">7.7</a></p></dd>
+    </div>
+    <div class="term" id="fatigue">
+      <dt><dfn>疲劳</dfn><span class="alt" lang="en">Fatigue</span></dt>
+      <dd><p class="def">部队因作战、被切断、空袭、严寒等积累的点数（0 至 12），每 4 点为一级：第 1 级疲劳，第 2 级疲惫，第 3 级崩溃。</p><p class="see">见 <a class="x">7.3</a>、<a class="x">7.5</a>、<a class="x">7.6</a></p></dd>
+    </div>
+    <div class="term" id="fresh">
+      <dt><dfn>精力充沛</dfn><span class="alt" lang="en">Fresh</span></dt>
+      <dd><p class="def">疲劳 0 至 3 点：没有任何影响。</p><p class="see">见 <a class="x">7.3</a></p></dd>
+    </div>
+    <div class="term" id="tired">
+      <dt><dfn>疲劳（第 1 级）</dfn><span class="alt" lang="en">Tired</span></dt>
+      <dd><p class="def">疲劳 4 至 7 点：对进攻和防守都还没有影响，只是警告。</p><p class="see">见 <a class="x">7.3</a></p></dd>
+    </div>
+    <div class="term" id="exhausted">
+      <dt><dfn>疲惫</dfn><span class="alt" lang="en">Exhausted</span></dt>
+      <dd><p class="def">疲劳 8 至 11 点（第 2 级）：进攻时战斗力减半，防守不受影响；有疲惫部队参加的进攻结果是 DE 或 DRL 时，参战的疲惫部队中战斗力最高的一支损失 1 级。</p><p class="see">见 <a class="x">7.3</a>、<a class="x">7.4</a>、<a class="x">6.5.1</a></p></dd>
+    </div>
+    <div class="term" id="broken">
+      <dt><dfn>崩溃</dfn><span class="alt" lang="en">Broken</span></dt>
+      <dd><p class="def">疲劳 12 点（第 3 级，也是上限）：不能进攻，防守时战斗力减半，遇到 DR 变成 DRL。</p><p class="see">见 <a class="x">7.3</a>、<a class="x">7.4</a>、<a class="x">6.5.2</a></p></dd>
+    </div>
+    <div class="term" id="rest">
+      <dt><dfn>休整</dfn><span class="alt" lang="en">Rest</span></dt>
+      <dd><p class="def">自上回合以来既没有作战也没有移动：回合开始时疲劳 −2（没有作战但移动过：−1）；只有在交通线上的部队才能恢复。</p><p class="see">见 <a class="x">7.6</a></p></dd>
+    </div>
+    <div class="term" id="rear">
+      <dt><dfn>后方</dfn><span class="alt" lang="en">Rear</span></dt>
+      <dd><p class="def">3 格内没有敌军（德军还要求 2 格内没有游击队）的位置：没有作战的部队在这里每回合再多恢复 1 点疲劳。</p><p class="see">见 <a class="x">7.6</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-weather">
+  <h2>天气与航空兵</h2>
+  <dl class="glossary">
+    <div class="term" id="weather">
+      <dt><dfn>天气</dfn><span class="alt" lang="en">Weather</span></dt>
+      <dd><p class="def">回合栏显示 1941 年同一天莫斯科一带的典型天气；改变规则的只有泥泞（第 3、4 回合）和冬季（第 8、9 回合）。</p><p class="see">见 <a class="x">8.1</a></p></dd>
+    </div>
+    <div class="term" id="mud">
+      <dt><dfn>泥泞</dfn><span class="alt" lang="en">Mud (rasputitsa)</span></dt>
+      <dd><p class="def">第 3、4 回合：铁路机动以外每次移动只能走 1 格，装甲军进攻力减半，德军铁路卸载站的范围缩到 4 格，苏军补充兵员每回合 4 级。</p><p class="see">见 <a class="x">8.2</a></p></dd>
+    </div>
+    <div class="term" id="frozen-ground">
+      <dt><dfn>冻土</dfn><span class="alt" lang="en">Frozen ground</span></dt>
+      <dd><p class="def">第 5 回合：地面冻硬，泥泞结束，移动恢复正常。</p><p class="see">见 <a class="x">8.3</a></p></dd>
+    </div>
+    <div class="term" id="snow">
+      <dt><dfn>积雪</dfn><span class="alt" lang="en">Snow</span></dt>
+      <dd><p class="def">第 6、7 回合：换成冬季地图，规则不变。</p><p class="see">见 <a class="x">8.4</a></p></dd>
+    </div>
+    <div class="term" id="winter">
+      <dt><dfn>冬季</dfn><span class="alt" lang="en">Winter</span></dt>
+      <dd><p class="def">第 8、9 回合：没有冬装的德军每回合增加疲劳，滑雪营加强的苏军集团军穿越森林不受阻。</p><p class="see">见 <a class="x">8.5</a></p></dd>
+    </div>
+    <div class="term" id="winter-clothing">
+      <dt><dfn>冬装</dfn><span class="alt" lang="en">Winter clothing</span></dt>
+      <dd><p class="def">第 5 回合德军决策“冬装还是弹药”：选冬装，冬季不加疲劳，但第 6、7 回合没有补充兵员；不选，冬季在城外每回合 +2 疲劳、城镇里 +1（大城市不加），城外也不能靠休整和后方恢复。</p><p class="see">见 <a class="x">8.6</a>、<a class="x">8.5.1</a>、<a class="x">13.2.3</a></p></dd>
+    </div>
+    <div class="term" id="air-strength">
+      <dt><dfn>空中力量</dfn><span class="alt" lang="en">Air strength</span></dt>
+      <dd><p class="def">每回合双方在莫斯科方向的航空兵力量，显示在回合栏日期下面：第 1、2 回合德军 3 对苏军 1，第 9 回合德军 1 对苏军 4。</p><p class="see">见 <a class="x">10.1</a></p></dd>
+    </div>
+    <div class="term" id="air-superiority">
+      <dt><dfn>制空权</dfn><span class="alt" lang="en">Air superiority</span></dt>
+      <dd><p class="def">空中力量较大的一方掌握制空权，相等时为“双方争夺”。</p><p class="see">见 <a class="x">10.1</a></p></dd>
+    </div>
+    <div class="term" id="interdiction">
+      <dt><dfn>空中遮断</dfn><span class="alt" lang="en">Air interdiction</span></dt>
+      <dd><p class="def">在移动阶段（包括铁路机动和装甲部队特殊移动）移动或战斗后撤退的部队，掷骰点数不超过“敌方空中力量 − 对空防护”就被炸，立即 +2 疲劳。</p><p class="see">见 <a class="x">10.2</a>、<a class="x">10.2.1</a></p></dd>
+    </div>
+    <div class="term" id="air-cover">
+      <dt><dfn>对空防护</dfn><span class="alt" lang="en">Air cover</span></dt>
+      <dd><p class="def">按部队行军路线上最暴露的一格计算：森林、城镇和（苏军）筑垒地带为 1，大城市和（苏军）苏控莫斯科 2 格内为 2；莫斯科城里的苏军守军不会被炸。</p><p class="see">见 <a class="x">10.3</a>、<a class="x">10.4</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-cities">
+  <h2>城市、补充与胜负</h2>
+  <dl class="glossary">
+    <div class="term" id="city-control">
+      <dt><dfn>城市归属</dfn><span class="alt" lang="en">City control</span></dt>
+      <dd><p class="def">城市一般归最后进入它的一方：移动或推进时进入或经过，或者撤退停在那里；撤退途中路过不算；苏军进攻消灭或赶走德军守军时，城市即使没有苏军进入也回到苏军手中。</p><p class="see">见 <a class="x">11.2</a>、<a class="x">11.2.1</a></p></dd>
+    </div>
+    <div class="term" id="liberation">
+      <dt><dfn>解放</dfn><span class="alt" lang="en">Liberation</span></dt>
+      <dd><p class="def">苏军在自己的回合里夺回德军占领的城市：下一个苏军补充阶段多 1 级补充兵员；移动进城解放它的部队疲劳 −4（战斗中逐出守军而解放的没有这一项）。</p><p class="see">见 <a class="x">11.3</a>、<a class="x">12.6</a></p></dd>
+    </div>
+    <div class="term" id="capital-defences">
+      <dt><dfn>首都的防御</dfn><span class="alt" lang="en">Defences of the capital</span></dt>
+      <dd><p class="def">莫斯科陷落以前，进攻城里的苏军守军时兵力比再左移一栏（连同大城市共两栏），守军遇到 DR 无效，遇到 DRL 和 EX 只损失 1 级、不撤退。</p><p class="see">见 <a class="x">11.5.1</a>、<a class="x">6.3.2</a>、<a class="x">6.6.2</a></p></dd>
+    </div>
+    <div class="term" id="ruin">
+      <dt><dfn>废墟</dfn><span class="alt" lang="en">Ruin</span></dt>
+      <dd><p class="def">莫斯科一旦被德军攻占就永久成为废墟：谁占着都只算普通城镇，没有首都的防御、防空、储备和仓库，城里的德军也不能靠城市恢复疲劳，但仍值 5 胜利点。</p><p class="see">见 <a class="x">11.7</a></p></dd>
+    </div>
+    <div class="term" id="replacements">
+      <dt><dfn>补充兵员</dfn><span class="alt" lang="en">Replacements</span></dt>
+      <dd><p class="def">每方回合第 1 阶段可用的级数：一级可以把被消灭的部队以减员状态放回，或把减员部队补成满编，或清除一支在交通线上的满编部队的全部疲劳。</p><p class="see">见 <a class="x">12.1</a>、<a class="x">12.2</a>、<a class="x">12.3</a>、<a class="x">12.4</a></p></dd>
+    </div>
+    <div class="term" id="reinforcements">
+      <dt><dfn>增援</dfn><span class="alt" lang="en">Reinforcements</span></dt>
+      <dd><p class="def">按时间表到达的苏军新部队和加强：内务人民委员部特种旅（第 3 回合）；突击第 1 集团军（第 4 回合）；近卫骑兵第 1、第 2 军，3 个滑雪营和 2 支游击队（第 8 回合）；1 支游击队（第 9 回合）。</p><p class="see">见 <a class="x">12.8</a></p></dd>
+    </div>
+    <div class="term" id="red-edge">
+      <dt><dfn>红边地图边缘</dfn><span class="alt" lang="en">Red-bordered map edge</span></dt>
+      <dd><p class="def">地图东缘用红边标出的格子：苏军的交通线通到这里，补充兵员和增援也从这里进入。</p><p class="see">见 <a class="x">2.1.1</a>、<a class="x">12.2.1</a></p></dd>
+    </div>
+    <div class="term" id="victory-points">
+      <dt><dfn>胜利点</dfn><span class="alt" lang="en">Victory points (VP)</span></dt>
+      <dd><p class="def">城市的分值：莫斯科 5，图拉 3，斯摩棱斯克 3，其他城镇各 1；游戏结束时按归属统计。</p><p class="see">见 <a class="x">14.1</a>、<a class="x">11.12</a></p></dd>
+    </div>
+    <div class="term" id="historical-result">
+      <dt><dfn>历史结果</dfn><span class="alt" lang="en">Historical result</span></dt>
+      <dd><p class="def">苏军胜利点正好等于 1941 年同一天红军的实际值时的结果：完整会战是 12 月 15 日的 9 点，入门剧本是 10 月 17 日的 10 点。</p><p class="see">见 <a class="x">14.2</a>、<a class="x">14.3</a></p></dd>
+    </div>
+    <div class="term" id="decisive-victory">
+      <dt><dfn>决定性胜利</dfn><span class="alt" lang="en">Decisive victory</span></dt>
+      <dd><p class="def">德军占着莫斯科到游戏结束是德军决定性胜利；苏军胜利点比史实多 3 点以上是红军的决定性胜利。</p><p class="see">见 <a class="x">14.3</a>、<a class="x">14.4</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-decisions">
+  <h2>指挥决策与事件</h2>
+  <dl class="glossary">
+    <div class="term" id="command-decision">
+      <dt><dfn>指挥决策</dfn><span class="alt" lang="en">Command decision</span></dt>
+      <dd><p class="def">在某一方回合开始前以全屏文书提出的选择：把鼠标停在命令上（触屏点一下）能看到它对游戏的确切影响；电脑操纵的一方按史实选择。</p><p class="see">见 <a class="x">13.1</a>、<a class="x">13.2</a></p></dd>
+    </div>
+    <div class="term" id="dispatch">
+      <dt><dfn>文书</dfn><span class="alt" lang="en">Dispatch</span></dt>
+      <dd><p class="def">指挥决策和重大事件的全屏页面：按当年命令、电报或广播的样式写成，附当时的文件和广播原文，重点词句用红铅笔划出。</p><p class="see">见 <a class="x">13.1</a></p></dd>
+    </div>
+    <div class="term" id="event">
+      <dt><dfn>事件</dfn><span class="alt" lang="en">Event</span></dt>
+      <dd><p class="def">战役转折点出现时为一方或双方弹出的文书或横幅，例如包围圈、莫斯科陷落、仓库失守、图拉解围；少数会改变疲劳和补充兵员，大多数只是宣布，规则不变。</p><p class="see">见 <a class="x">13.3</a>、<a class="x">13.4</a>、<a class="x">13.5</a></p></dd>
+    </div>
+    <div class="term" id="stavka-reserves">
+      <dt><dfn>大本营预备队</dfn><span class="alt" lang="en">Stavka reserves</span></dt>
+      <dd><p class="def">第 7 回合苏军决策：现在投入（本回合 +2 级补充兵员），或者留给反攻（第 8 回合 +2 级）。</p><p class="see">见 <a class="x">13.2.4</a></p></dd>
+    </div>
+    <div class="term" id="stand-fast-order">
+      <dt><dfn>死守令</dfn><span class="alt" lang="en">Stand-fast order</span></dt>
+      <dd><p class="def">第 9 回合德军决策：服从时，满编德军在任何城市防守遇到 DR 都改为损失 1 级、不撤退。</p><p class="see">见 <a class="x">13.2.6</a>、<a class="x">6.6.3</a></p></dd>
+    </div>
+    <div class="term" id="elastic-defence">
+      <dt><dfn>弹性防御</dfn><span class="alt" lang="en">Elastic defence</span></dt>
+      <dd><p class="def">第 9 回合德军决策的另一个选项：不受死守令约束，德军全军疲劳 −2，但希特勒撤换将领，苏军胜利点 +1。</p><p class="see">见 <a class="x">13.2.6</a>、<a class="x">14.1</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-ui">
+  <h2>界面</h2>
+  <dl class="glossary">
+    <div class="term" id="turn-bar">
+      <dt><dfn>回合栏</dfn><span class="alt" lang="en">Turn bar</span></dt>
+      <dd><p class="def">地图顶部显示日期、回合、天气和空中力量的栏；点它打开回合报告。</p><p class="see">见 <a class="x">1.3.7</a></p></dd>
+    </div>
+    <div class="term" id="turn-report">
+      <dt><dfn>回合报告</dfn><span class="alt" lang="en">Turn report</span></dt>
+      <dd><p class="def">点回合栏打开：当前胜利点、双方损失和战损比、已做出的指挥决策和本回合的历史记事，并在地图上标出城市归属。</p><p class="see">见 <a class="x">1.3.7</a></p></dd>
+    </div>
+    <div class="term" id="chronicle">
+      <dt><dfn>回合记事</dfn><span class="alt" lang="en">Chronicle</span></dt>
+      <dd><p class="def">每个回合一段 1941 年同一时间的历史记事，在回合报告里显示。</p><p class="see">见 <a class="x">1.3.7</a>、<a class="x">H</a></p></dd>
+    </div>
+    <div class="term" id="layers">
+      <dt><dfn>图层</dfn><span class="alt" lang="en">Layers</span></dt>
+      <dd><p class="def">左上角的图层栏：补给（S 键）、疲劳（F 键）、兵力（P 键）、声音（M 键），以及地图样式和语言；不勾选时地图上不显示这些状态。</p><p class="see">见 <a class="x">1.3.6</a></p></dd>
+    </div>
+    <div class="term" id="golden-frame">
+      <dt><dfn>金色光框</dfn><span class="alt" lang="en">Golden frame</span></dt>
+      <dd><p class="def">本阶段还能行动的己方部队周围的呼吸光框，部队行动后消失。</p><p class="see">见 <a class="x">1.3.4</a></p></dd>
+    </div>
+    <div class="term" id="losses">
+      <dt><dfn>损失</dfn><span class="alt" lang="en">Losses</span></dt>
+      <dd><p class="def">按部队兵力折算的双方累计伤亡，显示在战斗表下方、回合报告和终局画面里。</p><p class="see">见 <a class="x">1.3.7</a></p></dd>
+    </div>
+    <div class="term" id="hotseat">
+      <dt><dfn>双人轮流</dfn><span class="alt" lang="en">Two players at one screen</span></dt>
+      <dd><p class="def">两名玩家在同一台电脑上轮流指挥双方：双方的文书都会显示，双方的成就都能获得。</p><p class="see">见 <a class="x">1.3.1</a></p></dd>
+    </div>
+    <div class="term" id="achievements">
+      <dt><dfn>成就</dfn><span class="alt" lang="en">Achievements</span></dt>
+      <dd><p class="def">19 个成就，每个配一张当年勋章、奖章、徽章或证书的照片，保存在浏览器里跨局累计；不改变任何规则。</p><p class="see">见 <a class="x">14.6</a>、<a class="x">1.3.10</a>、<a class="x">D14.2</a></p></dd>
+    </div>
+    <div class="term" id="closing-scene">
+      <dt><dfn>片尾</dfn><span class="alt" lang="en">Closing scene</span></dt>
+      <dd><p class="def">结果宣布后可以播放的片尾：本方的新闻纪录片无声播放，终局音乐继续，字幕滚动列出游戏用到的影像、音乐、录音、图片和史料。</p><p class="see">见 <a class="x">14.5</a>、<a class="x">1.3.11</a>、<a class="x">D14.3</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="terms-history">
+  <h2>史实与机关</h2>
+  <dl class="glossary">
+    <div class="term" id="typhoon">
+      <dt><dfn>“台风”行动</dfn><span class="alt" lang="en">Operation Typhoon</span></dt>
+      <dd><p class="def">德军 1941 年 10 月 2 日开始的对莫斯科的攻势，11 月 15–16 日恢复进攻（第二阶段），12 月初在莫斯科城下失败。</p><p class="see">见 <a class="x">H1</a>、<a class="x">H5</a></p></dd>
+    </div>
+    <div class="term" id="counteroffensive">
+      <dt><dfn>反攻</dfn><span class="alt" lang="en">Counteroffensive</span></dt>
+      <dd><p class="def">1941 年 12 月 5–6 日苏军在莫斯科城下转入的反攻，即游戏的第 8、9 回合。</p><p class="see">见 <a class="x">H8</a>、<a class="x">13.2.5</a></p></dd>
+    </div>
+    <div class="term" id="front">
+      <dt><dfn>方面军</dfn><span class="alt" lang="en">Front</span></dt>
+      <dd><p class="def">苏军的战略军团，下辖若干集团军；1941 年 10 月莫斯科方向有西方面军、预备队方面军和布良斯克方面军，10 月 17 日又组建加里宁方面军。</p><p class="see">见 <a class="x">H</a></p></dd>
+    </div>
+    <div class="term" id="army-group-centre">
+      <dt><dfn>中央集团军群</dfn><span class="alt" lang="en">Army Group Centre</span></dt>
+      <dd><p class="def">进攻莫斯科的德军集团军群，司令冯·博克元帅。</p><p class="see">见 <a class="x">H</a></p></dd>
+    </div>
+    <div class="term" id="panzer-group">
+      <dt><dfn>装甲集群</dfn><span class="alt" lang="en">Panzer group</span></dt>
+      <dd><p class="def">德军的大型装甲兵团：第 2、3、4 装甲集群；第 2 装甲集群 1941 年 10 月 5 日改称第 2 装甲集团军。</p><p class="see">见 <a class="x">H</a></p></dd>
+    </div>
+    <div class="term" id="stavka">
+      <dt><dfn>最高统帅部大本营</dfn><span class="alt" lang="en">Stavka</span></dt>
+      <dd><p class="def">苏军最高统帅部，掌握战略预备队。</p><p class="see">见 <a class="x">13.2.4</a>、<a class="x">H</a></p></dd>
+    </div>
+    <div class="term" id="gko">
+      <dt><dfn>国防委员会</dfn><span class="alt" lang="en">State Defence Committee (GKO)</span></dt>
+      <dd><p class="def">苏联战时的最高权力机关，主席斯大林；1941 年 10 月 15 日决定疏散首都，10 月 19 日决定自 20 日起在莫斯科实行戒严。</p><p class="see">见 <a class="x">11.7</a>、<a class="x">H3</a></p></dd>
+    </div>
+    <div class="term" id="okh">
+      <dt><dfn>德国陆军总司令部</dfn><span class="alt" lang="en">OKH</span></dt>
+      <dd><p class="def">德国陆军的最高指挥机关，总司令冯·布劳希奇元帅，总参谋长哈尔德大将。</p><p class="see">见 <a class="x">H</a></p></dd>
+    </div>
+    <div class="term" id="sovinformburo">
+      <dt><dfn>苏联情报局</dfn><span class="alt" lang="en">Soviet Information Bureau</span></dt>
+      <dd><p class="def">苏联发布战报的机关；游戏里苏方的文书和横幅多以它的公报形式出现。</p><p class="see">见 <a class="x">13.1</a>、<a class="x">H</a></p></dd>
+    </div>
+    <div class="term" id="mozhaisk-line">
+      <dt><dfn>莫扎伊斯克防线</dfn><span class="alt" lang="en">Mozhaisk defence line</span></dt>
+      <dd><p class="def">莫斯科以西沃洛科拉姆斯克—莫扎伊斯克—小雅罗斯拉韦茨—卡卢加一线的防御地带；地图上莫扎伊斯克、卡卢加所在那一列筑垒地带。</p><p class="see">见 <a class="x">2.2.2</a>、<a class="x">H3</a></p></dd>
+    </div>
+    <div class="term" id="state-of-siege">
+      <dt><dfn>戒严</dfn><span class="alt" lang="en">State of siege</span></dt>
+      <dd><p class="def">国防委员会 1941 年 10 月 19 日决定、自 20 日起在莫斯科及其邻近地区实行的戒严。</p><p class="see">见 <a class="x">11.5.1</a>、<a class="x">H3</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="places">
+  <h2>地名</h2>
+  <p>先列地图上的 11 座城市，再列只在战役背景里出现的地名。</p>
+  <dl class="glossary">
+    <div class="term" id="moscow">
+      <dt><dfn>莫斯科</dfn><span class="alt" lang="en">Moscow</span><span class="alt" lang="ru">Москва</span></dt>
+      <dd><p class="def">苏联首都，地图东北部的大城市，5 胜利点；方面军的调配站，有 4 点储备；陷落后永久成为废墟。</p><p class="see">见 <a class="x">11.5</a>、<a class="x">11.6</a>、<a class="x">11.7</a>、<a class="x">14.1</a></p></dd>
+    </div>
+    <div class="term" id="tula">
+      <dt><dfn>图拉</dfn><span class="alt" lang="en">Tula</span><span class="alt" lang="ru">Тула</span></dt>
+      <dd><p class="def">莫斯科以南的大城市，位于筑垒地带里，3 胜利点，有 3 点储备；1941 年古德里安始终没能拿下。</p><p class="see">见 <a class="x">11.9</a>、<a class="x">7.7</a>、<a class="x">H7</a></p></dd>
+    </div>
+    <div class="term" id="smolensk">
+      <dt><dfn>斯摩棱斯克</dfn><span class="alt" lang="en">Smolensk</span><span class="alt" lang="ru">Смоленск</span></dt>
+      <dd><p class="def">地图西部的大城市，3 胜利点；中央集团军群的补给基地和铁路卸载站，游击队不能在城里起义。</p><p class="see">见 <a class="x">11.10</a>、<a class="x">7.9</a></p></dd>
+    </div>
+    <div class="term" id="roslavl">
+      <dt><dfn>罗斯拉夫利</dfn><span class="alt" lang="en">Roslavl</span><span class="alt" lang="ru">Рославль</span></dt>
+      <dd><p class="def">斯摩棱斯克东南的城镇，1 胜利点；德军南翼的补给仓库和铁路卸载站。游戏的横幅和终局胜利点表里写作“罗斯拉夫尔”。</p><p class="see">见 <a class="x">7.8</a>、<a class="x">7.10</a></p></dd>
+    </div>
+    <div class="term" id="vyazma">
+      <dt><dfn>维亚济马</dfn><span class="alt" lang="en">Vyazma</span><span class="alt" lang="ru">Вязьма</span></dt>
+      <dd><p class="def">地图北部、勒热夫以南的城镇，1 胜利点；第 4 回合起是德军的铁路卸载站和补给仓库；1941 年 10 月苏军 4 个集团军在其以西被围。</p><p class="see">见 <a class="x">7.8</a>、<a class="x">7.10</a>、<a class="x">9.5.2</a>、<a class="x">H2</a></p></dd>
+    </div>
+    <div class="term" id="bryansk">
+      <dt><dfn>布良斯克</dfn><span class="alt" lang="en">Bryansk</span><span class="alt" lang="ru">Брянск</span></dt>
+      <dd><p class="def">地图西南部的城镇，1 胜利点；1941 年 10 月 6 日陷落，苏军第 3、13、50 集团军在附近被围；城里预先留下了力量 2 的游击队。</p><p class="see">见 <a class="x">9.5.2</a>、<a class="x">H2</a></p></dd>
+    </div>
+    <div class="term" id="rzhev">
+      <dt><dfn>勒热夫</dfn><span class="alt" lang="en">Rzhev</span><span class="alt" lang="ru">Ржев</span></dt>
+      <dd><p class="def">地图北部的城镇，1 胜利点，勒热夫—维亚济马防线的北端。</p><p class="see">见 <a class="x">9.5.2</a>、<a class="x">H0</a></p></dd>
+    </div>
+    <div class="term" id="mozhaisk">
+      <dt><dfn>莫扎伊斯克</dfn><span class="alt" lang="en">Mozhaisk</span><span class="alt" lang="ru">Можайск</span></dt>
+      <dd><p class="def">莫扎伊斯克防线上的城镇（筑垒地带，1 胜利点），1941 年 10 月 18 日陷落；入门剧本按它 10 月 17 日仍在苏军手里计分。</p><p class="see">见 <a class="x">9.5.2</a>、<a class="x">SC1.1</a>、<a class="x">H3</a></p></dd>
+    </div>
+    <div class="term" id="kaluga">
+      <dt><dfn>卡卢加</dfn><span class="alt" lang="en">Kaluga</span><span class="alt" lang="ru">Калуга</span></dt>
+      <dd><p class="def">莫斯科西南的城镇（筑垒地带，1 胜利点），1941 年 10 月陷落，12 月 30 日解放。</p><p class="see">见 <a class="x">H10</a></p></dd>
+    </div>
+    <div class="term" id="orel">
+      <dt><dfn>奥廖尔</dfn><span class="alt" lang="en">Orel</span><span class="alt" lang="ru">Орёл</span></dt>
+      <dd><p class="def">地图南部的城镇，1 胜利点；1941 年 10 月 3 日被古德里安的装甲部队攻占。</p><p class="see">见 <a class="x">H1</a></p></dd>
+    </div>
+    <div class="term" id="ryazan">
+      <dt><dfn>梁赞</dfn><span class="alt" lang="en">Ryazan</span><span class="alt" lang="ru">Рязань</span></dt>
+      <dd><p class="def">地图东缘的城镇，1 胜利点，在苏军红边地图边缘上；1941 年一直在苏军手里。</p><p class="see">见 <a class="x">12.2.1</a>、<a class="x">14.2</a></p></dd>
+    </div>
+    <div class="term" id="kalinin">
+      <dt><dfn>加里宁</dfn><span class="alt" lang="en">Kalinin</span><span class="alt" lang="ru">Калинин</span></dt>
+      <dd><p class="def">莫斯科西北的城市（今特维尔），1941 年 10 月 14 日陷落，12 月 16 日由加里宁方面军解放；在地图以外。</p><p class="see">见 <a class="x">H3</a>、<a class="x">H9</a></p></dd>
+    </div>
+    <div class="term" id="klin">
+      <dt><dfn>克林</dfn><span class="alt" lang="en">Klin</span><span class="alt" lang="ru">Клин</span></dt>
+      <dd><p class="def">莫斯科西北的城市，1941 年 11 月 23 日陷落，12 月 15 日解放。</p><p class="see">见 <a class="x">H6</a>、<a class="x">H9</a></p></dd>
+    </div>
+    <div class="term" id="solnechnogorsk">
+      <dt><dfn>索尔涅奇诺戈尔斯克</dfn><span class="alt" lang="en">Solnechnogorsk</span><span class="alt" lang="ru">Солнечногорск</span></dt>
+      <dd><p class="def">克林东南的城市，1941 年 11 月下旬陷落，12 月 11 日解放。</p><p class="see">见 <a class="x">H6</a>、<a class="x">H8</a></p></dd>
+    </div>
+    <div class="term" id="istra">
+      <dt><dfn>伊斯特拉</dfn><span class="alt" lang="en">Istra</span><span class="alt" lang="ru">Истра</span></dt>
+      <dd><p class="def">莫斯科以西的城市；1941 年 12 月德军撤退时把它烧毁，并炸毁了附近的新耶路撒冷修道院。</p><p class="see">见 <a class="x">H9</a></p></dd>
+    </div>
+    <div class="term" id="yakhroma">
+      <dt><dfn>亚赫罗马</dfn><span class="alt" lang="en">Yakhroma</span><span class="alt" lang="ru">Яхрома</span></dt>
+      <dd><p class="def">莫斯科—伏尔加运河边的城市，1941 年 11 月 28 日陷落；突击第 1 集团军在这里把德军赶回运河西岸。</p><p class="see">见 <a class="x">H6</a></p></dd>
+    </div>
+    <div class="term" id="krasnaya-polyana">
+      <dt><dfn>红波利亚纳</dfn><span class="alt" lang="en">Krasnaya Polyana</span><span class="alt" lang="ru">Красная Поляна</span></dt>
+      <dd><p class="def">莫斯科以北的村镇，德军北翼到达的离克里姆林宫约 30 公里处；12 月上旬被收复。</p><p class="see">见 <a class="x">H7</a></p></dd>
+    </div>
+    <div class="term" id="volokolamsk">
+      <dt><dfn>沃洛科拉姆斯克</dfn><span class="alt" lang="en">Volokolamsk</span><span class="alt" lang="ru">Волоколамск</span></dt>
+      <dd><p class="def">莫斯科以西的城市，1941 年 10 月 27 日陷落；第 16 集团军和潘菲洛夫的步兵第 316 师在这一方向防守。</p><p class="see">见 <a class="x">H3</a>、<a class="x">H5</a></p></dd>
+    </div>
+    <div class="term" id="naro-fominsk">
+      <dt><dfn>纳罗福明斯克</dfn><span class="alt" lang="en">Naro-Fominsk</span><span class="alt" lang="ru">Наро-Фоминск</span></dt>
+      <dd><p class="def">纳拉河畔的城市；1941 年 10 月下旬战线停在这里，12 月 1 日德军在这一带最后一次试图突破。</p><p class="see">见 <a class="x">H4</a>、<a class="x">H7</a></p></dd>
+    </div>
+    <div class="term" id="maloyaroslavets">
+      <dt><dfn>小雅罗斯拉韦茨</dfn><span class="alt" lang="en">Maloyaroslavets</span><span class="alt" lang="ru">Малоярославец</span></dt>
+      <dd><p class="def">莫扎伊斯克防线南段的城市，1941 年 10 月 18 日陷落。</p><p class="see">见 <a class="x">H3</a></p></dd>
+    </div>
+    <div class="term" id="kashira">
+      <dt><dfn>卡希拉</dfn><span class="alt" lang="en">Kashira</span><span class="alt" lang="ru">Кашира</span></dt>
+      <dd><p class="def">图拉东北、奥卡河边的城市；1941 年 11 月 27–30 日别洛夫的骑兵军在这里反突击，把古德里安的部队击退 10–15 公里。</p><p class="see">见 <a class="x">H6</a></p></dd>
+    </div>
+    <div class="term" id="mtsensk">
+      <dt><dfn>姆岑斯克</dfn><span class="alt" lang="en">Mtsensk</span><span class="alt" lang="ru">Мценск</span></dt>
+      <dd><p class="def">奥廖尔东北的城市；1941 年 10 月上旬卡图科夫的坦克第 4 旅在这里阻滞了古德里安的装甲部队。</p><p class="see">见 <a class="x">H2</a></p></dd>
+    </div>
+    <div class="term" id="yelets">
+      <dt><dfn>叶列茨</dfn><span class="alt" lang="en">Yelets</span><span class="alt" lang="ru">Елец</span></dt>
+      <dd><p class="def">莫斯科以南很远的城市；1941 年 12 月 6 日西南方面军右翼在这一带转入进攻。</p><p class="see">见 <a class="x">H8</a></p></dd>
+    </div>
+    <div class="term" id="orsha">
+      <dt><dfn>奥尔沙</dfn><span class="alt" lang="en">Orsha</span><span class="alt" lang="ru">Орша</span></dt>
+      <dd><p class="def">中央集团军群司令部所在地；1941 年 11 月 13 日德国陆军总参谋部在这里召开各集团军群参谋长会议。</p><p class="see">见 <a class="x">13.2.3</a>、<a class="x">H5</a></p></dd>
+    </div>
+    <div class="term" id="borodino">
+      <dt><dfn>博罗季诺</dfn><span class="alt" lang="en">Borodino</span><span class="alt" lang="ru">Бородино</span></dt>
+      <dd><p class="def">莫扎伊斯克以西的古战场；1941 年 10 月步兵第 32 师在这里防守；德军撤退时烧毁了博罗季诺博物馆。</p><p class="see">见 <a class="x">H3</a>、<a class="x">H9</a></p></dd>
+    </div>
+    <div class="term" id="kuibyshev">
+      <dt><dfn>古比雪夫</dfn><span class="alt" lang="en">Kuibyshev</span><span class="alt" lang="ru">Куйбышев</span></dt>
+      <dd><p class="def">伏尔加河上的城市（今萨马拉）；1941 年 10 月 15 日起政府和国防人民委员部迁往这里。</p><p class="see">见 <a class="x">H3</a></p></dd>
+    </div>
+    <div class="term" id="gomel">
+      <dt><dfn>戈梅利</dfn><span class="alt" lang="en">Gomel</span><span class="alt" lang="ru">Гомель</span></dt>
+      <dd><p class="def">德军为“台风”行动建立的补给仓库之一，在地图以外。</p><p class="see">见 <a class="x">7.8</a></p></dd>
+    </div>
+    <div class="term" id="vitebsk">
+      <dt><dfn>维捷布斯克</dfn><span class="alt" lang="en">Vitebsk</span><span class="alt" lang="ru">Витебск</span></dt>
+      <dd><p class="def">德军为“台风”行动建立的补给仓库之一，在地图以外。</p><p class="see">见 <a class="x">7.8</a></p></dd>
+    </div>
+    <div class="term" id="yelnya">
+      <dt><dfn>耶利尼亚</dfn><span class="alt" lang="en">Yelnya</span><span class="alt" lang="ru">Ельня</span></dt>
+      <dd><p class="def">斯摩棱斯克东南的小城；1941 年 9 月苏军在这里的反突击中诞生了第一批近卫师。</p><p class="see">见 <a class="x">H0</a></p></dd>
+    </div>
+    <div class="term" id="kiev">
+      <dt><dfn>基辅</dfn><span class="alt" lang="en">Kiev</span><span class="alt" lang="ru">Киев</span></dt>
+      <dd><p class="def">乌克兰首府；1941 年 9 月的基辅合围使德军第 2 集团军和第 2 装甲集群南调，推迟了对莫斯科的进攻。</p><p class="see">见 <a class="x">H0</a></p></dd>
+    </div>
+  </dl>
+</section>
+
+</main>
+<footer class="doc-foot">
+  <p>本页最后修订：<time datetime="2026-11-29">2026-11-29</time></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 地图、部队与基本概念 · 咫尺莫斯科：凌骸焦土 · 规则知识库</title>
+<meta name="description" content="六角格与地图边缘、地形、三套地图、部队的类型与兵力、满编与减员、一格一支部队、地图上的各种标记。">
+<link rel="icon" href="../../icons/icon-152x152.png">
+<link rel="stylesheet" href="../assets/kb.css">
+<script src="../assets/nav.js"></script>
+<script src="../assets/kb.js"></script>
+</head>
+<body>
+<main id="main" class="doc">
+
+<h1><span class="rn">2</span> 地图、部队与基本概念</h1>
+
+<aside class="c key">
+  <ul>
+    <li>地图是 14 列、11 行共 147 个六角格；每格只有一种地形，河流画在格边，铁路穿格而过（<a class="x">2.1</a>、<a class="x">2.2</a>）。</li>
+    <li>德军的地图边缘是西侧的黑边，苏军的是东北、东、东南的红边：交通线、补充兵员和增援都以它为准（<a class="x">2.1.1</a>）。</li>
+    <li>三套地图样式各有秋季版和冬季版，只是画法不同，格子和规则完全一样（<a class="x">2.3</a>）。</li>
+    <li>每支部队有两级：满编损失 1 级变成减员，减员再损失 1 级就被消灭（<a class="x">2.5</a>）。</li>
+    <li>一格只能有一支部队；游击队不算部队（<a class="x">2.6</a>）。</li>
+  </ul>
+</aside>
+
+<section class="rule" id="2.1" data-rev="0.9.1">
+  <h2><span class="rn">2.1</span> 六角格</h2>
+  <p class="brief">地图由 14 列、11 行共 147 个六角格组成；位置、移动和距离都按格计算。</p>
+  <p>每个<a class="t" href="glossary.html#hex">六角格</a>有 6 个相邻格。两格之间的距离是从一格走到另一格最少要经过的格数，相邻两格的距离是 1；规则里说的“2 格内”，就是距离不超过 2。</p>
+  <p>每格上方印着四位格号：前两位是列，从西向东为 01—14；后两位是行，从北向南为 01—11。例如 0101 是地图西北角，1103 是莫斯科，1406 是梁赞。</p>
+  <p>一格约 46 公里，整张地图的比例约为 1:1 750 000；地图上的真北比图的正上方向右偏约 5°。</p>
+  <aside class="c note">
+    <p>部队不能离开地图。地图右边印着地形效果、战斗结果、空中力量、疲劳和回合进程等图表（见 <a class="x">R</a>），图表所在的地方没有格子。</p>
+  </aside>
+
+  <section class="rule" id="2.1.1">
+    <h3><span class="rn">2.1.1</span> 己方地图边缘</h3>
+    <p class="brief">德军的地图边缘是西侧画黑边的 01 列，苏军的地图边缘是东北、东、东南画红边的格子。</p>
+    <ul>
+      <li>德军边缘：01 列全部 11 格（0101—0111）。</li>
+      <li>苏军边缘（<a class="t" href="glossary.html#red-edge">红边地图边缘</a>）：14 列全部 10 格（1402—1411），加上东北角的 1101、1202、1301 和东南角的 1011、1111、1211、1311，共 17 格。</li>
+    </ul>
+    <p>己方地图边缘有三个用处：部队能找到一条通往它的通路，就在<a class="t" href="glossary.html#communication">交通线</a>上（见 <a class="x">7.1</a>）；被消灭的部队用补充兵员从这里放回地图（见 <a class="x">12.2.1</a>）；苏军的增援部队在这里到达（见 <a class="x">12.8</a>）。</p>
+    <aside class="c note">
+      <p>梁赞（1406）既在苏军边缘上，又是城市。德军占着梁赞时，苏军不能在那里放回部队或放增援部队。</p>
+    </aside>
+  </section>
+</section>
+
+<section class="rule" id="2.2">
+  <h2><span class="rn">2.2</span> 地形</h2>
+  <p class="brief">每格只有一种地形：开阔地、森林或筑垒地带；城市是格子的另一项属性，河流画在格边，铁路穿过格子。</p>
+  <p>地图上有 93 格开阔地、32 格森林、22 格筑垒地带（<a class="t" href="glossary.html#terrain">地形</a>）。城市可以位于筑垒地带格里（莫扎伊斯克、卡卢加、图拉），两者的效果都算。下表是各种地形的效果一览，详细规则见表里列出的各章。</p>
+  <table class="chart">
+    <caption>表 2-1　地形效果一览</caption>
+    <thead>
+      <tr><th>地形</th><th>移动（见 <a class="x">5.2</a>）</th><th>守方在此格时</th><th>其他</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>开阔地</td><td>1 点</td><td>无影响</td><td>—</td></tr>
+      <tr><td>森林</td><td>2 点；铁路机动和冬季滑雪加强的集团军 1 点</td><td>兵力比左移 1 栏；冬季有滑雪部队参加进攻时不移（见 <a class="x">6.3</a>）</td><td>对空防护 1（见 <a class="x">10.3</a>）；游击队只在森林格组建和转移（见 <a class="x">9.5.1</a>）</td></tr>
+      <tr><td>筑垒地带</td><td>1 点</td><td>只有苏军守方左移 1 栏</td><td>苏军部队对空防护 1</td></tr>
+      <tr><td>城镇</td><td>1 点</td><td>无影响</td><td>可放回己方部队（见 <a class="x">12.2.1</a>）；恢复疲劳（见 <a class="x">7.6</a>）；对空防护 1；1 个胜利点</td></tr>
+      <tr><td>大城市（图拉、斯摩棱斯克）</td><td>1 点</td><td>左移 1 栏；满编守方遇到 DR 改为损失 1 级、不撤退</td><td>对空防护 2；3 个胜利点（见 <a class="x">11.4</a>）</td></tr>
+      <tr><td>莫斯科</td><td>1 点</td><td>苏军守方左移 2 栏，DR 无效；陷落后只算普通城镇</td><td>苏军守军不会遭到空袭，莫斯科 2 格内的苏军对空防护 2（见 <a class="x">10.3</a>）；5 个胜利点（见 <a class="x">11.5</a>）</td></tr>
+      <tr><td>河流（格边）</td><td>不增加消耗</td><td>全部进攻部队都隔河进攻时左移 1 栏</td><td>不阻断控制区、交通线和撤退</td></tr>
+      <tr><td>铁路</td><td>只供苏军铁路机动（见 <a class="x">5.4</a>）</td><td>无影响</td><td>游击队可以炸断有铁路的格，只影响德军（见 <a class="x">7.11</a>）</td></tr>
+    </tbody>
+  </table>
+  <aside class="c note">
+    <p>移动消耗按进入的格计算，与离开的格无关。各种移栏可以叠加，例如苏军守卫图拉时，筑垒地带和大城市各左移 1 栏。</p>
+  </aside>
+
+  <section class="rule" id="2.2.1">
+    <h3><span class="rn">2.2.1</span> 城市</h3>
+    <p class="brief">地图上有 11 座城市：莫斯科、两座大城市和八座城镇；城市一般归最后进入它的一方控制（例外见 <a class="x">11.2</a>）。</p>
+    <table class="chart">
+      <caption>表 2-2　城市</caption>
+      <thead>
+        <tr><th>城市</th><th class="num">格号</th><th>类别</th><th>开局控制</th><th class="num">胜利点</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>莫斯科</td><td class="num">1103</td><td>莫斯科</td><td>苏军</td><td class="num">5</td></tr>
+        <tr><td>图拉</td><td class="num">1107</td><td>大城市（筑垒地带）</td><td>苏军</td><td class="num">3</td></tr>
+        <tr><td>斯摩棱斯克</td><td class="num">0205</td><td>大城市，德军补给基地</td><td>德军</td><td class="num">3</td></tr>
+        <tr><td>罗斯拉夫利</td><td class="num">0307</td><td>城镇</td><td>德军</td><td class="num">1</td></tr>
+        <tr><td>布良斯克</td><td class="num">0509</td><td>城镇</td><td>苏军</td><td class="num">1</td></tr>
+        <tr><td>勒热夫</td><td class="num">0602</td><td>城镇</td><td>苏军</td><td class="num">1</td></tr>
+        <tr><td>维亚济马</td><td class="num">0604</td><td>城镇</td><td>苏军</td><td class="num">1</td></tr>
+        <tr><td>莫扎伊斯克</td><td class="num">0804</td><td>城镇（筑垒地带）</td><td>苏军</td><td class="num">1</td></tr>
+        <tr><td>卡卢加</td><td class="num">0806</td><td>城镇（筑垒地带）</td><td>苏军</td><td class="num">1</td></tr>
+        <tr><td>奥廖尔</td><td class="num">0810</td><td>城镇</td><td>苏军</td><td class="num">1</td></tr>
+        <tr><td>梁赞</td><td class="num">1406</td><td>城镇（苏军地图边缘）</td><td>苏军</td><td class="num">1</td></tr>
+      </tbody>
+    </table>
+    <p>城市怎样易手、莫斯科和斯摩棱斯克的特殊规则，见 <a class="x">11.2</a>、<a class="x">11.5</a>、<a class="x">11.10</a>；胜负怎样计算，见 <a class="x">14.1</a>。</p>
+    <aside class="c warn">
+      <p>地图上还印着许多小地名，例如克林、伊斯特拉、沃洛科拉姆斯克、谢尔普霍夫。它们只是地理参照，不是城市，没有任何规则作用；只有上表的 11 座城市才算。</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="2.2.2">
+    <h3><span class="rn">2.2.2</span> 筑垒地带</h3>
+    <p class="brief">地图上用红色标出的三道防线共 22 格，都是筑垒地带：进入它不多花移动力，只有苏军守方在里面得到好处。</p>
+    <p>三道防线由西向东是：勒热夫—维亚济马防线（05 列）、莫扎伊斯克防线（08 列）和莫斯科防御地带（莫斯科南北的 10、11、12 列）。苏军部队在<a class="t" href="glossary.html#fortified-line">筑垒地带</a>里防守时兵力比左移 1 栏（见 <a class="x">6.3</a>），被空袭时对空防护为 1（见 <a class="x">10.3</a>）。德军部队占了筑垒地带格，既得不到移栏，也得不到对空防护。</p>
+    <aside class="c note">
+      <p>每格只有一种地形，所以筑垒地带格没有森林效果：即使防线穿过林区，也只按筑垒地带计算。</p>
+    </aside>
+    <aside class="c design">
+      <p>这些防线是苏军为自己修的，正面朝西，德军占领后不能拿来用。</p>
+    </aside>
+    <aside class="c hist">
+      <p>1941 年夏秋，莫斯科以西修起了勒热夫—维亚济马防线和莫扎伊斯克防线。勒热夫—维亚济马防线在西方面军前沿后方 50—80 公里，每天有 30 万至 40 万人在工地上劳动。可是到希特勒军队开始进攻莫斯科时，莫扎伊斯克防线只完成了 40%—60%。</p>
+      <p class="src">出处：А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，莫斯科：科学出版社，1980 年，第 7 章“伟大会战前夕”。</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="2.2.3">
+    <h3><span class="rn">2.2.3</span> 河流与铁路</h3>
+    <p class="brief">河流画在格边，只影响战斗；铁路画在格里，只供苏军铁路机动，也是游击队破坏的目标。</p>
+    <ul>
+      <li>河流：越过河流的格边不多花移动力；河流不阻断控制区、交通线和撤退。只有全部进攻部队都隔着河流进攻时，兵力比才左移 1 栏（见 <a class="x">6.3.1</a>）。</li>
+      <li>铁路：苏军在特殊移动阶段可以沿铁路机动（见 <a class="x">5.4</a>），德军不能。德军的<a class="t" href="glossary.html#railhead">铁路卸载站</a>固定在斯摩棱斯克、罗斯拉夫利和（第 4 回合起）维亚济马，不随地图上的铁路线变化（见 <a class="x">7.8</a>）；游击队炸断铁路只影响德军（见 <a class="x">7.11</a>）。</li>
+    </ul>
+  </section>
+</section>
+
+<section class="rule" id="2.3">
+  <h2><span class="rn">2.3</span> 三套地图</h2>
+  <p class="brief">同一张地图有三种画法：苏军总参谋部地图、德军总参谋部地图和写实地景，各有秋季版和冬季版；画法只是外观，格子、地形和规则完全相同。</p>
+  <table class="chart">
+    <caption>表 2-3　三套地图</caption>
+    <thead>
+      <tr><th>样式</th><th>仿照</th><th>特点</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>苏军总参谋部地图</td><td>1937—1941 年红军总参谋部地形图</td><td>分层设色、褐色等高线、混交林符号、黑白相间的铁路，苏军防线用红色</td></tr>
+      <tr><td>德军总参谋部地图</td><td>德军陆军总参谋部的东欧陆军地图，1:300 000</td><td>德文拼写的地名（如 Wjasma、Moshaisk、Moskau），苏军阵地作为敌方用红色标出</td></tr>
+      <tr><td>写实地景</td><td>航空照片</td><td>侦察机从空中看到的地面</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>默认用哪一套：图层栏“地图”选“随阵营”时，对战电脑用你所扮演一方的总参谋部地图，双人轮流用写实地景。也可以在图层栏里随时改成另外两套，选择会被记住。</li>
+    <li>季节：第 1—5 回合用秋季版；第 6 回合起积雪，换成冬季版。第 6、7 回合只换地图，规则不变（见 <a class="x">8.4</a>）。</li>
+    <li>泥泞：第 3、4 回合，整张地图罩上一层土黄色（见 <a class="x">8.2</a>）。</li>
+    <li>选中部队后能去的格：德军总参谋部地图上画金边，另外两套地图上罩一层淡白色。</li>
+    <li>地图右边的图表也随阵营换样式：对战电脑时是你这一方的参谋表格，双人轮流时是中性的野战手册式表格；内容都一样。</li>
+  </ul>
+  <figure class="wide">
+    <img src="../../img/map_soviet_autumn.webp" alt="苏军总参谋部样式的秋季地图：西侧一列格画黑边，东北、东、东南的格画红边；三道南北走向的防线用红色标出；森林为绿色，河流为蓝色，铁路为黑白相间的线；格内有红星和黑十字两种部署标记；右侧空白处是图名“莫斯科”和比例尺。" width="1600" height="1139" loading="lazy">
+    <figcaption>图 2-1　苏军总参谋部地图（秋季版）。西侧黑边是德军地图边缘，东侧红边是苏军地图边缘；红星和黑十字是开局部署格。</figcaption>
+  </figure>
+  <aside class="c design">
+    <p>三套地图都仿照当年真实的地图或航空照片绘制：扮演哪一方，就看那一方参谋部桌上的地图。</p>
+  </aside>
+</section>
+
+<section class="rule" id="2.4">
+  <h2><span class="rn">2.4</span> 部队</h2>
+  <p class="brief">德军有 22 个军（8 个装甲军、14 个步兵军），苏军有 16 个集团军、突击第 1 集团军和 2 个近卫骑兵军；每支部队有战斗力和移动力两个数值。</p>
+  <p><a class="t" href="glossary.html#combat-strength">战斗力</a>决定战斗时的兵力比（见 <a class="x">6.2</a>）；<a class="t" href="glossary.html#movement-allowance">移动力</a>是部队每次移动最多能花的点数（见 <a class="x">5</a>）。部队的兵种决定一些专门规则：只有装甲军能在德军特殊移动阶段移动，泥泞时进攻减半；突击集团军和近卫骑兵军另有能力（见 <a class="x">9</a>）。</p>
+  <table class="chart">
+    <caption>表 2-4　部队一览（满编战斗力 / 减员战斗力 / 移动力）</caption>
+    <thead>
+      <tr><th>部队</th><th>级别</th><th class="num">满编</th><th class="num">减员</th><th class="num">移动力</th><th>上场</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>德军第 24、41、57 装甲军</td><td>军</td><td class="num">12</td><td class="num">6</td><td class="num">6</td><td>开局，满编</td></tr>
+      <tr><td>德军第 46 装甲军</td><td>军</td><td class="num">10</td><td class="num">5</td><td class="num">6</td><td>开局，满编</td></tr>
+      <tr><td>德军第 47、56 装甲军</td><td>军</td><td class="num">9</td><td class="num">4</td><td class="num">6</td><td>开局，满编</td></tr>
+      <tr><td>德军第 40、48 装甲军</td><td>军</td><td class="num">8</td><td class="num">4</td><td class="num">6</td><td>开局，满编</td></tr>
+      <tr><td>德军第 23、35 军</td><td>军</td><td class="num">8</td><td class="num">4</td><td class="num">4</td><td>开局，满编</td></tr>
+      <tr><td>德军第 7、8、9 军</td><td>军</td><td class="num">7</td><td class="num">3</td><td class="num">4</td><td>开局，满编</td></tr>
+      <tr><td>德军第 5、13、20、27、53 军</td><td>军</td><td class="num">6</td><td class="num">3</td><td class="num">4</td><td>开局，满编</td></tr>
+      <tr><td>德军第 6、12 军</td><td>军</td><td class="num">5</td><td class="num">2</td><td class="num">4</td><td>开局，满编</td></tr>
+      <tr><td>德军第 34、42 军</td><td>军</td><td class="num">4</td><td class="num">2</td><td class="num">4</td><td>开局，满编</td></tr>
+      <tr><td>苏军第 3、5、10、13、16、19、20、24、29、30、32、33、40、43 集团军</td><td>集团军</td><td class="num">8</td><td class="num">4</td><td class="num">4</td><td>开局，减员</td></tr>
+      <tr><td>苏军第 49、50 集团军</td><td>集团军</td><td class="num">8</td><td class="num">4</td><td class="num">4</td><td>开局不在地图上，用补充兵员放上（见 <a class="x">12.2</a>）</td></tr>
+      <tr><td>突击第 1 集团军</td><td>集团军</td><td class="num">10</td><td class="num">5</td><td class="num">4</td><td>第 4 回合增援，满编（见 <a class="x">12.8.1</a>）</td></tr>
+      <tr><td>近卫骑兵第 1、2 军</td><td>军</td><td class="num">6</td><td class="num">3</td><td class="num">6</td><td>第 8 回合增援，满编（见 <a class="x">12.8.2</a>）</td></tr>
+    </tbody>
+  </table>
+  <p>第 3 回合，苏军可以用内务人民委员部特种旅把一个在交通线上的减员步兵集团军改编成突击集团军，战斗力变为 10 / 5（见 <a class="x">12.8.5</a>）。</p>
+  <aside class="c note">
+    <p>勾选图层栏的“<a class="t" href="glossary.html#men">兵力</a>”（<kbd>P</kbd> 键），每支部队上方会显示估计兵力：德军一个军约 25,000 人，苏军一个集团军约 40,000 人，突击集团军约 50,000 人，近卫骑兵军约 15,000 人；每损失 1 级，兵力减少一半。兵力只用来统计双方损失，不影响任何规则。</p>
+  </aside>
+
+  <section class="rule" id="2.4.1">
+    <h3><span class="rn">2.4.1</span> 棋子</h3>
+    <p class="brief">棋子上方是级别和国家标志，中间是兵种符号和番号，下方是“战斗力-移动力”；深色的一面是满编，浅色的一面是减员。</p>
+    <ul>
+      <li>级别：XXXX 是集团军，XXX 是军。级别和番号基本不影响规则，有用的是兵种、战斗力和移动力（番号只在放回被消灭部队的先后顺序里用到，见 <a class="x">12.2.2</a>）。</li>
+      <li>国家标志：苏军是镰刀锤子，德军是十字。</li>
+      <li>兵种符号：方框里一个叉是步兵；方框里一个椭圆是装甲；方框里一条斜线是骑兵；叉的中心多一个点是突击集团军。</li>
+      <li>番号竖印在兵种符号右边：德军用罗马数字（如 XXIV），苏军用阿拉伯数字，“1 Уд.”是突击第 1 集团军，“1 Гв.”“2 Гв.”是近卫骑兵第 1、2 军。</li>
+      <li>数字：例如 8-4 表示战斗力 8、移动力 4。装甲军和近卫骑兵军的移动力印成空心数字，这两类部队各有专门的移动规则（见 <a class="x">5.3</a>、<a class="x">5.6</a>）。</li>
+      <li>左上角黄色圆圈里的数字是到达回合：突击第 1 集团军是 4，近卫骑兵军是 8。</li>
+      <li>颜色：苏军满编是深红底金字，减员是粉底红字；德军满编是原野灰底白字，减员是浅灰底黑字。</li>
+      <li>加强的标记：有滑雪营的集团军，兵种符号左边画一副滑雪板（见 <a class="x">12.8.3</a>）；编入内务人民委员部特种旅的集团军，左边竖着一个蓝色的“NKVD”小标签，数字改为 10-4 或 5-4（见 <a class="x">12.8.5</a>）。</li>
+    </ul>
+    <figure class="small">
+      <img src="../../img/counters_soviets_cavalry.png" alt="四枚苏军骑兵棋子：上排两枚深红底，印着 XXX、骑兵斜线符号、番号 1 Гв. 和 2 Гв.、数字 6-6；下排两枚粉底，数字 3-6；每枚左上角有黄色圆圈，里面是 8。" width="240" height="240" loading="lazy">
+      <figcaption>图 2-2　近卫骑兵第 1、2 军的棋子：上排是满编面 6-6，下排是减员面 3-6；黄圈里的 8 是到达回合。</figcaption>
+    </figure>
+  </section>
+</section>
+
+<section class="rule" id="2.5">
+  <h2><span class="rn">2.5</span> 满编、减员和级</h2>
+  <p class="brief">每支部队有两级：满编是 2 级，减员是 1 级；损失 1 级时满编变成减员，减员部队再损失 1 级就被消灭。</p>
+  <p><a class="t" href="glossary.html#full-strength">满编</a>部队损失 1 <a class="t" href="glossary.html#step">级</a>，棋子翻到浅色的<a class="t" href="glossary.html#reduced">减员</a>面；减员战斗力约为满编的一半，向下取整（例如 9 变 4、7 变 3），移动力不变。减员部队再损失 1 级就<a class="t" href="glossary.html#eliminated">被消灭</a>，从地图上拿走。</p>
+  <ul>
+    <li>损失级数：战斗结果（见 <a class="x">6.4</a>）、撤退时不得不穿过敌方控制区（见 <a class="x">4.3</a>），以及少数事件（见 <a class="x">13</a>）。</li>
+    <li>恢复级数：一级补充兵员可以把减员部队补回满编，或把被消灭的部队以减员面放回地图（见 <a class="x">12</a>）。被消灭的部队不会永远消失。</li>
+    <li>开局：德军全部满编；苏军开局在地图上的 14 个集团军全部是减员面；增援部队以满编到达。</li>
+  </ul>
+  <aside class="c ex">
+    <p>第 47 装甲军满编 9-6。损失 1 级后翻成减员面 4-6；再损失 1 级就被消灭。德军以后可以用一级补充兵员把它以 4-6 放回西侧地图边缘，再用下一回合的一级补充兵员补回 9-6。</p>
+  </aside>
+  <aside class="c warn">
+    <p>级数和<a class="t" href="glossary.html#fatigue">疲劳</a>是两回事：疲劳是另一套点数，满编和减员的部队都会疲劳，疲劳本身不会让部队损失级数（见 <a class="x">7.3</a>）。</p>
+  </aside>
+  <aside class="c design">
+    <p>苏军集团军开局都是减员面，这是 1941 年秋季苏军各集团军普遍缺编的写照。苏军每回合有 5 级补充兵员，德军只有 1 级：一方不断从后方得到补充和预备队，另一方越打越少。</p>
+  </aside>
+</section>
+
+<section class="rule" id="2.6">
+  <h2><span class="rn">2.6</span> 一格一支部队</h2>
+  <p class="brief">任何时候<a class="t" href="glossary.html#stacking">一格只能有一支部队</a>；部队可以穿过己方部队所在的格，但不能停在那里，也不能进入敌军部队所在的格。</p>
+  <ul>
+    <li>移动、撤退、战后推进、补充兵员和增援都遵守这一条：终点必须是空格。撤退时第 2 格有己方部队，就继续向远处撤（见 <a class="x">4.3</a>）。</li>
+    <li>开局部署：德军把 22 个军各放在一个印黑十字的格里，一格一个；苏军 14 个集团军开局已经在印红星的格里。</li>
+    <li><a class="t" href="glossary.html#partisans">游击队</a>不是部队，不占格，也没有控制区：苏军部队可以进入、停在游击队所在格；德军部队进入游击队所在格必须停下并清剿它（见 <a class="x">5.1</a>、<a class="x">9.5.5</a>）。</li>
+  </ul>
+</section>
+
+<section class="rule" id="2.7">
+  <h2><span class="rn">2.7</span> 地图上的标记</h2>
+  <p class="brief">除了地形，地图上还会出现部队状态、游击队、空袭和城市归属等标记；补给、疲劳、兵力三个图层要在左上角的图层栏里勾选才显示。</p>
+  <p>图层栏（<a class="t" href="glossary.html#layers">图层</a>）在地图左上角，还可以选地图样式（<a class="x">2.3</a>）和切换中文。</p>
+  <table class="chart">
+    <caption>表 2-5　地图上的标记</caption>
+    <thead>
+      <tr><th>标记</th><th>意思</th><th>见</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>地图上印的红星、黑十字</td><td>苏军、德军的开局部署格</td><td><a class="x">2.6</a></td></tr>
+      <tr><td>棋子周围一圈呼吸的<a class="t" href="glossary.html#golden-frame">金色光框</a></td><td>本阶段还能行动（移动、铁路机动、装甲军特殊移动或进攻）的己方部队</td><td><a class="x">5.1</a></td></tr>
+      <tr><td>金边或淡白色的格</td><td>选中的部队能去的格</td><td><a class="x">5.1</a></td></tr>
+      <tr><td>棋子上的对勾</td><td>本阶段已经移动过，或刚在这里用过一级补充兵员（再点一次撤销）</td><td><a class="x">5.1</a>、<a class="x">12.9</a></td></tr>
+      <tr><td>部署时棋子上的叉</td><td>刚放下的德军部队，再点一次收回</td><td><a class="x">3.8</a></td></tr>
+      <tr><td>补充阶段亮起的格；橙色的格</td><td>可以放回部队或补成满编的格；可以休整的满编部队</td><td><a class="x">12</a></td></tr>
+      <tr><td>宣告战斗时格边上的箭头</td><td>进攻方向</td><td><a class="x">6.1</a></td></tr>
+      <tr><td>棋子右边的爆炸图标（带德军十字或红星）</td><td>本阶段被敌机空袭的部队</td><td><a class="x">10.2</a></td></tr>
+      <tr><td>印着“ПАРТИЗАНЫ”的红色标记，下方数字</td><td>游击队和它的力量</td><td><a class="x">9.5</a></td></tr>
+      <tr><td>格子右侧的红叉</td><td>被游击队炸断的铁路</td><td><a class="x">7.11</a></td></tr>
+      <tr><td>城市里的小红旗</td><td>游击队起义夺取的城市</td><td><a class="x">9.5.4</a></td></tr>
+      <tr><td>点回合栏后城市上的红星、黑十字</td><td>城市当前归哪一方</td><td><a class="x">11.2</a></td></tr>
+      <tr><td>补给图层（<kbd>S</kbd>）：红色虚线框，格子罩上红色</td><td>不在交通线上的部队</td><td><a class="x">7.2</a></td></tr>
+      <tr><td>补给图层：红色实线框</td><td>不在交通线上、而且完全被包围的部队</td><td><a class="x">7.2.1</a></td></tr>
+      <tr><td>补给图层：橙色虚线框，格子罩上橙色</td><td>靠城市储备坚守的守军</td><td><a class="x">7.7</a></td></tr>
+      <tr><td>补给图层：金色虚线框</td><td>在交通线上、但离铁路卸载站太远的德军部队；斯摩棱斯克失守或被切断时，是所有在交通线上的德军部队</td><td><a class="x">7.8</a></td></tr>
+      <tr><td>补给图层：城市旁的“储备 3/4”等标签，“铁路卸载站”“调配站”标签</td><td>莫斯科和图拉的储备；德军的补给基地和铁路卸载站；莫斯科调配站</td><td><a class="x">7.7</a>、<a class="x">7.8</a>、<a class="x">11.6</a></td></tr>
+      <tr><td>疲劳图层（<kbd>F</kbd>）：棋子下方的三格条</td><td>疲劳，每格一级，不满一级的点数按比例填进下一格</td><td><a class="x">7.3</a></td></tr>
+      <tr><td>兵力图层（<kbd>P</kbd>）：棋子上方的“≈40,000”</td><td>估计兵力</td><td><a class="x">2.4</a></td></tr>
+    </tbody>
+  </table>
+  <aside class="c note">
+    <p>图层只是显示，开关它们不改变任何规则。<kbd>S</kbd>、<kbd>F</kbd>、<kbd>P</kbd> 键开关三个图层，<kbd>M</kbd> 键开关声音；选择会被记住。</p>
+  </aside>
+</section>
+
+</main>
+<footer class="doc-foot">
+  <p>本章最后修订：<time datetime="2026-11-29">2026-11-29</time></p>
+</footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 // Handles offline caching and resource serving
 
 // Cache version - increment this to force cache refresh
-const CACHE_VERSION = 'b4m-v1.10.31';
+const CACHE_VERSION = 'b4m-v1.10.39';
 const CACHE_NAME = `battle-for-moscow-${CACHE_VERSION}`;
 
 // All resources to precache for offline functionality
@@ -121,6 +121,9 @@ const PRECACHE_URLS = [
   'img/markers/painted_winter_river.png',
   'img/markers/painted_winter_major.png',
   'img/thumbnail.png',
+  // the title screen: a still, then the film behind the menus
+  'img/menu_poster.jpg',
+  'video/menu_1941.webm',
 
   // March of the Defenders of Moscow, played when the counteroffensive begins
   'audio/moscow_defenders.mp3',
@@ -140,6 +143,62 @@ const PRECACHE_URLS = [
   'fonts/fontawesome-webfont.ttf',
   'fonts/fontawesome-webfont.woff',
   'fonts/fontawesome-webfont.woff2',
+
+  // the rules library (kb/): every page in both languages, so it opens offline too
+  'kb/',
+  'kb/index.html',
+  'kb/assets/kb.css',
+  'kb/assets/kb.js',
+  'kb/assets/nav.js',
+  'kb/zh/00-howto.html',
+  'kb/zh/01-start.html',
+  'kb/zh/02-map-units.html',
+  'kb/zh/03-sequence.html',
+  'kb/zh/04-zoc.html',
+  'kb/zh/05-movement.html',
+  'kb/zh/06-combat.html',
+  'kb/zh/07-supply-fatigue.html',
+  'kb/zh/08-weather.html',
+  'kb/zh/09-special-units.html',
+  'kb/zh/10-air.html',
+  'kb/zh/11-cities.html',
+  'kb/zh/12-replacements.html',
+  'kb/zh/13-decisions-events.html',
+  'kb/zh/14-victory.html',
+  'kb/zh/changelog.html',
+  'kb/zh/design-notes.html',
+  'kb/zh/faq.html',
+  'kb/zh/glossary.html',
+  'kb/zh/history.html',
+  'kb/zh/index.html',
+  'kb/zh/r-charts.html',
+  'kb/zh/scenarios.html',
+  'kb/zh/sources.html',
+  'kb/en/00-howto.html',
+  'kb/en/01-start.html',
+  'kb/en/02-map-units.html',
+  'kb/en/03-sequence.html',
+  'kb/en/04-zoc.html',
+  'kb/en/05-movement.html',
+  'kb/en/06-combat.html',
+  'kb/en/07-supply-fatigue.html',
+  'kb/en/08-weather.html',
+  'kb/en/09-special-units.html',
+  'kb/en/10-air.html',
+  'kb/en/11-cities.html',
+  'kb/en/12-replacements.html',
+  'kb/en/13-decisions-events.html',
+  'kb/en/14-victory.html',
+  'kb/en/changelog.html',
+  'kb/en/design-notes.html',
+  'kb/en/faq.html',
+  'kb/en/glossary.html',
+  'kb/en/history.html',
+  'kb/en/index.html',
+  'kb/en/r-charts.html',
+  'kb/en/scenarios.html',
+  'kb/en/sources.html',
+  'icons/icon-152x152.png',
 ];
 
 // Map, terrain chart, CRT and thumbnail used to live on
@@ -219,8 +278,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // The pieces of film on the title screen are fetched by the browser in byte ranges: leave them to it
-  if (event.request.headers.has('range') || new URL(event.request.url).pathname.includes('/video/')) {
+  // The films are fetched by the browser in byte ranges: a precached film is served from the cache, cut to the range
+  // asked for; the others go to the network
+  if (new URL(event.request.url).pathname.includes('/video/')) {
+    event.respondWith(serveFilm(event.request));
+    return;
+  }
+  if (event.request.headers.has('range')) {
     return;
   }
 
@@ -266,3 +330,28 @@ self.addEventListener('fetch', (event) => {
       })
   );
 });
+
+// A film from the cache, answering a byte-range request with a 206 response as a media element expects
+async function serveFilm(request) {
+  const cached = await caches.match(request.url, { ignoreVary: true });
+  if (!cached) return fetch(request);
+  const range = request.headers.get('range');
+  if (!range) return cached;
+  const buf = await cached.arrayBuffer();
+  const size = buf.byteLength;
+  const m = /bytes=(\d*)-(\d*)/.exec(range);
+  let start = m && m[1] ? parseInt(m[1], 10) : 0;
+  let end = m && m[2] ? parseInt(m[2], 10) : size - 1;
+  if (m && !m[1] && m[2]) { start = Math.max(0, size - parseInt(m[2], 10)); end = size - 1; }
+  end = Math.min(end, size - 1);
+  if (start > end || start >= size) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': cached.headers.get('Content-Type') || 'video/webm',
+      'Content-Range': 'bytes ' + start + '-' + end + '/' + size,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes',
+    },
+  });
+}

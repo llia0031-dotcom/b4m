@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>规则知识库 · Rules Library</title>
+<meta name="description" content="咫尺莫斯科：凌骸焦土 · Before Moscow: Frozen Dead, Scorched Earth — 规则知识库 · Rules Library">
+<link rel="icon" href="../icons/icon-152x152.png">
+<script src="assets/nav.js"></script>
+<script>
+/* Chooses the language: first the language of the game (localStorage "b4mLang", "zh" or "en"), then the last
+   language read in the library ("kbLang"), then the browser. kb/#6.2 opens the page of rule 6.2. */
+(function () {
+  function get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  var lang = get("b4mLang");
+  if (lang !== "zh" && lang !== "en") lang = get("kbLang");
+  if (lang !== "zh" && lang !== "en") {
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    lang = "en";
+    for (var i = 0; i < list.length; i++) {
+      if (/^zh/i.test(list[i])) { lang = "zh"; break; }
+      if (/^en/i.test(list[i])) break;
+    }
+  }
+  var ref = location.hash.slice(1), target = null;
+  try { ref = decodeURIComponent(ref); } catch (e) { /* keep */ }
+  if (ref && window.KB && window.KB.link) target = window.KB.link(ref, lang);
+  location.replace(target || lang + "/index.html");
+})();
+</script>
+<style>
+  body { margin: 0; padding: 18vh 16px; background: #FBF9F4; color: #1F1D1A; text-align: center;
+         font: 17px/1.8 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  a { color: #A3261B; }
+  @media (prefers-color-scheme: dark) { body { background: #141618; color: #E8E3D8; } a { color: #E2705F; } }
+</style>
+</head>
+<body>
+<p><a href="zh/index.html" lang="zh-CN">规则知识库（中文）</a> · <a href="en/index.html" lang="en">Rules Library (English)</a></p>
+</body>
+</html>

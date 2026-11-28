@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R 图表 · 咫尺莫斯科：凌骸焦土 · 规则知识库</title>
+<meta name="description" content="地形效果、战斗结果表、每回合的空中力量、疲劳、回合记录与天气、补充兵员与增援。">
+<link rel="icon" href="../../icons/icon-152x152.png">
+<link rel="stylesheet" href="../assets/kb.css">
+<script src="../assets/nav.js"></script>
+<script src="../assets/kb.js"></script>
+</head>
+<body>
+<main id="main" class="doc">
+
+<h1><span class="rn">R</span> 图表</h1>
+<p class="lede">R1–R5 是地图右边印的五张图表，R6 汇总每回合的补充兵员和增援，数字与游戏完全一致。这里只列数值；规则的全文、例子和例外见各章。</p>
+
+<aside class="c key">
+  <ul>
+    <li>战斗前查 <a class="x">R1</a> 的地形和 <a class="x">R2</a> 的战斗结果表（规则见 <a class="x">6</a>）。</li>
+    <li>移动和撤退的部队可能遭到空袭：骰点不超过“敌方空中力量 − 对空防护”就被炸（<a class="x">R3</a>）。</li>
+    <li>疲劳每 4 点一级：第 2 级进攻减半，第 3 级不能进攻、防守减半（<a class="x">R4</a>）。</li>
+    <li>第 3、4 回合泥泞，第 8、9 回合冬季（<a class="x">R5</a>）；每回合的补充兵员和到达的部队见 <a class="x">R6</a>。</li>
+  </ul>
+</aside>
+
+<section class="rule" id="R1">
+  <h2><span class="rn">R1</span> 地形效果</h2>
+  <p class="brief">地形影响移动、战斗、<a class="t" href="glossary.html#air-cover">对空防护</a>和<a class="t" href="glossary.html#fatigue">疲劳</a>恢复；战斗的<a class="t" href="glossary.html#column-shift">移栏</a>只看守方所在格的地形。</p>
+  <table class="chart">
+    <caption>表 R1-1　地形效果</caption>
+    <thead>
+      <tr><th>地形</th><th>移动</th><th>战斗（守方在此格）</th><th>对空防护</th><th>其他</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>开阔地</th><td>每格 1 点移动力</td><td>无影响</td><td>0</td><td>—</td></tr>
+      <tr><th>森林</th><td>每格 2 点；苏军铁路机动、<a class="t" href="glossary.html#mud">泥泞</a>回合、冬季配属滑雪营的集团军只算 1 点</td><td>左移 1 栏；冬季有滑雪部队参加进攻时不移</td><td>1</td><td>新的<a class="t" href="glossary.html#partisans">游击队</a>在森林格组建，也只在森林格之间转移（见 <a class="x">9</a>）</td></tr>
+      <tr><th>城镇</th><td>无影响</td><td>无影响</td><td>1</td><td>1 胜利点；己方控制时每回合恢复 1 点疲劳；可以放置<a class="t" href="glossary.html#replacements">补充兵员</a>（见 <a class="x">12</a>）</td></tr>
+      <tr><th><a class="t" href="glossary.html#major-city">大城市</a>：图拉</th><td>无影响</td><td>左移 1 栏；满编守方遇 DR 改为损失 1 级、不撤退</td><td>2</td><td>3 胜利点；恢复 2 点疲劳；储备物资最多 3 点；同时是<a class="t" href="glossary.html#fortified-line">筑垒地带</a></td></tr>
+      <tr><th>大城市：斯摩棱斯克</th><td>无影响</td><td>同图拉</td><td>2</td><td>3 胜利点；恢复 2 点疲劳；德军补给基地：失守或被切断时德军没有补充兵员、不能恢复疲劳（见 <a class="x">7</a>）</td></tr>
+      <tr><th><a class="t" href="glossary.html#moscow">莫斯科</a></th><td>无影响</td><td>苏军守军：共左移 2 栏；DR 无效，DRL、EX 只损失 1 级、不撤退。陷落后按城镇算</td><td>苏军守军不受空袭；在苏军控制的莫斯科 2 格内的苏军为 2；陷落后按城镇算</td><td>5 胜利点；苏军在城内每回合恢复 3 点疲劳，在 1–2 格内另恢复 1 点；储备物资最多 4 点；德军攻占后永久成为废墟（见 <a class="x">11</a>）</td></tr>
+      <tr><th>筑垒地带</th><td>无影响</td><td>只有苏军守方左移 1 栏</td><td>苏军 1，德军 0</td><td>图拉、莫扎伊斯克、卡卢加三座城市都在筑垒地带格里</td></tr>
+      <tr><th>河流（格边）</th><td>无影响</td><td>全部进攻部队都隔河时左移 1 栏</td><td>—</td><td>—</td></tr>
+      <tr><th>铁路</th><td>苏军铁路机动：开始时在铁路上的部队沿铁路移动，每格 1 点，不论地形，不受泥泞影响</td><td>无影响</td><td>—</td><td>德军补给：距最近的<a class="t" href="glossary.html#railhead">铁路卸载站</a> 6 格以内（泥泞时 4 格）才能恢复疲劳（见 <a class="x">7</a>）</td></tr>
+    </tbody>
+  </table>
+  <aside class="c note">
+    <p>城市不改变它所在格的地形：图拉、莫扎伊斯克、卡卢加的守方同时得到筑垒地带的一栏（只限苏军）。冬季没有<a class="t" href="glossary.html#winter-clothing">冬装</a>的德军在城镇里每回合疲劳 +1，在大城市里不加（<a class="x">R4</a>）。</p>
+  </aside>
+</section>
+
+<section class="rule" id="R2">
+  <h2><span class="rn">R2</span> 战斗结果表</h2>
+  <p class="brief">掷 1 个骰子，按骰点和<a class="t" href="glossary.html#odds">兵力比</a>查出结果；兵力比在 6:1 封顶之后再移栏，不到 1:1 的战斗不能宣告。</p>
+  <table class="chart matrix">
+    <caption>表 R2-1　<a class="t" href="glossary.html#crt">战斗结果表</a></caption>
+    <thead>
+      <tr><th>骰点</th><th>1:1</th><th>2:1</th><th>3:1</th><th>4:1</th><th>5:1</th><th>6:1</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>1</th><td>DR</td><td>DR</td><td>DR</td><td>DR</td><td>DR</td><td>DRL</td></tr>
+      <tr><th>2</th><td>EX</td><td>DR</td><td>DR</td><td>DR</td><td>DRL</td><td>DRL</td></tr>
+      <tr><th>3</th><td>EX</td><td>EX</td><td>DR</td><td>EX</td><td>DRL</td><td>DE</td></tr>
+      <tr><th>4</th><td>NE</td><td>EX</td><td>EX</td><td>DRL</td><td>DRL</td><td>DE</td></tr>
+      <tr><th>5</th><td>NE</td><td>NE</td><td>EX</td><td>DRL</td><td>DE</td><td>DE</td></tr>
+      <tr><th>6</th><td>AL</td><td>NE</td><td>DRL</td><td>DE</td><td>DE</td><td>DE</td></tr>
+    </tbody>
+  </table>
+  <table class="chart">
+    <caption>表 R2-2　战斗结果</caption>
+    <thead>
+      <tr><th>结果</th><th>效果</th><th>规则</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>NE</th><td>无效果：双方都没有损失；守方不增加疲劳</td><td><a class="x">6.4.1</a></td></tr>
+      <tr><th>DR</th><td>守方撤退 2 格。满编守方在图拉、斯摩棱斯克，或死守令下城市里的满编德军，改为损失 1 级、不撤退；莫斯科的苏军守军不受影响；崩溃的守方改为 DRL</td><td><a class="x">6.4.2</a></td></tr>
+      <tr><th>DRL</th><td>守方损失 1 级，再撤退 2 格；减员的守方被消灭；莫斯科的苏军守军不撤退</td><td><a class="x">6.4.3</a></td></tr>
+      <tr><th>DE</th><td>守方被消灭</td><td><a class="x">6.4.4</a></td></tr>
+      <tr><th>EX</th><td>交换：守方损失 1 级并撤退 2 格；进攻方损失的战斗力至少等于守方减员一面的战斗力</td><td><a class="x">6.4.5</a></td></tr>
+      <tr><th>AL</th><td>进攻方选一支参战部队损失 1 级</td><td><a class="x">6.4.6</a></td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>兵力比 = 进攻方战斗力之和 ÷ 守方战斗力，向下取整，最高 6:1。泥泞回合装甲军进攻减半；疲惫的进攻部队减半；崩溃的守方减半（<a class="x">6.2</a>）。</li>
+    <li>移栏：守方在森林 −1（冬季有滑雪部队参加进攻时不计）；苏军守方在筑垒地带 −1；守方在大城市 −1；全部进攻部队都隔河 −1；莫斯科的苏军守军再 −1；游击队带路 +1（<a class="x">6.3</a>）。</li>
+    <li>结果为 DE 或 DRL 时，疲惫的进攻部队中最强的一支损失 1 级（<a class="x">6.5.1</a>）。</li>
+    <li>每场战斗：每支进攻部队疲劳 +1，守方 +1（NE 除外）（<a class="x">6.5.3</a>）。</li>
+    <li>撤退终点不能在敌方控制区里；途中最多经过 1 个敌方控制区的格子，只限满编部队，代价是损失 1 级（<a class="x">6.7</a>）。</li>
+  </ul>
+</section>
+
+<section class="rule" id="R3">
+  <h2><span class="rn">R3</span> 空中力量</h2>
+  <p class="brief">移动阶段里移动的部队和战后撤退的部队，按行军路线上最暴露的一格计算，掷骰不超过“敌方空中力量 − 对空防护”就被空袭，当场疲劳 +2。</p>
+  <table class="chart">
+    <caption>表 R3-1　每回合的空中力量和被空袭的骰点</caption>
+    <thead>
+      <tr><th class="num">回合</th><th class="num">德国空军</th><th class="num">苏联空军</th><th>制空权</th><th class="num">苏军部队被炸<br>防护 0 / 1 / 2</th><th class="num">德军部队被炸<br>防护 0 / 1 / 2</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="num">3</td><td class="num">1</td><td>德军</td><td class="num">1–3 / 1–2 / 1</td><td class="num">1 / — / —</td></tr>
+      <tr><td class="num">2</td><td class="num">3</td><td class="num">1</td><td>德军</td><td class="num">1–3 / 1–2 / 1</td><td class="num">1 / — / —</td></tr>
+      <tr><td class="num">3</td><td class="num">1</td><td class="num">2</td><td>苏军</td><td class="num">1 / — / —</td><td class="num">1–2 / 1 / —</td></tr>
+      <tr><td class="num">4</td><td class="num">1</td><td class="num">2</td><td>苏军</td><td class="num">1 / — / —</td><td class="num">1–2 / 1 / —</td></tr>
+      <tr><td class="num">5</td><td class="num">2</td><td class="num">2</td><td>争夺</td><td class="num">1–2 / 1 / —</td><td class="num">1–2 / 1 / —</td></tr>
+      <tr><td class="num">6</td><td class="num">1</td><td class="num">2</td><td>苏军</td><td class="num">1 / — / —</td><td class="num">1–2 / 1 / —</td></tr>
+      <tr><td class="num">7</td><td class="num">1</td><td class="num">2</td><td>苏军</td><td class="num">1 / — / —</td><td class="num">1–2 / 1 / —</td></tr>
+      <tr><td class="num">8</td><td class="num">1</td><td class="num">3</td><td>苏军</td><td class="num">1 / — / —</td><td class="num">1–3 / 1–2 / 1</td></tr>
+      <tr><td class="num">9</td><td class="num">1</td><td class="num">4</td><td>苏军</td><td class="num">1 / — / —</td><td class="num">1–4 / 1–3 / 1–2</td></tr>
+    </tbody>
+  </table>
+  <table class="chart">
+    <caption>表 R3-2　对空防护</caption>
+    <thead>
+      <tr><th>防护</th><th>所在格</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>0</th><td>开阔地；德军在筑垒地带</td></tr>
+      <tr><th>1</th><td>森林；城镇（包括陷落后的莫斯科）；苏军在筑垒地带</td></tr>
+      <tr><th>2</th><td>大城市（图拉、斯摩棱斯克，以及陷落前的莫斯科）；苏军控制的莫斯科周围 2 格内的苏军</td></tr>
+      <tr><th>不受空袭</th><td>陷落前的莫斯科城里的苏军守军</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>会被空袭的：在本方移动阶段移动的部队（包括苏军铁路机动和德军装甲部队特殊移动）；战后撤退的部队（双方都算）。战后推进不会被空袭。</li>
+    <li>行军路线上取被炸点数最高的一格。被炸点数是 0 时不掷骰。</li>
+    <li>被空袭的部队旁标一个爆炸图标，直到这个阶段结束。详细规则见 <a class="x">10</a>。</li>
+  </ul>
+</section>
+
+<section class="rule" id="R4">
+  <h2><span class="rn">R4</span> 疲劳</h2>
+  <p class="brief">疲劳以点数计，每 4 点一级，最多 12 点（第 3 级）；战斗、断绝<a class="t" href="glossary.html#communication">交通线</a>和冬季增加疲劳，休整、后方和城市减少疲劳。</p>
+  <table class="chart">
+    <caption>表 R4-1　疲劳等级</caption>
+    <thead>
+      <tr><th class="num">点数</th><th class="num">等级</th><th>状态</th><th>进攻</th><th>防守</th><th>其他</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">0–3</td><td class="num">0</td><td>精力充沛</td><td>全额</td><td>全额</td><td>—</td></tr>
+      <tr><td class="num">4–7</td><td class="num">1</td><td>疲劳</td><td>全额</td><td>全额</td><td>只是警告</td></tr>
+      <tr><td class="num">8–11</td><td class="num">2</td><td>疲惫</td><td>一半</td><td>全额</td><td>DE、DRL 时最强的一支疲惫进攻部队损失 1 级</td></tr>
+      <tr><td class="num">12</td><td class="num">3</td><td>崩溃</td><td>不能进攻</td><td>一半</td><td>DR 改为 DRL</td></tr>
+    </tbody>
+  </table>
+  <table class="chart">
+    <caption>表 R4-2　疲劳增加</caption>
+    <thead>
+      <tr><th>情况</th><th class="num">疲劳</th><th>时机</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>进攻（每支进攻部队）</td><td class="num">+1</td><td>每场战斗</td></tr>
+      <tr><td>被进攻（结果为 NE 时不加）</td><td class="num">+1</td><td>每场战斗</td></tr>
+      <tr><td>被空袭</td><td class="num">+2</td><td>当场</td></tr>
+      <tr><td>与己方地图边缘断绝交通线</td><td class="num">+3</td><td>己方回合开始时</td></tr>
+      <tr><td>被完全合围（另加）</td><td class="num">+2</td><td>己方回合开始时</td></tr>
+      <tr><td>在有储备物资的莫斯科或图拉里被切断（代替以上两项；储备每回合减 1，完全合围时减 2）</td><td class="num">+1 / +2</td><td>己方回合开始时</td></tr>
+      <tr><td>德军在被游击队炸断的铁路 2 格内（并且不能恢复）</td><td class="num">+1</td><td>此后两个德军回合开始时</td></tr>
+      <tr><td>冬季没有冬装的德军，在城镇外（并且不能休整，也没有后方恢复）</td><td class="num">+2</td><td>第 8、9 回合德军回合开始时</td></tr>
+      <tr><td>同上，在城镇里（大城市里不加；陷落的莫斯科算城镇）</td><td class="num">+1</td><td>第 8、9 回合德军回合开始时</td></tr>
+      <tr><td>莫斯科在德军手中时，苏军全军</td><td class="num">+1</td><td>苏军回合开始时，直到夺回</td></tr>
+      <tr><td>遭游击队袭扰（下一个德军回合不能恢复）</td><td class="num">游击队力量 × 2</td><td>当场</td></tr>
+      <tr><td>清剿游击队：彻底清剿 / 驱散</td><td class="num">力量 × 4 / +2</td><td>当场</td></tr>
+      <tr><td>德军补给仓库被苏军夺取：靠它补给、已在所有卸载站范围外的德军</td><td class="num">+2</td><td>当场</td></tr>
+      <tr><td>苏军夺回莫斯科：德军全军</td><td class="num">+1</td><td>当场</td></tr>
+      <tr><td>红场阅兵遭轰炸（掷出 1）：莫斯科里减员的苏军守军</td><td class="num">+4</td><td>当场</td></tr>
+    </tbody>
+  </table>
+  <table class="chart">
+    <caption>表 R4-3　疲劳减少</caption>
+    <thead>
+      <tr><th>情况</th><th class="num">疲劳</th><th>条件</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>休整：没有参战，也没有移动</td><td class="num">−2</td><td rowspan="3">己方回合开始时，自上个己方回合以来没有进攻、也没有被进攻</td></tr>
+      <tr><td>没有参战，但移动过</td><td class="num">−1</td></tr>
+      <tr><td>在后方（另加）：3 格内没有敌军；德军还要 2 格内没有游击队</td><td class="num">−1</td></tr>
+      <tr><td>在己方控制的城镇</td><td class="num">−1</td><td rowspan="4">己方回合开始时；参战过也有</td></tr>
+      <tr><td>在己方控制的大城市（图拉、斯摩棱斯克）</td><td class="num">−2</td></tr>
+      <tr><td>苏军在陷落前的莫斯科（德军在莫斯科没有城市恢复）</td><td class="num">−3</td></tr>
+      <tr><td>苏军在莫斯科 1–2 格内（莫斯科陷落前、在苏军手中且有交通线）</td><td class="num">−1</td></tr>
+      <tr><td>补充兵员：减员部队补成满编，或用于有交通线的满编部队</td><td class="num">清零</td><td>补充兵员阶段（见 <a class="x">12</a>）</td></tr>
+      <tr><td>解放城市：移动进入德军控制城市的苏军部队（战斗中解放的城市没有，见 <a class="x">6.8</a>）</td><td class="num">−4</td><td>苏军回合，当场</td></tr>
+      <tr><td>夺取德军补给仓库：城内和相邻的苏军</td><td class="num">−4</td><td>当场</td></tr>
+      <tr><td>图拉解围：城内的苏军</td><td class="num">−4</td><td>当场</td></tr>
+      <tr><td>夺回莫斯科：苏军全军</td><td class="num">−2</td><td>当场</td></tr>
+      <tr><td>举行红场阅兵：莫斯科城内和相邻的苏军</td><td class="num">−4</td><td>第 4 回合</td></tr>
+      <tr><td>死守令文书选择后撤：德军全军</td><td class="num">−2</td><td>第 9 回合</td></tr>
+    </tbody>
+  </table>
+  <aside class="c note">
+    <p>回合开始时的恢复有前提：部队有交通线；德军还要 2 格内没有被炸断的铁路、没有遭游击队袭扰、在铁路卸载站的补给范围内，而且斯摩棱斯克没有失守或被切断。不满足时这一回合完全不恢复。详细规则见 <a class="x">7</a>。</p>
+  </aside>
+</section>
+
+<section class="rule" id="R5">
+  <h2><span class="rn">R5</span> 回合记录与天气</h2>
+  <p class="brief">会战共 9 回合，从 1941 年 10 月 2 日到 12 月 15 日；第 3、4 回合泥泞，第 8、9 回合冬季。</p>
+  <table class="chart">
+    <caption>表 R5-1　回合记录</caption>
+    <thead>
+      <tr><th class="num">回合</th><th>日期</th><th>天气</th><th>规则上的变化</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td>10 月 2 日</td><td>凉爽干燥，约 +5 °C</td><td>“台风”行动开始。德军第 1 回合从战斗阶段开始，没有补充兵员和特殊移动。德军铁路卸载站：斯摩棱斯克、罗斯拉夫利</td></tr>
+      <tr><td class="num">2</td><td>10 月 10 日</td><td>10 月 7 日初雪，约 0 °C</td><td>泥泞前的最后一回合。入门剧本“维亚济马—布良斯克合围”在本回合结束后评定结果</td></tr>
+      <tr><td class="num">3</td><td>10 月 17 日</td><td>雨水和深泥（泥泞季），约 +3 °C</td><td><strong>泥泞</strong>。苏军文书：内务人民委员部特种旅</td></tr>
+      <tr><td class="num">4</td><td>11 月 1 日</td><td>泥泞，夜间结霜，约 0 °C</td><td><strong>泥泞</strong>。突击第 1 集团军到达；维亚济马在德军控制且有交通线时成为德军铁路卸载站。苏军文书：红场阅兵</td></tr>
+      <tr><td class="num">5</td><td>11 月 16 日</td><td>地面冻硬，约 −8 °C</td><td>泥泞结束。德军文书：冬装还是弹药</td></tr>
+      <tr><td class="num">6</td><td>11 月 23 日</td><td>下雪结冰，约 −10 °C</td><td>换用冬季地图，规则不变</td></tr>
+      <tr><td class="num">7</td><td>12 月 1 日</td><td>严寒，约 −15 °C</td><td>苏军文书：大本营预备队</td></tr>
+      <tr><td class="num">8</td><td>12 月 5 日</td><td>酷寒深雪，−25 至 −35 °C</td><td><strong>冬季</strong>。苏军反攻：近卫骑兵第 1、第 2 军，3 个滑雪营，2 支游击队</td></tr>
+      <tr><td class="num">9</td><td>12 月 15 日</td><td>深雪，约 −20 °C</td><td><strong>冬季</strong>。德军文书：希特勒的死守令。最后一回合</td></tr>
+    </tbody>
+  </table>
+  <table class="chart">
+    <caption>表 R5-2　泥泞与冬季</caption>
+    <thead>
+      <tr><th>季节</th><th>效果</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>泥泞<br>第 3、4 回合</th><td>除苏军铁路机动外，每次移动只走 1 格，不论地形；德军装甲军进攻时战斗力减半（<a class="x">6.2.1</a>）；德军铁路卸载站的补给范围从 6 格缩到 4 格；苏军补充兵员 4 级（平时 5 级）</td></tr>
+      <tr><th>冬季<br>第 8、9 回合</th><td>没有冬装的德军：城镇外每回合疲劳 +2，并且不能休整、没有后方恢复；城镇里 +1；大城市里不加。德军在第 5 回合选了“冬装优先”就都不加。配属滑雪营的苏军集团军进入森林只花 1 点移动力，进攻森林里的守方不左移（<a class="x">6.3.4</a>）</td></tr>
+    </tbody>
+  </table>
+  <aside class="c note">
+    <p>入门剧本“维亚济马—布良斯克合围”只打第 1、2 回合；入门剧本“莫斯科城下的反突击”将打第 8、9 回合，部署还在考证，暂时不能选（见 <a class="x">SC</a>）。天气见 <a class="x">8</a>，各回合的空中力量见 <a class="x">R3</a>。</p>
+  </aside>
+</section>
+
+<section class="rule" id="R6">
+  <h2><span class="rn">R6</span> 补充兵员与增援</h2>
+  <p class="brief">苏军每回合 5 级补充兵员（泥泞回合 4 级），德军每回合 1 级；<a class="t" href="glossary.html#reinforcements">增援</a>部队按回合到达，文书和战果可以增减补充兵员。</p>
+  <table class="chart">
+    <caption>表 R6-1　补充兵员与到达的部队</caption>
+    <thead>
+      <tr><th class="num">回合</th><th class="num">苏军</th><th class="num">德军</th><th>苏军增援和到达</th><th>文书带来的增减</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="num">5</td><td class="num">—</td><td>开局时地图上已有 2 支游击队（力量各 2）</td><td>—</td></tr>
+      <tr><td class="num">2</td><td class="num">5</td><td class="num">1</td><td>—</td><td>—</td></tr>
+      <tr><td class="num">3</td><td class="num">4</td><td class="num">1</td><td>内务人民委员部特种旅：编入一个有交通线的减员步兵集团军，使它成为突击集团军（减员 5-4，补满后 10-4）；或空投组成 2 支力量 2 的游击队</td><td>—</td></tr>
+      <tr><td class="num">4</td><td class="num">4</td><td class="num">1</td><td>突击第 1 集团军（10-4，满编）</td><td>举行红场阅兵：苏军本回合 +1</td></tr>
+      <tr><td class="num">5</td><td class="num">5</td><td class="num">1</td><td>—</td><td>—</td></tr>
+      <tr><td class="num">6</td><td class="num">5</td><td class="num">1</td><td>—</td><td>第 5 回合选“冬装优先”：德军 0</td></tr>
+      <tr><td class="num">7</td><td class="num">5</td><td class="num">1</td><td>—</td><td>大本营预备队“现在投入”：苏军 +2；“冬装优先”：德军 0</td></tr>
+      <tr><td class="num">8</td><td class="num">5</td><td class="num">1</td><td>近卫骑兵第 1、第 2 军（6-6，满编）；3 个滑雪营；2 支游击队（力量各 1）</td><td>大本营预备队“留给反攻”：苏军 +2</td></tr>
+      <tr><td class="num">9</td><td class="num">5</td><td class="num">1</td><td>1 支游击队（力量 1）</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>苏军每解放一座城市、每夺取一个德军补给仓库、图拉解围一次、游击队每起义夺取一座城市，下一个补充兵员阶段 +1 级（见 <a class="x">11</a>、<a class="x">12.6</a>）。</li>
+    <li>斯摩棱斯克失守或被切断时，德军没有补充兵员（见 <a class="x">7</a>）。</li>
+    <li>每级补充兵员可以：把一支被消灭的部队以减员状态放回地图；或把有交通线的减员部队补成满编；或清除有交通线的满编部队的全部疲劳。本回合用不完的作废（见 <a class="x">12</a>）。</li>
+    <li>增援部队放在地图东缘的红边格里：空格，不在敌方控制区里，也不是德军控制的城市。</li>
+    <li>滑雪营配属给有交通线的苏军步兵集团军，可以不配属（见 <a class="x">9</a>）。</li>
+    <li>留守的游击队：德军攻占布良斯克（力量 2）、勒热夫、维亚济马或莫扎伊斯克（力量 1）后，该城的游击队在下一个苏军增援步骤进入附近的森林。地图上最多 6 支游击队（见 <a class="x">9</a>）。</li>
+  </ul>
+  <aside class="c note">
+    <p>被消灭的部队重建时是减员的，没有滑雪营，疲劳为 0。突击第 1 集团军第 5 回合起、近卫骑兵军第 9 回合起才能重建。</p>
+  </aside>
+</section>
+
+</main>
+<footer class="doc-foot">
+  <p>本章最后修订：<time datetime="2026-11-29">2026-11-29</time></p>
+</footer>
+</body>
+</html>
