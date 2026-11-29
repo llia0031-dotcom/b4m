@@ -2,7 +2,7 @@
 // Handles offline caching and resource serving
 
 // Cache version - increment this to force cache refresh
-const CACHE_VERSION = 'b4m-v1.10.48';
+const CACHE_VERSION = 'b4m-v1.10.49';
 const CACHE_NAME = `battle-for-moscow-${CACHE_VERSION}`;
 
 // All resources to precache for offline functionality
@@ -233,13 +233,13 @@ const PRECACHE_URLS = [
 // FILE_HASH (written by tools/bump_version.py, never by hand): the first 16 hex digits of the SHA-256 of each listed
 // file, carriage returns left out of the text files
 const FILE_HASH = {
-  'index.html': '19a4d1e74d8fe101',
+  'index.html': 'b19b5ed21ab32c93',
   'rules.html': 'f8fe928ab3943f1e',
   'manifest.json': '8dace953155bb36c',
-  'css/b4m.css': 'ec48dcf88f662a99',
+  'css/b4m.css': 'b020d09327df6aa4',
   'css/rules.css': '9bb2020e05423876',
   'css/explosion.png': '8c281a3704cb28d1',
-  'js/b4m.js': '9a4ccfea14c34b43',
+  'js/b4m.js': '16dec4e0514e9ea9',
   'js/briefings.js': 'e747650b80d5fb94',
   'js/honeycomb.min.js': '016f49717fe00108',
   'img/1.png': 'dad7148f8f8194a2',
@@ -361,7 +361,7 @@ const FILE_HASH = {
   'kb/assets/kb.js': '1c5f5e2c15c1eef7',
   'kb/assets/nav.js': 'cc887efc36d542ba',
   'kb/zh/00-howto.html': 'f12d87d5f0d2b81b',
-  'kb/zh/01-start.html': 'dd77f613b593c269',
+  'kb/zh/01-start.html': '1d1ecc36208dd107',
   'kb/zh/02-map-units.html': 'c3a3a8dbc1812401',
   'kb/zh/03-sequence.html': '8907a445607f38e6',
   'kb/zh/04-zoc.html': '9c27bcf1c7893b42',
@@ -385,7 +385,7 @@ const FILE_HASH = {
   'kb/zh/scenarios.html': 'bab9a86a724fca4c',
   'kb/zh/sources.html': '894703695e25a78f',
   'kb/en/00-howto.html': 'fa5e0dc3d2f04dfd',
-  'kb/en/01-start.html': 'ee167604543fd72b',
+  'kb/en/01-start.html': 'f80106341a60ed39',
   'kb/en/02-map-units.html': '472e3fed06e22cf2',
   'kb/en/03-sequence.html': 'f09e4b400d28d1ec',
   'kb/en/04-zoc.html': '5e913dd8801d8a6d',

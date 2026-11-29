@@ -1982,10 +1982,12 @@ html[lang="en"] #cover_sub { font-size: 21px; letter-spacing: 0.12em; margin-lef
 #menu_cover .st_dates { position: absolute; right: 36px; bottom: 26px; font-size: 14px; line-height: 1.6; text-align: right; }
 #menu_film_switch { position: absolute; left: 150px; top: 852px; cursor: pointer; padding: 6px 12px; border: 0; border-radius: 0; font-size: 16px; }
 #menu_film_switch::before { content: "☐ "; font-family: var(--st-typed); }
-#menu_film_switch.on::before { content: "☒ "; }
+#menu_film_switch.on::before { content: "☑ "; }
 #menu_sound { position: absolute; left: 50px; top: 852px; cursor: pointer; padding: 6px 12px; border: 0; border-radius: 0; font-size: 16px; }
 #menu_sound::before { content: "☐ "; font-family: var(--st-typed); }
-#menu_sound.on::before { content: "☒ "; }
+#menu_sound.on::before { content: "☑ "; }
+/* switched off: the slip is greyed, so on and off can be told apart at a glance */
+#menu_sound:not(.on), #menu_film_switch:not(.on) { opacity: 0.6; }
 
 /* the scenarios: the inventory of the file, one entry to a scenario */
 .st_opis { position: absolute; left: 100px; top: 27px; width: 1240px; height: 846px; padding: 26px 60px 24px 96px; box-sizing: border-box; transform: rotate(-0.3deg); }

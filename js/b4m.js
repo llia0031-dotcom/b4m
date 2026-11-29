@@ -1584,7 +1584,7 @@ function setSound(e) {
   const t = document.getElementById("layer_sound");
   t && (t.checked = soundOn);
   try {
-    window.localStorage.setItem("b4mSound", soundOn ? "1" : "0");
+    window.localStorage.setItem("b4mSound2", soundOn ? "1" : "0");
   } catch (e) {}
   soundOn ? (audioReady(), startMenuAmbience()) : (stopMenuAmbience(), audioCtx && audioCtx.suspend(), stopAnthem());
 }
@@ -1608,7 +1608,8 @@ function initStatusUI() {
   if (e) {
     let t = !0;
     try {
-      t = "0" !== window.localStorage.getItem("b4mSound");
+      // renamed in 1.10.49 so that the sound starts switched on again for everyone
+      t = "0" !== window.localStorage.getItem("b4mSound2");
     } catch (e) {}
     ((soundOn = t),
       (e.checked = t),
@@ -10272,15 +10273,15 @@ function stopMenuAmbience() {
     a.source.stop(t + 1.3);
   } catch (e) {}
 }
-// ---- behind the papers runs a loop of the 1942 film: Moscow as a fortress. It can be stopped with the switch “Film”
-// (remembered), and does not run for a reader who asked the system for less motion: then the still of the searchlights
-// stays.
+// ---- behind the papers runs a loop of the 1942 film: Moscow as a fortress. It runs unless the switch “Film” has
+// stopped it (remembered); stopped, the still of the searchlights stays. The key was renamed in 1.10.49, so that the
+// film and the sound start switched on again for everyone (the user: both should be on by default).
 function menuFilmOn() {
   let v = null;
   try {
-    v = window.localStorage.getItem("b4mMenuFilm");
+    v = window.localStorage.getItem("b4mMenuFilm2");
   } catch (e) {}
-  return null === v ? !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) : "1" === v;
+  return null === v || "1" === v;
 }
 function playMenuFilm(on) {
   const film = document.getElementById("menu_film");
@@ -10443,7 +10444,7 @@ function initMenu() {
     if ("menu_sound" === t.id) return (setSound(!soundOn), void menuText());
     if ("menu_film_switch" === t.id) {
       try {
-        window.localStorage.setItem("b4mMenuFilm", menuFilmOn() ? "0" : "1");
+        window.localStorage.setItem("b4mMenuFilm2", menuFilmOn() ? "0" : "1");
       } catch (e) {}
       return (playMenuFilm("campaign" !== menuScreen), void menuText());
     }
