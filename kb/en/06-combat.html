@@ -324,7 +324,7 @@
   </section>
 </section>
 
-<section class="rule" id="6.7">
+<section class="rule" id="6.7" data-rev="0.9.6">
   <h2><span class="rn">6.7</span> Retreat</h2>
   <p class="brief">A retreating defender moves two hexes away from its hex, each hex farther from it than the one before; it must end in an empty hex that is not in an enemy zone of control.</p>
   <ul>
@@ -332,7 +332,9 @@
     <li>If the second hex holds a friendly unit or lies in an enemy zone of control, the retreat goes on one more hex (again farther away), until a valid end hex is found.</li>
     <li>A route that avoids enemy zones of control comes first, even if it is longer; then the shortest route. When several routes are equally good, the attacker picks the end hex on the map (the computer picks when it attacks); when there is only one, the unit retreats by itself.</li>
     <li>Cities passed through during a retreat do not change hands; if the retreat ends in a city, the city goes to the retreating side (see <a class="x">11</a>).</li>
-    <li>A retreating unit may be bombed (see <a class="x">10</a>). When a German unit ends its retreat, or advances after combat, in a partisan band's hex, it sweeps the band at once: it destroys the band if the full sweep leaves it no worse than fatigue level 1, otherwise it drives the band off (see <a class="x">9</a>).</li>
+    <li>A retreating unit may be bombed (see <a class="x">10</a>).</li>
+    <li><strong>A German unit in retreat cannot sweep partisans</strong>: for each band hex it passes through or ends in, it rolls a die and may lose 1 step; if it ends in a band's hex, it must retreat again, as many hexes as the band's strength (see <a class="x">9.5.6</a>).</li>
+    <li>A German unit that advances after combat into a band's hex still sweeps it at once: it destroys the band if the full sweep leaves it no worse than fatigue level 1, otherwise it drives the band off (see <a class="x">9.5.5</a>).</li>
   </ul>
 
   <section class="rule" id="6.7.1">

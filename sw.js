@@ -2,7 +2,7 @@
 // Handles offline caching and resource serving
 
 // Cache version - increment this to force cache refresh
-const CACHE_VERSION = 'b4m-v1.10.43';
+const CACHE_VERSION = 'b4m-v1.10.47';
 const CACHE_NAME = `battle-for-moscow-${CACHE_VERSION}`;
 
 // All resources to precache for offline functionality
@@ -23,6 +23,8 @@ const PRECACHE_URLS = [
   // JavaScript files
   // The live site lists /b4m/js/b4m.js here, but that file 404s.
   'js/b4m.js',
+  // the papers of the title screens and the briefings (orders, routes, maps)
+  'js/briefings.js',
   'js/honeycomb.min.js',
 
   // Local images
@@ -121,9 +123,21 @@ const PRECACHE_URLS = [
   'img/markers/painted_winter_river.png',
   'img/markers/painted_winter_major.png',
   'img/thumbnail.png',
-  // the title screen: a still, then the film behind the menus
+  // the title screens: «Komsomolskaya Pravda» of 13 January 1942 with three photographs of the time, and the photographs
+  // of the scenarios; the loop
+  // of artillery under the papers, cut from the films of the time
+  'img/kp_1942_01_13.jpg',
+  'img/volokolamsk_1941.jpg',
+  'img/staritsa_1942.jpg',
+  'img/new_jerusalem_1942.jpg',
+  'img/scen_typhoon_1941.jpg',
+  'img/scen_counter_1941.jpg',
+  'audio/menu_ambience_1941.webm',
+  // behind the papers: Moscow as a fortress, from the 1942 film, and its still
+  'video/menu_moscow_1941.webm',
+  'img/menu_moscow_poster.jpg',
+  // a still of the closing scene
   'img/menu_poster.jpg',
-  'video/menu_1941.webm',
 
   // March of the Defenders of Moscow, played when the counteroffensive begins
   'audio/moscow_defenders.mp3',

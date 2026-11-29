@@ -216,7 +216,7 @@ html[lang="zh-CN"] #splash_chronicle .chron_head {
     color: #f1e6d0;
 }
 
-#next_solitaire_button, #next_continue_button, #achievements_button, .splash_side {
+#next_solitaire_button, .splash_side {
     cursor: pointer;
     width: 300px;
     margin: 9px 0;
@@ -233,7 +233,7 @@ html[lang="zh-CN"] #splash_chronicle .chron_head {
     letter-spacing: 0.04em;
 }
 
-#next_solitaire_button:hover, #next_continue_button:hover, #achievements_button:hover, .splash_side:hover {
+#next_solitaire_button:hover, .splash_side:hover {
     background: rgba(84, 58, 38, 0.95);
 }
 
@@ -1888,184 +1888,271 @@ img.die_roll {
     #closing_scene .closing_roll.rolling { animation: none; transform: translate(-50%, 40px); max-height: calc(100vh - 80px); overflow: auto; }
 }
 
-/* ---------------------------------------------------------------- The menus of the title screen */
-#menu_film {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: sepia(0.6) contrast(1.12) brightness(0.62);
+/* ---------------------------------------------------------------- The title screens: papers on a staff desk, 1941 */
+/* Paper, ink and pencil of the time (兵棋素材/design/ww2_style/ww2_staff_style.md): square corners, a hard one-pixel
+   edge instead of soft shadows, typewritten text, rubber stamps instead of buttons, coloured pencil. On a wide screen
+   each screen is laid out on a 1440 × 900 stage scaled to the window (fitStages); on a phone the papers follow each
+   other and the screen scrolls. */
+:root {
+    --st-paper: #efe7cf; --st-paper-su: #eee2bb; --st-kraft: #c8b486; --st-news: #d4c6ab;
+    --st-ink: #2b2829; --st-ink-faded: #4a4649; --st-pen: #33405f;
+    --st-stamp-red: #c8232f; --st-stamp-violet: #56448e; --st-blue: #2b3a7a; --st-red: #b0302a;
+    --st-typed: "Courier New", "FangSong", "STFangsong", "仿宋", monospace;
+    --st-typed-zh: "FangSong", "STFangsong", "仿宋", "Songti SC", "SimSun", serif;
+    --st-press: "STZhongsong", "华文中宋", "Noto Serif SC", "Songti SC", "SimSun", serif;
+    --st-fraktur: "Old English Text MT", "UnifrakturMaguntia", serif;
+    --st-rubber: "Bahnschrift SemiCondensed", "Bahnschrift", "Arial Narrow", sans-serif;
+    --st-hand: "KaiTi", "STKaiti", "楷体", "Kaiti SC", serif;
+    --st-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .30 0 0 0 0 .22 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+.st_defs { position: absolute; width: 0; height: 0; }
+/* inside the papers every element takes the typeface of its paper (the global rule at the top gives each one Helvetica) */
+:where(#splash_title, #scenario_briefing) * { font-family: inherit; }
+#menu_film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #14110d url(../img/menu_moscow_poster.jpg) center / cover; filter: grayscale(1) sepia(0.25) contrast(1.3) brightness(0.8); }
+.menu_screen { display: none; position: absolute; inset: 0; }
+.menu_screen.on { display: block; }
+#splash_title:not([data-screen="campaign"]) #splash_heading { display: none; }
+.st_stage { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; }
 
-.menu_screen {
-    display: none;
-    position: absolute;
-    inset: 0;
-}
+/* the papers and the inks */
+.st_paper { color: var(--st-ink); background-color: var(--st-paper); background-image: var(--st-noise); box-shadow: 1px 1px 0 rgba(60, 45, 25, 0.35), 2px 2px 0 rgba(0, 0, 0, 0.25); }
+.st_kraft { color: var(--st-ink); background-color: var(--st-kraft); background-image: var(--st-noise); box-shadow: 1px 1px 0 rgba(60, 45, 25, 0.5), 3px 3px 0 rgba(0, 0, 0, 0.3); }
+.st_typed { font-family: var(--st-typed); -webkit-text-stroke: 0.25px currentColor; text-shadow: 0 0 0.6px rgba(30, 26, 26, 0.55), 0.3px 0.15px 0 rgba(30, 26, 26, 0.18); }
+.st_zh { font-family: var(--st-typed-zh); -webkit-text-stroke: 0.35px currentColor; text-shadow: 0 0 0.6px rgba(30, 26, 26, 0.5); }
+.st_press { font-family: var(--st-press); color: #201c1a; filter: url(#st_type); }
+.st_pen { font: italic 1.15em Georgia, serif; color: var(--st-pen); -webkit-text-stroke: 0; letter-spacing: 0; }
+.st_hand { font-family: var(--st-hand); color: var(--st-red); }
+.st_stamp { display: inline-block; padding: 0.2em 0.55em 0.25em; color: var(--st-stamp-red); border: 2px solid currentColor; mix-blend-mode: multiply; opacity: 0.86; filter: url(#st_stamp); }
+.st_stamp_su { color: var(--st-stamp-violet); border: 3px double currentColor; font: 700 14px/1.25 var(--st-rubber); letter-spacing: 0.05em; text-transform: uppercase; }
+.st_stamp_fr { border: 0; padding: 0; font: 26px/1 var(--st-fraktur); }
+/* the actions: a rubber stamp for the main one, a typed box for the others */
+.st_act { display: inline-block; cursor: pointer; margin: 0; padding: 6px 16px 7px; color: var(--st-stamp-red); background: rgba(255, 250, 235, 0.35); border: 3px double currentColor; border-radius: 0; font: 700 21px var(--st-typed-zh); letter-spacing: 0.14em; -webkit-text-stroke: 0.5px currentColor; mix-blend-mode: multiply; filter: url(#st_stamp_light); transform: rotate(-1.2deg); }
+.st_act.blue { color: var(--st-blue); }
+.st_act:hover { background: rgba(200, 35, 47, 0.1); }
+.st_act.blue:hover { background: rgba(43, 58, 122, 0.1); }
+.st_box { display: inline-block; cursor: pointer; margin: 0; padding: 2px 4px; color: var(--st-ink); background: none; border: 0; font: 18px var(--st-typed-zh); -webkit-text-stroke: 0.35px currentColor; text-decoration: underline; text-underline-offset: 4px; }
+.st_box::before { content: "☐ "; font-family: var(--st-typed); text-decoration: none; display: inline-block; }
+.st_box:hover::before { content: "☒ "; }
+#splash_title button:focus-visible, #splash_title a:focus-visible, #scenario_briefing button:focus-visible { outline: 2px dashed var(--st-pen); outline-offset: 3px; }
 
-.menu_screen.on {
-    display: block;
-}
+/* the language: a typed slip */
+.st_langslip { position: absolute; left: 470px; top: 300px; width: 500px; padding: 26px 34px 24px; transform: rotate(-0.8deg); }
+.st_langhead { font-size: 20px; letter-spacing: 0.2em; margin-bottom: 14px; }
+.st_langhead .st_typed { font-size: 15px; letter-spacing: 0.04em; }
+.st_lang_button { display: flex; align-items: baseline; gap: 16px; width: 100%; cursor: pointer; margin: 4px 0; padding: 10px 4px; background: none; border: 0; border-bottom: 1px solid rgba(43, 40, 41, 0.35); color: var(--st-ink); text-align: left; font: 26px var(--st-typed-zh); letter-spacing: 0.12em; -webkit-text-stroke: 0.4px currentColor; }
+.st_lang_button::before { content: "☐"; font-family: var(--st-typed); }
+.st_lang_button.current::before, .st_lang_button:hover::before { content: "☒"; }
+.st_lang_button small { font: 15px var(--st-typed); color: var(--st-ink-faded); letter-spacing: 0; }
 
-.menu_button {
-    display: block;
-    box-sizing: border-box;
-    cursor: pointer;
-    width: 300px;
-    margin: 9px auto;
-    padding: 11px 0;
-    text-align: center;
-    text-decoration: none;
-    color: #f4ead7;
-    background: rgba(56, 38, 25, 0.93);
-    border: 2px solid #e6d8bd;
-    outline: 1px solid #2a1c12;
-    border-radius: 5px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
-    font-family: "Georgia", "STZhongsong", "华文中宋", "SimSun", serif;
-    font-size: 1.25em;
-    letter-spacing: 0.04em;
-}
+/* the main menu: a newspaper of the time beside the cover of a file */
+#menu_news { position: absolute; left: 40px; top: 492px; width: 560px; height: 331px; transform: rotate(-1.6deg); background-color: var(--st-news); background-repeat: no-repeat; background-size: 100% auto; background-position: 0 0; filter: sepia(0.25) contrast(1.04); box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4), 3px 3px 0 rgba(0, 0, 0, 0.25); }
+#menu_news::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.14)); }
+#menu_newscap { position: absolute; left: 58px; top: 458px; width: 420px; padding: 6px 12px 7px; transform: rotate(-1deg); font-size: 14px; line-height: 1.5; }
+/* the photographs pinned on the newspaper: prints with a white border and a typed caption under the picture */
+.st_print_big { position: absolute; display: flex; flex-direction: column; padding: 9px 9px 0; box-sizing: border-box; background: #f4f0e4; box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4), 3px 3px 0 rgba(0, 0, 0, 0.22); }
+.st_print_big i { display: block; flex: none; background-size: cover; background-position: center; filter: sepia(0.2) contrast(1.06); }
+.st_printcap { display: block; padding: 7px 4px 9px; font-size: 12.5px; line-height: 1.4; color: var(--st-ink); }
+#menu_print_gallows { left: 648px; top: 296px; width: 274px; transform: rotate(2.2deg); }
+#menu_print_gallows i { width: 256px; height: 385px; }
+#menu_print_gallows .st_clip { left: 128px; }
+#menu_print_school { left: 330px; top: 566px; width: 348px; transform: rotate(-2.2deg); }
+#menu_print_school i { width: 330px; height: 221px; }
+#menu_print_church { left: 112px; top: 262px; width: 254px; transform: rotate(-3.2deg); }
+#menu_print_church i { width: 236px; height: 319px; }
+#menu_print_church .st_clip { left: 118px; }
+.st_clip { position: absolute; top: -16px; left: 40px; width: 14px; height: 40px; border: 2px solid #8b8d88; border-radius: 7px; }
+#menu_cover { position: absolute; left: 950px; top: 52px; width: 450px; height: 800px; padding: 24px 32px; transform: rotate(1.2deg); box-sizing: border-box; }
+#menu_cover .st_org { font-size: 13px; line-height: 1.5; text-align: center; letter-spacing: 0.08em; }
+#menu_cover .st_keep { position: absolute; left: 30px; top: 74px; font-size: 13px; }
+#menu_cover .st_delo { margin-top: 44px; font-size: 26px; font-weight: 700; text-align: center; letter-spacing: 0.3em; }
+#menu_cover .st_label { margin: 22px auto 0; width: 92%; padding: 22px 18px 18px; text-align: center; box-sizing: border-box; }
+#cover_main { font-size: 60px; line-height: 1.1; letter-spacing: 0.06em; }
+html[lang="en"] #cover_main { font-size: 40px; letter-spacing: 0.02em; }
+#cover_sub { margin: 10px 0 0 0.7em; font-size: 26px; font-weight: 700; letter-spacing: 0.7em; -webkit-text-stroke: 0.5px currentColor; }
+html[lang="en"] #cover_sub { font-size: 21px; letter-spacing: 0.12em; margin-left: 0; }
+#cover_other { margin-top: 10px; font-size: 11.5px; letter-spacing: 0.02em; white-space: nowrap; }
+.st_menu { margin: 40px 0 0 8%; width: 84%; }
+.st_mi { display: block; position: relative; width: 100%; cursor: pointer; margin: 0; padding: 8px 0; color: var(--st-ink); background: none; border: 0; text-align: left; text-decoration: none; font: 28px var(--st-typed-zh); letter-spacing: 0.14em; -webkit-text-stroke: 0.35px currentColor; text-shadow: 0 0 0.6px rgba(30, 26, 26, 0.5); }
+.st_mi + .st_mi { margin-top: 8px; }
+.st_mi::before { content: "☐ "; font-family: var(--st-typed); }
+.st_mi:hover::before, .st_mi.st_primary::before { content: "☒ "; }
+.st_mi:hover { color: var(--st-red); }
+.st_mi .st_loop { position: absolute; left: -18px; top: -6px; width: 230px; height: 66px; pointer-events: none; overflow: visible; }
+#menu_cover .st_cover_stamp { position: absolute; left: 34px; bottom: 30px; transform: rotate(-6deg); }
+#menu_cover .st_dates { position: absolute; right: 36px; bottom: 26px; font-size: 14px; line-height: 1.6; text-align: right; }
+#menu_film_switch { position: absolute; left: 150px; top: 852px; cursor: pointer; padding: 6px 12px; border: 0; border-radius: 0; font-size: 16px; }
+#menu_film_switch::before { content: "☐ "; font-family: var(--st-typed); }
+#menu_film_switch.on::before { content: "☒ "; }
+#menu_sound { position: absolute; left: 50px; top: 852px; cursor: pointer; padding: 6px 12px; border: 0; border-radius: 0; font-size: 16px; }
+#menu_sound::before { content: "☐ "; font-family: var(--st-typed); }
+#menu_sound.on::before { content: "☒ "; }
 
-.menu_button:hover {
-    background: rgba(84, 58, 38, 0.95);
-}
-
-.menu_button.menu_small {
-    font-size: 1em;
-    padding: 8px 0;
-}
-
-.menu_stack {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 10vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.menu_back {
-    cursor: pointer;
-    margin: 14px auto 0 auto;
-    color: #e6d8bd;
-    font-family: "Georgia", "STZhongsong", "华文中宋", serif;
-    text-align: center;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-}
-
-.menu_back:hover { color: #fff; }
-
-.menu_prompt {
-    margin-bottom: 14px;
-    color: #f1e6d0;
-    font-family: "Georgia", "STZhongsong", "华文中宋", serif;
-    font-size: 1.3em;
-    letter-spacing: 0.12em;
-    text-align: center;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-}
-
-/* the language: centred, one button for each language */
-#menu_lang .menu_panel {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 16vh;
-}
-
-.lang_button span { display: block; }
-.lang_button small { display: block; font-size: 0.62em; color: #d8c9ab; margin-top: 2px; }
-.lang_button.current { border-color: #f6d77a; }
-
-/* the scenarios: three cards of the same paper as the buttons */
-/* the scenarios scroll when they are taller than the window: centred when short, from the top when tall */
-#menu_scenarios.on {
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-}
-
-.menu_scenarios_inner {
-    box-sizing: border-box;
-    width: 100%;
-    margin: auto 0;
-    padding: 16px;
-}
-
-/* the scenarios take the whole screen: the big title steps aside */
-#splash_title[data-screen="scenarios"] #splash_heading {
-    display: none;
-}
-
-#scenario_cards {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 18px;
-}
-
-.scenario_card {
-    box-sizing: border-box;
-    width: min(300px, calc(100vw - 32px));
-    padding: 14px 16px 12px 16px;
-    color: #f4ead7;
-    background: rgba(40, 27, 17, 0.9);
-    border: 2px solid #e6d8bd;
-    outline: 1px solid #2a1c12;
-    border-radius: 5px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
-    font-family: "Georgia", "STZhongsong", "华文中宋", "SimSun", serif;
-    display: flex;
-    flex-direction: column;
-}
-
-.scenario_card.campaign { border-color: #f6d77a; }
-.scenario_card.pending { opacity: 0.8; }
-.scen_kicker { color: #e8c872; font-size: 0.85em; letter-spacing: 0.12em; }
-.scen_kicker img { height: 15px; vertical-align: -2px; margin-right: 6px; }
-.scen_title { margin-top: 6px; font-size: 1.35em; font-weight: bold; }
-.scen_dates { margin-top: 3px; font-size: 0.82em; color: #d8c9ab; }
-.scen_text { flex: 1; margin: 10px 0; font-size: 0.92em; line-height: 1.5; }
-.scen_buttons .menu_button { width: 100%; margin: 7px 0; font-size: 1em; }
-.scen_buttons .menu_button.menu_small { font-size: 0.88em; }
-.scen_pending { padding: 9px 6px; border: 1px dashed #b9a77f; border-radius: 4px; color: #d8c9ab; font-size: 0.85em; text-align: center; }
+/* the scenarios: the inventory of the file, one entry to a scenario */
+.st_opis { position: absolute; left: 100px; top: 27px; width: 1240px; height: 846px; padding: 26px 60px 24px 96px; box-sizing: border-box; transform: rotate(-0.3deg); }
+.st_holes::before, .st_holes::after { content: ""; position: absolute; left: 34px; width: 22px; height: 22px; border-radius: 50%; background: #2a251d; box-shadow: inset 1px 1px 1px rgba(0, 0, 0, 0.6); }
+.st_holes::before { top: 34%; }
+.st_holes::after { top: 62%; }
+.st_opis_head { text-align: center; font-size: 26px; font-weight: 700; letter-spacing: 0.6em; -webkit-text-stroke: 0.4px currentColor; }
+.st_opis_sub { text-align: center; font-size: 13px; margin: 2px 0 14px; border-bottom: 3px double var(--st-ink); padding-bottom: 8px; }
+.st_entry { display: grid; grid-template-columns: 46px 1fr 220px; column-gap: 18px; position: relative; padding: 14px 0; border-bottom: 1px solid rgba(43, 40, 41, 0.55); }
+.st_entry .st_no { font: 700 22px var(--st-typed); }
+.st_entry .st_t { font-size: 25px; letter-spacing: 0.22em; -webkit-text-stroke: 0.45px currentColor; }
+.st_entry .st_t img { height: 20px; margin-right: 10px; vertical-align: 2px; filter: sepia(0.5); }
+.st_entry .st_par { font-size: 15px; margin: 2px 0 6px; }
+.st_entry .st_text { font-size: 19px; line-height: 1.55; }
+.st_entry .st_learn { font-size: 15px; color: var(--st-ink-faded); margin-top: 4px; }
+.st_entry .st_ops { display: flex; align-items: center; flex-wrap: wrap; gap: 26px; margin-top: 10px; }
+.st_entry .st_print { width: 210px; height: 140px; padding: 7px; box-sizing: border-box; background: #f4f0e4; box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35); transform: rotate(1.8deg); }
+.st_entry .st_print i { display: block; width: 100%; height: 100%; background-size: cover; background-position: center; filter: grayscale(1) sepia(0.25) contrast(1.08); }
+.st_entry .st_randstrich { position: absolute; left: -22px; top: 14px; bottom: 14px; width: 4px; background: var(--st-red); opacity: 0.8; filter: url(#st_pencil); }
+.st_entry .st_randnote { position: absolute; left: -96px; top: 40px; width: 58px; font: 18px/1.25 var(--st-hand); color: var(--st-red); transform: rotate(-8deg); text-align: center; }
+.st_entry .st_pending { font-size: 16px; color: var(--st-ink-faded); }
+.st_back { position: absolute; left: 20px; top: 12px; cursor: pointer; padding: 5px 12px; border: 0; border-radius: 0; font-size: 17px; letter-spacing: 0.2em; }
 
 /* the campaign keeps the chronicle; its back link sits under the hotseat button */
+.menu_button { display: block; box-sizing: border-box; cursor: pointer; width: 300px; margin: 9px auto; padding: 11px 0; text-align: center; text-decoration: none; color: #f4ead7; background: rgba(56, 38, 25, 0.93); border: 2px solid #e6d8bd; outline: 1px solid #2a1c12; border-radius: 5px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6); font-family: "Georgia", "STZhongsong", "华文中宋", "SimSun", serif; font-size: 1.25em; letter-spacing: 0.04em; }
+.menu_button:hover { background: rgba(84, 58, 38, 0.95); }
+#menu_campaign .menu_back { cursor: pointer; margin: 14px auto 0 auto; color: #e6d8bd; font-family: "Georgia", "STZhongsong", "华文中宋", serif; text-align: center; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9); }
+#menu_campaign .menu_back:hover { color: #fff; }
 #menu_campaign #next_start { bottom: 9vh; }
 
-/* the briefing of an introductory scenario */
-#scenario_briefing {
-    position: fixed;
-    z-index: 300;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.5);
-}
+/* ---------------------------------------------------------------- The briefing: an order on three sheets */
+#scenario_briefing { position: fixed; z-index: 300; inset: 0; background: rgba(20, 16, 10, 0.62); }
+#scenario_briefing .st_order { position: absolute; left: 50px; top: 46px; width: 1340px; height: 820px; padding: 26px 50px 22px 92px; box-sizing: border-box; display: flex; flex-direction: column; transform: rotate(-0.2deg); }
+#scenario_briefing .st_order.su { background-color: var(--st-paper-su); }
+.st_tabs { position: absolute; top: -30px; left: 120px; display: flex; gap: 4px; }
+.st_tabs button { cursor: pointer; margin: 0; padding: 5px 26px 6px; border: 0; border-radius: 0; clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); color: var(--st-ink); background: var(--st-kraft); font: 17px var(--st-typed-zh); letter-spacing: 0.2em; -webkit-text-stroke: 0.3px currentColor; }
+.st_tabs button.on { background: var(--st-paper); }
+.st_order.su .st_tabs button.on { background: var(--st-paper-su); }
+.st_kopf { display: grid; grid-template-columns: 1fr auto; column-gap: 4ch; font-size: 14px; line-height: 1.5; }
+.st_kopf .r { text-align: right; }
+.st_kopf .st_stamp { position: absolute; left: 44%; top: 30px; transform: rotate(-3deg); }
+.st_kopf .st_stamp_fr { font-size: 28px; }
+.st_otitle { text-align: center; margin: 12px 0 14px; }
+.st_otitle .o { font-size: 17px; font-weight: 700; letter-spacing: 0.3em; }
+.st_otitle .t { font-size: 24px; letter-spacing: 0.3em; margin-top: 2px; -webkit-text-stroke: 0.4px currentColor; }
+.st_page { flex: 1; display: flex; gap: 34px; min-height: 0; }
+.st_page .st_txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.st_mission { font-size: 27px; line-height: 1.6; }
+.st_mission u, .st_lead u { text-decoration: none; background-image: linear-gradient(var(--st-blue), var(--st-blue)); background-size: 100% 2px; background-repeat: no-repeat; background-position: 0 100%; }
+.st_order.su .st_mission u, .st_order.su .st_lead u { background-image: linear-gradient(var(--st-red), var(--st-red)); }
+.st_tasks { margin-top: 14px; font-size: 19px; line-height: 1.55; }
+.st_tasks > div { padding-left: 3.2ch; text-indent: -3.2ch; margin: 4px 0; }
+.st_situation { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--st-ink-faded); }
+.st_note { margin-top: 22px; padding-left: 14px; border-left: 3px solid var(--st-red); font: 21px/1.5 var(--st-hand); color: var(--st-red); transform: rotate(-0.8deg); }
+.st_mapcol { flex: none; display: flex; flex-direction: column; }
+.st_mapbox { flex: 1; min-height: 0; position: relative; overflow: hidden; background: #e4dcb4; outline: 1px solid rgba(43, 40, 41, 0.5); }
+.st_mapbox svg { display: block; width: 100%; height: 100%; }
+.st_legend { padding: 6px 2px 0; font-size: 15px; line-height: 1.5; }
+.bm_l { font: 700 31px var(--st-hand); paint-order: stroke; stroke: #f3efe2; stroke-width: 7px; }
+.bm_l.small { font-size: 26px; }
+.bm_l.date { font-size: 28px; }
+.bm_l.pocket { font-size: 25px; }
+.bm_l.front { font-size: 24px; }
+.bm_t { font: 700 30px var(--st-typed-zh); fill: #2b2829; paint-order: stroke; stroke: #f3efe2; stroke-width: 7px; text-anchor: middle; }
+.st_foot { display: flex; align-items: center; gap: 28px; margin-top: 10px; }
+.st_pageno { text-align: center; font-size: 15px; margin-top: 6px; }
+.st_col { flex-direction: column; gap: 0; padding: 0 120px 0 10px; }
+.st_h2 { font-size: 24px; letter-spacing: 0.6em; -webkit-text-stroke: 0.4px currentColor; margin-bottom: 8px; }
+.st_h2 small { font: 14px var(--st-typed); letter-spacing: 0.05em; margin-left: 12px; -webkit-text-stroke: 0; }
+.st_step { display: grid; grid-template-columns: 52px 1fr; padding: 9px 0; font-size: 25px; line-height: 1.5; }
+.st_step .n { font: 700 22px var(--st-typed); }
+.st_step .ph { font-size: 16px; letter-spacing: 0.25em; color: var(--st-ink-faded); }
+.st_fn { margin-top: 12px; padding-top: 6px; width: 70%; border-top: 1px solid rgba(43, 40, 41, 0.5); font-size: 17px; color: var(--st-ink-faded); }
+.st_margin2 { position: absolute; right: 60px; top: 230px; width: 170px; font: 20px/1.45 var(--st-hand); color: var(--st-red); transform: rotate(3deg); }
+.st_lead { font-size: 27px; line-height: 1.6; margin-bottom: 8px; }
+.st_tbl { margin-top: 12px; width: 680px; font-size: 21px; }
+.st_tbl .r { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; }
+.st_tbl .r .dots { flex: 1; border-bottom: 2px dotted var(--st-ink); transform: translateY(-5px); }
+.st_tbl .r.hd { font-size: 15px; color: var(--st-ink-faded); }
+.st_tbl .r.hd .dots { border: 0; }
+.st_tbl .r.hist { color: var(--st-blue); }
+.st_tbl .r.end { border-top: 3px double var(--st-ink); margin-top: 6px; padding-top: 8px; }
+.st_rules { margin-top: 14px; font-size: 17px; line-height: 1.7; color: var(--st-ink-faded); }
+.st_skip { cursor: pointer; margin: 0; padding: 0; background: none; border: 0; font: 16px var(--st-typed-zh); color: var(--st-ink-faded); text-decoration: underline; }
 
-#scenario_briefing .brief_box {
-    box-sizing: border-box;
-    width: min(620px, calc(100vw - 24px));
-    padding: 18px 24px 20px 24px;
-    background: #f3ecd8;
-    color: #1d1712;
-    border: 1px solid #2a1c12;
-    border-radius: 4px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
-    font-family: "Georgia", "STZhongsong", "华文中宋", "SimSun", serif;
-    line-height: 1.6;
-}
-
-#scenario_briefing .brief_head { color: #8e1d16; letter-spacing: 0.14em; font-size: 0.9em; }
-#scenario_briefing h2 { margin: 4px 0 0 0; font-size: 1.5em; }
-#scenario_briefing .brief_dates { color: #5a4a35; font-size: 0.88em; margin-bottom: 8px; }
-#scenario_briefing button { display: block; margin: 14px auto 0 auto; }
-
-@media (max-width: 800px) {
+/* ---------------------------------------------------------------- the papers on a phone: one under the other */
+@media (max-width: 800px), (max-height: 500px) {
+    #splash_title .menu_screen.on { overflow-y: auto; }
+    .st_stage { position: relative; width: auto; height: auto; transform: none !important; padding: 44px 10px 24px; }
+    .st_langslip { position: relative; left: auto; top: auto; width: auto; margin-top: 30vh; }
+    #menu_news, #menu_newscap { display: none; }
+    #menu_main .st_stage { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 4%; }
+    .st_print_big { position: relative; left: auto !important; top: auto !important; padding: 6px 6px 0; }
+    #menu_print_church { order: 1; width: 46%; transform: rotate(-1.5deg); }
+    #menu_print_church i { width: 100%; height: auto; aspect-ratio: 720 / 972; }
+    #menu_print_gallows { order: 2; width: 46%; margin-top: 24px; transform: rotate(1.5deg); }
+    #menu_print_gallows i { width: 100%; height: auto; aspect-ratio: 300 / 451; }
+    #menu_print_school { order: 6; width: 70%; margin: 14px auto 0; transform: rotate(-1.2deg); }
+    #menu_print_school i { width: 100%; height: auto; aspect-ratio: 400 / 268; }
+    .st_printcap { font-size: 11px; padding: 5px 2px 7px; }
+    #menu_cover { order: 3; width: 100%; }
+    #menu_sound { order: 4; }
+    #menu_film_switch { order: 5; position: relative; left: auto; top: auto; }
+    #menu_cover { position: relative; left: auto; top: auto; height: auto; padding: 14px 18px 70px; transform: rotate(0.6deg); box-sizing: border-box; }
+    #menu_cover .st_org, #menu_cover .st_keep, #menu_cover .st_cover_stamp { display: none; }
+    #menu_cover .st_delo { margin: 0; font-size: 18px; }
+    #menu_cover .st_label { margin-top: 8px; padding: 10px; }
+    #cover_main { font-size: 46px; }
+    html[lang="en"] #cover_main { font-size: 30px; }
+    #cover_sub { font-size: 20px; margin-top: 4px; }
+    #cover_other { font-size: 9px; }
+    .st_menu { margin-top: 10px; }
+    .st_mi { font-size: 21px; padding: 7px 0; }
+    .st_mi .st_loop { width: 170px; height: 52px; top: -5px; }
+    #menu_cover .st_dates { font-size: 10px; bottom: 10px; right: 14px; }
+    #menu_sound { position: relative; left: auto; top: auto; }
+    .st_opis { position: relative; left: auto; top: auto; width: auto; height: auto; padding: 14px 14px 14px 18px; transform: none; }
+    .st_holes::before, .st_holes::after { display: none; }
+    .st_opis_head { font-size: 18px; letter-spacing: 0.3em; }
+    .st_opis_sub { font-size: 10px; }
+    .st_entry { grid-template-columns: 26px 1fr; padding: 10px 0; }
+    .st_entry .st_no { font-size: 16px; }
+    .st_entry .st_t { font-size: 18px; letter-spacing: 0.08em; }
+    .st_entry .st_par { font-size: 11px; }
+    .st_entry .st_text { font-size: 15px; }
+    .st_entry .st_learn { font-size: 12px; }
+    .st_entry .st_ops { gap: 14px; }
+    .st_entry .st_act { font-size: 15px; padding: 4px 10px; letter-spacing: 0.1em; }
+    .st_entry .st_pr, .st_entry .st_randnote { display: none; }
+    .st_entry .st_randstrich { left: -12px; }
+    .st_back { position: fixed; left: 8px; top: 8px; z-index: 2; }
+    #scenario_briefing { overflow-y: auto; }
+    #scenario_briefing .st_stage { padding: 40px 6px 10px; }
+    #scenario_briefing .st_order { position: relative; left: auto; top: auto; width: auto; height: auto; padding: 12px 14px 10px; transform: none; }
+    .st_tabs { top: -26px; left: 10px; }
+    .st_tabs button { padding: 3px 12px 4px; font-size: 13px; letter-spacing: 0.05em; }
+    .st_kopf { font-size: 9px; column-gap: 1ch; }
+    .st_kopf .st_stamp_fr { font-size: 15px; top: 34px; left: 40%; }
+    .st_kopf .st_stamp_su { font-size: 10px; top: 34px; left: 40%; }
+    .st_otitle { margin: 6px 0; }
+    .st_otitle .o { font-size: 10px; letter-spacing: 0.1em; }
+    .st_otitle .t { font-size: 16px; }
+    .st_page { flex-direction: column; gap: 8px; }
+    .st_page .st_txt { display: contents; }
+    .st_page .st_txt .st_foot { order: 9; }
+    .st_page .st_txt .st_fill { display: none; }
+    .st_mapcol { order: 5; width: auto !important; }
+    .st_mapbox { flex: none; height: 320px; }
+    .st_mission { font-size: 17px; }
+    .st_tasks { font-size: 14px; margin-top: 6px; }
+    .st_situation { font-size: 13px; }
+    .st_note { font-size: 15px; margin-top: 8px; }
+    .st_legend { font-size: 11px; }
+    .st_col { padding: 0; }
+    .st_h2 { font-size: 18px; letter-spacing: 0.3em; }
+    .st_step { grid-template-columns: 30px 1fr; font-size: 16px; padding: 6px 0; }
+    .st_step .n { font-size: 15px; }
+    .st_step .ph { font-size: 12px; }
+    .st_fn { font-size: 13px; width: 100%; }
+    .st_margin2 { position: static; width: auto; font-size: 15px; transform: none; margin-top: 8px; }
+    .st_lead { font-size: 17px; }
+    .st_tbl { width: 100%; font-size: 14px; }
+    .st_tbl .r.hd { font-size: 11px; }
+    .st_rules { font-size: 12px; }
+    .st_act { font-size: 17px; }
+    .st_foot { margin-top: 10px; gap: 14px; }
+    .st_pageno { display: none; }
     /* the campaign follows the title in the flow instead of covering it */
     #menu_campaign { position: static; padding-bottom: 20px; }
 }

@@ -1586,7 +1586,7 @@ function setSound(e) {
   try {
     window.localStorage.setItem("b4mSound", soundOn ? "1" : "0");
   } catch (e) {}
-  soundOn ? audioReady() : (audioCtx && audioCtx.suspend(), stopAnthem());
+  soundOn ? (audioReady(), startMenuAmbience()) : (stopMenuAmbience(), audioCtx && audioCtx.suspend(), stopAnthem());
 }
 function setSupplyLayer(e) {
   setLayer("supply", e);
@@ -3638,8 +3638,9 @@ function sweepPartisans(unit, mode) {
 function sweepBanner(note) {
   showEventBanner('<img src="img/german_marker.png" />' + L("Anti-partisan sweep", "清剿游击队") + "<span>" + note + "</span>", 6e3);
 }
-// The German commander chooses how to deal with the band; the computer, and units retreating or
-// advancing after combat, drive it off unless a full sweep would leave the unit no worse than tired
+// The German commander chooses how to deal with the band; the computer, and units advancing after
+// combat, drive it off unless a full sweep would leave the unit no worse than tired. (A unit in retreat
+// cannot sweep: see partisanAmbush.)
 function partisanSweep(unit) {
   const band = unit && unit.position && partisanAt(unit.position);
   if (!band) return;
@@ -3647,6 +3648,98 @@ function partisanSweep(unit) {
   if (!human || "movement" !== currentTurn.phase || "german" !== currentTurn.army)
     return void sweepBanner(sweepPartisans(unit, fatigueLevel({ fatigue: sweepFatigue(unit, band, "wipe") }) <= 1 ? "wipe" : "drive"));
   showSweepChoice(unit, band);
+}
+// A German unit in retreat cannot sweep the partisans: they fall on the column. For each band hex the
+// retreat passes through or ends in, one die: a roll no higher than the band's strength costs the unit
+// 1 step (a reduced unit is destroyed). Whatever the roll, a retreat that ends in a band's hex goes on for
+// as many hexes as the band's strength, by the rules of a retreat: each hex farther from the battle hex,
+// the end empty and out of enemy zones of control, at most one enemy-zone hex on the way and only for a
+// full unit, at the cost of a step. With no way out the unit is destroyed. If that leg ends in a band's
+// hex too, it all happens again. The band itself is not harmed, and the unit gains no fatigue from it.
+// chain: { from: the battle hex, route: every hex of the retreat so far, notes: lines for the banner }
+function ambushStepLoss(unit, other) {
+  const u = b4mUnits[b4mUnitsIndex(unit)],
+    p = Hex(unit.position).center().add(Hex(unit.position).toPoint());
+  clearUnit(board, unit, p.x - 40, p.y - 40);
+  if ("full" === unit.strength) return ((unit.strength = "reduced"), u && (u.strength = "reduced"), drawUnit(board, unit, p.x - 30, p.y - 30), !0);
+  // destroyed: a unit of its own side passing the same hex is drawn again
+  return (other && other.id !== unit.id && drawUnit(board, other, p.x - 30, p.y - 30), scheduleStatusRefresh(), !1);
+}
+// The die for one band hex; returns false when the unit is destroyed
+function partisanAmbush(unit, band, chain, ends, other) {
+  const s = band.strength || 1,
+    roll = Math.floor(6 * Math.random()) + 1,
+    alive = roll > s || ambushStepLoss(unit, other);
+  chain.notes.push(
+    L(
+      "The " + unitName(unit) + " retreats " + (ends ? "into" : "through") + " the hex of a partisan band (strength " + s + ").",
+      unitName(unit) + (ends ? "撤退进" : "撤退途经") + "游击队所在格（力量 " + s + "）。",
+    ),
+    L("Die roll " + roll + " (" + s + " or less hits): ", "掷骰 " + roll + "（" + s + " 或更小算命中）：") +
+      (roll > s ? L("no loss.", "没有损失。") : alive ? L("it loses 1 step.", "损失 1 级。") : L("already reduced, it is destroyed.", "它已减员，被消灭。")),
+  );
+  alive || (chain.dead = !0);
+  return alive;
+}
+// The further retreat from a band's hex: the best route, or null (the computer chooses among equal routes,
+// the one through fewest band hexes, then the westernmost)
+function ambushRetreatRoute(unit, battleHex, steps) {
+  const army = unit.army,
+    enemy = "soviet" === army ? "german" : "soviet",
+    origin = grid.get(battleHex),
+    start = grid.get(unit.position),
+    goal = start.distance(origin) + steps,
+    routes = [];
+  (function walk(hex, path, cost) {
+    const d = hex.distance(origin);
+    for (const o of grid.neighborsOf(hex)) {
+      if (!o || "off" === o.terrain || o.distance(origin) !== d + 1) continue;
+      const other = lookupUnit(o);
+      if (other && other.army === enemy) continue;
+      const zoc = isEZOC(o, army),
+        c = cost + (zoc ? 1 : 0);
+      if (c > 1) continue;
+      const p = path.concat([{ x: o.x, y: o.y }]);
+      // short of the distance, or the hex there is taken or in an enemy zone: the retreat goes on
+      d + 1 < goal || other || zoc || isPendingDestination(o) ? walk(o, p, c) : routes.push({ path: p, cost: c, end: o, dist: d + 1 });
+    }
+  })(start, [], 0);
+  const most = "reduced" === unit.strength ? 0 : 1;
+  return (
+    routes
+      .filter(function (r) {
+        return r.cost <= most;
+      })
+      .map(function (r) {
+        return ((r.bands = r.path.filter(hasPartisan).length), r);
+      })
+      .sort(function (a, b) {
+        return a.cost - b.cost || a.dist - b.dist || a.bands - b.bands || a.end.x - b.end.x || a.end.y - b.end.y;
+      })[0] || null
+  );
+}
+// At the end of a leg: a retreat that ends in a band's hex goes on; returns true when it does
+function retreatGoesOn(unit, chain) {
+  const band = !chain.dead && unit.position && partisanAt(unit.position);
+  if (!band) return !1;
+  const steps = band.strength || 1,
+    way = ambushRetreatRoute(unit, chain.from, steps);
+  chain.notes.push(L("It must retreat " + steps + " more hex" + (steps > 1 ? "es." : "."), "它还要再撤退 " + steps + " 格。"));
+  if (!way) {
+    const p = Hex(unit.position).center().add(Hex(unit.position).toPoint());
+    return (clearUnit(board, unit, p.x - 40, p.y - 40), (chain.dead = !0), chain.notes.push(L("With no way out, it is destroyed.", "它无路可退，被消灭。")), !1);
+  }
+  way.cost > 0 &&
+    (ambushStepLoss(unit, null), chain.notes.push(L("It crosses an enemy zone of control on the way: it loses 1 step.", "途中要穿过敌方控制区：损失 1 级。")));
+  moveUnit(unit, way.path, void 0, !0, chain);
+  return !0;
+}
+function ambushBanner(chain) {
+  chain.notes.length &&
+    showEventBanner(
+      '<img src="img/soviet_marker.png" />' + L("Partisans fall on the retreat", "游击队袭击撤退部队") + "<span>" + chain.notes.join("<br />") + "</span>",
+      9e3,
+    );
 }
 function showSweepChoice(unit, band) {
   const u = b4mUnits[b4mUnitsIndex(unit)],
@@ -4011,7 +4104,7 @@ function audioReady() {
 document.addEventListener(
   "pointerdown",
   function () {
-    soundOn && audioReady();
+    soundOn && (audioReady(), "function" == typeof startMenuAmbience && startMenuAmbience());
   },
   !0,
 );
@@ -4923,6 +5016,7 @@ function renderChartSheetA(look) {
     L("Each terrain effect moves the odds one column left; partisans guiding a Soviet attack move them one column right.", "每种地形效果左移一栏；游击队为苏军进攻带路时右移一栏。"),
     L("Fatigue: exhausted and broken attackers fight at half strength, a broken defender at half and its DR becomes DRL. When a battle ends in DE or DRL, the most exhausted attacker loses a step.", "疲劳：疲惫和崩溃的进攻部队只发挥一半战斗力，崩溃的守军只剩一半，且 DR 变为 DRL。战斗结果为 DE 或 DRL 时，最疲惫的一支进攻部队损失 1 级。"),
     L("Every battle: +" + FATIGUE.attack + " fatigue to each attacker, +" + FATIGUE.defend + " to the defender (unless NE).", "每次战斗：每支进攻部队 +" + FATIGUE.attack + " 疲劳，守方 +" + FATIGUE.defend + "（NE 除外）。"),
+    L("Germans retreating through or into a partisan hex cannot sweep it: one die per band hex, a roll up to the band's strength costs 1 step. Ending there, they retreat as many more hexes as the band's strength.", "德军撤退经过或停进游击队格时不能清剿：每个游击队格掷 1 骰，点数 ≤ 游击队力量就损失 1 级。停在那里还要再撤退，格数 = 游击队力量。"),
   ];
   for (const t of rules) yc += chartText(ctx, look, "• " + t, 722, yc, 392, 14) + 6;
   const used = Math.max(y, yc) + 10;
@@ -4972,7 +5066,7 @@ function renderChartSheetB(look) {
   yf = chartTable(ctx, look, 375, yf, [70, 100, 105, 105], [L("Points", "点数"), L("State", "状态"), L("Attack", "进攻"), L("Defence", "防御")], lv.map((r) => r.map((t, i) => ({ text: t, align: "center", bold: 1 === i }))), 14, 26);
   yf += 8;
   const gain = [
-    L("Gains: battle +" + FATIGUE.attack + " (attacker) / +" + FATIGUE.defend + " (defender); bombed +" + INTERDICTION_FATIGUE + "; cut off from its map edge +" + FATIGUE.cutOff + ", +" + FATIGUE.ringed + " more if ringed (a besieged city's stocks hold it to +" + FATIGUE.siegeCutOff + "); Germans near a cut railway +" + FATIGUE.railCut + "; sweeping partisans +" + SWEEP_FATIGUE_PER_STRENGTH + " per band strength, driving them off +" + DRIVE_OFF_FATIGUE + "; every Soviet unit +" + FATIGUE.moscowLost + " a turn while Moscow is in German hands; Germans whose depot is taken +" + DEPOT_LOSS_FATIGUE + "; every German unit +" + MOSCOW_LOST_FATIGUE + " when the Russians retake Moscow.", "增加：战斗 +" + FATIGUE.attack + "（攻方）/ +" + FATIGUE.defend + "（守方）；被空袭 +" + INTERDICTION_FATIGUE + "；交通线被切断 +" + FATIGUE.cutOff + "，被合围再 +" + FATIGUE.ringed + "（被围城市有储备物资时只 +" + FATIGUE.siegeCutOff + "）；德军靠近被切断的铁路 +" + FATIGUE.railCut + "；清剿游击队每级兵力 +" + SWEEP_FATIGUE_PER_STRENGTH + "，驱散 +" + DRIVE_OFF_FATIGUE + "；莫斯科在德军手中期间，苏军全军每回合 +" + FATIGUE.moscowLost + "；补给仓库被夺，靠它补给的德军 +" + DEPOT_LOSS_FATIGUE + "；莫斯科被苏军夺回，德军全军 +" + MOSCOW_LOST_FATIGUE + "。"),
+    L("Gains: battle +" + FATIGUE.attack + " (attacker) / +" + FATIGUE.defend + " (defender); bombed +" + INTERDICTION_FATIGUE + "; cut off from its map edge +" + FATIGUE.cutOff + ", +" + FATIGUE.ringed + " more if ringed (a besieged city's stocks hold it to +" + FATIGUE.siegeCutOff + "); Germans near a cut railway +" + FATIGUE.railCut + "; a full sweep of partisans +" + SWEEP_FATIGUE_PER_STRENGTH + " per point of band strength, driving them off +" + DRIVE_OFF_FATIGUE + " (no sweep in a retreat); every Soviet unit +" + FATIGUE.moscowLost + " a turn while Moscow is in German hands; Germans whose depot is taken +" + DEPOT_LOSS_FATIGUE + "; every German unit +" + MOSCOW_LOST_FATIGUE + " when the Russians retake Moscow.", "增加：战斗 +" + FATIGUE.attack + "（攻方）/ +" + FATIGUE.defend + "（守方）；被空袭 +" + INTERDICTION_FATIGUE + "；交通线被切断 +" + FATIGUE.cutOff + "，被合围再 +" + FATIGUE.ringed + "（被围城市有储备物资时只 +" + FATIGUE.siegeCutOff + "）；德军靠近被切断的铁路 +" + FATIGUE.railCut + "；全面清剿游击队每 1 点力量 +" + SWEEP_FATIGUE_PER_STRENGTH + "，驱散 +" + DRIVE_OFF_FATIGUE + "（撤退中不清剿）；莫斯科在德军手中期间，苏军全军每回合 +" + FATIGUE.moscowLost + "；补给仓库被夺，靠它补给的德军 +" + DEPOT_LOSS_FATIGUE + "；莫斯科被苏军夺回，德军全军 +" + MOSCOW_LOST_FATIGUE + "。"),
     L("Recovery each turn, if it did not fight: " + FATIGUE.rest + " at rest, " + FATIGUE.idle + " if it moved; " + FATIGUE.rear + " more in the rear (no enemy within " + FATIGUE.rearDistance + " hexes); in a town of its side " + FATIGUE.city + ", a major city " + FATIGUE.majorCity + ", Moscow " + FATIGUE.moscow + " (a town once it has fallen); Russians supplied from the Moscow depots " + FATIGUE.moscowDepots + " more (none once it has fallen).", "每回合恢复（未参战时）：原地休整 " + FATIGUE.rest + "，移动过 " + FATIGUE.idle + "；在后方（" + FATIGUE.rearDistance + " 格内无敌军）再 " + FATIGUE.rear + "；在己方城镇 " + FATIGUE.city + "，大城市 " + FATIGUE.majorCity + "，莫斯科 " + FATIGUE.moscow + "（陷落后按城镇算）；由莫斯科仓库补给的苏军再 " + FATIGUE.moscowDepots + "（陷落后没有）。"),
     L("No recovery when cut off, raided by partisans, or for Germans beyond railhead range or while Smolensk is lost; in winter, Germans without winter clothing get no rest or rear recovery outside towns. Liberating a town: −" + FATIGUE.liberation + "; taking a German depot: −4 in and next to it; Moscow retaken: −" + MOSCOW_RETAKEN_RELIEF + " for every Soviet unit; Tula relieved: −4 in Tula.", "被切断、遭游击队袭扰时不恢复；德军超出铁路卸载站补给范围或斯摩棱斯克失守时也不恢复；冬季没有冬装的德军在城镇外得不到休整和后方恢复。解放一座城镇：−" + FATIGUE.liberation + "；夺取德军补给仓库：城内和相邻格再 −4；夺回莫斯科：苏军全军 −" + MOSCOW_RETAKEN_RELIEF + "；图拉解围：城内 −4。"),
   ];
@@ -6403,7 +6497,7 @@ function keepCityControl(e, t) {
     i = n && n.control;
   (cityChangeQuiet++, t(), cityChangeQuiet--, n && n.city && "none" !== n.city && (n.control = i));
 }
-function moveUnit(e, t, n, retreat) {
+function moveUnit(e, t, n, retreat, chain) {
   // Copy the route now: a caller may later change the objects it passed (resolveNextBattle reuses
   // initialDefendingUnitPosition), which used to send an advancing unit onto the next defender
   t = t.map(function (e) {
@@ -6411,6 +6505,8 @@ function moveUnit(e, t, n, retreat) {
   });
   const s = t.length > 0 ? t[t.length - 1] : null,
     route = t.slice();
+  // a German retreat keeps its record across the legs the partisans add to it (see partisanAmbush)
+  retreat && "german" === e.army && ((chain = chain || { from: { x: e.position.x, y: e.position.y }, route: [], notes: [] }), (chain.route = chain.route.concat(route)));
   (unitsMoving++, s && pendingDestinations.push(s));
   const mv = b4mUnits[b4mUnitsIndex(e)];
   (mv && (mv.moved = !0), t.length > 0 && soundMove(e));
@@ -6421,34 +6517,49 @@ function moveUnit(e, t, n, retreat) {
     r = null;
   setTimeout(function () {
     let a = setInterval(function () {
-      0 === t.length
-        ? (n &&
-            countersHighlights.drawImage(
-              document.getElementById("check_counter"),
-              o.x - 40,
-              o.y - 40,
-              80,
-              80,
-            ),
-          "german" === e.army && partisanSweep(e),
-          airInterdiction(e, route, retreat),
+      if (0 === t.length) {
+        (n &&
+          countersHighlights.drawImage(
+            document.getElementById("check_counter"),
+            o.x - 40,
+            o.y - 40,
+            80,
+            80,
+          ),
           clearInterval(a),
-          delete unitDisplayPos[e.id],
-          refreshStatusMarkers(),
-          finishUnitMove(s))
-        : (clearUnit(board, e, o.x - 40, o.y - 40),
-          r && r.id !== e.id && drawUnit(board, r, o.x - 30, o.y - 30),
-          (i = t.shift()),
-          (r = lookupUnit(Hex(i))),
-          (o = Hex(i).center().add(Hex(i).toPoint())),
-          (e.position = { x: i.x, y: i.y }),
-          (unitDisplayPos[e.id] = { x: i.x, y: i.y }),
-          refreshStatusMarkers(),
-          retreat && t.length > 0
-            ? keepCityControl(i, function () {
-                drawUnit(board, e, o.x - 30, o.y - 30);
-              })
-            : drawUnit(board, e, o.x - 30, o.y - 30));
+          delete unitDisplayPos[e.id]);
+        // a German unit in retreat does not sweep the band where it ends: it retreats again
+        if (!(chain && retreatGoesOn(e, chain))) {
+          retreat || "german" !== e.army || partisanSweep(e);
+          // the banner of the partisans would hide that of an air attack: the bombing becomes its last line
+          const mv = b4mUnits[b4mUnitsIndex(e)],
+            bombed = mv && mv.bombed;
+          airInterdiction(e, chain ? chain.route : route, retreat);
+          chain &&
+            (chain.notes.length &&
+              mv &&
+              mv.bombed !== bombed &&
+              chain.notes.push(L("Bombed in its retreat: +" + INTERDICTION_FATIGUE + " fatigue.", "撤退中又遭空袭：疲劳 +" + INTERDICTION_FATIGUE + "。")),
+            ambushBanner(chain));
+        }
+        (refreshStatusMarkers(), finishUnitMove(s));
+        return;
+      }
+      (clearUnit(board, e, o.x - 40, o.y - 40),
+        r && r.id !== e.id && drawUnit(board, r, o.x - 30, o.y - 30),
+        (i = t.shift()),
+        (r = lookupUnit(Hex(i))),
+        (o = Hex(i).center().add(Hex(i).toPoint())),
+        (e.position = { x: i.x, y: i.y }),
+        (unitDisplayPos[e.id] = { x: i.x, y: i.y }),
+        refreshStatusMarkers(),
+        retreat && t.length > 0
+          ? keepCityControl(i, function () {
+              drawUnit(board, e, o.x - 30, o.y - 30);
+            })
+          : drawUnit(board, e, o.x - 30, o.y - 30));
+      // the partisans fall on a German column in retreat in every band hex it enters; destroyed, it stops there
+      chain && !chain.dead && hasPartisan(i) && !partisanAmbush(e, partisanAt(i), chain, 0 === t.length, r) && (t.length = 0);
     }, 300);
   }, 100);
 }
@@ -7841,7 +7952,7 @@ function getValidNormalDestinations(e, t, n, i = !0) {
         (n && n.army === r && (o.credit = -1),
           // Cavalry may keep moving after entering its first enemy ZOC hex, but stops at the second one
           isEZOC(o, t) && o.credit > -1 && (isCavalry && !e.ezocUsed ? (o.ezocUsed = !0) : (o.credit = 0)),
-          // German units must stop when they enter a partisan hex (which clears the partisans)
+          // German units must stop when they enter a partisan hex (and sweep the band there)
           "german" === t && o.credit > 0 && hasPartisan(o) && (o.credit = 0));
         let s = indexOfHex(o, l);
         s < 0
@@ -9896,7 +10007,7 @@ function setLanguageCode(code) {
   } catch (e) {}
   applyLanguage();
 }
-// Three scenarios. The two introductory ones teach one side each: the Germans close the pockets of Vyazma and
+// Three scenarios (their cards and briefings, on the papers of 1941, are in js/briefings.js). The two introductory ones teach one side each: the Germans close the pockets of Vyazma and
 // Bryansk (turns 1 and 2), the Russians strike back before Moscow (turns 8 and 9, from 5 December). The campaign is the
 // whole battle. A scenario not ready yet is shown, but cannot be started.
 const SCENARIOS = [
@@ -9909,14 +10020,6 @@ const SCENARIOS = [
     ready: !0,
     title: ["Vyazma and Bryansk", "维亚济马—布良斯克合围"],
     dates: ["2–17 October 1941 · turns 1–2 · Germans", "1941 年 10 月 2 日至 17 日 · 第 1—2 回合 · 德军"],
-    text: [
-      "Typhoon opens. Break through on both wings, close the panzer pincers behind Vyazma and Bryansk, and destroy the armies inside before the mud comes. Learn the zones of control, the odds, the special panzer movement.",
-      "“台风”行动打响。两翼突破，让装甲钳形在维亚济马和布良斯克后方合拢，赶在泥泞到来前歼灭圈内的集团军。学习控制区、兵力比和装甲部队的特殊移动。",
-    ],
-    briefing: [
-      "2 October 1941. Army Group Centre attacks on the whole front. In two turns, before the autumn rain turns the roads to mud, the panzer corps must break through on both wings and meet behind the Russian armies at Vyazma and around Bryansk. Turn 1 begins with your combat phase: open the gaps. A unit entering an enemy zone of control must stop, so the pincers close in turn 2, in the special panzer movement. Then destroy what is inside. The result compares the towns the Russians still hold with what they held on 17 October 1941 (Moscow, Tula, Ryazan, Mozhaisk); the Russian losses are counted too: historically seven armies were cut off.",
-      "1941 年 10 月 2 日，中央集团军群在整个正面发起进攻。你有两个回合：赶在秋雨把道路变成烂泥之前，装甲军要在两翼突破，在维亚济马和布良斯克一带苏军集团军的背后会师。第 1 回合从你的战斗阶段开始：先打开缺口。部队一进入敌方控制区就必须停下，所以钳形要到第 2 回合的装甲部队特殊移动中才能合拢，然后歼灭圈内之敌。结果按苏军还控制的城市和 1941 年 10 月 17 日的实际情况（莫斯科、图拉、梁赞、莫扎伊斯克）比较，并统计苏军的损失：史实上有 7 个集团军被围。",
-    ],
   },
   {
     id: "counter",
@@ -9929,32 +10032,6 @@ const SCENARIOS = [
     opening: { turn: 8, army: "soviet" },
     title: ["The counter-blow before Moscow", "莫斯科城下的反突击"],
     dates: ["5–15 December 1941 · turns 8–9 · Russians", "1941 年 12 月 5 日至 15 日 · 第 8—9 回合 · 苏军"],
-    text: [
-      "The German offensive has spent itself at the gates of Moscow. Throw the reserves of the Stavka at the exhausted panzer groups north and south of the capital and retake the towns. Learn the winter, fatigue, the ski troops and the cavalry.",
-      "德军的攻势在莫斯科城下耗尽了。把大本营预备队投向首都南北两翼疲惫不堪的装甲集群，收复城镇。学习冬季、疲劳、滑雪部队和骑兵。",
-    ],
-    // the goal first, then the steps in short lines (the rule of CLAUDE.md: text a reader with ADHD can follow), then
-    // the situation, after A. M. Samsonov, «Крах фашистской агрессии 1939–1945», ch. 7, pp. 239–241 (research/dec5_final.md, B.7)
-    briefing: [
-      "<strong>Your goal</strong>: when turn 9 ends, hold Moscow, Tula and Ryazan; every town you retake from the Germans on top of them makes it a victory.</p>" +
-        "<ul><li><strong>You move first</strong>: the game begins with your turn 8. The Germans have no turn 8; then come their turn 9 and yours.</li>" +
-        "<li><strong>Each of your turns</strong>: reinforcements (turn 8: 3 ski battalions and 2 new partisan bands; turn 9: 1 new band) → replacements → rail moves → combat → movement. You fight before you move.</li>" +
-        "<li><strong>Second line</strong>: the 20th Army and the 2nd Guards Cavalry Corps cannot attack in turn 8.</li>" +
-        "<li><strong>The enemy is worn out</strong>: a German corps with fatigue 8 to 11 (exhausted) attacks at half strength and one at 12 (broken) cannot attack at all, and outside the towns the frost adds 2 fatigue a turn.</li></ul>" +
-        "<p class=\"brief_story\">5 December 1941. The second stage of the German-fascist “general offensive” against the capital has failed.</p>" +
-        "<p class=\"brief_story\">Since 16 November the enemy has lost more than 155,000 men and some 800 tanks. He has been stopped 25 to 40 km from Moscow, on the line Kalinin – Yakhroma – Kryukovo – Naro-Fominsk – west of Tula – Mikhailov – Yelets.</p>" +
-        "<p class=\"brief_story\">The Stavka has handed the 1st Shock, the 20th and the 10th Armies to the Western Front. Today the Kalinin Front has attacked; tomorrow morning the Western Front and the right wing of the South-Western Front go over to the counter-offensive north and south of the capital.</p>" +
-        "<p class=\"brief_story\"><strong>Destroy the German invaders!</strong>",
-      "<strong>目标</strong>：第 9 回合结束时守住莫斯科、图拉、梁赞；在这之外每收复一座德军占领的城市，就是红军的胜利。</p>" +
-        "<ul><li><strong>你先走</strong>：本局从你的第 8 回合开始。德方没有第 8 回合；然后是德方和你的第 9 回合。</li>" +
-        "<li><strong>你每回合的顺序</strong>：增援（第 8 回合 3 个滑雪营、2 支新游击队；第 9 回合 1 支新游击队）→ 补充兵员 → 铁路机动 → 战斗 → 移动。先打仗，后移动。</li>" +
-        "<li><strong>第二梯队</strong>：第 20 集团军和近卫骑兵第 2 军第 8 回合打不了仗。</li>" +
-        "<li><strong>敌人已经疲惫</strong>：疲劳 8—11（疲惫）的德军进攻只有一半兵力，12（崩溃）不能进攻；在城镇以外，严寒每回合再给它们 +2 疲劳。</li></ul>" +
-        "<p class=\"brief_story\">1941 年 12 月 5 日。德国法西斯侵略者对首都的“总攻”第二阶段已经破产。</p>" +
-        "<p class=\"brief_story\">从 11 月 16 日到今天，敌人损失 15.5 万余人、约 800 辆坦克，被阻止在离莫斯科 25—40 公里的加里宁—亚赫罗马—克留科沃—纳罗-福明斯克—图拉以西—米哈伊洛夫—叶列茨一线。</p>" +
-        "<p class=\"brief_story\">最高统帅部大本营已把突击第 1、第 20、第 10 集团军交给西方面军。今天，加里宁方面军已转入进攻；明晨，西方面军和西南方面军右翼在首都南北同时转入反攻。</p>" +
-        "<p class=\"brief_story\"><strong>消灭德国侵略者！</strong>",
-    ],
   },
   {
     id: "campaign",
@@ -9963,10 +10040,6 @@ const SCENARIOS = [
     ready: !0,
     title: ["The Battle of Moscow", "莫斯科会战"],
     dates: ["2 October – 15 December 1941 · nine turns", "1941 年 10 月 2 日至 12 月 15 日 · 九个回合"],
-    text: [
-      "The whole battle: Typhoon, the mud, the November offensive, the frost and the counter-offensive.",
-      "完整的会战：“台风”行动、泥泞、十一月攻势、严寒和反攻。",
-    ],
   },
 ];
 let scenarioId = "campaign",
@@ -10071,28 +10144,187 @@ function startCounterScenario() {
   };
   continueFromSave();
 }
-// the briefing of an introductory scenario, on paper, when it begins
+// The briefing of an introductory scenario, when it begins: the order of the time on three sheets (the order and its
+// map, the notes, the result), one thing to a sheet (js/briefings.js, SCENARIO_PAPERS)
 function showScenarioBriefing() {
-  const s = scenarioOf(scenarioId);
-  if (!s.briefing) return;
-  const box = document.createElement("div");
-  ((box.id = "scenario_briefing"),
-    (box.innerHTML =
-      '<div class="brief_box"><div class="brief_head">' +
-      L("Introductory scenario", "入门剧本") +
-      "</div><h2>" +
-      L(s.title[0], s.title[1]) +
-      '</h2><div class="brief_dates">' +
-      L(s.dates[0], s.dates[1]) +
-      "</div><p>" +
-      L(s.briefing[0], s.briefing[1]) +
-      '</p><button type="button" class="dispatch_continue">' +
-      L("To your orders", "开始") +
-      "</button></div>"),
+  const s = scenarioOf(scenarioId),
+    paper = SCENARIO_PAPERS[s.id],
+    B = paper && paper.brief;
+  if (!B) return;
+  const box = document.createElement("div"),
+    su = "soviet" === B.side,
+    T = function (t) {
+      return L(t[0], t[1]);
+    },
+    next = '<button type="button" class="st_act st_next' + (su ? "" : " blue") + '">' + L("Next page →", "下一页 →") + "</button>",
+    skip = '<button type="button" class="st_skip">' + L("Skip the briefing and start", "跳过简报，直接开始") + "</button>",
+    tabs = [L("Order", "命令"), L("Notes", "须知"), L("Result", "胜负")];
+  let page = 0;
+  box.id = "scenario_briefing";
+  const close = function () {
+      (box.remove(),
+        document.removeEventListener("keydown", keys, !0),
+        helpAfterBriefing && ((helpAfterBriefing = !1), (document.getElementById("help_content").style.display = "flex")));
+    },
+    render = function () {
+      let body;
+      if (0 === page)
+        body =
+          '<div class="st_page"><div class="st_txt"><div class="st_mission st_zh">' + T(B.mission) + '</div><div class="st_tasks st_zh">' +
+          B.tasks.map(function (t, i) {
+            return '<div><span class="st_typed">' + (i + 1) + (su ? ". " : ".) ") + "</span>" + T(t) + "</div>";
+          }).join("") +
+          "</div>" + (B.situation ? '<div class="st_situation st_zh">' + T(B.situation) + "</div>" : "") +
+          '<div class="st_note">' + T(B.note) + '</div><div class="st_fill" style="flex: 1;"></div><div class="st_foot">' + next + skip + "</div></div>" +
+          '<div class="st_mapcol" style="width: ' + Math.min(600, Math.round(640 * briefMapAspect(B.map))) + 'px;"><div class="st_mapbox">' + briefMapSvg(B.map) + '</div><div class="st_legend st_zh">' + T(B.legend) + "</div></div></div>";
+      else if (1 === page)
+        body =
+          '<div class="st_page st_col"><div class="st_h2 st_zh">' + L("NOTES", "须 知") + "<small>" + (su ? "Памятка" : "Merkblatt") + '</small></div><div class="st_zh">' +
+          B.steps.map(function (t, i) {
+            return '<div class="st_step"><span class="n st_typed">' + (i + 1) + '.)</span><div><div class="ph">' + L(t[0], t[2]) + "</div>" + L(t[1], t[3]) + "</div></div>";
+          }).join("") +
+          '</div><div class="st_fn st_zh">' + T(B.footnote) + '</div><div class="st_margin2">' + T(B.tip) + '</div><div class="st_fill" style="flex: 1;"></div><div class="st_foot">' + next + skip + "</div></div>";
+      else
+        body =
+          '<div class="st_page st_col"><div class="st_h2 st_zh">' + L("RESULT", "胜 负") + "<small>" + T(B.resultAt) + '</small></div><div class="st_lead st_zh">' + T(B.lead) + '</div><div class="st_tbl st_zh">' +
+          B.table.map(function (r) {
+            return '<div class="r ' + (r[4] || "") + '"><span>' + L(r[0], r[2]) + '</span><span class="dots"></span><span>' + L(r[1], r[3]) + "</span></div>";
+          }).join("") +
+          '</div><div class="st_rules st_zh">' + T(B.rules) + '</div><div class="st_fill" style="flex: 1;"></div><div class="st_foot"><button type="button" class="st_act st_go" style="font-size: 26px;">' + L("To your orders", "开始作战") + "</button></div></div>";
+      box.innerHTML =
+        '<div class="st_stage"><div class="st_order st_paper st_holes' + (su ? " su" : "") + '" role="dialog" aria-modal="true" aria-label="' + L(s.title[0], s.title[1]) + '"><div class="st_tabs">' +
+        tabs.map(function (t, i) {
+          return '<button type="button" data-page="' + i + '" class="' + (i === page ? "on" : "") + '">' + (i + 1) + " " + t + "</button>";
+        }).join("") +
+        '</div><div class="st_kopf st_typed"><div>' + B.head[0] + '</div><div class="r">' + B.head[1] + '</div><span class="st_stamp ' + (su ? "st_stamp_su" : "st_stamp_fr") + '">' + B.stamp + "</span></div>" +
+        '<div class="st_otitle"><div class="o st_typed">' + B.title[0] + '</div><div class="t st_zh">' + paperTitle(B.title) + "</div></div>" + body + '<div class="st_pageno st_typed">- ' + (page + 1) + " -</div></div></div>";
+      fitStages();
+      const go = box.querySelector(".st_next, .st_go");
+      go && go.focus({ preventScroll: !0 });
+    },
+    keys = function (e) {
+      "ArrowRight" === e.key || "PageDown" === e.key
+        ? (e.preventDefault(), page < 2 && (page++, render()))
+        : "ArrowLeft" === e.key || "PageUp" === e.key
+          ? (e.preventDefault(), page > 0 && (page--, render()))
+          : "Escape" === e.key && (e.preventDefault(), close());
+    };
+  (box.addEventListener("click", function (e) {
+    const t = e.target.closest("button");
+    t && (t.dataset.page ? ((page = +t.dataset.page), render()) : t.classList.contains("st_next") ? ((page = Math.min(2, page + 1)), render()) : (t.classList.contains("st_go") || t.classList.contains("st_skip")) && close());
+  }),
+    document.addEventListener("keydown", keys, !0),
     document.body.appendChild(box),
-    (box.querySelector("button").onclick = function () {
-      (box.remove(), helpAfterBriefing && ((helpAfterBriefing = !1), (document.getElementById("help_content").style.display = "flex")));
-    }));
+    render());
+}
+// ---- the stages of the papers: on a wide screen each title screen and the briefing are laid out on 1440 × 900 and
+// scaled to the window; on a phone (or a very low window) the papers follow each other and the screen scrolls
+function fitStages() {
+  const w = window.innerWidth,
+    h = window.innerHeight,
+    wide = w > 800 && h > 500,
+    k = Math.min(w / 1440, h / 900);
+  for (const st of document.querySelectorAll(".st_stage")) st.style.transform = wide ? "translate(" + ((w - 1440 * k) / 2).toFixed(1) + "px, " + ((h - 900 * k) / 2).toFixed(1) + "px) scale(" + k.toFixed(4) + ")" : "";
+}
+window.addEventListener("resize", fitStages);
+// ---- the title screens are not silent: the artillery of the winter of 1941 as a loop under the papers, cut from the
+// films of the time (the 1942 film «Разгром немецких войск под Москвой» and «Die Deutsche Wochenschau» 585 and 588:
+// 兵棋素材/img_out/amb_说明.md). It starts with the first click, as browsers want, and stops when a game begins.
+let menuAmbience = null,
+  menuAmbienceBuffer = null;
+function startMenuAmbience() {
+  if (!soundOn || menuAmbience || !document.getElementById("splash_title")) return;
+  const ctx = audioReady();
+  if (!ctx) return;
+  const play = function (buffer) {
+    if (menuAmbience || !soundOn || !document.getElementById("splash_title")) return;
+    const source = ctx.createBufferSource(),
+      gain = ctx.createGain();
+    ((source.buffer = buffer),
+      (source.loop = !0),
+      (source.loopEnd = Math.min(buffer.duration, 48)),
+      gain.gain.setValueAtTime(1e-4, ctx.currentTime),
+      gain.gain.exponentialRampToValueAtTime(0.55, ctx.currentTime + 3),
+      source.connect(gain).connect(audioOut || ctx.destination),
+      source.start(),
+      (menuAmbience = { source: source, gain: gain }));
+  };
+  menuAmbienceBuffer
+    ? play(menuAmbienceBuffer)
+    : fetch("audio/menu_ambience_1941.webm")
+        .then(function (response) {
+          return response.ok ? response.arrayBuffer() : Promise.reject();
+        })
+        .then(function (data) {
+          return ctx.decodeAudioData(data);
+        })
+        .then(function (buffer) {
+          ((menuAmbienceBuffer = buffer), play(buffer));
+        })
+        .catch(function () {});
+}
+function stopMenuAmbience() {
+  if (!menuAmbience || !audioCtx) return;
+  const a = menuAmbience,
+    t = audioCtx.currentTime;
+  ((menuAmbience = null), a.gain.gain.cancelScheduledValues(t), a.gain.gain.setValueAtTime(Math.max(1e-4, a.gain.gain.value), t), a.gain.gain.exponentialRampToValueAtTime(1e-4, t + 1.2));
+  try {
+    a.source.stop(t + 1.3);
+  } catch (e) {}
+}
+// ---- behind the papers runs a loop of the 1942 film: Moscow as a fortress. It can be stopped with the switch “Film”
+// (remembered), and does not run for a reader who asked the system for less motion: then the still of the searchlights
+// stays.
+function menuFilmOn() {
+  let v = null;
+  try {
+    v = window.localStorage.getItem("b4mMenuFilm");
+  } catch (e) {}
+  return null === v ? !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) : "1" === v;
+}
+function playMenuFilm(on) {
+  const film = document.getElementById("menu_film");
+  if (!film) return;
+  if (on && menuFilmOn()) {
+    film.style.display = "";
+    film.getAttribute("src") || film.setAttribute("src", "video/menu_moscow_1941.webm");
+    const p = film.play();
+    p && p.catch && p.catch(function () {});
+  } else (film.pause(), (film.style.display = on ? "" : "none"));
+}
+// the main action of the main menu is circled in red pencil (the game to continue when there is one)
+function stRandom(a) {
+  return function () {
+    a |= 0;
+    a = (a + 1831565813) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function stHandLoop(cx, cy, rx, ry, seed) {
+  const r = stRandom(seed),
+    a0 = r() * Math.PI * 2,
+    sweep = Math.PI * 2 * (1.06 + 0.08 * r());
+  let d = "";
+  for (let i = 0; i <= 28; i++) {
+    const a = a0 + (sweep * i) / 28,
+      k = 1 + 0.06 * (r() - 0.5);
+    d += (i ? " L" : "M") + (cx + Math.cos(a) * rx * k).toFixed(1) + "," + (cy + Math.sin(a) * ry * k).toFixed(1);
+  }
+  return d;
+}
+function menuPrimary() {
+  const cont = document.getElementById("next_continue_button"),
+    fresh = document.getElementById("menu_new_button");
+  if (!cont || !fresh) return;
+  const primary = "none" !== cont.style.display ? cont : fresh;
+  for (const b of [cont, fresh]) {
+    b.classList.toggle("st_primary", b === primary);
+    const old = b.querySelector(".st_loop");
+    old && old.remove();
+  }
+  primary.insertAdjacentHTML("beforeend", '<svg class="st_loop" viewBox="0 0 230 66" aria-hidden="true"><path d="' + stHandLoop(112, 33, 106, 26, 4) + '" filter="url(#st_pencil)" style="fill: none; stroke: #b0302a; stroke-width: 2.6;"/></svg>');
 }
 // ---- the screens of the title
 let menuScreen = "";
@@ -10108,9 +10340,26 @@ function menuText() {
     set("achievements_button", L("Achievements", "成就")),
     set("menu_kb_button", L("Rules library", "规则知识库")),
     set("menu_lang_button", "中文 · English"),
-    set("menu_scenarios_prompt", L("Choose a scenario", "选择剧本")),
-    set("next_solitaire_button", L("Two players at one screen", "双人轮流")));
+    set("menu_scenarios_prompt", L("CONTENTS OF THE FILE", "卷 内 目 录")),
+    set("next_solitaire_button", L("Two players at one screen", "双人轮流")),
+    set("menu_sound", L("Sound", "声音")),
+    set("menu_newscap", MENU_DESK.newsCaption),
+    set("menu_film_switch", L("Film", "影片")));
   for (const b of document.querySelectorAll(".menu_back")) b.textContent = L("← Back", "← 返回");
+  const sound = document.getElementById("menu_sound");
+  sound && sound.classList.toggle("on", soundOn);
+  const news = document.getElementById("menu_news");
+  news && ((news.style.backgroundImage = "url(" + MENU_DESK.news + ")"), news.setAttribute("aria-label", L(MENU_DESK.newsLabel[0], MENU_DESK.newsLabel[1])));
+  const filmSwitch = document.getElementById("menu_film_switch");
+  filmSwitch && filmSwitch.classList.toggle("on", menuFilmOn());
+  for (const print of MENU_DESK.prints) {
+    const e = document.getElementById(print.id);
+    e &&
+      ((e.querySelector("i").style.backgroundImage = "url(" + print.src + ")"),
+      (e.querySelector(".st_printcap").textContent = print.caption),
+      e.setAttribute("aria-label", L(print.label[0], print.label[1])));
+  }
+  menuPrimary();
   const sides = [
     ["next_human_vs_soviet_button", "Play Germany", "扮演德军"],
     ["next_human_vs_german_button", "Play the Soviet Union", "扮演苏军"],
@@ -10122,25 +10371,30 @@ function menuText() {
   const list = document.getElementById("menu_lang_list");
   list &&
     (list.innerHTML = LANGS.map(function (l) {
-      return '<div class="menu_button lang_button' + (l.code === lang ? " current" : "") + '" data-lang="' + l.code + '"><span>' + l.name + "</span><small>" + l.sub + "</small></div>";
+      return '<button type="button" class="st_lang_button' + (l.code === lang ? " current" : "") + '" data-lang="' + l.code + '"><span>' + l.name + "</span><small>" + l.sub + "</small></button>";
     }).join(""));
+  // the scenarios, as the entries of the inventory of the file: the intention of the time (SCENARIO_PAPERS)
   const cards = document.getElementById("scenario_cards");
   cards &&
-    (cards.innerHTML = SCENARIOS.map(function (s) {
-      const sideImg = "german" === s.side ? "img/german_marker.png" : "soviet" === s.side ? "img/soviet_marker.png" : "";
-      let buttons = "";
+    (cards.innerHTML = SCENARIOS.map(function (s, k) {
+      const paper = SCENARIO_PAPERS[s.id] || {},
+        mark = s.side ? '<img src="img/' + s.side + '_marker.png" alt="" />' : "";
+      let ops;
       s.ready
         ? "campaign" === s.kind
-          ? (buttons = '<div class="menu_button scen_go" data-scen="campaign" data-mode="campaign">' + L("Open the campaign", "进入会战") + "</div>")
-          : (buttons =
-              '<div class="menu_button scen_go" data-scen="' + s.id + '" data-mode="ai">' + L("german" === s.side ? "Play Germany against the computer" : "Play the Soviet Union against the computer", "german" === s.side ? "扮演德军（对战电脑）" : "扮演苏军（对战电脑）") + "</div>" +
-              '<div class="menu_button menu_small scen_go" data-scen="' + s.id + '" data-mode="hotseat">' + L("Two players at one screen", "双人轮流") + "</div>")
-        : (buttons = '<div class="scen_pending">' + L(s.pending[0], s.pending[1]) + "</div>");
+          ? (ops = '<button type="button" class="st_act scen_go" data-scen="campaign" data-mode="campaign">' + L("Open the campaign", "进入会战") + "</button>")
+          : (ops =
+              '<button type="button" class="st_act scen_go' + ("german" === s.side ? " blue" : "") + '" data-scen="' + s.id + '" data-mode="ai">' +
+              L("german" === s.side ? "Play Germany against the computer" : "Play the Soviet Union against the computer", "german" === s.side ? "扮演德军（对战电脑）" : "扮演苏军（对战电脑）") +
+              '</button><button type="button" class="st_box scen_go" data-scen="' + s.id + '" data-mode="hotseat">' + L("Two players at one screen", "双人轮流") + "</button>")
+        : (ops = '<div class="st_pending">' + L(s.pending[0], s.pending[1]) + "</div>");
       return (
-        '<div class="scenario_card ' + s.kind + (s.ready ? "" : " pending") + '"><div class="scen_kicker">' +
-        (sideImg ? '<img src="' + sideImg + '" alt="" />' : "") +
-        ("intro" === s.kind ? L("Introductory scenario", "入门剧本") : L("Campaign", "完整剧本")) +
-        '</div><div class="scen_title">' + L(s.title[0], s.title[1]) + '</div><div class="scen_dates">' + L(s.dates[0], s.dates[1]) + '</div><p class="scen_text">' + L(s.text[0], s.text[1]) + '</p><div class="scen_buttons">' + buttons + "</div></div>"
+        '<div class="st_entry">' + (0 === k ? '<div class="st_randstrich"></div><div class="st_randnote">' + L("Start<br>here", "新手<br>从这里<br>开始") + "</div>" : "") +
+        '<div class="st_no st_typed">' + (k + 1) + '.</div><div><div class="st_t st_zh">' + mark + L(s.title[0], s.title[1]) + '</div><div class="st_par st_typed">(' +
+        ("intro" === s.kind ? L("Introductory scenario", "入门剧本") : L("Campaign", "完整剧本")) + " · " + L(s.dates[0], s.dates[1]) + ')</div><div class="st_text st_zh">' +
+        (paper.card ? L(paper.card[0], paper.card[1]) : "") + '</div><div class="st_learn st_zh">' + (paper.learn ? L("You learn: ", "学会：") + L(paper.learn[0], paper.learn[1]) : "") +
+        '</div><div class="st_ops st_zh">' + ops + '</div></div><div class="st_pr">' +
+        (paper.print ? '<div class="st_print" title="' + L(paper.print[1], paper.print[2]) + '"><i style="background-image: url(' + paper.print[0] + ');"></i></div>' : "") + "</div></div>"
       );
     }).join(""));
 }
@@ -10152,6 +10406,11 @@ function menuHeading() {
   "campaign" === menuScreen
     ? ((main.textContent = L("The Battle of Moscow", "莫斯科会战")), (band.textContent = "Битва за Москву · 1941"))
     : ((main.textContent = gameName(0)), (band.textContent = gameName(1)));
+  const cover = document.getElementById("cover_main");
+  cover &&
+    ((cover.textContent = gameName(0)),
+    (document.getElementById("cover_sub").textContent = gameName(1)),
+    (document.getElementById("cover_other").textContent = isZh() ? "BEFORE MOSCOW · FROZEN DEAD, SCORCHED EARTH" : "咫尺莫斯科 · 凌骸焦土"));
 }
 function showMenu(screen) {
   menuScreen = screen;
@@ -10160,24 +10419,17 @@ function showMenu(screen) {
     e && e.classList.toggle("on", id === screen);
   }
   menuHeading();
-  const film = document.getElementById("menu_film"),
-    campaign = "campaign" === screen;
-  if (film) {
-    film.style.display = campaign ? "none" : "";
-    if (campaign) film.pause();
-    else {
-      film.getAttribute("src") || film.setAttribute("src", "video/menu_1941.webm");
-      const p = film.play();
-      p && p.catch && p.catch(function () {});
-    }
-  }
+  const campaign = "campaign" === screen;
+  playMenuFilm(!campaign);
   // the chronicle of the autumn of 1941 runs only behind the campaign
   if (campaign) splashScenes.length ? splashGoTo(splashChapter, 0) : startSplashChronicle();
   else {
     clearTimeout(splashSceneTimer);
     for (const s of splashScenes) (s.el.classList.remove("on"), s.video && s.video.pause());
   }
-  document.getElementById("splash_title").dataset.screen = screen;
+  ((document.getElementById("splash_title").dataset.screen = screen), fitStages());
+  const first = document.querySelector("#menu_" + screen + " .st_primary, #menu_" + screen + " .scen_go, #menu_" + screen + " .st_lang_button.current");
+  first && first.focus({ preventScroll: !0 });
 }
 function startScenario(id, mode) {
   setScenario(id);
@@ -10185,15 +10437,16 @@ function startScenario(id, mode) {
 }
 function initMenu() {
   if (!document.getElementById("splash_title")) return;
-  const film = document.getElementById("menu_film");
-  // the film has no length of its own to loop on: it starts again when it ends
-  film &&
-    film.addEventListener("ended", function () {
-      ((film.currentTime = 0), film.play().catch(function () {}));
-    });
   document.getElementById("splash_title").addEventListener("click", function (e) {
-    const t = e.target.closest("[data-lang], [data-to], .scen_go, #menu_new_button, #menu_lang_button");
+    const t = e.target.closest("[data-lang], [data-to], .scen_go, #menu_new_button, #menu_lang_button, #menu_sound, #menu_film_switch");
     if (!t) return;
+    if ("menu_sound" === t.id) return (setSound(!soundOn), void menuText());
+    if ("menu_film_switch" === t.id) {
+      try {
+        window.localStorage.setItem("b4mMenuFilm", menuFilmOn() ? "0" : "1");
+      } catch (e) {}
+      return (playMenuFilm("campaign" !== menuScreen), void menuText());
+    }
     t.dataset.lang
       ? (setLanguageCode(t.dataset.lang), menuText(), showMenu("main"))
       : t.dataset.to
@@ -10735,7 +10988,7 @@ function startGame() {
       (document.getElementById("help_content").style.height = "100%")),
     // the help opens by itself in the first game; after the briefing when a scenario has one
     window.localStorage.getItem("b4mStart") ||
-      (scenarioOf(scenarioId).briefing ? (helpAfterBriefing = !0) : (document.getElementById("help_content").style.display = "flex"),
+      (SCENARIO_PAPERS[scenarioId] && SCENARIO_PAPERS[scenarioId].brief ? (helpAfterBriefing = !0) : (document.getElementById("help_content").style.display = "flex"),
       window.localStorage.setItem("b4mStart", new Date().toISOString())),
     document.getElementById("turn_info").addEventListener("click", function (e) {
       if ((e.stopPropagation(), "block" === document.getElementById("turn_report").style.display)) {
@@ -10799,6 +11052,7 @@ function startGame() {
       }
     }),
     (document.body.style.overflow = "visible"));
+  stopMenuAmbience();
   let e = document.getElementById("splash_title");
   document.body.removeChild(e);
   let t = document.getElementById("splash_background");
@@ -11044,7 +11298,7 @@ window.addEventListener("load", function () {
     scrollTo(0, 0);
   }, 100),
     window.localStorage.getItem("b4mSave") &&
-      (document.getElementById("next_continue_button").style.display = "inline-block"),
+      ((document.getElementById("next_continue_button").style.display = ""), menuPrimary()),
     document.getElementById("next_continue_button").addEventListener("click", continueGame, !0),
     document.getElementById("next_solitaire_button").addEventListener("click", startGame, !0),
     document.getElementById("achievements_button").addEventListener("click", openAchievements, !0),

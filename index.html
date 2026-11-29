@@ -23,43 +23,81 @@
     <link rel="stylesheet" type="text/css" href="css/font-awesome.min.css">
     <link rel="stylesheet" type="text/css" href="css/b4m.css" />
     <script src="js/honeycomb.min.js"></script>
+    <script src="js/briefings.js"></script>
     <script src="js/b4m.js"></script>
   </head>
   <body style="overflow: hidden;">
-    <!-- Title screen, in four screens built by b4m.js (the menus): the language, the main menu, the scenarios, and
-         for the whole campaign the autumn of 1941 told in four steps (Kiev, Yelnya, the defence lines, Typhoon) with
-         photographs and pieces of the 1942 film «Разгром немецких войск под Москвой» behind it. Behind the menus runs
-         a loop of the same film: a burned town, a granary on fire, war graves in the snow. -->
+    <!-- Title screens, as the papers on a staff officer's desk in 1941 (built by b4m.js; the papers themselves are in
+         js/briefings.js): the language, the main menu (a newspaper of the time and the cover of a file), the scenarios
+         (the inventory of the file), and for the whole campaign the autumn of 1941 told in four steps (Kiev, Yelnya,
+         the defence lines, Typhoon) over photographs and pieces of the 1942 film «Разгром немецких войск под Москвой». -->
     <div id="splash_background">
-      <video id="menu_film" muted playsinline preload="auto" poster="img/menu_poster.jpg"></video>
+      <!-- behind the papers: Moscow, the fortress of the autumn and winter of 1941 (the 1942 film «Разгром немецких
+           войск под Москвой»: the Kremlin, searchlights, anti-aircraft guns, barrage balloons, barricades, hedgehogs) -->
+      <video id="menu_film" muted playsinline loop preload="auto" poster="img/menu_moscow_poster.jpg"></video>
       <div id="splash_scenes"></div>
       <div class="splash_shade"></div>
     </div>
+    <!-- the ink of 1941: typed letters, rubber stamps, coloured pencil (the briefings use them too) -->
+    <svg class="st_defs" aria-hidden="true" focusable="false"><defs>
+      <filter id="st_type" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="2" seed="7" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3 0 0 0 2.4" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+      <filter id="st_stamp" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".035 .07" numOctaves="2" seed="5" result="blot"/><feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.95" result="m1"/><feComposite in="d" in2="m1" operator="in" result="d1"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9" result="sp"/><feColorMatrix in="sp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 0 0 0 3.2" result="m2"/><feComposite in="d1" in2="m2" operator="in"/></filter>
+      <filter id="st_stamp_light" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9" result="sp"/><feColorMatrix in="sp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 0 0 2.2" result="m2"/><feComposite in="d" in2="m2" operator="in"/></filter>
+      <filter id="st_pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.5 0 0 0 2.6" result="gm"/><feComposite in="SourceGraphic" in2="gm" operator="in" result="grain"/><feTurbulence type="turbulence" baseFrequency=".03" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="grain" in2="w" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <pattern id="st_hatch_blue" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="9" style="stroke:#2b3a7a;stroke-width:3.2;opacity:.85"/></pattern>
+      <pattern id="st_hatch_red" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="10" style="stroke:#b0302a;stroke-width:2.6;opacity:.7"/></pattern>
+    </defs></svg>
     <div id="splash_title">
       <div id="splash_heading">
         <div id="splash_main"></div>
         <div id="splash_band"></div>
       </div>
       <div id="menu_lang" class="menu_screen">
-        <div class="menu_panel">
-          <div class="menu_prompt">选择语言 · Choose your language</div>
+        <div class="st_stage">
+        <div class="st_langslip st_paper">
+          <div class="st_langhead st_zh">选择语言 · <span class="st_typed">Choose your language</span></div>
           <div id="menu_lang_list"></div>
+        </div>
         </div>
       </div>
       <div id="menu_main" class="menu_screen">
-        <div class="menu_stack">
-          <div id="next_continue_button" class="menu_button" style="display: none;"></div>
-          <div id="menu_new_button" class="menu_button"></div>
-          <div id="achievements_button" class="menu_button"></div>
-          <a id="menu_kb_button" class="menu_button" href="kb/" target="_blank"></a>
-          <div id="menu_lang_button" class="menu_button menu_small"></div>
+        <div class="st_stage">
+        <div id="menu_news" role="img"></div>
+        <div id="menu_newscap" class="st_paper st_typed"></div>
+        <div id="menu_print_school" class="st_print_big" role="img"><i></i><span class="st_printcap st_typed"></span></div>
+        <div id="menu_print_gallows" class="st_print_big" role="img"><i></i><span class="st_printcap st_typed"></span><span class="st_clip"></span></div>
+        <div id="menu_print_church" class="st_print_big" role="img"><i></i><span class="st_printcap st_typed"></span><span class="st_clip"></span></div>
+        <div id="menu_cover" class="st_kraft">
+          <div class="st_org st_typed">НАРОДНЫЙ КОМИССАРИАТ ОБОРОНЫ СССР</div>
+          <div class="st_keep st_typed">Хранить постоянно</div>
+          <div class="st_delo st_typed">ДЕЛО № <span class="st_pen">1941</span></div>
+          <div class="st_label st_paper">
+            <div id="cover_main" class="st_press"></div>
+            <div id="cover_sub" class="st_zh"></div>
+            <div id="cover_other" class="st_typed"></div>
+          </div>
+          <div class="st_menu st_zh">
+            <button type="button" id="next_continue_button" class="st_mi" style="display: none;"></button>
+            <button type="button" id="menu_new_button" class="st_mi"></button>
+            <button type="button" id="achievements_button" class="st_mi"></button>
+            <a id="menu_kb_button" class="st_mi" href="kb/" target="_blank"></a>
+            <button type="button" id="menu_lang_button" class="st_mi"></button>
+          </div>
+          <div class="st_stamp st_stamp_su st_cover_stamp">Сов. секретно</div>
+          <div class="st_dates st_typed">Начато <span class="st_pen">«2» октября</span> 1941 г.<br>Окончено <span class="st_pen">«15» декабря</span> 1941 г.</div>
+        </div>
+        <button type="button" id="menu_sound" class="st_paper st_zh"></button>
+        <button type="button" id="menu_film_switch" class="st_paper st_zh"></button>
         </div>
       </div>
       <div id="menu_scenarios" class="menu_screen">
-        <div class="menu_scenarios_inner">
-          <div class="menu_prompt" id="menu_scenarios_prompt"></div>
+        <div class="st_stage">
+        <div class="st_opis st_paper st_holes">
+          <div class="st_opis_head st_zh" id="menu_scenarios_prompt"></div>
+          <div class="st_opis_sub st_typed">ВНУТРЕННЯЯ ОПИСЬ ДОКУМЕНТОВ</div>
           <div id="scenario_cards"></div>
-          <div class="menu_back" data-to="main"></div>
+        </div>
+        <button type="button" class="menu_back st_back st_paper st_zh" data-to="main"></button>
         </div>
       </div>
       <div id="menu_campaign" class="menu_screen">

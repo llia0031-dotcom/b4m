@@ -21,7 +21,7 @@
     <li>The 1st and 2nd Guards Cavalry Corps arrive on turn 8, 4-6; in a move they may go on after entering a first enemy zone of control hex and stop only at the second (<a class="x">9.2</a>).</li>
     <li>The 3 ski battalions of turn 8 each reinforce an infantry army: in winter it crosses forests at no extra cost, and when it attacks the forest does not shift the odds (<a class="x">9.3</a>).</li>
     <li>The command decision of turn 3 decides what becomes of the NKVD brigade: it turns a reduced army into a shock army, or it is dropped as 2 partisan bands (<a class="x">9.4</a>).</li>
-    <li>Partisans have no zone of control and cannot be attacked; they block German lines of communication and take one action each Russian turn; a German unit that stops in their hex must sweep them (<a class="x">9.5</a>).</li>
+    <li>Partisans have no zone of control and cannot be attacked; they block German lines of communication and take one action each Russian turn; a German unit that moves or advances into their hex must sweep them, but a German unit in retreat passing or reaching their hex may lose 1 step, and reaching it must retreat again (<a class="x">9.5</a>).</li>
   </ul>
 </aside>
 
@@ -159,7 +159,7 @@
     <ul>
       <li>German lines of communication (see <a class="x">7</a>) cannot pass through a band's hex; the hexes around it do not hinder German supply.</li>
       <li>Russian units in a band's hex or next to it are in communication; the supply layer shows “Supplied by the partisans”.</li>
-      <li>A German unit entering a band's hex in a move (special movement included) must stop there and sweep it (<a class="x">9.5.5</a>); the hexes around the band do not hinder German movement.</li>
+      <li>A German unit entering a band's hex in a move (special movement included) must stop there and sweep it (<a class="x">9.5.5</a>); the hexes around the band do not hinder German movement. A German unit in retreat follows <a class="x">9.5.6</a> instead.</li>
       <li>A German unit with a band within 2 hexes is not in the <a class="t" href="glossary.html#rear">rear</a> and gets no rear recovery of fatigue (see <a class="x">7</a>).</li>
     </ul>
     <aside class="c ex">
@@ -197,21 +197,55 @@
     </aside>
   </section>
 
-  <section class="rule" id="9.5.5">
+  <section class="rule" id="9.5.5" data-rev="0.9.6">
     <h3><span class="rn">9.5.5</span> The Anti-Partisan Sweep</h3>
-    <p class="brief">A German unit that stops in a band's hex sweeps it: a full sweep destroys the band but costs the unit 4 fatigue for each strength point of the band; driving it off costs only 2 fatigue, and the band loses 1 strength and slips away. Also, from turn 2 on, each German turn every band next to a German unit loses 1 strength.</p>
-    <p>Whether it moves, moves in the special movement phase, retreats or advances after combat, a German unit that stops in a band's hex must <a class="t" href="glossary.html#sweep">sweep</a> it. In the German Movement Phase the German player chooses:</p>
+    <p class="brief">A German unit that moves or advances after combat into a band's hex sweeps it: a full sweep destroys the band but costs the unit 4 fatigue for each strength point of the band; driving it off costs only 2 fatigue, and the band loses 1 strength and slips away. A unit in retreat cannot sweep (<a class="x">9.5.6</a>). Also, from turn 2 on, each German turn every band next to a German unit loses 1 strength.</p>
+    <p>Whether it moves, moves in the special movement phase or advances after combat, a German unit that stops in a band's hex must <a class="t" href="glossary.html#sweep">sweep</a> it. In the German Movement Phase the German player chooses:</p>
     <ul>
       <li><strong>Full sweep</strong>: the band is destroyed; the unit gains 4 fatigue for each strength point of the band (12 at most).</li>
       <li><strong>Drive them off</strong>: the unit gains 2 fatigue; the band loses 1 strength and slips away to the nearest forest hex within 2 hexes (no unit, no band, not next to a German unit); with no such hex, or at strength 0, the band scatters.</li>
     </ul>
-    <p>Otherwise (the computer playing the Germans, or in special movement, a retreat or an advance) the choice is automatic: a full sweep if the unit would still be at level 1 (tired, 7 points or less) after it, otherwise driving them off.</p>
+    <p>Otherwise (the computer playing the Germans, or in special movement or an advance) the choice is automatic: a full sweep if the unit would still be at level 1 (tired, 7 points or less) after it, otherwise driving them off.</p>
     <p>At the start of each German turn every band next to a German unit loses 1 strength, and disbands at 0.</p>
     <aside class="c ex">
       <p>The German VII Corps, with 2 fatigue, stops in the hex of a band of strength 2. Full sweep: 2 + 8 = 10, level 2 (exhausted), attacking at half strength (see <a class="x">7</a>). Driving them off: 2 + 2 = 4, level 1 (tired); the band keeps strength 1 and hides in a forest nearby. The computer would drive them off.</p>
     </aside>
     <aside class="c design">
       <p>A band cannot be attacked: the Germans can only send units to comb the forests one by one, and a sweep costs time and strength. That is how the partisans tie the Germans down. A full sweep is costly; driving them off is cheap but does not root them out.</p>
+    </aside>
+  </section>
+
+  <section class="rule" id="9.5.6" data-rev="0.9.6">
+    <h3><span class="rn">9.5.6</span> Partisans Fall on a Retreat</h3>
+    <p class="brief">A German unit in retreat cannot sweep partisans: for each band hex it passes through or ends in, roll a die, and on a roll up to the band's strength it loses 1 step; a unit that ends in a band's hex must retreat again, as many hexes as the band's strength.</p>
+    <ol>
+      <li><strong>The die</strong>: one roll for each band hex on the route. On a hit a full-strength unit becomes <a class="t" href="glossary.html#reduced">reduced</a>; a reduced unit is destroyed, and stops in that hex.</li>
+      <li><strong>Retreat again</strong>: when the retreat ends in a band's hex, the unit must retreat again, hit or miss, as many hexes as the band's strength.</li>
+      <li><strong>The route</strong>: by the rules of a retreat (<a class="x">6.7</a>). Each hex farther from the battle hex; the end hex empty and not in an enemy zone of control; a full-strength unit may cross one enemy zone hex at most, at the cost of a step.</li>
+      <li><strong>Choosing</strong>: when several routes are equally good, the computer chooses: the one through the fewest band hexes, then the westernmost.</li>
+      <li><strong>No way out</strong>: the unit is destroyed.</li>
+      <li><strong>Again and again</strong>: band hexes passed or reached in the new retreat are rolled for in the same way; if it ends in a band's hex again, the unit retreats once more.</li>
+    </ol>
+    <p>The band is not harmed and stays where it is; the unit gains no fatigue from the partisans. An advance after combat is not a retreat: a unit advancing into a band's hex still sweeps it (<a class="x">9.5.5</a>).</p>
+    <aside class="c note">
+      <p>A retreat may still be bombed: the whole retreat (the new retreat included) is rolled for once, by the most exposed hex of the route (see <a class="x">10</a>). If it is bombed too, the last line of the banner “Partisans fall on the retreat” says so, with the +2 fatigue.</p>
+    </aside>
+    <table class="chart">
+      <caption>Table 9-4&emsp;Partisans fall on a retreat</caption>
+      <thead>
+        <tr><th class="num">Band strength</th><th class="num">Hitting rolls</th><th class="num">Chance to lose 1 step</th><th class="num">Retreats again if it ends there</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="num">1</td><td class="num">1/6</td><td class="num">1 hex</td></tr>
+        <tr><td class="num">2</td><td class="num">1–2</td><td class="num">1/3</td><td class="num">2 hexes</td></tr>
+        <tr><td class="num">3</td><td class="num">1–3</td><td class="num">1/2</td><td class="num">3 hexes</td></tr>
+      </tbody>
+    </table>
+    <aside class="c ex">
+      <p>The German XII Corps, at full strength, gets a DR, and its retreat ends in the forest of a band of strength 2. A roll of 2 hits: XII Corps is reduced. Then it retreats 2 more hexes, each farther from the battle hex, to an empty hex out of the Russian zones of control. On a roll of 3 to 6 it loses nothing, but it still retreats 2 more hexes.</p>
+    </aside>
+    <aside class="c design">
+      <p>Troops in retreat have no time to comb the forests: the partisans fall on the columns as they fall back, and drive them off the roads and further back.</p>
     </aside>
   </section>
 

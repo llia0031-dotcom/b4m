@@ -81,7 +81,7 @@
   <section class="rule" id="Q9">
     <h3><span class="rn">Q9</span> Why did my German unit stop in a forest and gain fatigue?</h3>
     <p class="brief">There was a partisan band in that hex: a German unit entering a band's hex must stop and <a class="t" href="glossary.html#sweep">sweep</a> it, and the sweep costs fatigue.</p>
-    <p>A full sweep destroys the band but costs the unit 4 fatigue for each strength point of the band; driving it off costs only 2, and the band loses 1 strength and slips into a forest within 2 hexes. A human player chooses in the movement phase; in every other case (the computer, the panzer movement, retreats and advances) it is settled for you: a full sweep if it leaves the unit no worse than tired, otherwise the band is driven off. See <a class="x">9.5.5</a>.</p>
+    <p>A full sweep destroys the band but costs the unit 4 fatigue for each strength point of the band; driving it off costs only 2, and the band loses 1 strength and slips into a forest within 2 hexes. A human player chooses in the movement phase; in every other case (the computer, the panzer movement and advances after combat) it is settled for you: a full sweep if it leaves the unit no worse than tired, otherwise the band is driven off. See <a class="x">9.5.5</a>. A German unit in retreat does not sweep: see <a class="x">Q38</a>.</p>
   </section>
 
   <section class="rule" id="Q10">
@@ -134,6 +134,17 @@
       <p>Two exhausted reduced armies (4 each) attacking show “<s>8</s> 4”; a broken shock army at full strength (10) defending shows “<s>10</s> 5”.</p>
     </aside>
     <p>See <a class="x">6.2.2</a>, <a class="x">7.4</a>.</p>
+  </section>
+
+  <section class="rule" id="Q38" data-rev="0.9.6">
+    <h3><span class="rn">Q38</span> Why did my German unit retreat further after its retreat, and lose a step?</h3>
+    <p class="brief">It retreated into a partisan band's hex: a German unit in retreat cannot sweep, so the partisans fall on it, and it must retreat again.</p>
+    <ol>
+      <li>One die for each band hex on the route: a roll up to the band's strength costs 1 step.</li>
+      <li>The retreat ends in a band's hex: hit or miss, it retreats again, as many hexes as the band's strength.</li>
+      <li>No way out for the new retreat: the unit is destroyed.</li>
+    </ol>
+    <p>The banner “Partisans fall on the retreat” lists every roll and what came of it. See <a class="x">9.5.6</a>.</p>
   </section>
 </section>
 
@@ -243,7 +254,7 @@
 
   <section class="rule" id="Q32">
     <h3><span class="rn">Q32</span> Where did my partisan band go?</h3>
-    <p class="brief">From turn 2 on, at the start of each German turn every band next to a German unit loses 1 strength; a German unit entering a band's hex sweeps it; when a rising fails, every band taking part loses 1 strength.</p>
+    <p class="brief">From turn 2 on, at the start of each German turn every band next to a German unit loses 1 strength; a German unit that moves or advances after combat into a band's hex sweeps it (one in retreat does not); when a rising fails, every band taking part loses 1 strength.</p>
     <p>A band at 0 strength leaves the map. Keep your bands in forests that are not next to German units. See <a class="x">9.5.4</a>, <a class="x">9.5.5</a>.</p>
   </section>
 </section>
