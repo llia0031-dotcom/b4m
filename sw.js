@@ -2,7 +2,7 @@
 // Handles offline caching and resource serving
 
 // Cache version - increment this to force cache refresh
-const CACHE_VERSION = 'b4m-v1.10.47';
+const CACHE_VERSION = 'b4m-v1.10.48';
 const CACHE_NAME = `battle-for-moscow-${CACHE_VERSION}`;
 
 // All resources to precache for offline functionality
@@ -215,140 +215,619 @@ const PRECACHE_URLS = [
   'icons/icon-152x152.png',
 ];
 
-// Map, terrain chart, CRT and thumbnail used to live on
-// storage.googleapis.com and were cached with no-cors.
-// They are local files now and are listed in PRECACHE_URLS.
-const CORS_URLS = [];
+// How a new version reaches the player (from 1.10.48; see tools/README.md):
+// - Every listed file has its fingerprint below, written by tools/bump_version.py. A new version's copy is made of
+//   files with exactly these fingerprints: what the old copy already holds unchanged is carried over without being
+//   downloaded again, and a file brought by the network is kept only if it is this version's file.
+// - The pages are asked of the network first, revalidated, so a new version shows at the next opening; the cache
+//   answers when there is no network, or when the network has not answered in 8 seconds.
+// - The scripts and styles of index.html are loaded as name?v=version: the copy of this version is served from the
+//   cache; another version's script is asked of the network and never replaced by this version's.
+// - Each open page is noted with the version it belongs to. A page newer than this worker gets everything from the
+//   network; a page of an older version still open keeps getting its images and sounds from its own version's copy,
+//   which is kept until no page of that version is open any more. So new code is never drawn on an old map, nor old
+//   code on a new one.
+// Up to 1.10.47 everything came from the cache first, and a new version was taken up only once all 18 MB of it had
+// downloaded in one piece: on a poor connection a player could stay on an old version for good.
 
-// Install event - precache all resources
-self.addEventListener('install', (event) => {
-  console.log('[Service Worker] Installing...');
+// FILE_HASH (written by tools/bump_version.py, never by hand): the first 16 hex digits of the SHA-256 of each listed
+// file, carriage returns left out of the text files
+const FILE_HASH = {
+  'index.html': '19a4d1e74d8fe101',
+  'rules.html': 'f8fe928ab3943f1e',
+  'manifest.json': '8dace953155bb36c',
+  'css/b4m.css': 'ec48dcf88f662a99',
+  'css/rules.css': '9bb2020e05423876',
+  'css/explosion.png': '8c281a3704cb28d1',
+  'js/b4m.js': '9a4ccfea14c34b43',
+  'js/briefings.js': 'e747650b80d5fb94',
+  'js/honeycomb.min.js': '016f49717fe00108',
+  'img/1.png': 'dad7148f8f8194a2',
+  'img/2.png': 'af9c1e8dd6d5174a',
+  'img/3.png': 'aebc664b9fdd33fb',
+  'img/4.png': '5a3ad35f287d873a',
+  'img/5.png': 'bc501246c4296a16',
+  'img/6.png': 'a07d337958cc4c2f',
+  'img/arrows_counter.png': 'c9ce2043ecd88638',
+  'img/medals/s_defence.jpg': '0c9eccecd46aeb2a',
+  'img/medals/s_retaken.jpg': 'ee010364b4fc2752',
+  'img/medals/s_tula.jpg': '54347a39490a16d8',
+  'img/medals/s_depot.jpg': 'f480bde2faf7d0f8',
+  'img/medals/s_smolensk.jpg': '7177a06aaa64ab97',
+  'img/medals/s_partisans.jpg': 'b1f4f2be00b3b78a',
+  'img/medals/s_wiped.jpg': 'febffed671fd2fbc',
+  'img/medals/s_win.jpg': 'fb9fdc0bc6b9f8a9',
+  'img/medals/s_decisive.jpg': '2fcc6ad89eaea8e1',
+  'img/medals/g_kessel.jpg': '023e42c219efe56b',
+  'img/medals/g_moscow.jpg': '37a25271c61c16af',
+  'img/medals/g_tula.jpg': '2a6b3d4d341763d5',
+  'img/medals/g_wiped.jpg': '398df8fc55ca6ee1',
+  'img/medals/g_win.jpg': 'cda314fdf113ca0c',
+  'img/medals/g_decisive.jpg': 'a8e7a551e03c11ea',
+  'img/medals/g_frozen.jpg': 'd9d28ad2d1a5d636',
+  'img/medals/a_first.jpg': '692843b57be2324b',
+  'img/medals/a_history.jpg': '46ca639c76b73789',
+  'img/medals/a_both.jpg': '5112ab056ef3e81f',
+  'img/b4m.png': 'e2a61014925b36f8',
+  'img/check_counter.png': 'f96a13773993c253',
+  'img/combat_example_1.png': 'a88f4d36724f0425',
+  'img/combat_example_2.png': '0a961a068724fddf',
+  'img/delete_counter.png': '0b30c5414c6936a7',
+  'img/forest_marker.png': '64bd258e3e2de9ab',
+  'img/fortification_marker.png': 'acfe1041dcd7bb64',
+  'img/frame.png': 'd341ff4c950b08f1',
+  'img/german_marker.png': '8ee750eb3511420d',
+  'img/german_turn.png': '1334ae766debd382',
+  'img/german_turn_hd.png': '3019c090e9166ae1',
+  'img/counters_germans.png': '8dcbdee2a4081168',
+  'img/help_add_battles.png': '06d34f3c3886df44',
+  'img/help_view_cities.png': '83f53e0e8518e9f1',
+  'img/major_marker.png': '9258db40779c9b13',
+  'img/movement_example.png': '3572706494bb3b2b',
+  'img/river_marker.png': 'bf5b16d906f8b270',
+  'img/rotate.gif': '2d4025a1c38e2dad',
+  'img/sample_military_units.png': '17bc2615fa0b7441',
+  'img/soviet_marker.png': '3d507eb94f8bd9b1',
+  'img/soviet_turn.png': 'acdacd0803b516ed',
+  'img/soviet_turn_hd.png': 'de3ffe8accb196da',
+  'img/counters_soviets.png': 'b2d76b3f5a630d13',
+  'img/counters_soviets_cavalry.png': '8c25454af2f71857',
+  'img/partisans_borovsk_1941.jpg': '5540f33482bbe882',
+  'img/splash_kremlin_1941.jpg': '2143061c19168075',
+  'img/splash_moskva_hotel_1941.jpg': 'a7a01c3357a6285b',
+  'img/splash_kiev_tachanka_1941.jpg': '1316989028efa604',
+  'img/splash_kiev_mortar_1941.jpg': '8dee52dff0465ea6',
+  'img/splash_yelnya_1941.jpg': 'cc85b23d44a452cb',
+  'img/splash_yelnya_women_1941.jpg': '57eb12541721144f',
+  'img/splash_moats_1941.jpg': '499f86bc9c905d32',
+  'img/splash_digging_1941.jpg': 'ae441558accbab4d',
+  'img/unit_type_symbols.png': '7a4cc9b026dbd66f',
+  'img/zoc.png': 'be85dcb6774233ff',
+  'img/map_soviet_autumn.webp': '1780b633e0e45855',
+  'img/map_soviet_winter.webp': 'd5452e29ccfdb84b',
+  'img/map_german_autumn.webp': '8e51550717dc2165',
+  'img/map_german_winter.webp': 'd34a9809d47397c1',
+  'img/map_painted_autumn.webp': '93b3c4fc455fe152',
+  'img/map_painted_winter.webp': 'eb437411a03f0dc1',
+  'img/markers/soviet_autumn_forest.png': '87d0f797fe189b87',
+  'img/markers/soviet_autumn_fortification.png': 'eeea75e970d6d9c4',
+  'img/markers/soviet_autumn_river.png': '61f00c6017086e69',
+  'img/markers/soviet_autumn_major.png': '25aef878aa04c639',
+  'img/markers/soviet_winter_forest.png': 'b09d1c79abc525ff',
+  'img/markers/soviet_winter_fortification.png': 'aa4b293d568df9b5',
+  'img/markers/soviet_winter_river.png': '194a0a6c176cb9ae',
+  'img/markers/soviet_winter_major.png': '47d79e7acc59cdf4',
+  'img/markers/german_autumn_forest.png': '3537a0b86d93d4ac',
+  'img/markers/german_autumn_fortification.png': '4a317ea6b422b215',
+  'img/markers/german_autumn_river.png': 'affa096bbcf24dbf',
+  'img/markers/german_autumn_major.png': '9b88bb7826bdaf86',
+  'img/markers/german_winter_forest.png': 'f7a4d9fc4281b4fb',
+  'img/markers/german_winter_fortification.png': 'ead2b02512ea0879',
+  'img/markers/german_winter_river.png': 'c1568de09325c81d',
+  'img/markers/german_winter_major.png': '8606d46b05c95745',
+  'img/markers/painted_autumn_forest.png': 'e02dc63c262786cf',
+  'img/markers/painted_autumn_fortification.png': 'cd16be5735cfa2d4',
+  'img/markers/painted_autumn_river.png': '522986fcef9d871e',
+  'img/markers/painted_autumn_major.png': '918e3287446bb047',
+  'img/markers/painted_winter_forest.png': '44ac523f24a68ee4',
+  'img/markers/painted_winter_fortification.png': '6d4942a5cecf8cef',
+  'img/markers/painted_winter_river.png': '782986557706c366',
+  'img/markers/painted_winter_major.png': '14a4c316f541542a',
+  'img/thumbnail.png': '5ffbfe6bb637b54d',
+  'img/kp_1942_01_13.jpg': '543bd6557dca29eb',
+  'img/volokolamsk_1941.jpg': 'a54bc3b8e4bace15',
+  'img/staritsa_1942.jpg': 'a46cd81381ab9439',
+  'img/new_jerusalem_1942.jpg': 'a7b2c4771c906c80',
+  'img/scen_typhoon_1941.jpg': 'd658f85e25ae89e8',
+  'img/scen_counter_1941.jpg': 'de2839cf61ef9d6c',
+  'audio/menu_ambience_1941.webm': '1fe6b4b964d116ab',
+  'video/menu_moscow_1941.webm': 'da2600c150d2ae6c',
+  'img/menu_moscow_poster.jpg': '1afa07829903541a',
+  'img/menu_poster.jpg': '3bd94cef83b1f423',
+  'audio/moscow_defenders.mp3': '93b386347130cbf0',
+  'audio/panzer_tiger_run.wav': '63ebd53064715ba1',
+  'audio/panzer_tiger_start.wav': '03cc4dbea01e11a9',
+  'audio/stuka_dive.wav': '96ccfb0cae20fc23',
+  'audio/il2_engine.wav': '3264cb4a864b5052',
+  'audio/soviet_barrage_1941.wav': 'db524646e2af1647',
+  'css/font-awesome.min.css': 'ef4a33d556a5df50',
+  'fonts/fontawesome-webfont.eot': '42e71cfa55cac993',
+  'fonts/fontawesome-webfont.svg': '3e2364cad8818366',
+  'fonts/fontawesome-webfont.ttf': 'cb153a82e4d2b22f',
+  'fonts/fontawesome-webfont.woff': 'ba0c59deb5450f5c',
+  'fonts/fontawesome-webfont.woff2': '2adefcbc041e7d18',
+  'kb/index.html': 'ed3382a6903b61d8',
+  'kb/assets/kb.css': 'b785a98f6e7fe048',
+  'kb/assets/kb.js': '1c5f5e2c15c1eef7',
+  'kb/assets/nav.js': 'cc887efc36d542ba',
+  'kb/zh/00-howto.html': 'f12d87d5f0d2b81b',
+  'kb/zh/01-start.html': 'dd77f613b593c269',
+  'kb/zh/02-map-units.html': 'c3a3a8dbc1812401',
+  'kb/zh/03-sequence.html': '8907a445607f38e6',
+  'kb/zh/04-zoc.html': '9c27bcf1c7893b42',
+  'kb/zh/05-movement.html': 'bf21afbcb3fb8e95',
+  'kb/zh/06-combat.html': '295a1784a5558332',
+  'kb/zh/07-supply-fatigue.html': '28d48105f3e35d96',
+  'kb/zh/08-weather.html': '2eb3d31a56392149',
+  'kb/zh/09-special-units.html': '2be647e2195af149',
+  'kb/zh/10-air.html': 'ed087eedc80f70d1',
+  'kb/zh/11-cities.html': 'fa08448fb295b0cd',
+  'kb/zh/12-replacements.html': '6a99dfd441842fd0',
+  'kb/zh/13-decisions-events.html': '5d13e6e05f249e21',
+  'kb/zh/14-victory.html': 'e8f5c7fc206ba260',
+  'kb/zh/changelog.html': 'dbc9a313da1202c6',
+  'kb/zh/design-notes.html': '1bee7e0d20b6459a',
+  'kb/zh/faq.html': 'dd2d76fdd10c8bcb',
+  'kb/zh/glossary.html': '337cfd5cf79e3133',
+  'kb/zh/history.html': 'ec80957603716003',
+  'kb/zh/index.html': '65c75ff9e35b25dd',
+  'kb/zh/r-charts.html': '3f5a5b3bdea83046',
+  'kb/zh/scenarios.html': 'bab9a86a724fca4c',
+  'kb/zh/sources.html': '894703695e25a78f',
+  'kb/en/00-howto.html': 'fa5e0dc3d2f04dfd',
+  'kb/en/01-start.html': 'ee167604543fd72b',
+  'kb/en/02-map-units.html': '472e3fed06e22cf2',
+  'kb/en/03-sequence.html': 'f09e4b400d28d1ec',
+  'kb/en/04-zoc.html': '5e913dd8801d8a6d',
+  'kb/en/05-movement.html': '3caf07536a3138ec',
+  'kb/en/06-combat.html': 'a1398755e71f888e',
+  'kb/en/07-supply-fatigue.html': 'bd9ede71ebcf887e',
+  'kb/en/08-weather.html': '97215e62d1bae6f4',
+  'kb/en/09-special-units.html': '9e6e7fbdffa44bbb',
+  'kb/en/10-air.html': 'd398e2025c0c6c78',
+  'kb/en/11-cities.html': '13ce4c1ff25b85f8',
+  'kb/en/12-replacements.html': '7d7d77fa3db7af35',
+  'kb/en/13-decisions-events.html': '4eb75b45590895e0',
+  'kb/en/14-victory.html': 'a0c360c70b7332f0',
+  'kb/en/changelog.html': '496eb2d15feb9732',
+  'kb/en/design-notes.html': '257f688cd158d905',
+  'kb/en/faq.html': 'ad45e64ea0472956',
+  'kb/en/glossary.html': 'b3104a3536201b51',
+  'kb/en/history.html': 'be045387b407df9a',
+  'kb/en/index.html': '239863819b61e2a6',
+  'kb/en/r-charts.html': '678c41114430e508',
+  'kb/en/scenarios.html': '1eda721daebe10ff',
+  'kb/en/sources.html': '2d856b2832791b1a',
+  'icons/icon-152x152.png': '34ac7eafb9412b17',
+};
+// end of FILE_HASH
 
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => {
-        console.log('[Service Worker] Precaching local resources');
+const VERSION = CACHE_VERSION.replace('b4m-v', '');
+const NETWORK_FIRST_VERSION = '1.10.48';
+const PAGE_TIMEOUT_MS = 8000;
+const STATE_CACHE = 'battle-for-moscow-state';
 
-        // Cache local resources first
-        // cache: 'reload' bypasses the browser's HTTP cache, so a new version never precaches stale files
-        const localCachePromise = cache.addAll(
-          PRECACHE_URLS.map((url) => new Request(url, { cache: 'reload' }))
-        );
+// the scripts and styles that index.html loads with ?v=
+const VERSIONED = ['css/font-awesome.min.css', 'css/b4m.css', 'js/honeycomb.min.js', 'js/briefings.js', 'js/b4m.js'];
+const keyOf = (url) => (VERSIONED.includes(url) ? `${url}?v=${VERSION}` : url);
 
-        // Cache cross-origin resources with no-cors mode
-        const corsCachePromises = CORS_URLS.map(url => {
-          return fetch(url, { mode: 'no-cors' })
-            .then(response => {
-              return cache.put(url, response);
-            })
-            .catch(error => {
-              console.warn(`[Service Worker] Failed to cache ${url}:`, error);
-              // Don't fail installation if a cross-origin resource fails
-            });
-        });
+// What the game needs to start without a network: pages, scripts, styles, the icon font. The rest is media.
+const isShell = (url) => url.endsWith('/') || /\.(html|js|css|json|woff2?)$/.test(url);
+const SHELL_KEYS = PRECACHE_URLS.filter(isShell).map(keyOf);
+const MEDIA_KEYS = PRECACHE_URLS.filter((url) => !isShell(url));
+const TEXT_FILE = /\.(html|css|js|json|svg|txt)$/;
 
-        return Promise.all([localCachePromise, ...corsCachePromises]);
-      })
-      .then(() => {
-        console.log('[Service Worker] Installation complete');
-        return self.skipWaiting(); // Activate immediately
-      })
-      .catch((error) => {
-        console.error('[Service Worker] Installation failed:', error);
-      })
-  );
-});
+const cacheNameOf = (version) => `battle-for-moscow-b4m-v${version}`;
 
-// Activate event - clean up old caches
-self.addEventListener('activate', (event) => {
-  console.log('[Service Worker] Activating...');
+function versionOfCache(name) {
+  const m = /^battle-for-moscow-b4m-v(\d+\.\d+\.\d+)$/.exec(name);
+  return m ? m[1] : null;
+}
 
-  event.waitUntil(
-    caches.keys()
-      .then((cacheNames) => {
-        return Promise.all(
-          cacheNames
-            .filter((cacheName) => {
-              // Remove old Battle for Moscow caches
-              return cacheName.startsWith('battle-for-moscow-') && cacheName !== CACHE_NAME;
-            })
-            .map((cacheName) => {
-              console.log('[Service Worker] Deleting old cache:', cacheName);
-              return caches.delete(cacheName);
-            })
-        );
-      })
-      .then(() => {
-        console.log('[Service Worker] Activation complete');
-        return self.clients.claim(); // Take control immediately
-      })
-  );
-});
+function compareVersions(a, b) {
+  const x = a.split('.').map(Number);
+  const y = b.split('.').map(Number);
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i];
+  return 0;
+}
 
-// Fetch event - serve from cache, fallback to network
-self.addEventListener('fetch', (event) => {
-  // Skip non-GET requests
-  if (event.request.method !== 'GET') {
-    return;
+// The file in the game folder an address stands for: 'js/b4m.js?v=1.10.48' -> 'js/b4m.js', './' -> 'index.html'
+function fileOf(url) {
+  const scope = new URL(self.registration.scope).pathname;
+  let path = decodeURIComponent(new URL(url, self.registration.scope).pathname).slice(scope.length);
+  if (path === '' || path.endsWith('/')) path += 'index.html';
+  return path;
+}
+
+async function fingerprint(path, response) {
+  let bytes = new Uint8Array(await response.clone().arrayBuffer());
+  if (TEXT_FILE.test(path)) bytes = bytes.filter((b) => b !== 13);
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  return Array.from(digest.slice(0, 8), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Is this the file of this version? (a file not in the list, such as the music kept while playing, always is)
+async function isThisVersions(url, response) {
+  const path = fileOf(url);
+  const want = FILE_HASH[path];
+  return !want || (await fingerprint(path, response)) === want;
+}
+
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Kept with 'no-cache', so that on the next page the browser's own memory cache asks this worker again instead of
+// reusing an image or a sound of a version replaced since
+function storable(response) {
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'no-cache');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+// ---- which version each open page belongs to, kept in a cache of its own so it outlives a restart of the worker
+
+let statePromise = null;
+function state() {
+  if (!statePromise) {
+    statePromise = caches.open(STATE_CACHE)
+      .then((cache) => cache.match('state.json'))
+      .then((response) => (response ? response.json() : null))
+      .catch(() => null)
+      .then((saved) => (saved && saved.clients ? saved : { clients: {} }));
   }
+  return statePromise;
+}
 
-  // The films are fetched by the browser in byte ranges: a precached film is served from the cache, cut to the range
-  // asked for; the others go to the network
-  if (new URL(event.request.url).pathname.includes('/video/')) {
-    event.respondWith(serveFilm(event.request));
-    return;
-  }
-  if (event.request.headers.has('range')) {
-    return;
-  }
+async function saveState() {
+  const saved = await state();
+  const cache = await caches.open(STATE_CACHE);
+  await cache.put('state.json', new Response(JSON.stringify(saved), { headers: { 'Content-Type': 'application/json' } }));
+}
 
-  event.respondWith(
-    caches.match(event.request)
-      .then((cachedResponse) => {
-        if (cachedResponse) {
-          // Return cached version
-          return cachedResponse;
+// saved.clients: page id -> { v: version, t: when it was noted }
+async function pageVersion(clientId) {
+  if (!clientId) return VERSION;
+  const entry = (await state()).clients[clientId];
+  return (typeof entry === 'string' ? entry : entry && entry.v) || VERSION;
+}
+
+async function notePage(clientId, version) {
+  if (!clientId) return;
+  const saved = await state();
+  saved.clients[clientId] = { v: version, t: Date.now() };
+  await saveState();
+}
+
+// Forget the pages closed since, and drop the copies of older versions no open page belongs to any more. A page
+// noted in the last two minutes is kept whatever: while it is still loading it is not yet counted among the open ones.
+async function tidy() {
+  const saved = await state();
+  const open = new Set((await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).map((c) => c.id));
+  for (const [id, entry] of Object.entries(saved.clients)) {
+    if (!open.has(id) && !(entry && Date.now() - entry.t < 120000)) delete saved.clients[id];
+  }
+  await saveState();
+  const used = new Set(Object.values(saved.clients).map((entry) => entry && entry.v));
+  for (const name of await caches.keys()) {
+    const version = versionOfCache(name);
+    if (version && compareVersions(version, VERSION) < 0 && !used.has(version)) await caches.delete(name);
+  }
+}
+
+// ---- making this version's copy
+
+// the mark a copy gets once its installation went through (a copy left by an installation that failed is only
+// carried on by the next attempt, never served)
+const INSTALLED = '__installed__';
+
+// the copies of older versions, newest first; 'whole' when installed (before 1.10.48: when it holds the game's page)
+async function olderCopies() {
+  const copies = [];
+  for (const name of await caches.keys()) {
+    const version = versionOfCache(name);
+    if (!version || compareVersions(version, VERSION) >= 0) continue;
+    const cache = await caches.open(name);
+    const whole = compareVersions(version, NETWORK_FIRST_VERSION) < 0
+      ? !!(await cache.match('index.html'))
+      : !!(await cache.match(INSTALLED));
+    copies.push({ name, version, cache, whole });
+  }
+  return copies.sort((a, b) => compareVersions(b.version, a.version));
+}
+
+// Carry over from the older copies every listed file whose fingerprint is unchanged (no network at all), and the
+// files kept while playing that are not in the list (the music)
+async function carryOver(cache, copies) {
+  const whole = copies.filter((c) => c.whole);
+  if (!whole.length) return;
+  for (const key of SHELL_KEYS.concat(MEDIA_KEYS)) {
+    if (await cache.match(key)) continue;
+    const path = fileOf(key);
+    if (!FILE_HASH[path]) continue;
+    for (const copy of whole) {
+      const old = await copy.cache.match(key, { ignoreSearch: true });
+      if (old && (await fingerprint(path, old)) === FILE_HASH[path]) {
+        try {
+          await cache.put(key, storable(old));
+        } catch (error) {
+          return; // storage full: the rest is downloaded later, once the old copy is gone
         }
+        break;
+      }
+    }
+  }
+  const listed = new Set(PRECACHE_URLS.map(fileOf));
+  for (const request of await whole[0].cache.keys()) {
+    const url = new URL(request.url);
+    const path = fileOf(request.url);
+    if (listed.has(path) || path.endsWith(INSTALLED) || url.search || /\.(html|js|css|json)$/.test(path) ||
+      (await cache.match(request))) continue;
+    try {
+      await cache.put(request, storable(await whole[0].cache.match(request)));
+    } catch (error) {
+      return;
+    }
+  }
+}
 
-        // Clone the request
-        const fetchRequest = event.request.clone();
+// Download into this version's copy whatever of the list it lacks, over three lanes, each file tried `tries` times;
+// a file is kept only if it is this version's. Returns what could not be had (a file the server does not have at all
+// is reported, not counted: one missing file must never keep every later version out).
+async function fill(cache, keys, tries) {
+  const queue = keys.slice();
+  const missing = [];
+  let full = false;
+  const lane = async () => {
+    while (queue.length && !full) {
+      const key = queue.shift();
+      if (await cache.match(key)) continue;
+      let stored = false;
+      let gone = false;
+      for (let t = 0; t < tries && !stored && !gone && !full; t++) {
+        if (t) await pause(1500);
+        try {
+          // revalidated; a retry passes the browser's own cache by altogether
+          const response = await fetch(new Request(key, { cache: t ? 'reload' : 'no-cache' }));
+          if (response.status === 404 || response.status === 410) gone = true;
+          else if (response.ok && (await isThisVersions(key, response))) {
+            await cache.put(key, storable(response));
+            stored = true;
+          }
+        } catch (error) {
+          if (error && error.name === 'QuotaExceededError') full = true;
+        }
+      }
+      if (gone) console.warn('[Service Worker] Not on the server:', key);
+      else if (!stored && !full) missing.push(key);
+    }
+  };
+  await Promise.all([lane(), lane(), lane()]);
+  return missing;
+}
 
-        return fetch(fetchRequest)
-          .then((response) => {
-            // Check if valid response
-            if (!response || response.status !== 200) {
-              return response;
-            }
+// one filling at a time, however many times it is asked for
+let filling = null;
+function fillAll() {
+  if (!filling) {
+    filling = caches.open(CACHE_NAME)
+      .then((cache) => fill(cache, SHELL_KEYS.concat(MEDIA_KEYS), 1))
+      .finally(() => { filling = null; });
+  }
+  return filling;
+}
 
-            // Clone the response
-            const responseToCache = response.clone();
-
-            // Cache the fetched resource for future use
-            caches.open(CACHE_NAME)
-              .then((cache) => {
-                cache.put(event.request, responseToCache);
-              });
-
-            return response;
-          })
-          .catch((error) => {
-            console.error('[Service Worker] Fetch failed:', error);
-
-            // Offline fallback for HTML pages
-            if (event.request.destination === 'document') {
-              return caches.match('index.html');
-            }
-
-            throw error;
-          });
-      })
-  );
+// Install: carry over what is unchanged, download the pages, scripts, styles and icon font that changed; take over
+// only with those complete when there is an old copy to fall back on (the browser installs again at its next check,
+// every minute while the game is open, and what is already stored is not downloaded again)
+self.addEventListener('install', (event) => {
+  console.log('[Service Worker] Installing', CACHE_VERSION);
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const copies = await olderCopies();
+    await carryOver(cache, copies);
+    const missing = await fill(cache, SHELL_KEYS, 3);
+    if (missing.length && copies.some((c) => c.whole)) {
+      throw new Error('[Service Worker] Not complete, the old version stays: ' + missing.join(', '));
+    }
+    await cache.put(INSTALLED, new Response(VERSION));
+    await self.skipWaiting();
+  })());
 });
 
-// A film from the cache, answering a byte-range request with a 206 response as a media element expects
-async function serveFilm(request) {
-  const cached = await caches.match(request.url, { ignoreVary: true });
-  if (!cached) return fetch(request);
+// Activate: take over the open pages
+self.addEventListener('activate', (event) => {
+  console.log('[Service Worker] Activating', CACHE_VERSION);
+  event.waitUntil((async () => {
+    const copies = await olderCopies();
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    await self.clients.claim();
+    if (copies.some((c) => c.whole && compareVersions(c.version, NETWORK_FIRST_VERSION) < 0)) {
+      // A page opened under a version before 1.10.48 came out of that version's cache and is still the old game: load
+      // it once more, now from the network. The game saves at the start of every phase, so a game in progress is
+      // taken up again from the start of the phase it was in.
+      await Promise.all(copies.map((c) => caches.delete(c.name)));
+      (await state()).clients = {};
+      await saveState();
+      windows.forEach((client) => {
+        if ('navigate' in client) client.navigate(client.url.split('#')[0]).catch(() => {});
+      });
+      return;
+    }
+    // The pages already open and not noted belong to the version before this one
+    const previous = copies.find((c) => c.whole);
+    if (previous) {
+      const saved = await state();
+      for (const client of windows) {
+        if (!saved.clients[client.id]) saved.clients[client.id] = { v: previous.version, t: Date.now() };
+      }
+    }
+    await tidy();
+  })());
+});
+
+// The page asks for the rest of the offline copy once it is up, and again when a new version takes it over
+self.addEventListener('message', (event) => {
+  const source = event.source && event.source.id;
+  if (event.data === 'fill') {
+    event.waitUntil((async () => {
+      // a page of a newer version asks in vain: the files on the server are no longer this version's
+      if (compareVersions(await pageVersion(source), VERSION) <= 0) await fillAll();
+    })());
+  }
+  // for checking from the page's console: navigator.serviceWorker.controller.postMessage('status')
+  if (event.data === 'status' && event.source) {
+    event.waitUntil(pageVersion(source).then((page) => event.source.postMessage({ version: CACHE_VERSION, page })));
+  }
+});
+
+// ---- answering the page
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (request.mode === 'navigate') {
+    event.respondWith(serveDocument(event, request));
+    return;
+  }
+  const film = url.pathname.includes('/video/');
+  // byte ranges other than the films' go straight to the network
+  if (!film && request.headers.has('range')) return;
+  event.respondWith(serve(event, request, url, film));
+});
+
+async function serve(event, request, url, film) {
+  const version = await pageVersion(event.clientId);
+  const order = compareVersions(version, VERSION);
+  const fontFile = url.pathname.includes('/fonts/'); // the icon font is asked for with ?v=4.7.0 of its own
+
+  // a page of a newer version than this worker: everything from the network, nothing kept in this version's copy
+  if (order > 0) {
+    try {
+      return await fetch(new Request(request, { cache: 'no-cache' }));
+    } catch (error) {
+      return (await fromAnyCopy(request, fontFile)) || Response.error();
+    }
+  }
+
+  // a page of an older version still open: its own version's copy first
+  if (order < 0 && (await caches.has(cacheNameOf(version)))) {
+    const own = await caches.open(cacheNameOf(version));
+    const hit = film ? await filmFrom(own, request) : await own.match(request, { ignoreSearch: fontFile });
+    if (hit) return hit;
+  }
+
+  const cache = await caches.open(CACHE_NAME);
+  if (film) return (await filmFrom(cache, request)) || fetch(request);
+
+  const v = url.searchParams.get('v');
+  if (v !== null && /\.(js|css)$/.test(url.pathname)) {
+    if (v === VERSION) return fromCacheFirst(cache, request, false);
+    // another version's script or style: only that very file will do, however long it takes
+    try {
+      return await fetch(new Request(request, { cache: 'no-cache' }));
+    } catch (error) {
+      return (await fromAnyCopy(request, false)) || Response.error();
+    }
+  }
+  if (/\.(html|js|css|json)$/.test(url.pathname)) {
+    return fromNetworkFirst(event, request, () => fetch(new Request(request, { cache: 'no-cache' })));
+  }
+  return fromCacheFirst(cache, request, fontFile);
+}
+
+// A page: from the network, noting the version it belongs to
+async function serveDocument(event, request) {
+  const response = await fromNetworkFirst(event, request, async () => {
+    // a navigation cannot be copied with new options, so it is asked for by its address; a redirect is handed back
+    // to the browser as it is
+    const answer = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin', redirect: 'manual' });
+    if (answer.ok) {
+      const m = /js\/b4m\.js\?v=(\d+\.\d+\.\d+)/.exec(await answer.clone().text());
+      if (m && compareVersions(m[1], VERSION) !== 0) {
+        answer.version = m[1];
+        // not kept in this version's copy
+        answer.foreign = true;
+        if (compareVersions(m[1], VERSION) > 0) self.registration.update().catch(() => {});
+      }
+    }
+    return answer;
+  });
+  // the knowledge base and a page from the cache go with this version
+  const id = event.resultingClientId;
+  if (id) event.waitUntil(notePage(id, response.version || VERSION).then(tidy).catch(() => {}));
+  return response;
+}
+
+// The network first; the cache when there is no network, when the server fails, or when the network has not
+// answered in 8 seconds (an answer arriving afterwards is kept for the next time)
+async function fromNetworkFirst(event, request, ask) {
+  // keeps the worker alive for work that goes on after the answer (allowed while the answer is pending)
+  const keep = (promise) => { try { event.waitUntil(promise); } catch (error) { /* event already over */ } };
+  const network = ask();
+  keep(network.catch(() => {}));
+  const cache = await caches.open(CACHE_NAME);
+  network.then((response) => {
+    if (response.ok && !response.foreign) keep(cache.put(request, storable(response.clone())).catch(() => {}));
+  }, () => {});
+  const first = await Promise.race([
+    network.catch(() => 'failed'),
+    pause(PAGE_TIMEOUT_MS).then(() => 'late'),
+  ]);
+  if (first !== 'failed' && first !== 'late' && first.status < 500) return first;
+  const copy = await fromCache(cache, request);
+  if (copy) return copy;
+  return network; // no copy: wait for the network, whatever it brings
+}
+
+// This version's copy: the exact address first, then without the query, then a folder's index.html
+async function fromCache(cache, request) {
+  const url = new URL(request.url);
+  return (await cache.match(request)) ||
+    (await cache.match(request, { ignoreSearch: true })) ||
+    (url.pathname.endsWith('/') ? await cache.match(url.pathname + 'index.html') : undefined);
+}
+
+// Any version's copy, this one first (only when there is no network)
+async function fromAnyCopy(request, ignoreSearch) {
+  const own = await (await caches.open(CACHE_NAME)).match(request, { ignoreSearch });
+  if (own) return own;
+  for (const name of await caches.keys()) {
+    if (!versionOfCache(name)) continue;
+    const hit = await (await caches.open(name)).match(request, { ignoreSearch });
+    if (hit) return hit;
+  }
+  return undefined;
+}
+
+// The cache first; on a miss the network (revalidated), kept for the next time if it is this version's file
+async function fromCacheFirst(cache, request, ignoreSearch) {
+  const cached = await cache.match(request, { ignoreSearch });
+  if (cached) return cached;
+  const response = await fetch(new Request(request, { cache: 'no-cache' }));
+  if (response.ok && response.type === 'basic') {
+    const copy = response.clone();
+    isThisVersions(request.url, copy)
+      .then((mine) => (mine ? cache.put(request, storable(copy)) : undefined))
+      .catch(() => {});
+  }
+  return response;
+}
+
+// A film from a copy, answering a byte-range request with a 206 response as a media element expects
+async function filmFrom(cache, request) {
+  const cached = await cache.match(request.url, { ignoreVary: true });
+  if (!cached) return null;
   const range = request.headers.get('range');
   if (!range) return cached;
   const buf = await cached.arrayBuffer();
