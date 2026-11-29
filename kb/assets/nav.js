@@ -10,7 +10,7 @@
  * part  learn | rules | ref | bg
  */
 window.KB = {
-  version: "0.9.1",
+  version: "0.9.4",
   updated: "2026-11-29",
   name: { zh: "咫尺莫斯科：凌骸焦土", en: "Before Moscow: Frozen Dead, Scorched Earth" },
   short: { zh: "咫尺莫斯科", en: "Before Moscow" },

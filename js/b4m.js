@@ -687,8 +687,8 @@ let b4mUnits = [
     army: "soviet",
     type: "cavalry",
     size: "XXX",
-    combatFull: 6,
-    combatReduced: 3,
+    combatFull: 4,
+    combatReduced: 2,
     movement: 6,
     strength: "full",
   },
@@ -699,8 +699,8 @@ let b4mUnits = [
     army: "soviet",
     type: "cavalry",
     size: "XXX",
-    combatFull: 6,
-    combatReduced: 3,
+    combatFull: 4,
+    combatReduced: 2,
     movement: 6,
     strength: "full",
   },
@@ -708,7 +708,7 @@ let b4mUnits = [
 const b4mDefaultUnits = JSON.parse(JSON.stringify(b4mUnits));
 
 // ---------------------------------------------------------------- Winter counteroffensive
-// the last turn of the game: 9 for the campaign, 2 for the introductory scenario of Vyazma and Bryansk (setScenario)
+// the last turn of the game: 9 for the campaign and the counter-blow of 5 December, 2 for Vyazma and Bryansk (setScenario)
 let LAST_TURN = 9;
 const WINTER_START = 8,
   MAX_PARTISANS = 6,
@@ -729,6 +729,15 @@ function arrivalTurnOf(e) {
   for (const t in SPECIAL_ARRIVALS)
     if ((SPECIAL_ARRIVALS[t].units || []).indexOf(e) > -1) return Number(t);
   return 0;
+}
+// The Guards cavalry corps arrive on turn 8 of the campaign; in the scenario of 5 December they are in the line already
+function cavalryStillToArrive() {
+  return (SPECIAL_ARRIVALS[WINTER_START].units || []).some(function (id) {
+    const u = b4mUnits.find(function (e) {
+      return e.id === id;
+    });
+    return u && !u.position && !u.absent;
+  });
 }
 // Soviet party-history collections of the 1960s record detachments fighting behind the German lines since
 // the summer of 1941, among them the Klintsy detachment west of Bryansk (fighting since 20 August) and the
@@ -1775,11 +1784,13 @@ function processTurnFatigue(e) {
   buildCityStocks(e, t);
   // German units out of reach of the trucks from the railhead, and all of them while Smolensk is lost, do not recover
   const heads = "german" === e ? germanRailheads(t) : null,
-    baseLost = "german" === e && smolenskBaseLost(t);
+    baseLost = "german" === e && smolenskBaseLost(t),
+    // the first Russian turn of the scenario of 5 December: the units begin it with the fatigue of the set-up
+    opening = scenarioOpening(e);
   for (const n of b4mUnits) {
     if (n.army !== e) continue;
     // a unit off the map (eliminated) starts afresh when it comes back
-    if (!n.position) {
+    if (!n.position || opening) {
       ((n.fought = !1), (n.moved = !1));
       continue;
     }
@@ -3455,11 +3466,10 @@ function openAchievements(e) {
     (p.style.display = "block"));
 }
 // ---------------------------------------------------------------- Units that can still act
-// In the turn of a human player a golden frame breathes around every unit of his that can still do something in
-// the phase: in the movement phase a unit that has not moved and has somewhere to go, in the special movement
-// phase a unit that may move by rail (Russians) or a panzer corps (Germans), in the announcement of battles a unit
-// next to an enemy unit and not yet in a battle. The frame goes as soon as the unit has acted. Checked twice a
-// second, and drawn again only when something has changed.
+// In the special movement phase of a human player a faint golden frame breathes around every unit of his that may
+// still move: a unit that may move by rail (Russians) or a panzer corps (Germans) that has not moved and has
+// somewhere to go. The frame goes as soon as the unit has moved. Checked twice a second, and drawn again only when
+// something has changed.
 let readyCanvas = null,
   readyKey = "",
   readyStateLast = "",
@@ -3487,11 +3497,14 @@ function readyStateKey() {
     }).join(";"),
   ].join("#");
 }
+// Only in the special movement phase, where few units may move (the panzer corps, the Russian units on a railway)
+// and it is not obvious which: in the other phases every unit can act, and frames would only clutter the map
 function readyUnits() {
   const army = currentTurn.army;
   if (!army || !("" === playAIAs || playAIAs !== army)) return [];
+  if ("special movement" !== currentTurn.phase) return [];
   // while a unit is selected for a move, its destinations are lit: the frames step aside
-  if (hexSelected && ("movement" === currentTurn.phase || "special movement" === currentTurn.phase)) return [];
+  if (hexSelected) return [];
   const mine = b4mUnits.filter(function (u) {
       return u.army === army && u.position;
     }),
@@ -3507,40 +3520,9 @@ function readyUnits() {
         return m.id === u.id;
       });
     };
-  if ("movement" === currentTurn.phase)
-    return mine.filter(function (u) {
-      return !moved(u) && free(u, getValidNormalDestinations);
-    });
-  if ("special movement" === currentTurn.phase)
-    return mine.filter(function (u) {
-      return !moved(u) && free(u, "soviet" === army ? getValidRailDestinations : getValidPanzerDestinations);
-    });
-  if ("combat" === currentTurn.phase && "announce" === currentTurn.subphase) {
-    const inBattle = function (u) {
-        return (battles || []).some(function (b) {
-          return b.attackingUnits.some(function (a) {
-            return a.id === u.id;
-          });
-        });
-      },
-      isDefender = function (o) {
-        return (battles || []).some(function (b) {
-          return b.defendingUnit.id === o.id;
-        });
-      };
-    // as in the announcement itself: a broken unit cannot attack, and an enemy already attacked is out of reach
-    return mine.filter(function (u) {
-      return (
-        !inBattle(u) &&
-        fatigueLevel(u) < 3 &&
-        grid.neighborsOf(grid.get(u.position)).some(function (h) {
-          const o = h && lookupUnit(h);
-          return o && o.army !== army && !isDefender(o);
-        })
-      );
-    });
-  }
-  return [];
+  return mine.filter(function (u) {
+    return !moved(u) && free(u, "soviet" === army ? getValidRailDestinations : getValidPanzerDestinations);
+  });
 }
 function drawReadyMarkers() {
   if (!readyCanvas) return;
@@ -3567,11 +3549,12 @@ function drawReadyMarkers() {
   for (const u of list) {
     const h = Hex(grid.get(u.position)),
       c = h.center().add(h.toPoint());
+    // a thin frame with a faint glow: it points the unit out without covering the map
     (g.save(),
-      (g.shadowColor = "rgba(255, 200, 40, 0.95)"),
-      (g.shadowBlur = 14),
-      (g.strokeStyle = "rgba(255, 214, 74, 1)"),
-      (g.lineWidth = 4.5),
+      (g.shadowColor = "rgba(255, 200, 40, 0.5)"),
+      (g.shadowBlur = 5),
+      (g.strokeStyle = "rgba(246, 206, 92, 0.9)"),
+      (g.lineWidth = 2),
       g.beginPath(),
       g.roundRect ? g.roundRect(c.x - 34, c.y - 34, 68, 68, 9) : g.rect(c.x - 34, c.y - 34, 68, 68),
       g.stroke(),
@@ -3817,7 +3800,8 @@ function standardResult() {
     const g = standardGrade(),
       paper = "" !== playAIAs ? ("soviet" === playAIAs ? "german" : "soviet") : 0 === g.indexOf("german") ? "german" : "soviet",
       T = own[paper] && own[paper][g];
-    T && (r = plainText(L(T[1][0], T[1][1])));
+    const facts = SCENARIO_ENDING_FACTS[scenarioId] ? SCENARIO_ENDING_FACTS[scenarioId](paper) : ["", ""];
+    T && (r = plainText(L(facts[0] + T[1][0], facts[1] + T[1][1])));
   }
   let a = "";
   for (const e of b4mGrid) {
@@ -5012,6 +4996,8 @@ function renderChartSheetB(look) {
     },
     // the introductory scenario of Vyazma and Bryansk ends with turn 2
     _scenarioEnd = 2 === LAST_TURN && (TURNS[2] = [L("First snow", "初雪"), L("Last turn of the scenario: the result is judged against the line of 17 October 1941", "剧本最后一回合：回合结束时对照 1941 年 10 月 17 日的战线评定结果")]),
+    // the introductory scenario of 5 December begins with the Russian turn 8, the cavalry already in the line
+    _scenarioStart = "counter" === scenarioId && (TURNS[8] = [L("Deep frost", "酷寒深雪"), WINTER + L(". The scenario begins with the Russian turn: there is no German turn 8. Ski battalions, partisans", "。剧本从苏方回合开始，德方第 8 回合不打。滑雪营、游击队到达")]),
     MUD_BG = "rgba(139, 94, 52, 0.22)",
     WINTER_BG = "rgba(70, 120, 185, 0.2)",
     rowsT = [];
@@ -5489,7 +5475,8 @@ const HISTORY_EVENTS = [
         effects: function () {
           const plan = SPECIAL_ARRIVALS[WINTER_START];
           return [
-            "Arriving this turn: the 1st and 2nd Guards Cavalry Corps (6-6), " +
+            "Arriving this turn: " +
+              (cavalryStillToArrive() ? "[[the 1st and 2nd Guards Cavalry Corps (4-6)]], " : "") +
               plan.ski +
               " ski battalions and " +
               plan.partisans +
@@ -6065,7 +6052,7 @@ const DISPATCH_ZH = {
         effects: function () {
           const plan = SPECIAL_ARRIVALS[WINTER_START];
           return [
-            "本回合到达：[[近卫骑兵第 1、第 2 军（6-6）]]、" + plan.ski + " 个滑雪营和 " + plan.partisans + " 支游击队。",
+            "本回合到达：" + (cavalryStillToArrive() ? "[[近卫骑兵第 1、第 2 军（4-6）]]、" : "") + plan.ski + " 个滑雪营和 " + plan.partisans + " 支游击队。",
             "冬季：苏军滑雪集团军穿越森林只需 1 点移动力；" +
               ("clothing" === decisions.trains ? "德军已经拿到冬装。" : "没有冬装的德军在城镇外很快就会疲劳。"),
             "keep" === decisions.reserves ? "你留下的大本营预备队：本回合 +2 级补充兵员。" : "",
@@ -8930,7 +8917,8 @@ function replacementPhase(e) {
     let e = b4mUnits
       .filter(function (e) {
         return (
-          e.army === currentTurn.army && currentTurn.turn > arrivalTurnOf(e.id) && !e.position
+          // a unit not in the scenario (gone or elsewhere at its date) is never rebuilt
+          e.army === currentTurn.army && currentTurn.turn > arrivalTurnOf(e.id) && !e.position && !e.absent
         );
       })
       .sort(function (e, t) {
@@ -9624,93 +9612,99 @@ function finalResults(e) {
         : "");
   showEnding(standardGrade(), plain, standardResult().details + "<br /><br />" + lossesLine);
 }
+// What the result of a game ending on 15 December 1941 brings for the war after it, told as a fact (the campaign and
+// the counter-blow of 5 December share it). In 1941: by early January 1942 Army Group Centre was thrown back 100 to
+// 250 km; the plan of a "lightning" war was buried before Moscow; to fill the gaps the Germans brought 39 divisions and
+// 6 brigades from other countries by April 1942 (Samsonov, ch. 7, pp. 237, 245-246). What the Germans hoped for: to hold
+// their lines over the winter and attack again in the spring (the Stavka's letter of 10 January 1942, quoted there,
+// p. 253).
+const DECEMBER_OUTLOOK = {
+  soviet: {
+    germanDecisive: ["The junction of the railways and the depots of the fronts are in the enemy's hands: our armies are supplied by roundabout lines, and the enemy winters in the capital and will strike on from it in the spring. The government is in Kuibyshev; [[the whole country will go on fighting]].", "首都的铁路枢纽和各方面军的仓库落入敌手，我军只能绕道补给；敌人在首都过冬，春天将从这里继续进攻。政府已经在古比雪夫，[[全国的斗争不会停止]]。"],
+    germanMajor: ["The enemy keeps his lines a few dozen kilometres from Moscow. He has the breathing space he wanted: he winters there, gathers his forces and [[will attack Moscow again in the spring]], from close at hand. The capital stays a front-line city.", "敌人在离莫斯科只有几十公里的地方守住了阵地，得到了他想要的喘息：他在这里过冬、集结兵力，[[春天将从近在咫尺的出发阵地再攻莫斯科]]。首都仍是前线城市。"],
+    germanWin: ["The enemy has dug in near Moscow. He lasts out the winter there, brings up his reserves and [[goes over to the offensive again in the spring]]: the threat to the capital is not removed.", "敌人在莫斯科近郊站稳了脚跟，在那里熬过冬天、调来预备队，[[春天重新转入进攻]]：首都的威胁没有解除。"],
+    historical: ["By early January 1942 Army Group Centre is thrown back 100 to 250 km from the capital; the Moscow and Tula regions, Kalinin and Kaluga are freed. Fascist Germany has suffered its first great defeat of the Second World War, and [[the plan of a “lightning” war is buried before Moscow]]; to fill the gaps the enemy must bring 39 divisions from other countries.", "到 1942 年 1 月初，“中央”集团军群被赶离首都 100 至 250 公里，莫斯科州和图拉州、加里宁和卡卢加获得解放。法西斯德国遭到了第二次世界大战中的第一次重大失败，[[“闪电战”计划被埋葬在莫斯科郊外]]；为了堵住缺口，敌人不得不从其他国家调来 39 个师。"],
+    sovietWin: ["The enemy does not get the breathing space he counted on: he is driven from the lines where he meant to winter, and must spend his reserves before the spring. [[His spring offensive against Moscow has lost its starting line.]]", "敌人没有得到他指望的喘息：他被赶出了准备过冬的阵地，不得不在春天以前耗掉预备队。[[他春天再攻莫斯科的出发阵地丢掉了。]]"],
+    sovietDecisive: ["The main forces of the enemy on the Moscow direction are broken. He has neither the troops nor the lines for an offensive in the spring, and to stop the gaps he must strip [[his garrisons in the West and his armies in North Africa]].", "敌人在莫斯科方向的主力被打垮了，春天既没有兵力也没有阵地再发动进攻；为了堵住缺口，他只能从[[西欧的守备部队和北非的军队]]里抽调兵力。"],
+  },
+  german: {
+    germanDecisive: ["The Russian fronts have lost the junction of their railways and the depots from which they were supplied. The army group winters in the city, and in the spring [[the advance goes on from Moscow]].", "俄国人的各方面军失去了铁路枢纽和供应它们的仓库。集团军群在城里过冬，[[春天从莫斯科继续前进]]。"],
+    germanMajor: ["The army group winters 25 to 40 km from the Kremlin. In the spring the divisions, filled up again, [[attack Moscow once more from an excellent starting line]].", "集团军群在离克里姆林宫 25 到 40 公里的阵地上过冬。春天各师补充完毕，[[从这条极好的出发阵地再攻莫斯科]]。"],
+    germanWin: ["The front stays close to Moscow. The troops winter on it, and [[the spring offensive will start from here]]; the price is paid in frostbite, by the divisions in the open.", "战线离莫斯科仍然不远。部队在这条战线上过冬，[[春季攻势将从这里发起]]；代价是野外的各师大批冻伤。"],
+    historical: ["By early January 1942 the army group stands 100 to 250 km from Moscow. The war in the East will not be won in one campaign: the commander-in-chief of the army is dismissed, Hitler takes command himself, and [[39 divisions come east from the other theatres]] to hold the front.", "到 1942 年 1 月初，集团军群已被赶到离莫斯科 100 至 250 公里的地方。东线的战争不可能一个战局就打赢了：陆军总司令被解职，希特勒亲自指挥陆军，[[从其他战场往东线调来 39 个师]]稳住战线。"],
+    sovietWin: ["The army group has been driven from the lines where it meant to winter, and with them from the starting line of its spring offensive against Moscow. [[The East is held with divisions taken from the other fronts.]]", "集团军群被赶出了准备过冬的阵地，春天再攻莫斯科的出发阵地也丢了。[[东线要靠从其他战场抽调来的师稳住。]]"],
+    sovietDecisive: ["The centre of the Eastern Front is giving way. In 1942 the question is no longer the attack on Moscow, but [[whether the army group can be saved at all]].", "东线的中央在崩溃。1942 年要考虑的已经不是进攻莫斯科，而是[[集团军群还能不能保住]]。"],
+  },
+};
 // ---------------------------------------------------------------- The end of the game, on the whole screen
 // The result is announced in the paper of the side at the table (for two players at one screen, the side that
 // came out ahead): the Soviet Information Bureau or the communiqué of the Wehrmacht High Command, with its music.
+// The campaign: the paper of 15 December 1941 tells what happened in the game (endingFacts), then the line of the
+// grade, then what the result brings for the war after it (DECEMBER_OUTLOOK). The grade is measured against what the
+// Red Army held on 15 December 1941, but the paper never compares itself with "1941".
 const ENDING_TEXTS = {
   soviet: {
     germanDecisive: [
       ["Moscow is in the hands of the enemy", "莫斯科落入敌手"],
-      [
-        "The capital has fallen and has not been taken back. Behind the new front east of the city the country is forming new armies: [[the war is not over]], and the Soviet people will take Moscow back.",
-        "首都陷落了，也没能夺回来。在城东的新战线后面，全国正在组建新的集团军：[[战争还没有结束]]，苏联人民一定会把莫斯科夺回来。",
-      ],
+      ["The capital has fallen and has not been taken back. Behind the new front east of the city the country is forming new armies: [[the war is not over]], and the Soviet people will take Moscow back.", "首都陷落了，也没能夺回来。在城东的新战线后面，全国正在组建新的集团军：[[战争还没有结束]]，苏联人民一定会把莫斯科夺回来。"],
+      DECEMBER_OUTLOOK.soviet.germanDecisive,
     ],
     germanMajor: [
       ["Hard days for the Motherland", "祖国的艰难日子"],
-      [
-        "Moscow stands, but the enemy holds far more of our land than in December 1941. [[Not a step back]]: the reserves of the Stavka are gathering for the next blow.",
-        "莫斯科屹立不倒，但敌人占着的国土比 1941 年 12 月多得多。[[一步也不许后退]]：大本营预备队正在为下一次打击集结。",
-      ],
+      ["Moscow stands, but the enemy holds a great part of our land around it. [[Not a step back]]: the reserves of the Stavka are gathering for the next blow.", "莫斯科屹立不倒，但它周围大片国土还在敌人手中。[[一步也不许后退]]：大本营预备队正在为下一次打击集结。"],
+      DECEMBER_OUTLOOK.soviet.germanMajor,
     ],
     germanWin: [
       ["Moscow stands, and the enemy is still near", "莫斯科屹立，敌人仍在近旁"],
-      [
-        "The capital has held, but the enemy keeps more towns than he did in December 1941. [[The fight for every town goes on.]]",
-        "首都守住了，但敌人占着的城镇比 1941 年 12 月还多。[[为每一座城镇的战斗还在继续。]]",
-      ],
+      ["The capital has held, but the enemy still holds a great part of our land. [[The fight for every town goes on.]]", "首都守住了，但敌人还占着大片国土。[[为每一座城镇的战斗还在继续。]]"],
+      DECEMBER_OUTLOOK.soviet.germanWin,
     ],
     historical: [
       ["The German plan to take Moscow has failed", "德军夺取莫斯科的计划破产了"],
-      [
-        "The front stands where it stood in December 1941: Moscow is saved and the German plan to take it has [[failed with a crash]], but the enemy still holds most of the towns.",
-        "战线停在 1941 年 12 月的位置：莫斯科得救了，德军夺取莫斯科的计划[[彻底破产]]，但敌人仍占着大部分城镇。",
-      ],
+      ["Moscow is saved, and the German plan to take it has [[failed with a crash]].", "莫斯科得救了，德军夺取莫斯科的计划[[彻底破产]]。"],
+      DECEMBER_OUTLOOK.soviet.historical,
     ],
     sovietWin: [
       ["Victory of the Red Army!", "红军的胜利！"],
-      [
-        "The Red Army has done better than in December 1941: [[more Soviet towns are freed]] from the fascist yoke.",
-        "红军打得比 1941 年 12 月还要好：[[更多的苏联城镇摆脱了法西斯的枷锁]]。",
-      ],
+      ["The Red Army has won the battle before Moscow: [[the German plan to take the capital has failed with a crash]].", "红军打赢了莫斯科城下的会战：[[德军夺取首都的计划彻底破产]]。"],
+      ["The enemy goes into the winter stopped before the towns we hold, and most of his divisions must winter in the open frost. [[Our winter counter-offensive starts from a strong position.]]", "敌人入冬时停在我们守住的城市前面，大部分师只能在野外的严寒里过冬。[[我军的冬季反攻从有利的态势开始。]]"],
     ],
     sovietDecisive: [
       ["Decisive victory of the Red Army!", "红军的决定性胜利！"],
-      [
-        "The German-fascist hordes have been routed far beyond what the Red Army achieved in December 1941. [[The rout that began at Moscow rolls on to the west.]]",
-        "德国法西斯匪帮被击溃的程度，远远超过 1941 年 12 月红军的实际战果。[[从莫斯科城下开始的粉碎，正滚滚向西推进。]]",
-      ],
+      ["The enemy's offensive on Moscow has ended in a heavy defeat. [[The myth of the invincibility of the Hitlerite army is broken.]]", "敌人对莫斯科的攻势遭到了惨败。[[希特勒军队不可战胜的神话被打破了。]]"],
+      ["The enemy winters before the towns we hold, his divisions freezing in the open. [[He has neither the lines nor the strength for an offensive in the spring.]]", "敌人在我们守住的城市前面过冬，各师在野外受冻。[[春天他既没有出发阵地，也没有兵力再发动进攻。]]"],
     ],
   },
   german: {
     germanDecisive: [
       ["Moscow is taken", "莫斯科已被攻占"],
-      [
-        "Moscow has been taken and held to the end of the battle. The city lies in ruins and its people are left to the famine; the Red Army holds a new front to the east, and [[the war in the East goes on]].",
-        "莫斯科被攻占，并一直守到会战结束。城市成了废墟，居民被丢给饥荒；红军在城东守着新的战线，[[东线的战争还在继续]]。",
-      ],
+      ["Moscow has been taken and held to the end of the battle. The city lies in ruins and its people are left to the famine; the Red Army holds a new front to the east, and [[the war in the East goes on]].", "莫斯科被攻占，并一直守到会战结束。城市成了废墟，居民被丢给饥荒；红军在城东守着新的战线，[[东线的战争还在继续]]。"],
+      DECEMBER_OUTLOOK.german.germanDecisive,
     ],
     germanMajor: [
       ["The front holds far to the east", "战线远远守在东面"],
-      [
-        "Army Group Centre has held far more ground than it did in 1941. Moscow is not taken, and [[the winter has only begun]].",
-        "中央集团军群守住的地方比 1941 年多得多。莫斯科没有拿下，而[[冬天才刚刚开始]]。",
-      ],
+      ["The Russian winter attacks have broken down before the lines of Army Group Centre. Moscow is not taken, and [[the winter has only begun]].", "俄国人的冬季进攻在中央集团军群的阵地前垮了。莫斯科没有拿下，而[[冬天才刚刚开始]]。"],
+      DECEMBER_OUTLOOK.german.germanMajor,
     ],
     germanWin: [
       ["The front holds", "战线守住了"],
-      ["Army Group Centre has held more than it did in 1941, but [[Moscow was not taken]].", "中央集团军群守住的地方比 1941 年多，但[[莫斯科没有拿下]]。"],
+      ["Army Group Centre holds its lines in the frost, but [[Moscow was not taken]].", "中央集团军群在严寒中守住了阵地，但[[莫斯科没有拿下]]。"],
+      DECEMBER_OUTLOOK.german.germanWin,
     ],
     historical: [
       ["Halted before Moscow", "在莫斯科城下止步"],
-      [
-        "The offensive on Moscow has failed. The army group has been thrown back, its divisions worn out and frozen; [[Hitler takes over the command of the army himself]].",
-        "对莫斯科的攻势失败了。集团军群被击退，各师精疲力竭、冻得半死；[[希特勒亲自接管陆军指挥]]。",
-      ],
+      ["The offensive on Moscow has failed. The divisions, worn out and frozen, go over to the defence; [[Hitler takes over the command of the army himself]].", "对莫斯科的攻势失败了。各师精疲力竭、冻得半死，转入防御；[[希特勒亲自接管陆军指挥]]。"],
+      DECEMBER_OUTLOOK.german.historical,
     ],
     sovietWin: [
-      ["Retreat in the central sector", "中路后撤"],
-      [
-        "In the central sector of the Eastern Front the troops are taking up “shorter lines”, as the communiqués put it: in truth the army group is falling back, and [[more towns are lost than in 1941]].",
-        "东线中路的部队正在按公报的说法“缩短战线”：实际上集团军群在后退，[[丢掉的城镇比 1941 年还多]]。",
-      ],
+      ["Setback in the central sector", "中路受挫"],
+      ["The offensive of Army Group Centre has fallen short of its goals: [[Moscow is not taken, nor all the towns on the way]].", "中央集团军群的攻势没有达到目标：[[莫斯科没有拿下，沿途的城市也没有全部拿下]]。"],
+      ["The winter finds the army group stopped before the towns it did not take, its divisions in the open frost. [[The Russian winter attacks fall on a front with nothing to lean on.]]", "冬天到了，集团军群停在没有拿下的城市前面，各师在野外的严寒里过冬。[[俄国人的冬季进攻落在一条无依无靠的战线上。]]"],
     ],
     sovietDecisive: [
-      ["The front of Army Group Centre is broken", "中央集团军群的战线被突破"],
-      [
-        "The Russians have broken through on a wide front; the army group has been routed far beyond what happened in 1941, and [[its heavy weapons lie abandoned in the snow]].",
-        "俄国人在宽大正面上突破；集团军群溃败的程度远超 1941 年，[[重武器丢弃在雪地里]]。",
-      ],
+      ["The offensive of Army Group Centre has failed", "中央集团军群的攻势失败了"],
+      ["The offensive on Moscow has failed with heavy losses: [[Moscow is not taken, nor most of the towns]].", "对莫斯科的攻势损失惨重地失败了：[[莫斯科没有拿下，大部分城市也没有拿下]]。"],
+      ["Most of the divisions winter in the open frost, and the centre of the Eastern Front is shaking. [[In 1942 the question is whether the army group can be saved at all.]]", "大部分师在野外的严寒里过冬，东线的中央摇摇欲坠。[[1942 年要考虑的是集团军群还能不能保住。]]"],
     ],
   },
 };
@@ -9793,23 +9787,36 @@ function showEnding(grade, resultLabel, details) {
     won = 0 === grade.indexOf(paper) || ("historical" === grade && "soviet" === paper),
     T = ((SCENARIO_ENDING_TEXTS[scenarioId] || ENDING_TEXTS)[paper] || ENDING_TEXTS[paper])[grade] || ENDING_TEXTS[paper][grade],
     soviet = "soviet" === paper,
+    // a lost game does not look like a victory: the searchlights over the Kremlin only when the capital is saved,
+    // otherwise the Muscovites digging the defence lines, and the paper in the grey of mourning (css .lost)
     photo = soviet
-      ? '<figure class="dispatch_photo"><img src="img/splash_kremlin_1941.jpg" alt="" /><figcaption>' +
-        L("Searchlights and tracer over the Kremlin, 1941", "1941 年，克里姆林宫上空的探照灯和曳光弹") +
-        "</figcaption></figure>"
-      : "";
+      ? won
+        ? '<figure class="dispatch_photo"><img src="img/splash_kremlin_1941.jpg" alt="" /><figcaption>' +
+          L("Searchlights and tracer over the Kremlin, 1941", "1941 年，克里姆林宫上空的探照灯和曳光弹") +
+          "</figcaption></figure>"
+        : '<figure class="dispatch_photo"><img src="img/splash_digging_1941.jpg" alt="" /><figcaption>' +
+          L("Muscovites dig the defence lines before the capital, autumn 1941", "1941 年秋，莫斯科市民在首都近郊修筑防线") +
+          "</figcaption></figure>"
+      : "",
+    // what happened in the game played (the towns, the losses), when the scenario tells it
+    facts = SCENARIO_ENDING_FACTS[scenarioId] ? SCENARIO_ENDING_FACTS[scenarioId](paper) : ["", ""],
+    // what the result brings for the war after it (the third line of an ending text), told as a fact, with no heading
+    outlook = T[2] ? '<p class="ending_outlook">' + richText(L(T[2][0], T[2][1])) + "</p>" : "";
   let overlay = document.getElementById("decision_overlay");
   overlay || ((overlay = document.createElement("div")), (overlay.id = "decision_overlay"), document.body.appendChild(overlay));
   overlay.innerHTML =
     '<div class="dispatch_screen ' +
     paper +
     (photo ? " with_photo" : "") +
+    (won ? "" : " lost") +
     '">' +
     photo +
     '<div class="dispatch ' +
     paper +
     (soviet ? " radio" : " order") +
-    ' ending"><div class="dispatch_inner">' +
+    " ending" +
+    (won ? "" : " lost") +
+    '"><div class="dispatch_inner">' +
     (soviet ? sovietMasthead() : "") +
     '<div class="dispatch_head">' +
     (soviet ? '<div class="soviet_emblem"><span class="se_star">★</span><span class="se_hs">☭</span></div>' : '<img src="img/german_marker.png" />') +
@@ -9832,8 +9839,10 @@ function showEnding(grade, resultLabel, details) {
     '</td></tr></table><div class="dispatch_title">' +
     L(T[0][0], T[0][1]) +
     '</div><div class="dispatch_text"><p>' +
-    richText(L(T[1][0], T[1][1])) +
-    '</p><div class="ending_details">' +
+    richText(L(facts[0] + T[1][0], facts[1] + T[1][1])) +
+    "</p>" +
+    outlook +
+    '<div class="ending_details">' +
     details +
     "</div></div>" +
     (soviet
@@ -9914,14 +9923,38 @@ const SCENARIOS = [
     kind: "intro",
     side: "soviet",
     lastTurn: 9,
-    ready: !1,
+    ready: !0,
+    // the game begins with the Russian turn 8 (startCounterScenario); its fatigue is that of the set-up
+    start: startCounterScenario,
+    opening: { turn: 8, army: "soviet" },
     title: ["The counter-blow before Moscow", "莫斯科城下的反突击"],
     dates: ["5–15 December 1941 · turns 8–9 · Russians", "1941 年 12 月 5 日至 15 日 · 第 8—9 回合 · 苏军"],
     text: [
       "The German offensive has spent itself at the gates of Moscow. Throw the reserves of the Stavka at the exhausted panzer groups north and south of the capital and retake the towns. Learn the winter, fatigue, the ski troops and the cavalry.",
       "德军的攻势在莫斯科城下耗尽了。把大本营预备队投向首都南北两翼疲惫不堪的装甲集群，收复城镇。学习冬季、疲劳、滑雪部队和骑兵。",
     ],
-    pending: ["The positions of 5 December are being checked against the maps of the time", "12 月 5 日的部署正在按当年地图考证"],
+    // the goal first, then the steps in short lines (the rule of CLAUDE.md: text a reader with ADHD can follow), then
+    // the situation, after A. M. Samsonov, «Крах фашистской агрессии 1939–1945», ch. 7, pp. 239–241 (research/dec5_final.md, B.7)
+    briefing: [
+      "<strong>Your goal</strong>: when turn 9 ends, hold Moscow, Tula and Ryazan; every town you retake from the Germans on top of them makes it a victory.</p>" +
+        "<ul><li><strong>You move first</strong>: the game begins with your turn 8. The Germans have no turn 8; then come their turn 9 and yours.</li>" +
+        "<li><strong>Each of your turns</strong>: reinforcements (turn 8: 3 ski battalions and 2 new partisan bands; turn 9: 1 new band) → replacements → rail moves → combat → movement. You fight before you move.</li>" +
+        "<li><strong>Second line</strong>: the 20th Army and the 2nd Guards Cavalry Corps cannot attack in turn 8.</li>" +
+        "<li><strong>The enemy is worn out</strong>: a German corps with fatigue 8 to 11 (exhausted) attacks at half strength and one at 12 (broken) cannot attack at all, and outside the towns the frost adds 2 fatigue a turn.</li></ul>" +
+        "<p class=\"brief_story\">5 December 1941. The second stage of the German-fascist “general offensive” against the capital has failed.</p>" +
+        "<p class=\"brief_story\">Since 16 November the enemy has lost more than 155,000 men and some 800 tanks. He has been stopped 25 to 40 km from Moscow, on the line Kalinin – Yakhroma – Kryukovo – Naro-Fominsk – west of Tula – Mikhailov – Yelets.</p>" +
+        "<p class=\"brief_story\">The Stavka has handed the 1st Shock, the 20th and the 10th Armies to the Western Front. Today the Kalinin Front has attacked; tomorrow morning the Western Front and the right wing of the South-Western Front go over to the counter-offensive north and south of the capital.</p>" +
+        "<p class=\"brief_story\"><strong>Destroy the German invaders!</strong>",
+      "<strong>目标</strong>：第 9 回合结束时守住莫斯科、图拉、梁赞；在这之外每收复一座德军占领的城市，就是红军的胜利。</p>" +
+        "<ul><li><strong>你先走</strong>：本局从你的第 8 回合开始。德方没有第 8 回合；然后是德方和你的第 9 回合。</li>" +
+        "<li><strong>你每回合的顺序</strong>：增援（第 8 回合 3 个滑雪营、2 支新游击队；第 9 回合 1 支新游击队）→ 补充兵员 → 铁路机动 → 战斗 → 移动。先打仗，后移动。</li>" +
+        "<li><strong>第二梯队</strong>：第 20 集团军和近卫骑兵第 2 军第 8 回合打不了仗。</li>" +
+        "<li><strong>敌人已经疲惫</strong>：疲劳 8—11（疲惫）的德军进攻只有一半兵力，12（崩溃）不能进攻；在城镇以外，严寒每回合再给它们 +2 疲劳。</li></ul>" +
+        "<p class=\"brief_story\">1941 年 12 月 5 日。德国法西斯侵略者对首都的“总攻”第二阶段已经破产。</p>" +
+        "<p class=\"brief_story\">从 11 月 16 日到今天，敌人损失 15.5 万余人、约 800 辆坦克，被阻止在离莫斯科 25—40 公里的加里宁—亚赫罗马—克留科沃—纳罗-福明斯克—图拉以西—米哈伊洛夫—叶列茨一线。</p>" +
+        "<p class=\"brief_story\">最高统帅部大本营已把突击第 1、第 20、第 10 集团军交给西方面军。今天，加里宁方面军已转入进攻；明晨，西方面军和西南方面军右翼在首都南北同时转入反攻。</p>" +
+        "<p class=\"brief_story\"><strong>消灭德国侵略者！</strong>",
+    ],
   },
   {
     id: "campaign",
@@ -9948,6 +9981,95 @@ function scenarioOf(id) {
 function setScenario(id) {
   const s = scenarioOf(id);
   ((scenarioId = s.id), (LAST_TURN = s.lastTurn));
+}
+// The first turn of a scenario that begins in the middle of the battle: the fatigue of its set-up is what the units
+// show when that turn begins, so the settlement at its start leaves it as it is (processTurnFatigue)
+function scenarioOpening(army) {
+  const o = scenarioOf(scenarioId).opening;
+  return !!o && o.turn === currentTurn.turn && o.army === army;
+}
+// ---- The introductory scenario of 5 December 1941
+// The positions: research/dec5_final.md, part B (one unit a hex: the 20th Army and the 2nd Guards Cavalry Corps
+// stand in the second line, g41 stands for the northern wing at Klin). Full or reduced strength and the fatigue at the
+// start of the Russian turn 8: research/dec5_strength.md (a unit is reduced only below a third of its strength; the
+// rest of the wear is fatigue). [x, y, strength, fatigue]. Not on the map, because they no longer existed, had left the
+// front or fought wholly off the map (Kalinin to the north, Kursk to the south): s19, s24, s29, s32, s40, g6, g8, g23,
+// g27, g48. Moscow, Tula and Ryazan are Russian, every other city German; Tula is half encircled, not cut off.
+const COUNTER_START = {
+  units: {
+    s30: [10, 0, "full", 2],
+    s1sh: [10, 1, "full", 2],
+    s16: [10, 2, "full", 7],
+    s20: [11, 2, "full", 1],
+    s5: [9, 3, "reduced", 5],
+    s2gc: [10, 3, "reduced", 5],
+    s33: [9, 4, "reduced", 6],
+    s43: [10, 4, "reduced", 5],
+    s49: [10, 5, "reduced", 5],
+    s50: [10, 6, "reduced", 6],
+    s1gc: [11, 5, "full", 6],
+    s10: [12, 5, "full", 1],
+    s3: [11, 8, "reduced", 5],
+    s13: [11, 9, "reduced", 5],
+    g41: [8, 0, "reduced", 9],
+    g56: [9, 1, "reduced", 8],
+    g46: [9, 2, "full", 9],
+    g5: [8, 1, "full", 8],
+    g40: [7, 2, "full", 9],
+    g9: [8, 2, "full", 8],
+    g7: [7, 3, "full", 5],
+    g20: [8, 3, "full", 9],
+    g57: [7, 4, "reduced", 5],
+    g12: [8, 4, "full", 4],
+    g13: [9, 5, "full", 5],
+    g42: [9, 6, "full", 8],
+    g24: [11, 6, "reduced", 9],
+    g53: [11, 7, "reduced", 8],
+    g47: [12, 6, "reduced", 8],
+    g35: [10, 8, "reduced", 6],
+    g34: [11, 10, "full", 7],
+  },
+  soviet: ["10,2", "10,6", "13,5"],
+};
+// The game of 5 December starts as a game saved at the end of the German turn 8: the Russian turn 8 begins with its
+// reinforcement step (the counteroffensive order, the ski battalions and the new partisan bands). The two bands
+// fighting since the summer are behind the German lines; the stay-behind groups of the towns lost in October are not
+// shown on their own. The 1st Shock Army has been in the line since November (its order is not shown again); the
+// Germans took no decision about winter clothing.
+function startCounterScenario() {
+  const units = JSON.parse(JSON.stringify(b4mDefaultUnits)).map(function (u) {
+    const p = COUNTER_START.units[u.id];
+    return Object.assign(u, p ? { position: { x: p[0], y: p[1] }, strength: p[2], fatigue: p[3] } : { position: null, absent: !0 }, { fought: !1, moved: !1, ski: !1 });
+  });
+  b4mSave = {
+    units: units,
+    cities: b4mGrid
+      .filter(function (h) {
+        return h.city && "none" !== h.city;
+      })
+      .map(function (h) {
+        return { position: { x: h.x, y: h.y }, control: COUNTER_START.soviet.indexOf(h.x + "," + h.y) > -1 ? "soviet" : "german" };
+      }),
+    battles: [],
+    current_turn: { turn: WINTER_START, army: "german", phase: "movement", subphase: "" },
+    followingReinforcement: !1,
+    function_name: "reinforcementPhase",
+    play_ai_as: playAIAs,
+    scenario: "counter",
+    partisans: INITIAL_PARTISANS.map(function (b) {
+      return { x: b.x, y: b.y, strength: b.strength, acted: !1 };
+    }),
+    liberationBonus: 0,
+    decisions: { shockArmy: 4 },
+    casualties: { german: 0, soviet: 0 },
+    railCuts: [],
+    cityStocks: { "10,2": { owner: "soviet", value: CITY_STOCK_CAP["10,2"] }, "10,6": { owner: "soviet", value: CITY_STOCK_CAP["10,6"] } },
+    partisanGuides: [],
+    partisanTowns: [],
+    stayBehindPending: [],
+    stayBehindDone: Object.keys(STAY_BEHIND),
+  };
+  continueFromSave();
 }
 // the briefing of an introductory scenario, on paper, when it begins
 function showScenarioBriefing() {
@@ -10088,62 +10210,241 @@ function initMenu() {
   } catch (e) {}
   (menuText(), showMenu(chosen ? "main" : "lang"));
 }
-// The results of the introductory scenario Vyazma and Bryansk (turns 1 and 2), against what the Russians held on
-// 17 October 1941: Moscow, Tula, Ryazan and Mozhaisk (the Germans broke into Mozhaisk on the 18th).
+// The results of the introductory scenario Vyazma and Bryansk (turns 1 and 2). The grade is measured against what the
+// Russians held on 17 October 1941 (Moscow, Tula, Ryazan, Mozhaisk; the Germans broke into Mozhaisk on the 18th), but
+// the paper of 17 October tells only what happened in the game (endingFacts), the line of the grade and what the result
+// brings for the war after it. In 1941 (Samsonov, ch. 7, pp. 218-219, 226): the armies surrounded at Vyazma tied down
+// 28 enemy divisions and won the time to man the Mozhaisk line; from 20 October Moscow was under a state of siege;
+// Typhoon resumed in mid-November, on frozen ground.
 const SCENARIO_ENDING_TEXTS = {
   typhoon: {
+    // every line is true of any game that ends with its grade: what only some games see (the pockets, a given town)
+    // is told by the facts of the game before it
     german: {
       germanDecisive: [
         ["Moscow has fallen", "莫斯科陷落了"],
-        ["The pockets are closed, and the panzer spearheads did not wait for the rain: they broke into Moscow and held it to 17 October 1941. [[Moscow is in German hands]].", "包围圈已经合拢，装甲先头部队没有等秋雨来，就冲进了莫斯科，并一直守到 1941 年 10 月 17 日。[[莫斯科落入德军手中]]。"],
+        ["The panzer spearheads did not wait for the rain: they broke into Moscow and hold it. [[Moscow is in German hands]].", "装甲先头部队没有等秋雨来，就冲进了莫斯科并守住了它。[[莫斯科落入德军手中]]。"],
+        ["The Bolsheviks have lost their capital and the junction of their railways before the winter. The army group winters in the city, and [[the advance goes on from Moscow in the spring]].", "布尔什维克在入冬以前丢了首都和铁路枢纽。集团军群在城里过冬，[[春天从莫斯科继续前进]]。"],
       ],
       germanMajor: [
-        ["The double battle is won", "双重合围战大获全胜"],
-        ["More Russian towns have fallen than by 17 October 1941. The armies in the pockets are destroyed; [[the Mozhaisk line is all that stands before Moscow]].", "陷落的俄国城镇比 1941 年 10 月 17 日还多。圈内的集团军已被歼灭；[[莫斯科前面只剩莫扎伊斯克防线了]]。"],
+        ["The Russian front has collapsed", "俄国人的战线崩溃了"],
+        ["The panzer corps have broken through on both wings: [[the Russian front before Moscow is torn open]].", "装甲军在两翼突破：[[莫斯科前面的俄国战线被撕开了]]。"],
+        ["The road to Moscow lies open, and the Russians cannot close it before the panzers come. [[The mud slows the pursuit, but does not stop it.]]", "通往莫斯科的路敞开了，俄国人来不及赶在装甲部队之前把它堵上。[[泥泞拖慢了追击，却挡不住它。]]"],
       ],
       germanWin: [
-        ["The pockets are closed", "包围圈合拢了"],
-        ["The army group has taken more than it did by 17 October 1941. The Wehrmacht communiqué counts the prisoners; [[then the rain begins]].", "集团军群拿下的地方比 1941 年 10 月 17 日多。国防军公报在清点俘虏；[[然后秋雨来了]]。"],
+        ["The breakthrough has succeeded", "突破成功"],
+        ["The Wehrmacht communiqué reads out the towns taken; [[then the rain begins]].", "国防军公报在宣读攻占的城市；[[然后秋雨来了]]。"],
+        ["The pursuit sinks into the mud. The Russians use the time to bring their reserves to the lines before Moscow, and [[Moscow must wait for a second offensive]].", "追击陷进了泥泞。俄国人利用这段时间把预备队调上莫斯科前面的防线，[[莫斯科要等第二次攻势了]]。"],
       ],
       historical: [
-        ["As in October 1941", "和 1941 年 10 月一样"],
-        ["Vyazma and Bryansk are taken and the pockets are being emptied, as in October 1941. But the Russians still hold Mozhaisk, and [[the roads are turning to mud]].", "维亚济马和布良斯克已被攻占，包围圈正在肃清，和 1941 年 10 月一样。但俄国人还守着莫扎伊斯克，[[道路正在变成烂泥]]。"],
+        ["The mud has come", "泥泞来了"],
+        ["The Russians still bar the road to Moscow, and [[the roads are turning to mud]].", "俄国人仍挡在通往莫斯科的路上，[[道路正在变成烂泥]]。"],
+        ["The offensive stalls in the mud, and the Russians man the lines before Moscow behind it. [[It starts again only in mid-November, on frozen ground.]]", "攻势在泥泞中停顿，俄国人趁机在莫斯科前面布防。[[要到 11 月中旬地面冻硬，攻势才重新开始。]]"],
       ],
       sovietWin: [
-        ["The pockets have leaked", "包围圈漏了"],
-        ["The Russian armies have broken out of the ring, and they hold more than they did on 17 October 1941. [[The decisive battle has not been won.]]", "俄国集团军冲出了包围，他们守住的地方比 1941 年 10 月 17 日还多。[[决定性的会战没有打赢。]]"],
+        ["The Russians have held", "俄国人守住了"],
+        ["The Russian front has not been broken. [[The decisive battle has not been won.]]", "俄国人的战线没有被打垮。[[决定性的会战没有打赢。]]"],
+        ["The army group meets the mud [[with no decisive battle behind it]], and before it a Russian front that holds together.", "集团军群迎来泥泞时，[[身后没有一场决定性的胜仗]]，前面是一条连成一线的俄国战线。"],
       ],
       sovietDecisive: [
         ["The offensive is stuck", "攻势受阻"],
-        ["The panzer pincers never met. The Russian front stands west of where it stood on 17 October 1941, and [[the mud is coming]].", "装甲钳形始终没有合拢。俄国人的战线还在 1941 年 10 月 17 日那条线以西，[[而泥泞就要来了]]。"],
+        ["The panzer pincers could not tear the Russian front open, and [[the mud is coming]].", "装甲钳形没能撕开俄国人的战线，[[而泥泞就要来了]]。"],
+        ["The first blow of Typhoon has missed: the Russian armies before Moscow stand unbroken, and [[the army group has to begin again in the mud]].", "“台风”的第一击落空了：莫斯科前面的俄国集团军没有被打垮，[[集团军群只能在泥泞里重新开始]]。"],
       ],
     },
     soviet: {
       germanDecisive: [
         ["The enemy has broken into the capital", "敌人攻入了首都"],
-        ["The fronts before Moscow have been broken, the armies of Vyazma and Bryansk lost, and the enemy holds the capital. [[The war is not over: the Soviet people will take Moscow back!]]", "莫斯科前面的各方面军被突破，维亚济马和布良斯克的集团军覆没，敌人占领了首都。[[战争还没有结束：苏联人民一定会把莫斯科夺回来！]]"],
+        ["The fronts before Moscow have been broken, and the enemy holds the capital. [[The war is not over: the Soviet people will take Moscow back!]]", "莫斯科前面的各方面军被突破，敌人占领了首都。[[战争还没有结束：苏联人民一定会把莫斯科夺回来！]]"],
+        ["The government is in Kuibyshev, and the factories have gone east. Behind a new front the country forms new armies: [[the whole people will go on fighting]].", "政府已在古比雪夫，工厂已经东迁。全国在新的战线后面组建新的集团军：[[全体人民的斗争不会停止]]。"],
       ],
       germanMajor: [
         ["Heavy fighting on the Western direction", "西方向激战"],
-        ["The enemy holds more of our towns than on 17 October 1941. The surrounded armies fight on; [[the reserves are gathering on the Mozhaisk line]].", "敌人占领的我方城镇比 1941 年 10 月 17 日还多。被围的集团军仍在战斗；[[预备队正在莫扎伊斯克防线集结]]。"],
+        ["Our fronts fall back in heavy fighting; [[the reserves of the Stavka are hurrying to the capital]].", "我们的各方面军在激战中后退；[[大本营预备队正赶往首都]]。"],
+        ["The enemy is close to the capital. From 20 October Moscow is under a state of siege, and [[the whole city goes out to dig its defences]].", "敌人逼近了首都。10 月 20 日起莫斯科实行戒严，[[全城的人都出去修筑工事]]。"],
       ],
       germanWin: [
-        ["The armies fight in the encirclement", "被围的集团军仍在战斗"],
-        ["The enemy has taken more than by 17 October 1941. Every day the surrounded armies hold [[is a day won for the defence of Moscow]].", "敌人拿下的地方比 1941 年 10 月 17 日多。被围的集团军多坚持一天，[[就为保卫莫斯科多赢得一天]]。"],
+        ["The situation on the Western direction is grave", "西方向局势危急"],
+        ["Our troops fall back fighting: [[every day they hold is a day won for the defence of Moscow]].", "我军边打边退：[[多坚持一天，就为保卫莫斯科多赢得一天]]。"],
+        ["The enemy is nearer the capital. The Stavka brings its reserves to the lines before Moscow, and from 20 October the city is under a state of siege: [[the capital prepares to fight in its streets]].", "敌人离首都更近了。大本营把预备队调上莫斯科前面的防线，10 月 20 日起莫斯科实行戒严：[[首都准备在街道上战斗]]。"],
       ],
       historical: [
-        ["As in October 1941", "和 1941 年 10 月一样"],
-        ["Vyazma and Bryansk have fallen, as in October 1941, but Mozhaisk, Tula and Moscow hold. [[The blood of the surrounded armies was not shed in vain.]]", "维亚济马和布良斯克失守，和 1941 年 10 月一样，但莫扎伊斯克、图拉和莫斯科守住了。[[被围部队流的血没有白流。]]"],
+        ["The capital holds", "首都守住了"],
+        ["The armies of the Western direction have paid for time with their blood: [[the road to the capital has not been opened]].", "西方向的各集团军用鲜血换来了时间：[[通往首都的路没有被打开]]。"],
+        ["The enemy's offensive stops in the mud. The Stavka uses the time to bring its reserves to the lines before Moscow: [[the road to the capital is barred again]].", "敌人的进攻在泥泞里停了下来。大本营利用这段时间把预备队调上莫斯科前面的防线：[[通往首都的路重新被堵住了]]。"],
       ],
       sovietWin: [
         ["The enemy is held", "敌人被挡住了"],
-        ["Our armies have broken out of the ring and hold more than they did on 17 October 1941. [[The enemy's plan is failing.]]", "我军冲出了包围，守住的地方比 1941 年 10 月 17 日还多。[[敌人的计划正在破产。]]"],
+        ["Our troops have held their ground: [[the enemy's plan is failing]].", "我军守住了阵地：[[敌人的计划正在破产]]。"],
+        ["The enemy has not broken our armies before the winter. The mud has come, and [[the front before Moscow has not been opened]].", "敌人没能在入冬前打垮我们的集团军。泥泞来了，[[莫斯科前面的战线没有被打开]]。"],
       ],
       sovietDecisive: [
         ["The enemy's offensive has failed", "敌人的进攻失败了"],
-        ["The fascist pincers never closed. Our front stands west of where it stood on 17 October 1941: [[the road to Moscow is barred]].", "法西斯的钳形攻势始终没有合拢。我们的战线还在 1941 年 10 月 17 日那条线以西：[[通往莫斯科的路被堵死了]]。"],
+        ["The fascist pincers have been broken: [[the road to Moscow is barred]].", "法西斯的钳形攻势被打破了：[[通往莫斯科的路被堵死了]]。"],
+        ["Our armies before Moscow stand unbroken, and the enemy's “decisive battle” has come to nothing. [[He must begin again in the mud, against a front that holds.]]", "我们在莫斯科前面的集团军没有被打垮，敌人的“决战”落空了。[[他只能在泥泞里，对着一条守得住的战线重新开始。]]"],
       ],
     },
+  },
+  // The counter-blow before Moscow (turns 8 and 9). The grade is measured against what the Red Army held on 15 December
+  // 1941 (Moscow, Tula, Ryazan), but the papers, dated that day, tell only what happened in the game played
+  // (endingFacts), then the line of the grade, then what the result brings for the war after it (DECEMBER_OUTLOOK).
+  counter: {
+    soviet: {
+      germanDecisive: [
+        ["The enemy has broken into the capital", "敌人攻入了首都"],
+        ["Our counter-offensive did not stop the fascist hordes. [[The war is not over: the Soviet people will take Moscow back!]]", "我军的反攻没能挡住法西斯匪帮。[[战争还没有结束：苏联人民一定会把莫斯科夺回来！]]"],
+        DECEMBER_OUTLOOK.soviet.germanDecisive,
+      ],
+      germanMajor: [
+        ["Stubborn fighting before the capital", "首都城下的顽强战斗"],
+        ["The counter-offensive has come to a halt; [[the reserves must be thrown in again]].", "反攻陷入停顿，[[必须再次投入预备队]]。"],
+        DECEMBER_OUTLOOK.soviet.germanMajor,
+      ],
+      germanWin: [
+        ["The counter-offensive is held up", "反攻受阻"],
+        ["Our troops fight fiercely in the snow, but [[the enemy's flank groupings have not been smashed]].", "我军在雪地里激烈战斗，但[[敌人的两翼突击集团还没有被粉碎]]。"],
+        DECEMBER_OUTLOOK.soviet.germanWin,
+      ],
+      historical: [
+        ["The enemy's plan to take Moscow has failed", "敌人夺取莫斯科的计划破产了"],
+        ["The enemy's offensive on the capital has failed: [[the German plan to encircle and take Moscow has collapsed]].", "敌人对首都的进攻失败了：[[德军包围和夺取莫斯科的计划破产了]]。"],
+        DECEMBER_OUTLOOK.soviet.historical,
+      ],
+      sovietWin: [
+        ["The enemy is routed", "敌人被击溃了"],
+        ["The German-fascist divisions retreat, abandoning their guns and vehicles in the snow: [[the rout that began at Moscow rolls on to the west]].", "德国法西斯各师丢下火炮和车辆在雪地里后撤：[[对敌人的粉碎从莫斯科城下开始，正滚滚向西]]。"],
+        DECEMBER_OUTLOOK.soviet.sovietWin,
+      ],
+      sovietDecisive: [
+        ["The rout of the German armies before Moscow", "德军在莫斯科城下的覆灭"],
+        ["The enemy has been beaten before Moscow. [[The myth of the invincibility of the Hitlerite army lies buried in the snows before Moscow.]]", "敌人在莫斯科城下被打败了。[[希特勒军队不可战胜的神话被埋葬在莫斯科城下的雪地里。]]"],
+        DECEMBER_OUTLOOK.soviet.sovietDecisive,
+      ],
+    },
+    german: {
+      germanDecisive: [
+        ["Moscow has fallen", "莫斯科陷落了"],
+        ["The Russian counter-offensive has broken down. [[The capital of the Bolsheviks is in German hands.]]", "俄国人的反攻垮了。[[布尔什维克的首都落入德军手中。]]"],
+        DECEMBER_OUTLOOK.german.germanDecisive,
+      ],
+      germanMajor: [
+        ["The Russian offensive is beaten off", "俄国人的进攻被击退了"],
+        ["The Russian attacks broke down before our positions: [[the line before Moscow holds]].", "俄国人的进攻在我军阵地前垮了：[[莫斯科城下的战线守住了]]。"],
+        DECEMBER_OUTLOOK.german.germanMajor,
+      ],
+      germanWin: [
+        ["The front holds", "战线守住了"],
+        ["The troops stand in the frost without their winter clothing, but [[the Russian attacks have been held]].", "部队没有冬装，站在严寒里，但[[俄国人的进攻被挡住了]]。"],
+        DECEMBER_OUTLOOK.german.germanWin,
+      ],
+      historical: [
+        ["Winter defence before Moscow", "莫斯科城下转入冬季防御"],
+        ["The attack on Moscow has been called off, and the divisions go over to the defence in the frost: [[Moscow has not been taken]].", "对莫斯科的进攻停止了，各师在严寒中转入防御：[[莫斯科没有拿下]]。"],
+        DECEMBER_OUTLOOK.german.historical,
+      ],
+      sovietWin: [
+        ["The front gives way", "战线在后退"],
+        ["Guns and vehicles are left in the snow; [[the army group is fighting for its life]].", "火炮和车辆被丢在雪地里；[[集团军群在为生存而战]]。"],
+        DECEMBER_OUTLOOK.german.sovietWin,
+      ],
+      sovietDecisive: [
+        ["Rout in the snow", "雪地里的溃败"],
+        ["The army group has been beaten before Moscow. [[What befell Napoleon in 1812 has befallen the army group.]]", "集团军群在莫斯科城下被打败了。[[1812 年拿破仑的遭遇，落到了集团军群头上。]]"],
+        DECEMBER_OUTLOOK.german.sovietDecisive,
+      ],
+    },
+  },
+};
+// What happened in the game, told by the paper that announces the result: the towns freed and lost since the start of
+// the scenario and the enemy's losses in men. [english, chinese]
+function endingFacts(paper, startSoviet, since) {
+  const soviet = "soviet" === paper,
+    key = function (h) {
+      return h.x + "," + h.y;
+    },
+    cities = b4mGrid
+      .filter(function (h) {
+        return h.city && "none" !== h.city;
+      })
+      .map(function (h) {
+        return grid.get({ x: h.x, y: h.y });
+      }),
+    freed = cities.filter(function (h) {
+      return startSoviet.indexOf(key(h)) < 0 && "soviet" === h.control;
+    }),
+    lost = cities.filter(function (h) {
+      return startSoviet.indexOf(key(h)) > -1 && "soviet" !== h.control;
+    }),
+    held = cities.filter(function (h) {
+      return startSoviet.indexOf(key(h)) > -1 && "soviet" === h.control;
+    }),
+    en = function (list) {
+      const n = list.map(function (h) {
+        return CITY_NAMES[key(h)];
+      });
+      return n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1] : n[0];
+    },
+    zh = function (list) {
+      return list
+        .map(function (h) {
+          return CITY_NAMES_ZH[key(h)];
+        })
+        .join("、");
+    },
+    // a long list of towns still held is shortened to the great cities and a number
+    heldEn = function (verb) {
+      if (held.length <= 4) return en(held) + (held.length > 1 ? verb[1] : verb[0]);
+      const big = held.filter(function (h) {
+        return "moscow" === h.city || "major" === h.city;
+      });
+      return (big.length ? big.map(function (h) {
+        return CITY_NAMES[key(h)];
+      }).join(", ") + " and " + (held.length - big.length) + " other towns" : held.length + " towns") + verb[1];
+    },
+    heldZh = function (tail) {
+      if (held.length <= 4) return zh(held) + tail;
+      const big = held.filter(function (h) {
+        return "moscow" === h.city || "major" === h.city;
+      });
+      return (big.length ? big.map(function (h) {
+        return CITY_NAMES_ZH[key(h)];
+      }).join("、") + "等 " + held.length + " 座城市" : held.length + " 座城市") + tail;
+    },
+    losses = currentLosses(),
+    enemyLost = soviet ? losses.german : losses.soviet,
+    e = [],
+    z = [];
+  soviet
+    ? (freed.length && (e.push("Our troops have liberated " + en(freed) + "."), z.push("我军解放了" + zh(freed) + "。")),
+      lost.length && (e.push("The enemy has occupied " + en(lost) + "."), z.push("敌人占领了" + zh(lost) + "。")),
+      held.length && (e.push(heldEn([" remains in our hands.", " remain in our hands."])), z.push(heldZh("仍在我们手中。"))),
+      enemyLost > 0 && (e.push("In these battles the enemy has lost " + fmtMen(enemyLost) + " men."), z.push("敌人在这些战斗中损失了 " + fmtMen(enemyLost) + " 人。")))
+    : (lost.length && (e.push("Our troops have taken " + en(lost) + "."), z.push("我军攻占了" + zh(lost) + "。")),
+      freed.length && (e.push("The Russians have retaken " + en(freed) + "."), z.push("俄国人夺回了" + zh(freed) + "。")),
+      held.length && (e.push(heldEn([" is still in Russian hands.", " are still in Russian hands."])), z.push(heldZh("仍在俄国人手中。"))),
+      enemyLost > 0 && (e.push("The Russians have lost " + fmtMen(enemyLost) + " men."), z.push("俄国人损失了 " + fmtMen(enemyLost) + " 人。")));
+  // the first sentence says since when
+  e.length && (e[0] = since[0] + ", " + e[0].charAt(0).toLowerCase() + e[0].slice(1));
+  z.length && (z[0] = since[1] + "，" + z[0]);
+  return [e.join(" ") + " ", z.join("")];
+}
+// the cities the Russians held when the scenario began: on 2 October 1941 (the data of the map) or on 5 December
+const OPENING_SOVIET_CITIES = b4mGrid
+  .filter(function (h) {
+    return h.city && "none" !== h.city && "soviet" === h.control;
+  })
+  .map(function (h) {
+    return h.x + "," + h.y;
+  });
+const SCENARIO_ENDING_FACTS = {
+  typhoon: function (paper) {
+    return endingFacts(paper, OPENING_SOVIET_CITIES, ["Since 2 October", "10 月 2 日以来"]);
+  },
+  counter: function (paper) {
+    return endingFacts(paper, COUNTER_START.soviet, ["Since 5 December", "12 月 5 日以来"]);
+  },
+  campaign: function (paper) {
+    return endingFacts(paper, OPENING_SOVIET_CITIES, ["Since 2 October", "10 月 2 日以来"]);
   },
 };
 // ---------------------------------------------------------------- The closing scene
@@ -10299,6 +10600,15 @@ function startGameVsGermanAI() {
 }
 function continueFromSave() {
   b4mUnits = b4mSave.units.slice();
+  // a save keeps the figures of each unit; those of the Guards cavalry corps were lowered from 6-3 to 4-2 (v1.10.41),
+  // so a saved cavalry corps takes the figures of the game as it is now (only they: an army that took in the NKVD
+  // brigade changes its own figures in the game)
+  b4mUnits = b4mUnits.map(function (u) {
+    const d = "cavalry" === u.type && b4mDefaultUnits.find(function (e) {
+      return e.id === u.id;
+    });
+    return d ? Object.assign({}, u, { combatFull: d.combatFull, combatReduced: d.combatReduced, movement: d.movement }) : u;
+  });
   for (const e of b4mDefaultUnits)
     b4mUnits.some(function (t) {
       return t.id === e.id;
@@ -10516,7 +10826,9 @@ function startGame() {
     startReadyMarkers(),
     b4mSave
       ? continueFromSave()
-      : (drawPositionedUnits(), turn1GermanSetupPhase(board, hexHighlights, countersHighlights)));
+      : scenarioOf(scenarioId).start
+        ? scenarioOf(scenarioId).start()
+        : (drawPositionedUnits(), turn1GermanSetupPhase(board, hexHighlights, countersHighlights)));
 }
 // ---------------------------------------------------------------- Title screen: the autumn of 1941
 // Four steps before the battle, each told with the words of the time in the original language (a Sovinformburo
@@ -10752,7 +11064,7 @@ window.addEventListener("load", function () {
 // Chinese at the source; the dispatches and the help have a Chinese twin of their own.
 const CITY_NAMES_ZH = {
   "1,4": "斯摩棱斯克",
-  "2,6": "罗斯拉夫尔",
+  "2,6": "罗斯拉夫利",
   "4,8": "布良斯克",
   "5,1": "勒热夫",
   "5,3": "维亚济马",

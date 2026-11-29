@@ -18,7 +18,7 @@
 <aside class="c key">
   <ul>
     <li>A wargame of the Battle of Moscow, October to December 1941: the Germans attack, the Red Army defends and then strikes back; the campaign has 9 turns (<a class="x">1.1</a>).</li>
-    <li>In every turn the Germans play first, then the Russians, each in four phases: replacements, special movement, combat, movement (<a class="x">1.2</a>).</li>
+    <li>In every turn the Germans play first, then the Russians (only “The counter-blow before Moscow” begins with the Russian turn 8), each in four phases: replacements, special movement, combat, movement (<a class="x">1.2</a>).</li>
     <li>The panel at the top right always says what to do: when you are done, tick the box in it, then press the arrow button that appears (<a class="x">1.3.3</a>).</li>
     <li>For a first game, play the introductory scenario “Vyazma and Bryansk” as the Germans against the computer (<a class="x">1.4</a>).</li>
   </ul>
@@ -48,7 +48,7 @@
 
 <section class="rule" id="1.2">
   <h2><span class="rn">1.2</span> A Turn in Five Minutes</h2>
-  <p class="brief">In every turn the Germans play first and the Russians second; each side goes through four phases in order, replacements, special movement, combat and movement, and finishes one before the next begins.</p>
+  <p class="brief">In every turn the Germans play first and the Russians second (“The counter-blow before Moscow” begins with the Russian turn 8, and there is no German turn 8); each side goes through four phases in order, replacements, special movement, combat and movement, and finishes one before the next begins.</p>
   <ol>
     <li><strong>Replacements</strong>: spend <a class="t" href="glossary.html#replacements">replacement</a> steps to bring an eliminated unit back onto the map, reduced, or to bring a reduced unit back to full strength (see <a class="x">12</a>). Before that the Russians have a reinforcement step: new units come in and the partisans act (see <a class="x">3.4.1</a>).</li>
     <li><strong>Special movement</strong>: for the Germans only the panzer corps move; for the Russians only units that start the phase on a railway move, along it (see <a class="x">5</a>).</li>
@@ -76,9 +76,9 @@
     <p class="brief">The first time you open the game you choose a language; then comes the main menu: Continue the game, New game, Achievements, Rules library, 中文 · English.</p>
     <ul>
       <li><strong>Continue the game</strong>: shown only when there is a saved game (<a class="x">1.3.12</a>).</li>
-      <li><strong>New game</strong>: opens “Choose a scenario” with three scenario cards (<a class="x">SC</a>). An introductory card has two buttons, “Play Germany against the computer” and “Two players at one screen”; a scenario still being researched shows only a note on the research and cannot be started.</li>
+      <li><strong>New game</strong>: opens “Choose a scenario” with three scenario cards (<a class="x">SC</a>). An introductory card has two buttons, “Play Germany against the computer” or “Play the Soviet Union against the computer”, and “Two players at one screen”; a scenario still being researched would show only a note on the research and could not be started (there is none at present).</li>
       <li><strong>Open the campaign</strong>: the campaign first tells the autumn of 1941 in four steps (Kiev, Yelnya, the defence lines, Typhoon), with photographs, film and documents of the time; then you choose “Play Germany” or “Play the Soviet Union” (both against the computer) or “Two players at one screen”.</li>
-      <li>An introductory scenario begins with a written briefing; press “To your orders” to start turn 1.</li>
+      <li>An introductory scenario begins with a written briefing; press “To your orders” to start its first turn: the German turn 1 in “Vyazma and Bryansk”, the Russian turn 8 in “The counter-blow before Moscow”.</li>
       <li>“← Back” on the scenario and campaign screens returns to the screen before.</li>
     </ul>
   </section>
@@ -102,15 +102,11 @@
     </aside>
   </section>
 
-  <section class="rule" id="1.3.4">
+  <section class="rule" id="1.3.4" data-rev="0.9.2">
     <h3><span class="rn">1.3.4</span> Golden Frames</h3>
-    <p class="brief">In your turn a golden frame breathes around each of your units that can still act in the phase; it goes as soon as the unit has acted.</p>
-    <ul>
-      <li>Movement phase: units that have not moved and have somewhere to go.</li>
-      <li>Special movement phase: German panzer corps that have not moved and have somewhere to go, or Russian units that can move by rail.</li>
-      <li>Announcing battles: units next to an enemy unit not yet announced as a defender, not yet in a battle, and below fatigue level 3.</li>
-    </ul>
-    <p>While a unit is selected for a move the frames step aside, so that the lit hexes are easy to see. There are no frames in the replacement phase or in the computer's turn.</p>
+    <p class="brief">Only in your special movement phase: a faint golden frame surrounds each unit that can still move, and goes once the unit has moved.</p>
+    <p>In the special movement phase only some units may move: German panzer corps that have not moved and have somewhere to go, and Russian units that can move by rail. The frames point them out. In the other phases every unit can act, and there are no frames.</p>
+    <p>While a unit is selected for a move the frames step aside, so that the lit hexes are easy to see. There are no frames in the computer's turn.</p>
   </section>
 
   <section class="rule" id="1.3.5">

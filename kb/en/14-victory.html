@@ -18,20 +18,20 @@
 <aside class="c key">
   <ul>
     <li>11 cities, 19 victory points in all: Moscow 5, Tula 3, Smolensk 3, the other 8 towns 1 each, for the side that holds them (<a class="x">14.1</a>).</li>
-    <li>When the last turn of the scenario ends, the Russian points minus the points of the cities the Red Army held on that date in 1941: 9 in the campaign, 10 in the introductory scenario (<a class="x">14.2</a>).</li>
+    <li>When the last turn of the scenario ends, the Russian points minus the points of the cities the Red Army held on that date in 1941: 9 in the campaign and in “The counter-blow before Moscow”, 10 in “Vyazma and Bryansk” (<a class="x">14.2</a>).</li>
     <li>A difference of +3 or more is a decisive victory of the Red Army, +1 or +2 a victory of the Red Army, 0 the historical result, −1 or −2 a German victory, −3 or less a German major victory (<a class="x">14.3</a>).</li>
     <li>A Moscow in German hands when the scenario ends is a German decisive victory, whatever the points (<a class="x">14.4</a>).</li>
     <li>Achievements are mementos: they change no rule and do not count for victory (<a class="x">14.6</a>).</li>
   </ul>
 </aside>
 
-<section class="rule" id="14.1">
+<section class="rule" id="14.1" data-rev="0.9.4">
   <h2><span class="rn">14.1</span> Victory Points</h2>
   <p class="brief">Each city is worth victory points to the side that holds it: Moscow 5, Tula 3, Smolensk 3, every other town 1; 19 points on the map in all.</p>
   <table class="chart">
     <caption>Table 14-1&emsp;The victory points of the cities</caption>
     <thead>
-      <tr><th>City</th><th class="num">Points</th><th>Held at the start by</th></tr>
+      <tr><th>City</th><th class="num">Points</th><th>Held at the start of the campaign by</th></tr>
     </thead>
     <tbody>
       <tr><td><a class="t" href="glossary.html#moscow">Moscow</a></td><td class="num">5</td><td>Russians</td></tr>
@@ -50,6 +50,9 @@
       <tr><td>Total</td><td class="num">19</td><td>At the start: Russians 15, Germans 4</td></tr>
     </tfoot>
   </table>
+  <aside class="c note">
+    <p>“Vyazma and Bryansk” starts as the campaign does. In “The counter-blow before Moscow” the Russians start with only Moscow, Tula and Ryazan (9 points), and the other 8 cities are German (10 points), see <a class="x">SC3</a>.</p>
+  </aside>
   <p>A city belongs to the side that entered it last; when a Russian attack eliminates or drives out a German garrison, the city is Russian again at once (see <a class="x">11</a>). A fallen Moscow, a ruin, still counts 5 points (<a class="x">13.4.1</a>). If the Germans pull back on turn 9, the Russians get 1 more <a class="t" href="glossary.html#victory-points">victory point</a> (<a class="x">13.2.6</a>).</p>
   <p>Click the turn bar at any time: the <a class="t" href="glossary.html#turn-report">turn report</a> shows both sides' current points and the 1941 points the scenario is measured against.</p>
   <aside class="c note">
@@ -57,7 +60,7 @@
   </aside>
 </section>
 
-<section class="rule" id="14.2">
+<section class="rule" id="14.2" data-rev="0.9.4">
   <h2><span class="rn">14.2</span> The Comparison with 1941</h2>
   <p class="brief">When the last turn of the scenario ends, the points of the cities the Red Army held on that date in 1941 are taken from the Russian victory points: the result is the difference.</p>
   <table class="chart">
@@ -67,6 +70,7 @@
     </thead>
     <tbody>
       <tr><td>Vyazma and Bryansk (introductory)</td><td>End of turn 2 (17 October 1941)</td><td>Moscow, Tula, Ryazan, Mozhaisk</td><td class="num">10</td></tr>
+      <tr><td>The counter-blow before Moscow (introductory)</td><td>End of turn 9 (15 December 1941)</td><td>Moscow, Tula, Ryazan</td><td class="num">9</td></tr>
       <tr><td>The Battle of Moscow</td><td>End of turn 9 (15 December 1941)</td><td>Moscow, Tula, Ryazan</td><td class="num">9</td></tr>
     </tbody>
   </table>
@@ -74,7 +78,7 @@
     <p>At the end of the campaign the Russians hold Moscow, Tula, Ryazan, Kaluga and Mozhaisk: 5 + 3 + 1 + 1 + 1 = 11, a difference of +2, a victory of the Red Army (<a class="x">14.3</a>).</p>
   </aside>
   <aside class="c note">
-    <p>The introductory scenario The counter-blow before Moscow (turns 8 and 9) cannot be started yet: its set-up is still being checked. It also ends with turn 9 and is measured against 9 points.</p>
+    <p>In “The counter-blow before Moscow” the Russians start with exactly these 9 points: holding Moscow, Tula and Ryazan is the historical result, and one more city retaken is a victory of the Red Army (<a class="x">SC3</a>).</p>
   </aside>
   <aside class="c hist">
     <p><span lang="ru">«18 октября противник ворвался в Можайск»</span> (“On 18 October the enemy broke into Mozhaisk”): on 17 October Mozhaisk was still Russian. The first stage of the counteroffensive ended only in early January 1942: <span lang="ru">«Освобождены были Московская и Тульская области, крупные города Калинин и Калуга»</span> (the Moscow and Tula regions and the large cities of Kalinin and Kaluga were liberated), and Army Group Centre was thrown back 100 to 250 km. On 15 December the counteroffensive was only ten days old.</p>
@@ -110,19 +114,20 @@
 <section class="rule" id="14.4">
   <h2><span class="rn">14.4</span> The Germans Hold Moscow</h2>
   <p class="brief">A Moscow in German hands when the scenario ends is a German decisive victory, whatever the victory points.</p>
-  <p>What counts is who holds Moscow at the end: if the Russians have taken the fallen city back, the result is graded on the points as usual, with Moscow's 5 for the Russians. The fall of Moscow does not end the game early (<a class="x">13.4.1</a>). This rule applies to the introductory scenario too.</p>
+  <p>What counts is who holds Moscow at the end: if the Russians have taken the fallen city back, the result is graded on the points as usual, with Moscow's 5 for the Russians. The fall of Moscow does not end the game early (<a class="x">13.4.1</a>). This rule applies to both introductory scenarios too.</p>
   <aside class="c warn">
     <p>Taking Moscow is not enough: the Germans must hold it to the end of the scenario. While they hold it the Red Army wears down every turn (<a class="x">13.4.1</a>), but once it is retaken every German unit gains 1 fatigue (<a class="x">13.4.2</a>).</p>
   </aside>
 </section>
 
-<section class="rule" id="14.5">
+<section class="rule" id="14.5" data-rev="0.9.4">
   <h2><span class="rn">14.5</span> The End of the Game</h2>
   <p class="brief">After the Russian Movement Phase of the last turn, press “To Final Results”: a full-screen dispatch announces the grade, both sides' victory points, the comparison with 1941, who holds each city and the losses of both sides.</p>
-  <p>Against the computer the result is announced in the paper of the player's side; with <a class="t" href="glossary.html#hotseat">two players at one screen</a>, in the paper of the side that came out ahead: the German paper for a German grade, the Russian one for the others, the historical result included. The Russian paper is the Soviet Information Bureau on Moscow radio, the German one the communiqué of the Wehrmacht High Command. The music depends on the paper and the result, but in either paper the three German grades share one piece. The introductory scenario is measured against 17 October 1941 and has its own ending texts.</p>
+  <p>Against the computer the result is announced in the paper of the player's side; with <a class="t" href="glossary.html#hotseat">two players at one screen</a>, in the paper of the side that came out ahead: the German paper for a German grade, the Russian one for the others, the historical result included. The Russian paper is the Soviet Information Bureau on Moscow radio, the German one the communiqué of the Wehrmacht High Command. The music depends on the paper and the result, but in either paper the three German grades share one piece. Each of the three scenarios has its own ending texts. The grade is measured against a date: 17 October 1941 for “Vyazma and Bryansk”, 15 December for “The counter-blow before Moscow” and the campaign; the ending texts themselves are the paper of that day and make no comparison with “1941”.</p>
+  <p>Victory and defeat look different. When the side announcing the result has won (for the Russians, the historical result too), the Russian paper has the photograph of the searchlights over the Kremlin and a red headline, stamped “In the last hour” (В последний час), and the German one is stamped “Special announcement” (Sondermeldung). When it has lost, the Russian paper has the photograph of Muscovites digging the defence lines in the autumn of 1941 and turns grey, stamped “Communiqué” (Сообщение); the German one is stamped “Wehrmacht report” (Wehrmachtbericht); the headline turns grey too. The ending texts tell only what happened in the game played: first the cities freed and lost since the scenario began and the enemy's losses in men, then the line of the grade, and a last paragraph on what the result brings for the war after it.</p>
   <p>Below the dispatch you can watch the <a class="t" href="glossary.html#closing-scene">closing scene</a> (the newsreels of that year of the side announcing the result), start a new game, or go back to the map to look at the final positions.</p>
   <aside class="c note">
-    <p>The losses (in men) are shown for information and do not count for victory. In the introductory scenario, if the Russian losses have reached 280,000 men, the result also mentions the pockets of Vyazma and Bryansk (<a class="x">13.5.5</a>).</p>
+    <p>The losses (in men) are shown for information and do not count for victory. In “Vyazma and Bryansk”, if the Russian losses have reached 280,000 men, the result also mentions the pockets of Vyazma and Bryansk (<a class="x">13.5.5</a>).</p>
   </aside>
 </section>
 

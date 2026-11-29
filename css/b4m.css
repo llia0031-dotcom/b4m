@@ -829,6 +829,63 @@ html[lang="zh-CN"] #splash_chronicle .chron_head {
     font-size: 1.05em;
 }
 
+/* what the result means for the rest of the war */
+.dispatch.ending .ending_outlook {
+    margin: 10px 0 4px 0;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.dispatch.order.ending .ending_outlook {
+    border-top-color: rgba(0, 0, 0, 0.25);
+}
+
+/* a lost game: the photograph and the paper in the grey of mourning, no red of victory */
+.dispatch_screen.lost .dispatch_photo img {
+    filter: grayscale(1) contrast(1.05) brightness(0.78);
+}
+
+#decision_overlay .dispatch.radio.ending.lost {
+    background-color: #1a1a19;
+    color: #d6d0c4;
+}
+
+.dispatch.radio.ending.lost .soviet_masthead,
+.dispatch.radio.ending.lost .mh_emblem {
+    color: #8c8278;
+}
+
+.dispatch.radio.ending.lost .se_star {
+    color: #7a2626;
+}
+
+.dispatch.radio.ending.lost .mh_translation {
+    color: #a9a194;
+    border-bottom-color: #4a4440;
+}
+
+.dispatch.radio.ending.lost .dispatch_head {
+    border-bottom-color: #4a4440;
+}
+
+.dispatch.radio.ending.lost .dispatch_stamp {
+    color: #a9a194;
+    border-color: #a9a194;
+}
+
+#decision_overlay .dispatch.ending.lost .dispatch_title {
+    color: #b9b2a6;
+}
+
+.dispatch.radio.ending.lost .key {
+    color: #ece5d6;
+    border-bottom-color: #6e655c;
+}
+
+#decision_overlay .dispatch.order.ending.lost .dispatch_title {
+    color: #4b4b4b;
+}
+
 /* the radio bulletin */
 .dispatch.radio {
     color: #f2e6c0;
@@ -1658,19 +1715,19 @@ img.die_roll {
     font-size: 0.9em;
 }
 
-/* the golden frames around the units that can still act: they breathe */
+/* the golden frames around the units that can still move in the special movement phase: a slow, faint breath */
 #ready_markers {
     pointer-events: none;
-    animation: ready_breathe 1.6s ease-in-out infinite;
+    animation: ready_breathe 2.4s ease-in-out infinite;
 }
 
 @keyframes ready_breathe {
-    0%, 100% { opacity: 0.55; }
-    50% { opacity: 1; }
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.85; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #ready_markers { animation: none; opacity: 0.85; }
+    #ready_markers { animation: none; opacity: 0.7; }
 }
 
 /* ---------------------------------------------------------------- The short help: how to play, on paper */
