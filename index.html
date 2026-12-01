@@ -20,11 +20,14 @@
     <!-- Apple touch icons -->
     <link rel="apple-touch-icon" href="icons/icon-152x152.png">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-192x192.png">
-    <link rel="stylesheet" type="text/css" href="css/font-awesome.min.css?v=1.10.49">
-    <link rel="stylesheet" type="text/css" href="css/b4m.css?v=1.10.49" />
-    <script src="js/honeycomb.min.js?v=1.10.49"></script>
-    <script src="js/briefings.js?v=1.10.49"></script>
-    <script src="js/b4m.js?v=1.10.49"></script>
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.min.css?v=1.10.60">
+    <link rel="stylesheet" type="text/css" href="css/b4m.css?v=1.10.60" />
+    <script src="js/honeycomb.min.js?v=1.10.60"></script>
+    <script src="js/mapdata.js?v=1.10.60"></script>
+    <script src="js/briefings.js?v=1.10.60"></script>
+    <script src="js/b4m.js?v=1.10.60"></script>
+    <!-- the interactive tutorials of the two introductory scenarios (research/tutorial_design.md): after b4m.js -->
+    <script src="js/tutorial.js?v=1.10.60"></script>
   </head>
   <body style="overflow: hidden;">
     <!-- Title screens, as the papers on a staff officer's desk in 1941 (built by b4m.js; the papers themselves are in
@@ -343,7 +346,7 @@
       <p>The campaign has nine turns (2 October to 15 December 1941); an introductory scenario plays two of them. The Germans play first, then the Russians, each in four phases (the introductory scenario of 5 December begins with the Russian turn 8: there is no German turn 8). The panel at the top right says what to do now; when you are done, tick the box in it (“No more movement required” and the like), then press the arrow button that appears.</p>
       <ol>
         <li><strong>Replacements</strong> — bring back an eliminated unit in a lit hex, or bring a half-strength unit back to full strength. Click the same hex again to take a step back.</li>
-        <li><strong>Special movement</strong> — Germans: only the panzer corps move. Russians: only units that start on a railway, along it.</li>
+        <li><strong>Special movement</strong> — Germans: only the motorised corps move. Russians: only units that start on a railway, along it.</li>
         <li><strong>Combat</strong> — first announce every battle: click an enemy unit; every unit of yours next to it that can attack joins in, and the odds are shown. Click one of them to leave it out, click it again to bring it back, then press <i class="fa fa-plus-circle" aria-hidden="true"></i>. Then the battles are fought one by one.</li>
         <li><strong>Movement</strong> — every unit may move, even one that moved in phase 2.</li>
       </ol>
@@ -368,7 +371,16 @@
         <dt>Victory</dt>
         <dd>Cities are worth points: Moscow 5, Tula 3, Smolensk 3, any other 1. <strong>Campaign</strong>: after turn 9 the Russian points are compared with December 1941 (Moscow, Tula, Ryazan: 9): more is a Russian win, fewer a German one, equal the historical result. <strong>Introductory scenario Vyazma and Bryansk</strong>: the comparison comes after turn 2, with 17 October 1941 (Moscow, Tula, Ryazan, Mozhaisk: 10). <strong>Introductory scenario The counter-blow before Moscow</strong>: after turn 9, with 15 December 1941 (9), as the campaign; the Russians start with exactly these 9 points. Germans holding Moscow at the end win outright.</dd>
       </dl>
-      <h3>4 · The charts</h3>
+      <h3>4 · Tutorial</h3>
+      <p>The two introductory scenarios, against the computer, <strong>teach you while you play</strong>.</p>
+      <ul>
+        <li><strong>On or off</strong>: the box <strong>With the tutorial (recommended)</strong> under each introductory scenario in the contents of the file (ticked at first).</li>
+        <li><strong>The slip</strong>: its first line is what to do now; the target is ringed in <strong>red pencil</strong>. A click elsewhere on the map does nothing.</li>
+        <li><strong>Its buttons</strong>: Hint, Restart lesson, Skip lesson, Quit tutorial.</li>
+        <li><strong>Again</strong>: a lesson already learned can be played again by its number in the contents of the file.</li>
+      </ul>
+      <p><button type="button" class="tut_reopen" style="display: none;">Open the tutorial again</button><span class="tut_reopen_none">Quit the tutorial? In an introductory scenario against the computer, a button here opens it again.</span></p>
+      <h3>5 · The charts</h3>
       <p>Terrain, combat results, air power, fatigue and the turns are printed to the right of the map.</p>
       <p class="help_more">The full rules, the designer's notes and the sources: <a href="kb/" target="_blank">rules library</a>.</p>
       </div>
@@ -381,7 +393,7 @@
       <p>完整会战共 9 回合（1941 年 10 月 2 日至 12 月 15 日），入门剧本只打其中两个回合。德军先走，苏军后走，每方四个阶段（12 月 5 日的入门剧本从苏方第 8 回合开始，德方没有第 8 回合）。右上角的面板会提示现在该做什么；做完先勾选面板里“不再移动”这类选项，再点随后出现的带箭头的按钮。</p>
       <ol>
         <li><strong>补充兵员</strong>：在点亮的格子里放回被消灭的部队，或把减员部队补成满编。再点一次刚操作的格子可以撤销这一步。</li>
-        <li><strong>特殊移动</strong>：德军只有装甲军能动；苏军只有开始时就在铁路上的部队能沿铁路机动。</li>
+        <li><strong>特殊移动</strong>：德军只有摩托化军能动；苏军只有开始时就在铁路上的部队能沿铁路机动。</li>
         <li><strong>战斗</strong>：先宣告本回合的全部战斗——点要进攻的敌军，相邻且能进攻的己方部队会自动编入，兵力比随即算出；不想让哪支参加，就点它一下撤出，再点一次重新编入；然后按 <i class="fa fa-plus-circle" aria-hidden="true"></i>。宣告完后逐场掷骰结算。</li>
         <li><strong>移动</strong>：所有部队都能移动，特殊移动里动过的也行。</li>
       </ol>
@@ -406,7 +418,16 @@
         <dt>胜负</dt>
         <dd>城市有胜利点：莫斯科 5，图拉 3，斯摩棱斯克 3，其他各 1。<strong>完整会战</strong>：第 9 回合结束后，把苏军的点数和 1941 年 12 月的实际情况（莫斯科、图拉、梁赞，9 点）比：多于 9 点苏军胜，少于 9 点德军胜，相等是历史结果。<strong>入门剧本“维亚济马—布良斯克合围”</strong>：第 2 回合结束后就比，对照 1941 年 10 月 17 日的实际情况（莫斯科、图拉、梁赞、莫扎伊斯克，10 点）。<strong>入门剧本“莫斯科城下的反突击”</strong>：和完整会战一样，第 9 回合结束后对照 1941 年 12 月 15 日（9 点）；苏军开局正好是这 9 点。德军守住莫斯科到最后就是德军决定性胜利。</dd>
       </dl>
-      <h3>四 · 图表</h3>
+      <h3>四 · 教程</h3>
+      <p>两个入门剧本（对战电脑）<strong>一边打一边教</strong>。</p>
+      <ul>
+        <li><strong>开关</strong>：卷内目录里每个入门剧本下面的<strong>带教程（推荐）</strong>，默认勾上。</li>
+        <li><strong>便条</strong>：第一行是这一步要做的事，目标用<strong>红铅笔</strong>圈出；点地图别处不生效。</li>
+        <li><strong>便条上的按钮</strong>：提示、重来本课、跳过本课、退出教程。</li>
+        <li><strong>重玩</strong>：学过的课，可以在卷内目录里点课号重玩。</li>
+      </ul>
+      <p><button type="button" class="tut_reopen" style="display: none;">重新打开教程</button><span class="tut_reopen_none">退出了教程？在对战电脑的入门剧本里，这里会出现重新打开的按钮。</span></p>
+      <h3>五 · 图表</h3>
       <p>地形效果、战斗结果、空军、疲劳和回合记录都印在地图右边。</p>
       <p class="help_more">完整规则、设计说明和史料：<a href="kb/" target="_blank">规则知识库</a>。</p>
       </div>

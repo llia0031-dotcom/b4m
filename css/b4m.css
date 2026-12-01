@@ -2163,3 +2163,48 @@ html[lang="en"] #cover_sub { font-size: 21px; letter-spacing: 0.12em; margin-lef
     background-size: cover;
     background-position: center;
 }
+
+/* ---------------------------------------------------------------- tutorial (js/tutorial.js): a typed slip clipped to the map, red and blue pencil (style A, research/tutorial_design.md) */
+#tut_pencil { position: fixed; left: 0; top: 0; z-index: 95; pointer-events: none; overflow: visible; }
+#tut_card { display: none; position: fixed; z-index: 105; box-sizing: border-box; padding: 14px 18px 12px; transform: rotate(-1.2deg); transform-origin: 30% 0; }
+#tut_card .tut_clip { position: absolute; left: 26px; top: -22px; }
+#tut_card .tut_head { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; border-bottom: 1px solid var(--st-ink); padding-bottom: 4px; margin-bottom: 9px; }
+#tut_card .tut_do { font-size: 22px; line-height: 1.35; font-weight: 700; }
+#tut_card .tut_do b { color: var(--st-red); font-weight: 700; }
+#tut_card .tut_why { font-size: 15px; line-height: 1.45; margin-top: 6px; color: var(--st-ink-faded); }
+#tut_card .tut_why a { color: var(--st-blue); }
+#tut_card .tut_wrong { color: var(--st-red); }
+#tut_card .tut_list { margin: 8px 0 0 1.2em; padding: 0; font-size: 16px; line-height: 1.5; }
+#tut_card .tut_stamp { display: inline-block; margin-left: 14px; padding: 0 6px; font-size: 19px; border: 2px solid currentColor; transform: rotate(-5deg); vertical-align: 2px; }
+#tut_card .tut_ops { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; }
+#tut_card .tut_ops button { font: inherit; color: var(--st-ink); background: none; border: 1.5px solid var(--st-ink); padding: 2px 8px; cursor: pointer; }
+#tut_card .tut_ops button:hover { background: rgba(43, 40, 41, 0.08); }
+#tut_card .tut_ops .tut_ok { color: var(--st-paper); background: var(--st-ink); }
+#tut_card .tut_ops .tut_x { margin-left: auto; border-color: transparent; color: var(--st-ink-faded); }
+#tut_card.tut_shake { animation: tut_shake 0.42s; }
+@keyframes tut_shake {
+  0%, 100% { transform: rotate(-1.2deg) translateX(0); }
+  20% { transform: rotate(-1.2deg) translateX(-9px); }
+  40% { transform: rotate(-1.2deg) translateX(8px); }
+  60% { transform: rotate(-1.2deg) translateX(-5px); }
+  80% { transform: rotate(-1.2deg) translateX(3px); }
+}
+.tut_frame { outline: 3px solid #b0302a !important; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(176, 48, 42, 0.2) !important; }
+.tut_flash, #tut_pencil.tut_flash g { animation: tut_flash 0.5s 4; }
+@keyframes tut_flash { 50% { opacity: 0.2; } }
+/* the "Set up the rest" button in the set-up panel */
+.tut_btn { display: block; margin: 10px 12px 4px; padding: 6px 12px; text-align: center; cursor: pointer; color: var(--st-ink); background: var(--st-paper); border: 1.5px solid var(--st-ink); font-size: 15px; }
+/* the inventory of the file: the tick box under an introductory scenario */
+.tut_pick { flex-basis: 100%; margin-top: 6px; font-size: 14px; }
+.tut_pick label { cursor: pointer; }
+.tut_pick .tut_lessons { margin-top: 4px; }
+.tut_pick .tut_lesson { font: inherit; min-width: 26px; margin: 0 4px 0 0; padding: 0 6px; cursor: pointer; color: var(--st-ink); background: none; border: 1.5px solid var(--st-ink); }
+@media (max-width: 800px) {
+  #tut_card { transform: none; padding: 10px 12px; }
+  #tut_card .tut_clip { display: none; }
+  #tut_card .tut_do { font-size: 18px; }
+  #tut_card .tut_why { font-size: 14px; }
+  #tut_card.tut_shake { animation: none; }
+}
+/* the help (question mark): open the tutorial again */
+#help_content .tut_reopen { font: inherit; margin: 4px 0 8px; padding: 3px 10px; cursor: pointer; color: inherit; background: none; border: 1.5px solid currentColor; }

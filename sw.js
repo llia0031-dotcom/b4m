@@ -2,7 +2,7 @@
 // Handles offline caching and resource serving
 
 // Cache version - increment this to force cache refresh
-const CACHE_VERSION = 'b4m-v1.10.49';
+const CACHE_VERSION = 'b4m-v1.10.60';
 const CACHE_NAME = `battle-for-moscow-${CACHE_VERSION}`;
 
 // All resources to precache for offline functionality
@@ -23,8 +23,12 @@ const PRECACHE_URLS = [
   // JavaScript files
   // The live site lists /b4m/js/b4m.js here, but that file 404s.
   'js/b4m.js',
+  // the data of the map: hexes, cities, layout (b4m.js reads it; loaded before it)
+  'js/mapdata.js',
   // the papers of the title screens and the briefings (orders, routes, maps)
   'js/briefings.js',
+  // the interactive tutorials of the two introductory scenarios
+  'js/tutorial.js',
   'js/honeycomb.min.js',
 
   // Local images
@@ -233,14 +237,16 @@ const PRECACHE_URLS = [
 // FILE_HASH (written by tools/bump_version.py, never by hand): the first 16 hex digits of the SHA-256 of each listed
 // file, carriage returns left out of the text files
 const FILE_HASH = {
-  'index.html': 'b19b5ed21ab32c93',
+  'index.html': '9363404fcc3a7fad',
   'rules.html': 'f8fe928ab3943f1e',
   'manifest.json': '8dace953155bb36c',
-  'css/b4m.css': 'b020d09327df6aa4',
+  'css/b4m.css': '448fe7df760722f6',
   'css/rules.css': '9bb2020e05423876',
   'css/explosion.png': '8c281a3704cb28d1',
-  'js/b4m.js': '16dec4e0514e9ea9',
-  'js/briefings.js': 'e747650b80d5fb94',
+  'js/b4m.js': '27553cdfaeb9fda7',
+  'js/mapdata.js': '9183912bff82de28',
+  'js/briefings.js': 'dd5abf168fdc98c5',
+  'js/tutorial.js': '13fcb02ecd536f13',
   'js/honeycomb.min.js': '016f49717fe00108',
   'img/1.png': 'dad7148f8f8194a2',
   'img/2.png': 'af9c1e8dd6d5174a',
@@ -359,55 +365,55 @@ const FILE_HASH = {
   'kb/index.html': 'ed3382a6903b61d8',
   'kb/assets/kb.css': 'b785a98f6e7fe048',
   'kb/assets/kb.js': '1c5f5e2c15c1eef7',
-  'kb/assets/nav.js': 'cc887efc36d542ba',
+  'kb/assets/nav.js': '7fcc049aa5d46c7f',
   'kb/zh/00-howto.html': 'f12d87d5f0d2b81b',
-  'kb/zh/01-start.html': '1d1ecc36208dd107',
-  'kb/zh/02-map-units.html': 'c3a3a8dbc1812401',
-  'kb/zh/03-sequence.html': '8907a445607f38e6',
-  'kb/zh/04-zoc.html': '9c27bcf1c7893b42',
-  'kb/zh/05-movement.html': 'bf21afbcb3fb8e95',
-  'kb/zh/06-combat.html': '295a1784a5558332',
-  'kb/zh/07-supply-fatigue.html': '28d48105f3e35d96',
-  'kb/zh/08-weather.html': '2eb3d31a56392149',
-  'kb/zh/09-special-units.html': '2be647e2195af149',
-  'kb/zh/10-air.html': 'ed087eedc80f70d1',
-  'kb/zh/11-cities.html': 'fa08448fb295b0cd',
-  'kb/zh/12-replacements.html': '6a99dfd441842fd0',
-  'kb/zh/13-decisions-events.html': '5d13e6e05f249e21',
-  'kb/zh/14-victory.html': 'e8f5c7fc206ba260',
-  'kb/zh/changelog.html': 'dbc9a313da1202c6',
-  'kb/zh/design-notes.html': '1bee7e0d20b6459a',
-  'kb/zh/faq.html': 'dd2d76fdd10c8bcb',
-  'kb/zh/glossary.html': '337cfd5cf79e3133',
-  'kb/zh/history.html': 'ec80957603716003',
-  'kb/zh/index.html': '65c75ff9e35b25dd',
-  'kb/zh/r-charts.html': '3f5a5b3bdea83046',
-  'kb/zh/scenarios.html': 'bab9a86a724fca4c',
-  'kb/zh/sources.html': '894703695e25a78f',
+  'kb/zh/01-start.html': '7eb685b1466f05a6',
+  'kb/zh/02-map-units.html': '3b130fefc9520e0d',
+  'kb/zh/03-sequence.html': '2da170a676aca966',
+  'kb/zh/04-zoc.html': 'e067bd55cc000768',
+  'kb/zh/05-movement.html': '5c8ed849b19ffa04',
+  'kb/zh/06-combat.html': '49b30e3c3375bfe0',
+  'kb/zh/07-supply-fatigue.html': '756e8b8c5f82cd6b',
+  'kb/zh/08-weather.html': '96d889a29a0633de',
+  'kb/zh/09-special-units.html': 'f7eb796cdf385578',
+  'kb/zh/10-air.html': 'bb7ef408acce12b2',
+  'kb/zh/11-cities.html': 'd081aee6525188e1',
+  'kb/zh/12-replacements.html': '0fedb7a873303711',
+  'kb/zh/13-decisions-events.html': '75f27c63c6ff1aa3',
+  'kb/zh/14-victory.html': 'ded7a850c92180c2',
+  'kb/zh/changelog.html': '3dd5cf6e2eeaef93',
+  'kb/zh/design-notes.html': '938508ac5de1ba69',
+  'kb/zh/faq.html': '1a5065d082faae9e',
+  'kb/zh/glossary.html': '68a005bbcef681e6',
+  'kb/zh/history.html': 'aef3349fac4ba65e',
+  'kb/zh/index.html': 'a6ccb168d2b93fd1',
+  'kb/zh/r-charts.html': '20712b2fb8f2789f',
+  'kb/zh/scenarios.html': '066fd4fe2e4a092c',
+  'kb/zh/sources.html': '0d37d1b7f5c187d2',
   'kb/en/00-howto.html': 'fa5e0dc3d2f04dfd',
-  'kb/en/01-start.html': 'f80106341a60ed39',
-  'kb/en/02-map-units.html': '472e3fed06e22cf2',
-  'kb/en/03-sequence.html': 'f09e4b400d28d1ec',
-  'kb/en/04-zoc.html': '5e913dd8801d8a6d',
-  'kb/en/05-movement.html': '3caf07536a3138ec',
-  'kb/en/06-combat.html': 'a1398755e71f888e',
-  'kb/en/07-supply-fatigue.html': 'bd9ede71ebcf887e',
-  'kb/en/08-weather.html': '97215e62d1bae6f4',
-  'kb/en/09-special-units.html': '9e6e7fbdffa44bbb',
-  'kb/en/10-air.html': 'd398e2025c0c6c78',
-  'kb/en/11-cities.html': '13ce4c1ff25b85f8',
-  'kb/en/12-replacements.html': '7d7d77fa3db7af35',
-  'kb/en/13-decisions-events.html': '4eb75b45590895e0',
-  'kb/en/14-victory.html': 'a0c360c70b7332f0',
-  'kb/en/changelog.html': '496eb2d15feb9732',
-  'kb/en/design-notes.html': '257f688cd158d905',
-  'kb/en/faq.html': 'ad45e64ea0472956',
-  'kb/en/glossary.html': 'b3104a3536201b51',
+  'kb/en/01-start.html': '061dd84bb6b2bf85',
+  'kb/en/02-map-units.html': '248c2d4eb91edbcf',
+  'kb/en/03-sequence.html': '78246e9dbd5efea4',
+  'kb/en/04-zoc.html': 'da6bebd5d442a2bb',
+  'kb/en/05-movement.html': '08754400a7d478de',
+  'kb/en/06-combat.html': '9b9916cba21bcd63',
+  'kb/en/07-supply-fatigue.html': '63f76f2b33b20985',
+  'kb/en/08-weather.html': '0c26ee839283a7e0',
+  'kb/en/09-special-units.html': 'e3011d50b891c8fb',
+  'kb/en/10-air.html': '4e58229244d8a33a',
+  'kb/en/11-cities.html': '0a8f0a153048e973',
+  'kb/en/12-replacements.html': '71347cc43cd9770d',
+  'kb/en/13-decisions-events.html': 'd35d91479733f53a',
+  'kb/en/14-victory.html': 'f73a86c5d6930f17',
+  'kb/en/changelog.html': '4bdf67c1811ef500',
+  'kb/en/design-notes.html': '2a7c1b62bf557ee5',
+  'kb/en/faq.html': 'd7fe551403d0aa46',
+  'kb/en/glossary.html': '6ba08460b947dcd1',
   'kb/en/history.html': 'be045387b407df9a',
-  'kb/en/index.html': '239863819b61e2a6',
-  'kb/en/r-charts.html': '678c41114430e508',
-  'kb/en/scenarios.html': '1eda721daebe10ff',
-  'kb/en/sources.html': '2d856b2832791b1a',
+  'kb/en/index.html': 'c74d9fa545d46601',
+  'kb/en/r-charts.html': '56af1969ff20de18',
+  'kb/en/scenarios.html': 'cb3e3ea6535004a4',
+  'kb/en/sources.html': '02df0bbec7e3550b',
   'icons/icon-152x152.png': '34ac7eafb9412b17',
 };
 // end of FILE_HASH
@@ -418,7 +424,7 @@ const PAGE_TIMEOUT_MS = 8000;
 const STATE_CACHE = 'battle-for-moscow-state';
 
 // the scripts and styles that index.html loads with ?v=
-const VERSIONED = ['css/font-awesome.min.css', 'css/b4m.css', 'js/honeycomb.min.js', 'js/briefings.js', 'js/b4m.js'];
+const VERSIONED = ['css/font-awesome.min.css', 'css/b4m.css', 'js/honeycomb.min.js', 'js/mapdata.js', 'js/briefings.js', 'js/b4m.js', 'js/tutorial.js'];
 const keyOf = (url) => (VERSIONED.includes(url) ? `${url}?v=${VERSION}` : url);
 
 // What the game needs to start without a network: pages, scripts, styles, the icon font. The rest is media.

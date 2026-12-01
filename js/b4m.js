@@ -12,7 +12,7 @@ function L(en, zh) {
 }
 const originalUnitSize = 120,
   displayUnitSize = 60,
-  extendHexProperties = { size: { width: 114.55, height: 101.9 }, orientation: "flat", offset: 1 },
+  extendHexProperties = { size: { width: B4M_MAP.hex.w, height: B4M_MAP.hex.h }, origin: B4M_MAP.hex.origin, orientation: "flat", offset: 1 },
   templateCustomProperties = {
     terrain: "off",
     city: "none",
@@ -23,218 +23,142 @@ const originalUnitSize = 120,
   },
   Hex = Honeycomb.extendHex({ ...extendHexProperties, ...templateCustomProperties }),
   Grid = Honeycomb.defineGrid(Hex),
-  grid = Grid.rectangle({ width: 14, height: 11, start: [0, 0], direction: 1 }),
-  b4mGrid = [
-    { x: 0, y: 0, terrain: "open", germanReplacement: !0 },
-    { x: 0, y: 1, terrain: "open", rail: ["NW", "NE"], germanReplacement: !0 },
-    { x: 0, y: 2, terrain: "open", germanStart: !0, germanReplacement: !0 },
-    { x: 0, y: 3, terrain: "open", germanStart: !0, germanReplacement: !0 },
-    { x: 0, y: 4, terrain: "open", river: ["S", "SE"], rail: ["NW", "NE"], germanReplacement: !0 },
-    { x: 0, y: 5, terrain: "open", river: ["N"], germanStart: !0, germanReplacement: !0 },
-    { x: 0, y: 6, terrain: "open", germanReplacement: !0 },
-    { x: 0, y: 7, terrain: "open", germanReplacement: !0 },
-    { x: 0, y: 8, terrain: "forest", germanReplacement: !0 },
-    { x: 0, y: 9, terrain: "open", rail: ["SW", "NE"], germanReplacement: !0 },
-    { x: 0, y: 10, terrain: "open", germanReplacement: !0 },
-    { x: 1, y: 1, terrain: "forest", rail: ["SW", "SE"], germanStart: !0 },
-    { x: 1, y: 2, terrain: "forest", germanStart: !0 },
-    { x: 1, y: 3, terrain: "forest", germanStart: !0 },
-    {
-      x: 1,
-      y: 4,
-      terrain: "open",
-      // the supply base of Army Group Centre: a class of its own (see "Smolensk, the supply base" below)
-      city: "base",
-      river: ["S"],
-      rail: ["SW", "S", "SE"],
-      germanStart: !0,
-      control: "german",
-    },
-    { x: 1, y: 5, terrain: "open", river: ["NW", "N", "NE"], rail: ["N", "SE"], germanStart: !0 },
-    { x: 1, y: 6, terrain: "open", germanStart: !0 },
-    { x: 1, y: 7, terrain: "forest" },
-    { x: 1, y: 8, terrain: "forest" },
-    { x: 1, y: 9, terrain: "forest", rail: ["SW", "SE"], germanStart: !0 },
-    { x: 1, y: 10, terrain: "forest", germanStart: !0 },
-    { x: 2, y: 0, terrain: "forest" },
-    { x: 2, y: 1, terrain: "open", rail: ["NW", "NE"] },
-    { x: 2, y: 2, terrain: "open" },
-    { x: 2, y: 3, terrain: "open" },
-    { x: 2, y: 4, terrain: "open", river: ["SW", "S", "SE"], rail: ["NW", "NE", "SE"], germanStart: !0 },
-    { x: 2, y: 5, terrain: "open", river: ["N", "NE", "SE"], rail: ["NW", "S"], germanStart: !0 },
-    {
-      x: 2,
-      y: 6,
-      terrain: "open",
-      city: "normal",
-      river: ["NE"],
-      rail: ["N", "SE"],
-      germanStart: !0,
-      control: "german",
-    },
-    { x: 2, y: 7, terrain: "forest" },
-    { x: 2, y: 8, terrain: "forest", germanStart: !0 },
-    { x: 2, y: 9, terrain: "open", rail: ["NW", "NE"], germanStart: !0 },
-    { x: 2, y: 10, terrain: "forest" },
-    { x: 3, y: 1, terrain: "forest", rail: ["SW", "SE"] },
-    { x: 3, y: 2, terrain: "open" },
-    { x: 3, y: 3, terrain: "open", river: ["SE"] },
-    { x: 3, y: 4, terrain: "open", river: ["S", "SE", "NE"], rail: ["SW", "NE"], germanStart: !0 },
-    { x: 3, y: 5, terrain: "forest", river: ["NW", "N", "SW"], rail: ["NW", "SE"] },
-    { x: 3, y: 6, terrain: "open", river: ["NW", "SW", "S"], germanStart: !0 },
-    { x: 3, y: 7, terrain: "open", river: ["N", "NE", "SE"], rail: ["NW", "SE", "NE"], germanStart: !0 },
-    { x: 3, y: 8, terrain: "forest", river: ["NE", "SE"], germanStart: !0 },
-    { x: 3, y: 9, terrain: "forest", river: ["NE", "SE"], rail: ["SW", "NE"], germanStart: !0 },
-    { x: 3, y: 10, terrain: "open", river: ["NE"], germanStart: !0 },
-    { x: 4, y: 0, terrain: "fortification" },
-    { x: 4, y: 1, terrain: "fortification", rail: ["NW", "NE"] },
-    { x: 4, y: 2, terrain: "fortification", river: ["S", "SE"] },
-    { x: 4, y: 3, terrain: "fortification", river: ["SW", "NW", "N", "SE"], rail: ["SW", "NE"] },
-    { x: 4, y: 4, terrain: "fortification", river: ["S", "SE", "NE", "NW"] },
-    { x: 4, y: 5, terrain: "fortification", river: ["N"], rail: ["NE", "S", "NW", "SE"] },
-    { x: 4, y: 6, terrain: "fortification", river: ["SW"], rail: ["N", "S", "SW", "NE"] },
-    { x: 4, y: 7, terrain: "open", river: ["NW", "SW"], rail: ["NW", "S", "N"] },
-    {
-      x: 4,
-      y: 8,
-      terrain: "open",
-      city: "normal",
-      river: ["NW", "SW"],
-      rail: ["N", "SW", "S", "SE", "NE"],
-      control: "soviet",
-    },
-    { x: 4, y: 9, terrain: "forest", river: ["NW", "SW"], rail: ["N", "S"] },
-    { x: 4, y: 10, terrain: "forest", rail: ["N", "S"] },
-    { x: 5, y: 1, terrain: "open", city: "normal", rail: ["SW", "S", "SE"], control: "soviet" },
-    { x: 5, y: 2, terrain: "open", rail: ["N", "S"] },
-    {
-      x: 5,
-      y: 3,
-      terrain: "open",
-      city: "normal",
-      river: ["NW", "S"],
-      rail: ["SW", "N", "SE", "S"],
-      control: "soviet",
-    },
-    { x: 5, y: 4, terrain: "forest", river: ["SW", "NW", "N", "NE", "SE"], rail: ["N", "S"] },
-    { x: 5, y: 5, terrain: "open", river: ["NW", "NE"], rail: ["N", "SW"] },
-    { x: 5, y: 6, terrain: "open", rail: ["NW", "SE", "SW"] },
-    { x: 5, y: 7, terrain: "open" },
-    { x: 5, y: 8, terrain: "open", rail: ["SW", "NE"] },
-    { x: 5, y: 9, terrain: "open", rail: ["NW", "SE"] },
-    { x: 5, y: 10, terrain: "open" },
-    { x: 6, y: 0, terrain: "forest" },
-    { x: 6, y: 1, terrain: "forest", rail: ["NW", "SE"] },
-    { x: 6, y: 2, terrain: "forest", river: ["S", "SE"] },
-    { x: 6, y: 3, terrain: "forest", river: ["SW", "N"], rail: ["NW", "NE", "S"] },
-    { x: 6, y: 4, terrain: "open", river: ["NW", "SW", "S"], rail: ["N", "SE"] },
-    { x: 6, y: 5, terrain: "open", river: ["N", "NE"] },
-    { x: 6, y: 6, terrain: "open", rail: ["S", "NE", "NW", "SE"] },
-    { x: 6, y: 7, terrain: "forest", rail: ["SW", "N"] },
-    { x: 6, y: 8, terrain: "open" },
-    { x: 6, y: 9, terrain: "open", rail: ["NW", "NE"] },
-    { x: 6, y: 10, terrain: "open" },
-    { x: 7, y: 1, terrain: "fortification", river: ["NE", "SE"] },
-    { x: 7, y: 2, terrain: "fortification", river: ["NE", "S"], rail: ["NW", "NE"] },
-    { x: 7, y: 3, terrain: "fortification", city: "normal", river: ["NW", "N", "NE"], rail: ["SW", "NE"], control: "soviet" },
-    { x: 7, y: 4, terrain: "fortification" },
-    {
-      x: 7,
-      y: 5,
-      terrain: "fortification",
-      city: "normal",
-      river: ["SW", "S"],
-      rail: ["S", "NE", "NW", "SE"],
-      control: "soviet",
-    },
-    { x: 7, y: 6, terrain: "forest", river: ["N", "NE", "SE"], rail: ["N", "SW"] },
-    { x: 7, y: 7, terrain: "open", river: ["NE", "SE"], rail: ["NW", "SE"] },
-    { x: 7, y: 8, terrain: "open", river: ["NE", "SE"] },
-    { x: 7, y: 9, terrain: "open", city: "normal", river: ["NE", "SE"], rail: ["SW", "NE"], control: "soviet" },
-    { x: 7, y: 10, terrain: "open", river: ["NE", "SE"] },
-    { x: 8, y: 0, terrain: "forest", river: ["SW"], rail: ["NW", "SE"] },
-    { x: 8, y: 1, terrain: "forest", river: ["NW", "SW"], rail: ["SW", "SE"] },
-    { x: 8, y: 2, terrain: "open", river: ["SW", "S", "SE"], rail: ["SW", "SE"] },
-    { x: 8, y: 3, terrain: "open", river: ["S", "NE", "SE", "N"], rail: ["S", "NE"] },
-    { x: 8, y: 4, terrain: "forest", river: ["N", "NE"], rail: ["SW", "N"] },
-    { x: 8, y: 5, terrain: "forest", river: ["SW", "S", "SE"], rail: ["NW", "SE"] },
-    { x: 8, y: 6, terrain: "open", river: ["SW", "NW", "N"] },
-    { x: 8, y: 7, terrain: "open", river: ["S", "SW", "NW"], rail: ["NW", "SE"] },
-    { x: 8, y: 8, terrain: "open", river: ["N", "NE", "SE", "NW", "SW"], rail: ["SW", "NE"] },
-    { x: 8, y: 9, terrain: "open", river: ["NE", "NW", "SW"] },
-    { x: 8, y: 10, terrain: "open", river: ["NW"] },
-    { x: 9, y: 1, terrain: "fortification", river: ["NE", "SE"], rail: ["NW", "S"] },
-    { x: 9, y: 2, terrain: "fortification", river: ["NE", "SE", "S"], rail: ["NW", "N", "SE"] },
-    { x: 9, y: 3, terrain: "fortification", river: ["NE", "SW", "NW", "N"], rail: ["NW", "SW", "NE"] },
-    { x: 9, y: 4, terrain: "fortification", river: ["SW", "S", "NW"] },
-    { x: 9, y: 5, terrain: "open", river: ["N", "NE", "SE", "S"] },
-    { x: 9, y: 6, terrain: "open", river: ["NW", "N"], rail: ["NW", "SE"] },
-    { x: 9, y: 7, terrain: "open" },
-    { x: 9, y: 8, terrain: "open", river: ["SW"], rail: ["SW", "NE", "NW"] },
-    { x: 9, y: 9, terrain: "open", river: ["NW", "SW"] },
-    { x: 9, y: 10, terrain: "open", sovietReplacement: !0 },
-    { x: 10, y: 0, terrain: "open", river: ["SW"], rail: ["S", "N"], sovietReplacement: !0 },
-    { x: 10, y: 1, terrain: "fortification", river: ["SW", "NW"], rail: ["S", "NE", "N"] },
-    {
-      x: 10,
-      y: 2,
-      terrain: "open",
-      city: "moscow",
-      river: ["S", "SW", "NW"],
-      rail: ["N", "NE", "SE", "S", "SW", "NW"],
-      control: "soviet",
-    },
-    { x: 10, y: 3, terrain: "fortification", river: ["N", "NE"], rail: ["S", "N", "SE"] },
-    { x: 10, y: 4, terrain: "fortification", river: ["SW", "S", "SE"], rail: ["S", "N"] },
-    { x: 10, y: 5, terrain: "fortification", river: ["NW", "N"], rail: ["S", "N"] },
-    { x: 10, y: 6, terrain: "fortification", city: "major", rail: ["S", "N", "SE", "NW"], control: "soviet" },
-    { x: 10, y: 7, terrain: "open", rail: ["N", "SW"] },
-    { x: 10, y: 8, terrain: "open" },
-    { x: 10, y: 9, terrain: "open" },
-    { x: 10, y: 10, terrain: "open", sovietReplacement: !0 },
-    { x: 11, y: 1, terrain: "forest", rail: ["SW", "SE", "NE"], sovietReplacement: !0 },
-    { x: 11, y: 2, terrain: "open", rail: ["SW", "SE"] },
-    { x: 11, y: 3, terrain: "fortification", river: ["SW", "S"], rail: ["NW", "S", "SE"] },
-    { x: 11, y: 4, terrain: "open", river: ["S", "SE", "NE", "N"], rail: ["N", "SE", "NW", "S"] },
-    { x: 11, y: 5, terrain: "open", river: ["N", "NW"], rail: ["N", "S", "SE"] },
-    { x: 11, y: 6, terrain: "open", rail: ["N", "S"] },
-    { x: 11, y: 7, terrain: "open", rail: ["N", "NW", "SE"] },
-    { x: 11, y: 8, terrain: "open" },
-    { x: 11, y: 9, terrain: "open" },
-    { x: 11, y: 10, terrain: "open", sovietReplacement: !0 },
-    { x: 12, y: 0, terrain: "open", rail: ["SW", "NE"], sovietReplacement: !0 },
-    { x: 12, y: 1, terrain: "open", rail: ["NW", "NE"] },
-    { x: 12, y: 2, terrain: "forest", rail: ["NW", "NE"] },
-    { x: 12, y: 3, terrain: "open", river: ["S", "SW"], rail: ["NW", "NE"] },
-    { x: 12, y: 4, terrain: "open", river: ["NW", "N", "NE"], rail: ["NW", "SE"] },
-    { x: 12, y: 5, terrain: "open", rail: ["NW", "S"] },
-    { x: 12, y: 6, terrain: "open", rail: ["N", "S"] },
-    { x: 12, y: 7, terrain: "open", rail: ["N", "NW", "NE"] },
-    { x: 12, y: 8, terrain: "open" },
-    { x: 12, y: 9, terrain: "open" },
-    { x: 12, y: 10, terrain: "open", sovietReplacement: !0 },
-    { x: 13, y: 1, terrain: "open", rail: ["SW", "SE"], sovietReplacement: !0 },
-    { x: 13, y: 2, terrain: "open", rail: ["SW", "SE"], sovietReplacement: !0 },
-    { x: 13, y: 3, terrain: "open", rail: ["SW", "SE"], sovietReplacement: !0 },
-    { x: 13, y: 4, terrain: "forest", river: ["SW", "S"], sovietReplacement: !0 },
-    {
-      x: 13,
-      y: 5,
-      terrain: "open",
-      city: "normal",
-      river: ["N"],
-      rail: ["NW", "S"],
-      sovietReplacement: !0,
-      control: "soviet",
-    },
-    { x: 13, y: 6, terrain: "open", rail: ["N", "S"], sovietReplacement: !0 },
-    { x: 13, y: 7, terrain: "open", rail: ["SW", "N"], sovietReplacement: !0 },
-    { x: 13, y: 8, terrain: "open", sovietReplacement: !0 },
-    { x: 13, y: 9, terrain: "open", sovietReplacement: !0 },
-    { x: 13, y: 10, terrain: "open", sovietReplacement: !0 },
-  ];
+  grid = Grid.rectangle({ width: B4M_MAP.cols, height: B4M_MAP.rows, start: [0, 0], direction: 1 }),
+  // the hexes of the map: js/mapdata.js (B4M_MAP.hexes), loaded before this file
+  b4mGrid = B4M_MAP.hexes;
 for (var i = 0; i < b4mGrid.length; i++)
   grid.set([b4mGrid[i].x, b4mGrid[i].y], Hex({ ...templateCustomProperties, ...b4mGrid[i] }));
+// ---------------------------------------------------------------- The cities of the map (js/mapdata.js)
+// The rules name a city by its id ("moscow", "tula" …), never by its hex: the hex is where the map data puts it.
+// cityTable(f) makes a table by the "x,y" key of each city (the form of the saved games), in the order of the cities
+// in the map data, which is the order the texts list them in ("Moscow, Tula and Ryazan").
+const CITIES = B4M_MAP.cities,
+  CITY_POS = {};
+for (const h of b4mGrid) h.cityId && (CITY_POS[h.cityId] = { x: h.x, y: h.y });
+function cityIds() {
+  return Object.keys(CITIES);
+}
+// the hex of a city as { x, y }: always the same object, so that the code can compare positions with it
+function cityPos(id) {
+  return CITY_POS[id];
+}
+function cityKey(id) {
+  return CITY_POS[id].x + "," + CITY_POS[id].y;
+}
+function cityHex(id) {
+  return grid.get(CITY_POS[id]);
+}
+// a named place of the map other than a city (js/mapdata.js, places)
+function placeHex(id) {
+  const p = B4M_MAP.places[id];
+  return p ? grid.get({ x: p.x, y: p.y }) : null;
+}
+// a position is the hex of that city
+function atCity(pos, id) {
+  const c = CITY_POS[id];
+  return !!pos && !!c && pos.x === c.x && pos.y === c.y;
+}
+// ---------------------------------------------------------------- What the computer aims at (js/mapdata.js)
+// The computer and the tournament name their targets by city id or by a named place of the map (places), their lines by
+// name (lines) and their ranges of hexes by name (zones), never by hex numbers. spotPos gives a new { x, y } each time
+// (the moves keep these objects and change them), spotHex a bare Hex with the coordinates only.
+function spotPos(id) {
+  const p = CITY_POS[id] || B4M_MAP.places[id];
+  return { x: p.x, y: p.y };
+}
+function spotHex(id) {
+  return Hex(spotPos(id));
+}
+// a position is the hex of that city or place
+function atSpot(pos, id) {
+  const p = CITY_POS[id] || B4M_MAP.places[id];
+  return !!pos && pos.x === p.x && pos.y === p.y;
+}
+// a hex and the six around it, clockwise from the north: the order the computer looks at Moscow and its ring in
+function hexAndRing(pos) {
+  const n = grid.neighborsOf(Hex(pos)); // SE, S, SW, NW, N, NE
+  return [{ x: pos.x, y: pos.y }].concat(
+    [n[4], n[5], n[0], n[1], n[2], n[3]].filter(Boolean).map(function (h) {
+      return { x: h.x, y: h.y };
+    }),
+  );
+}
+// a line runs between two columns (col is the first column east of it) or between two rows (row is the first row
+// south of it); the computer only asks on which side of it a position is
+function eastOfLine(p, name) {
+  return p.x >= B4M_MAP.lines[name].col;
+}
+function westOfLine(p, name) {
+  return p.x < B4M_MAP.lines[name].col;
+}
+function southOfLine(p, name) {
+  return p.y >= B4M_MAP.lines[name].row;
+}
+// a position is in that range of hexes
+const ZONE_KEYS = {};
+function inZone(name, p) {
+  ZONE_KEYS[name] ||
+    (ZONE_KEYS[name] = new Set(
+      B4M_MAP.zones[name].map(function (z) {
+        return z[0] + "," + z[1];
+      }),
+    ));
+  return ZONE_KEYS[name].has(p.x + "," + p.y);
+}
+function cityTable(f) {
+  const t = {};
+  for (const id of cityIds()) {
+    const v = f(CITIES[id], id);
+    void 0 !== v && (t[cityKey(id)] = v);
+  }
+  return t;
+}
+// the cities the Red Army held at the end of a turn of 1941 (js/mapdata.js, sovietAt), as "x,y" keys
+function sovietCitiesAt(turn) {
+  return cityIds()
+    .filter(function (id) {
+      return CITIES[id].sovietAt && CITIES[id].sovietAt[turn];
+    })
+    .map(cityKey);
+}
+// ---------------------------------------------------------------- Pixels of the map
+// Every conversion between a hex and the pixels of the map goes through these four functions (the map data may give
+// the grid an origin, and a larger map may one day be zoomed and dragged); hexBoxPx is the top-left corner of the box
+// around a hex, which the scrolling and the explosion have always used.
+function hexCenterPx(h) {
+  return h.center().add(h.toPoint());
+}
+function hexCornersPx(h) {
+  return h.corners().map(function (p) {
+    return p.add(h.toPoint());
+  });
+}
+// the hex under a click on the canvases of the map
+function pickHex(e) {
+  return Grid.pointToHex(e.offsetX, e.offsetY);
+}
+// scroll the window to the hex (its box in the middle of the window); onlyY keeps the window at the left edge
+function scrollToHex(h, onlyY) {
+  const b = hexBoxPx(h);
+  window.scrollTo(onlyY ? 0 : b.x - window.innerWidth / 2, b.y - window.innerHeight / 2);
+}
+function hexBoxPx(h) {
+  const k = hexCornersPx(h);
+  return {
+    x: Math.min.apply(
+      null,
+      k.map(function (p) {
+        return p.x;
+      }),
+    ),
+    y: Math.min.apply(
+      null,
+      k.map(function (p) {
+        return p.y;
+      }),
+    ),
+  };
+}
 let b4mUnits = [
   {
     id: "s1sh",
@@ -257,7 +181,6 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "reduced",
-    position: { x: 2, y: 0 },
   },
   {
     id: "s5",
@@ -269,7 +192,6 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "reduced",
-    position: { x: 2, y: 1 },
   },
   {
     id: "s10",
@@ -281,7 +203,6 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "reduced",
-    position: { x: 2, y: 2 },
   },
   {
     id: "s13",
@@ -293,7 +214,6 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "reduced",
-    position: { x: 2, y: 3 },
   },
   {
     id: "s16",
@@ -305,7 +225,6 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "reduced",
-    position: { x: 4, y: 2 },
   },
   {
     id: "s19",
@@ -317,7 +236,6 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "reduced",
-    position: { x: 3, y: 5 },
   },
   {
     id: "s20",
@@ -329,7 +247,6 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "reduced",
-    position: { x: 4, y: 5 },
   },
   {
     id: "s24",
@@ -341,7 +258,6 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "reduced",
-    position: { x: 4, y: 6 },
   },
   {
     id: "s29",
@@ -353,7 +269,6 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "reduced",
-    position: { x: 4, y: 7 },
   },
   {
     id: "s30",
@@ -365,7 +280,6 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "reduced",
-    position: { x: 5, y: 8 },
   },
   {
     id: "s32",
@@ -377,7 +291,6 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "reduced",
-    position: { x: 4, y: 8 },
   },
   {
     id: "s33",
@@ -389,7 +302,6 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "reduced",
-    position: { x: 4, y: 9 },
   },
   {
     id: "s40",
@@ -401,7 +313,6 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "reduced",
-    position: { x: 4, y: 10 },
   },
   {
     id: "s43",
@@ -413,7 +324,6 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "reduced",
-    position: { x: 7, y: 3 },
   },
   {
     id: "s49",
@@ -705,6 +615,12 @@ let b4mUnits = [
     strength: "full",
   },
 ];
+// Where the units stand on 2 October (js/mapdata.js, deploy.campaign: [x, y, strength, fatigue]); the copy below is taken
+// after this, so a new game starts from the same set-up. A fatigue of 0 is not written (the units have no fatigue yet).
+for (const u of b4mUnits) {
+  const p = B4M_MAP.deploy.campaign[u.id];
+  p && ((u.position = { x: p[0], y: p[1] }), (u.strength = p[2]), p[3] && (u.fatigue = p[3]));
+}
 const b4mDefaultUnits = JSON.parse(JSON.stringify(b4mUnits));
 
 // ---------------------------------------------------------------- Winter counteroffensive
@@ -744,16 +660,19 @@ function cavalryStillToArrive() {
 // «Alexei» detachment on the border of the Smolensk and Kalinin regions. Others were left behind in advance
 // and went into the forests when their town fell: in Bryansk the city detachment of I. Kravtsov (150 men in
 // five groups, with its bases chosen in the forests beforehand), in Rzhev, Vyazma and the Mozhaisk district.
-const INITIAL_PARTISANS = [
-    { x: 0, y: 8, strength: 2 },
-    { x: 0, y: 0, strength: 2 },
-  ],
-  STAY_BEHIND = {
-    "4,8": { strength: 2, en: "The Bryansk city detachment of I. Kravtsov, 150 men in five groups", zh: "克拉夫佐夫的布良斯克市游击队，150 人，分 5 个组" },
-    "5,1": { strength: 1, en: "The Rzhev detachment, into the Opekalovskaya forest", zh: "勒热夫游击队，进入奥佩卡洛夫斯卡亚林地" },
-    "5,3": { strength: 1, en: "The Vyazma district detachment, formed from the destroyer battalion", zh: "由歼击营改编的维亚济马区游击队" },
-    "7,3": { strength: 1, en: "The Mozhaisk district detachment", zh: "莫扎伊斯克区游击队" },
-  };
+// where they are: js/mapdata.js (deploy.partisans), the same in both scenarios that begin on 2 October
+const INITIAL_PARTISANS = B4M_MAP.deploy.partisans,
+  // the towns that have a group and its strength are in js/mapdata.js (cities, stayBehind); its name is here
+  STAY_BEHIND_TEXT = {
+    bryansk: { en: "The Bryansk city detachment of I. Kravtsov, 150 men in five groups", zh: "克拉夫佐夫的布良斯克市游击队，150 人，编为 5 个组" },
+    rzhev: { en: "The Rzhev detachment, into the Opekalovskaya forest", zh: "勒热夫游击队，转入奥佩卡洛夫斯卡亚林区" },
+    vyazma: { en: "The Vyazma district detachment, formed from the destroyer battalion", zh: "由歼击营改编的维亚济马区游击队" },
+    mozhaisk: { en: "The Mozhaisk district detachment", zh: "莫扎伊斯克区游击队" },
+  },
+  // by the "x,y" key of the town, the form of the saved games (stayBehindPending, stayBehindDone)
+  STAY_BEHIND = cityTable(function (c, id) {
+    return c.stayBehind ? Object.assign({ strength: c.stayBehind }, STAY_BEHIND_TEXT[id]) : void 0;
+  });
 let stayBehindPending = [],
   stayBehindDone = [];
 // A town of the list falls: its group will go into the forests (if the Red Army retakes the town first, it stays)
@@ -801,7 +720,7 @@ function raiseStayBehind() {
     drawPartisans(),
     showEventBanner(
       '<small class="banner_kicker">Все, как один, на защиту Отчизны!</small><img src="img/soviet_marker.png" />' +
-        L("The stay-behind groups go into the forests", "留守的游击队进入森林") +
+        L("The stay-behind groups go into the forests", "留守游击队转入森林") +
         "<span>" +
         notes.join(L("; ", "；")) +
         L(". They act from the next turn.", "。它们从下回合起行动。") +
@@ -967,14 +886,14 @@ function drawPartisans() {
   for (const n of partisans) {
     const i = grid.get(n);
     if (!i) continue;
-    const o = i.center().add(i.toPoint());
+    const o = hexCenterPx(i);
     drawPartisanMarker(t, o.x, o.y, 40, n.strength || 1);
   }
   // Railways blown up by the partisans: a red cross on the right of the hex
   for (const n of railCuts) {
     const i = grid.get(n);
     if (!i) continue;
-    const o = i.center().add(i.toPoint());
+    const o = hexCenterPx(i);
     (t.save(),
       (t.lineCap = "round"),
       t.beginPath(),
@@ -994,7 +913,7 @@ function drawPartisans() {
   for (const n of partisanTowns) {
     const i = grid.get(n);
     if (!i || "soviet" !== i.control) continue;
-    const o = i.center().add(i.toPoint());
+    const o = hexCenterPx(i);
     (t.save(),
       (t.strokeStyle = "#2b2418"),
       (t.lineWidth = 2.5),
@@ -1096,7 +1015,7 @@ function communicationMap(e, t) {
     if (t[l]) return !0;
     const n = t.x + "," + t.y;
     if ("soviet" === e && a.has(n)) return !0;
-    const i = "soviet" === e ? 10 * (13 - t.x) : 10 * t.x;
+    const i = "soviet" === e ? 10 * (B4M_MAP.cols - 1 - t.x) : 10 * t.x;
     return (o.get(n) || []).some(function (e) {
       return c.has(e) && 1 + c.get(e) <= i;
     });
@@ -1127,10 +1046,19 @@ function supplyContext() {
 // start (Gomel and Vitebsk lie off it); the converted line was used as far as Vyazma from 23 October 1941. A German
 // unit too far from a railhead cannot recover fatigue; while Smolensk is lost or cut off, no German unit recovers
 // and the Germans get no replacements.
-const SMOLENSK = { x: 1, y: 4 },
-  ROSLAVL = { x: 2, y: 6 },
-  VYAZMA = { x: 5, y: 3 },
-  VYAZMA_RAILHEAD_TURN = 4,
+// The railheads are the cities with a railhead in js/mapdata.js, in its order: the supply base (Smolensk), the depots
+// used from the start, and those opened on a later turn (from).
+const RAILHEADS = cityIds()
+    .filter(function (id) {
+      return !!CITIES[id].railhead;
+    })
+    .map(function (id) {
+      const r = CITIES[id].railhead;
+      return { id: id, pos: cityPos(id), from: r.from || 1, base: !!r.base, depot: !!CITIES[id].depot };
+    }),
+  SMOLENSK = RAILHEADS.find(function (r) {
+    return r.base;
+  }).pos,
   RAILHEAD_RANGE = 6,
   RAILHEAD_RANGE_MUD = 4;
 // ---------------------------------------------------------------- Moscow, the regulating station of the fronts
@@ -1141,7 +1069,7 @@ const SMOLENSK = { x: 1, y: 4 },
 // would find the factories and depots blown up, as the State Defence Committee had ordered. (The evacuation
 // trains filled the lines to the east, Gorky and Moscow-Ryazan, and held back the reserves coming from the rear;
 // within the front the railways still moved 10 to 12 troop trains a day, Kovalev: no limit on rail movement.)
-const MOSCOW = { x: 10, y: 2 },
+const MOSCOW = cityPos("moscow"),
   MOSCOW_DEPOT_RANGE = 2;
 function moscowLost() {
   return "soviet" !== grid.get(MOSCOW).control;
@@ -1340,17 +1268,38 @@ function smolenskBaseLost(ctx) {
   const h = grid.get(SMOLENSK);
   return "german" !== h.control || !(ctx || supplyContext()).german(h);
 }
-// The railheads in use: Smolensk; Roslavl, the depot behind the southern half of the front; and Vyazma from turn 4;
-// Roslavl and Vyazma while they are German-held and in communication
+// The railheads in use: Smolensk; Roslavl, the depot behind the southern half of the front; and Vyazma from turn 4
+// (RAILHEADS); each while it is German-held and in communication (for Smolensk: while the base is not lost)
 function germanRailheads(ctx) {
   ctx = ctx || supplyContext();
-  const heads = [],
-    r = grid.get(ROSLAVL),
-    v = grid.get(VYAZMA);
-  (smolenskBaseLost(ctx) || heads.push(grid.get(SMOLENSK)),
-    "german" === r.control && ctx.german(r) && heads.push(r),
-    currentTurn.turn >= VYAZMA_RAILHEAD_TURN && "german" === v.control && ctx.german(v) && heads.push(v));
+  const heads = [];
+  for (const r of RAILHEADS) {
+    const h = grid.get(r.pos);
+    (r.from <= 1 || currentTurn.turn >= r.from) && "german" === h.control && ctx.german(h) && heads.push(h);
+  }
   return heads;
+}
+// the railheads in words, for the charts: "Smolensk, Roslavl, from turn 4 Vyazma"
+function railheadsFirst(zh) {
+  return RAILHEADS.filter(function (r) {
+    return r.from <= 1;
+  })
+    .map(function (r) {
+      return CITIES[r.id].name[zh ? "zh" : "en"];
+    })
+    .join(zh ? "、" : ", ");
+}
+function railheadsText(zh) {
+  return (
+    railheadsFirst(zh) +
+    RAILHEADS.filter(function (r) {
+      return r.from > 1;
+    })
+      .map(function (r) {
+        return zh ? "，第 " + r.from + " 回合起加" + CITIES[r.id].name.zh : ", from turn " + r.from + " " + CITIES[r.id].name.en;
+      })
+      .join("")
+  );
 }
 function railheadDistance(hex, heads) {
   let d = 99;
@@ -1446,7 +1395,7 @@ function refreshStatusMarkers() {
       if (o.ok) {
         // out of reach of the railhead: a gold dashed frame
         const r = shownHex(t),
-          a = r.center().add(r.toPoint());
+          a = hexCenterPx(r);
         (stretched++,
           n.save(),
           n.setLineDash([4, 4]),
@@ -1458,7 +1407,7 @@ function refreshStatusMarkers() {
       }
       e[t.army]++;
       const r = shownHex(t),
-        a = r.center().add(r.toPoint());
+        a = hexCenterPx(r);
       (highlightHex(n, r, o.siege ? "rgba(239, 159, 39, 0.3)" : "rgba(226, 75, 74, 0.35)"),
         n.save(),
         n.setLineDash(o.ringed && !o.siege ? [] : [7, 4]),
@@ -1471,8 +1420,8 @@ function refreshStatusMarkers() {
     for (const e in CITY_STOCK_CAP) {
       const [t, i] = e.split(",").map(Number),
         o = grid.get({ x: t, y: i }),
-        r = o.center().add(o.toPoint()),
-        ruin = "10,2" === e && moscowRuined(),
+        r = hexCenterPx(o),
+        ruin = cityKey("moscow") === e && moscowRuined(),
         a = !ruin && cityStocks[e] && cityStocks[e].owner === o.control ? cityStocks[e].value : 0,
         l = ruin ? L("Ruins · no stocks", "废墟 · 无储备") : L("Stocks ", "储备 ") + a + "/" + CITY_STOCK_CAP[e];
       (n.save(),
@@ -1489,15 +1438,21 @@ function refreshStatusMarkers() {
     // the supply base and the railheads
     const heads = germanRailheads(i),
       lost = smolenskBaseLost(i);
-    for (const [pos, label] of [
-      [SMOLENSK, lost ? L("Supply base lost", "补给基地已失") : L("Supply base · railhead", "补给基地 · 铁路卸载站")],
-      [ROSLAVL, L("Depot · railhead", "补给仓库 · 铁路卸载站")],
-      [VYAZMA, L("Railhead", "铁路卸载站")],
-      [MOSCOW, L("Regulating station", "调配站")],
-    ]) {
+    for (const [pos, label] of RAILHEADS.map(function (r) {
+      return [
+        r.pos,
+        r.base
+          ? lost
+            ? L("Supply base lost", "补给基地已失")
+            : L("Supply base · railhead", "补给基地 · 铁路卸载站")
+          : r.depot
+            ? L("Depot · railhead", "补给仓库 · 铁路卸载站")
+            : L("Railhead", "铁路卸载站"),
+      ];
+    }).concat([[MOSCOW, L("Regulating station", "调配站")]])) {
       const h = grid.get(pos);
-      if (((pos === VYAZMA || pos === ROSLAVL) && heads.indexOf(h) < 0) || (pos === MOSCOW && (moscowLost() || moscowRuined()))) continue;
-      const r = h.center().add(h.toPoint());
+      if ((pos !== SMOLENSK && pos !== MOSCOW && heads.indexOf(h) < 0) || (pos === MOSCOW && (moscowLost() || moscowRuined()))) continue;
+      const r = hexCenterPx(h);
       (n.save(), (n.font = "bold 11px Arial, sans-serif"), (n.textAlign = "center"), (n.textBaseline = "middle"));
       const s = n.measureText(label).width + 10;
       ((n.fillStyle = "rgba(0, 0, 0, 0.7)"),
@@ -1517,7 +1472,7 @@ function refreshStatusMarkers() {
       // (a unit on its way has no position until it stops: it is drawn where it is shown)
       if (!(e.position || unitDisplayPos[e.id]) || p < 1) continue;
       const i = shownHex(e),
-        o = i.center().add(i.toPoint()),
+        o = hexCenterPx(i),
         r = ["#fac775", "#fac775", "#ef9f27", "#e24b4a"][t];
       // one box per level; the points towards the next level fill the next box part of the way
       for (let e = 0; e < 3; e++) {
@@ -1536,7 +1491,7 @@ function refreshStatusMarkers() {
     for (const e of b4mUnits) {
       if (!(e.position || unitDisplayPos[e.id])) continue;
       const t = shownHex(e),
-        i = t.center().add(t.toPoint()),
+        i = hexCenterPx(t),
         o = "\u2248" + fmtMen(currentMen(e));
       (n.save(), (n.font = "bold 10px Arial, sans-serif"), (n.textAlign = "center"), (n.textBaseline = "middle"));
       const r = n.measureText(o).width + 8;
@@ -1550,7 +1505,7 @@ function refreshStatusMarkers() {
   for (const e of b4mUnits)
     if ((e.position || unitDisplayPos[e.id]) && e.bombed && e.bombed.turn === currentTurn.turn && e.bombed.army === currentTurn.army && e.bombed.phase === currentTurn.phase) {
       const t = shownHex(e),
-        i = t.center().add(t.toPoint());
+        i = hexCenterPx(t);
       // (the status canvas lies under the counters: the mark sits just right of the counter)
       drawBombedIcon(n, i.x + 39, i.y - 18, e.bombed.by);
     }
@@ -1699,19 +1654,10 @@ const FATIGUE = {
     moscowLost: 1,
     liberation: 4,
   },
-  CITY_NAMES = {
-    "1,4": "Smolensk",
-    "2,6": "Roslavl",
-    "4,8": "Bryansk",
-    "5,1": "Rzhev",
-    "5,3": "Vyazma",
-    "7,3": "Mozhaisk",
-    "7,5": "Kaluga",
-    "7,9": "Orel",
-    "10,2": "Moscow",
-    "10,6": "Tula",
-    "13,5": "Ryazan",
-  };
+  // the English names of the cities by their "x,y" key (js/mapdata.js)
+  CITY_NAMES = cityTable(function (c) {
+    return c.name.en;
+  });
 let liberationBonus = 0;
 function fatigueLevel(e) {
   return e ? Math.min(3, Math.floor((e.fatigue || 0) / FATIGUE.perLevel)) : 0;
@@ -1749,7 +1695,7 @@ function unitName(e) {
     [1, "I"],
   ])
     for (; r >= e; ) ((o += t), (r -= e));
-  return o + ("tank" === e.type ? " Panzer Corps" : " Corps");
+  return o + ("tank" === e.type ? " Motorised Corps" : " Corps");
 }
 // In the rear: no enemy unit within 3 hexes (and, for the Germans, no partisan band within 2)
 function inTheRear(hex, army) {
@@ -1857,7 +1803,7 @@ function applyBattleFatigue(e) {
       })[0];
     if (e) {
       const t = grid.get(e.position),
-        i = t.center().add(t.toPoint()),
+        i = hexCenterPx(t),
         o = lookupUnit(t);
       ("full" === e.strength
         ? ((e.strength = "reduced"),
@@ -1974,7 +1920,7 @@ function cityLiberated(e, t) {
         "<span>" +
         L(
           "After fierce fighting the Red Army has driven the German-fascist invaders out of " + n + ". +1 replacement step next turn · the liberators shake off some fatigue.",
-          "经过激烈战斗，红军把德国法西斯侵略者赶出了" + n + "。下回合 +1 级补充兵员 · 解放者的疲劳减轻。",
+          "经过激烈战斗，红军将德国法西斯侵略者逐出了" + n + "。下回合 +1 级补充兵员 · 解放者的疲劳减轻。",
         ) +
         "</span>",
       6e3,
@@ -2052,17 +1998,17 @@ function moscowFallEvent(side) {
         outcomeTitle: ["What happens next", "接下来发生了什么"],
         kind: "order",
         office: "Государственный Комитет Обороны",
-        officeEn: "State Defence Committee, Moscow",
+        officeEn: "State Defence Committee",
         stamp: "Совершенно секретно",
-        slogan: { original: "Наше дело правое. Враг будет разбит. Победа будет за нами!", en: "Our cause is just. The enemy will be beaten. Victory will be ours!", zh: "我们的事业是正义的。敌人必将被击溃。胜利必将属于我们！" },
+        slogan: { original: "Наше дело правое. Враг будет разбит. Победа будет за нами!", en: "Our cause is just. The enemy will be beaten. Victory will be ours!", zh: "我们的事业是正义的。敌人一定会被击溃。胜利一定属于我们！" },
         photo: { src: "img/splash_kremlin_1941.jpg", caption: "Searchlights and tracer over the Kremlin, 1941", captionZh: "1941 年，克里姆林宫上空的探照灯和曳光弹" },
-        place: "Moscow",
+        place: "Kuibyshev",
         date: date,
         title: "The enemy is in Moscow",
         text: [
-          "German troops have broken into [[the capital of the Soviet state]]. The garrison fought street by street; as the enemy reached the gates of the city the sappers of the NKVD carried out the order of the State Defence Committee and [[blew up the factories, the depots and the machinery of the metro]].",
-          "Behind the German divisions come the executioners. What the Hitlerites decided in July is being done to Moscow: [[no capitulation is accepted]], the city is sealed off, and whoever tries to leave it is shot at. The capital is to be [[razed to the ground]] so that its people need not be fed through the winter: gallows go up on the squares, the SS commandos hunt down Communists, Soviet officials and Jews, and the bombers and the guns are levelling the city street by street.",
-          "The Government and the People's Commissariat of Defence work from Kuibyshev. The front stands east of the city. [[Not a step back]] from the new line: the capital must be taken back. [[Смерть немецким оккупантам!]] (Death to the German occupiers!)",
+          "German troops have broken into [[the capital of the Soviet state]]. The garrison fought street by street; as the enemy reached the gates of the city the sappers of the NKVD carried out the decision of the State Defence Committee and [[blew up the factories, the depots and the machinery of the metro]].",
+          "Behind the German divisions come the executioners. What the Hitlerites decided long ago is being done to Moscow: [[no capitulation is accepted]], the city is sealed off, and whoever tries to leave it is shot at. The capital is to be [[razed to the ground]] so that its people need not be fed through the winter: gallows go up on the squares, the SS commandos hunt down Communists, Soviet officials and Jews, and the bombers and the guns are levelling the city street by street.",
+          "The Government and the People's Commissariat of Defence work from Kuibyshev. The front has taken up a new line east of the capital. [[Not a step back]] from the new line: the capital must be taken back. [[Смерть немецким оккупантам!]] (Death to the German occupiers!)",
         ],
         quotes: [
           {
@@ -2089,22 +2035,22 @@ function moscowFallEvent(side) {
         options: [{ id: "fight", label: "Отстоять Родину! Fight on", order: "Hold the line east of the capital and take it back.", effects: moscowFallRules("soviet") }],
         history: "The occupiers set about what they decided in July. The city is sealed off, and whoever tries to cross the lines is shot. Gallows stand on the squares of Moscow with placards on the hanged; the SS commandos go from house to house with their lists of Communists, Komsomol members and Jews, and shoot them in the courtyards and at the edge of the city. There is no bread: the occupiers take the last stocks for their army, and [[hunger spreads through the cellars]]. Museums and libraries are looted, and what cannot be carried off is burned; under the bombs and shells the city burns [[district by district]]. But the capital has not bowed its head: in the ruins the destroyer battalions and the partisans fight on, and east of the city the Red Army gathers to [[take it back]].",
         zh: {
-          officeEn: "苏联国防委员会，莫斯科",
-          place: "莫斯科",
+          officeEn: "苏联国防委员会",
+          place: "古比雪夫",
           date: dateZh,
           title: "敌人进了莫斯科",
           text: [
-            "德军突入了[[苏维埃国家的首都]]。守军逐街抵抗；敌人一到城门口，内务部的工兵就执行了国防委员会的命令，[[炸毁了工厂、仓库和地铁的电气设备]]。",
-            "跟在德军师团后面进城的是刽子手。希特勒分子七月间定下的事，正在莫斯科一件件变成现实：[[不接受投降]]，城市被封死，谁想出城就向谁开枪。首都要被[[夷为平地]]，好让他们冬天不必养活城里的人：广场上竖起了绞架，党卫队特别行动队搜捕共产党员、苏维埃工作人员和犹太人，轰炸机和大炮一条街一条街地把城市夷平。",
-            "政府和国防人民委员部在古比雪夫办公。战线就在城东。新防线上[[一步也不许后退]]：首都一定要夺回来。[[Смерть немецким оккупантам！]]（德国占领者必亡！）",
+            "德军突入了[[苏维埃国家的首都]]。卫戍部队逐街抵抗；敌军进抵城下时，内务人民委员部的工兵执行国防委员会的决定，[[炸毁了工厂、仓库和地铁的电气设备]]。",
+            "跟在德军各师后面进城的是刽子手。希特勒分子早已定下的计划，正在莫斯科一件件付诸实施：[[不接受投降]]，城市被封锁，凡想出城者一律射击。首都将被[[夷为平地]]，好让他们冬季不必供养城中居民：广场上竖起了绞架，党卫队特别行动队搜捕共产党员、苏维埃工作人员和犹太人，轰炸机和火炮逐街摧毁城市。",
+            "政府和国防人民委员部已在古比雪夫工作。方面军已在首都以东占领新的防线。在新防线上[[一步也不许后退]]：一定要收复首都。[[Смерть немецким оккупантам！]]（消灭德国占领军！）",
           ],
           quotes: [
             {
               translation: "元首把莫斯科和列宁格勒夷为平地的决心不可动摇，为的是彻底摆脱这两座城市的居民，否则我们以后就不得不在整个冬天养活他们。毁灭这两座城市的任务由空军完成。",
-              source: "哈尔德《战时日记》，1941 年 7 月 8 日（引自 А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 4 章）",
+              source: "哈尔德《战时日记》，1941 年 7 月 8 日（引自 亚·米·萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 4 章）",
             },
             {
-              translation: "任何企图离开城市、穿过我军阵地的人，都要开枪射击，把他们赶回去。",
+              translation: "凡企图离开城市、穿越我军阵地者，均应开枪射击，将其驱回。",
               source: "德国陆军总司令部关于攻占莫斯科和处置其居民给中央集团军群的指示，1941 年 10 月 12 日（引自萨姆索诺夫，第 7 章）",
             },
             {
@@ -2116,7 +2062,7 @@ function moscowFallEvent(side) {
               source: "苏联国防委员会第 801 号决定《关于疏散苏联首都莫斯科》第 4 条，1941 年 10 月 15 日",
             },
           ],
-          options: { fight: { label: "Отстоять Родину！保卫祖国", order: "守住首都以东的战线，把首都夺回来。", effects: moscowFallRulesZh("soviet") } },
+          options: { fight: { label: "Отстоять Родину！保卫祖国", order: "坚守首都以东的防线，收复首都。", effects: moscowFallRulesZh("soviet") } },
           history: "占领者开始执行他们七月间定下的计划。城市被封死，谁想穿过战线就被枪杀。莫斯科的广场上竖起了绞架，被绞死的人胸前挂着牌子；党卫队特别行动队拿着名单挨家挨户搜捕共产党员、共青团员和犹太人，在院子里、在城郊把他们枪杀。城里没有面包：占领者把最后的存粮拉去供给自己的军队，[[饥饿在地下室里蔓延]]。博物馆和图书馆遭到洗劫，搬不走的就烧掉；在炸弹和炮弹下，城市[[一个街区接一个街区地燃烧]]。但首都没有低头：歼击营和游击队在废墟里继续战斗，红军正在城东集结，要[[把首都夺回来]]。",
         },
       }
@@ -2129,13 +2075,13 @@ function moscowFallEvent(side) {
         office: "Oberkommando des Heeres",
         officeEn: "German Army High Command",
         stamp: "Geheime Kommandosache",
-        place: "Moskau",
+        place: "Mauerwald, East Prussia (headquarters of the OKH)",
         date: date,
         title: "Moscow is taken",
         text: [
-          "The leading divisions of Army Group Centre have fought their way into Moscow. The city has not surrendered: [[the Russians blew up the factories, the depots and the metro]] before they gave it up, and the garrison fought on in the streets.",
-          "The orders for the city are carried out. [[No capitulation is accepted]]; the city is sealed off, and whoever tries to cross the lines is driven back by fire. Moscow is to be [[levelled to the ground]] so that its people need not be fed through the winter: the Luftwaffe and the heavy artillery go to work. Behind the troops [[the Vorkommando Moskau of Einsatzgruppe B]] enters the city, to seize the files of the NKVD and the Party and to round up commissars, Communist officials and Jews.",
-          "The Red Army holds a new front east of the city. The troops are worn out and the winter is coming: [[the campaign is not over]].",
+          "1. The leading divisions of Army Group Centre have fought their way into Moscow. The city has not surrendered: [[the Russians blew up the factories, the depots and the metro]] before they gave it up, and the garrison fights on in the streets.",
+          "2. The orders for the city are being carried out. [[No capitulation is accepted]]; the city is sealed off, and whoever tries to cross our lines is driven back by fire. Moscow is to be [[levelled to the ground]] so that its people need not be fed through the winter: the Luftwaffe and the heavy artillery have gone to work. Behind the troops [[the Vorkommando Moskau of Einsatzgruppe B]] enters the city, to seize the files of the NKVD and the Party and to round up commissars, Communist officials and Jews.",
+          "3. The enemy holds a new front east of the city. Our troops are worn out and the winter is coming: [[the campaign is not over]].",
         ],
         quotes: [
           {
@@ -2163,18 +2109,18 @@ function moscowFallEvent(side) {
         history: "The orders are carried out. The city is sealed off; columns of civilians trying to get out are [[driven back by machine-gun fire]]. The Vorkommando Moskau works through the files of the NKVD and the Party and shoots those on its lists; gallows go up on the squares. The stocks of the city go to the troops, and the population is left to [[the famine the planners had counted on]]. The Luftwaffe and the heavy artillery level the city district by district. Meanwhile the Red Army holds a new front to the east, destroyer battalions fight on in the ruins, and the frost sets in: [[the troops in the rubble of Moscow find no shelter]].",
         zh: {
           officeEn: "德国陆军总司令部",
-          place: "莫斯科",
+          place: "东普鲁士毛尔森林（陆军总司令部驻地）",
           date: dateZh,
           title: "莫斯科已被攻占",
           text: [
-            "中央集团军群的先头师已打进莫斯科。这座城市没有投降：俄国人撤出前[[炸毁了工厂、仓库和地铁]]，守军仍在街巷里抵抗。",
-            "关于这座城市的命令开始执行：[[不接受投降]]；城市被封锁，任何想穿越战线的人都被火力打回去。莫斯科要被[[夷为平地]]，好让冬天不必养活城里的居民：空军和重炮开始动手。部队后面，[[B 特别行动队的“莫斯科先遣队”]]进城，查抄内务部和党的档案，搜捕政委、共产党干部和犹太人。",
-            "红军在城东建立了新的战线。部队已经精疲力竭，冬天就要来了：[[战局还没有结束]]。",
+            "一、中央集团军群先头各师已突入莫斯科。该城未投降：俄国人撤离前[[炸毁了工厂、仓库和地铁]]，守军仍在街巷顽抗。",
+            "二、对该城的既定命令即付执行：[[不接受投降]]；城市予以封锁，凡企图穿越我军战线者，一律以火力驱回。莫斯科将被[[夷为平地]]，以免冬季须供养城中居民：空军和重炮已开始实施。[[B 特别行动队“莫斯科先遣队”]]随部队进城，查抄内务人民委员部和党的档案，搜捕政治委员、共产党干部和犹太人。",
+            "三、敌军已在城东组成新的战线。我军部队极度疲惫，冬季将至：[[战役尚未结束]]。",
           ],
           quotes: [
             {
-              translation: "元首再次决定，即使敌方提出，也不接受莫斯科的投降。[……]任何企图离开城市、穿过我军阵地的人，都要开枪射击，把他们赶回去。",
-              source: "德国陆军总司令部关于攻占莫斯科和处置其居民给中央集团军群的指示，1941 年 10 月 12 日（俄译本引自 А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 7 章）",
+              translation: "元首再次决定，即使敌方提出，也不接受莫斯科的投降。[……]凡企图离开城市、穿越我军阵地者，均应开枪射击，将其驱回。",
+              source: "德国陆军总司令部关于攻占莫斯科和处置其居民给中央集团军群的指示，1941 年 10 月 12 日（俄译本引自 亚·米·萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 7 章）",
             },
             {
               translation: "元首把莫斯科和列宁格勒夷为平地的决心不可动摇，为的是彻底摆脱这两座城市的居民，否则我们以后就不得不在整个冬天养活他们。",
@@ -2184,9 +2130,9 @@ function moscowFallEvent(side) {
               translation: "这些地区的居民，尤其是城市居民，将面临最严重的饥荒。[……]这一地区将有数以千万计的人成为多余，他们将会死去，或者不得不迁往西伯利亚。",
               source: "东方经济参谋部农业组《经济政策方针》，1941 年 5 月 23 日（纽伦堡审判文件 EC-126）：把俄国的森林地带连同莫斯科和列宁格勒，同南方的粮食切断",
             },
-            { translation: "今天，今年最后一场伟大的决战就此开始。", source: "希特勒《告东线士兵书》，1941 年 10 月 2 日" },
+            { translation: "今天，今年最后一场伟大的决战就此开始。", source: "希特勒《告东线将士书》，1941 年 10 月 2 日" },
           ],
-          options: { advance: { label: "Weiter nach Osten！继续向东", order: "占领城市，让战线继续东推。", effects: moscowFallRulesZh("german") } },
+          options: { advance: { label: "Weiter nach Osten！继续向东", order: "占领该城，继续向东推进。", effects: moscowFallRulesZh("german") } },
           history: "命令开始执行。城市被封锁，想出城的平民队伍被[[机枪火力打了回去]]。“莫斯科先遣队”逐份清查内务部和党的档案，按名单枪杀；广场上竖起了绞架。城里的存粮全部拨给部队，居民被留给[[计划者们早已算好的饥荒]]。空军和重炮一个街区接一个街区地把城市夷平。与此同时，红军在城东守着新的战线，苏军歼击营在废墟里继续战斗，严寒降临：[[莫斯科瓦砾堆里的部队找不到栖身之处]]。",
         },
       };
@@ -2213,20 +2159,19 @@ function showMoscowFall() {
 const DEPOT_LOSS_FATIGUE = 2,
   MOSCOW_RETAKEN_RELIEF = 2,
   MOSCOW_LOST_FATIGUE = 1,
-  TULA = { x: 10, y: 6 },
-  DEPOTS = [
-    {
-      id: "smolensk",
-      pos: { x: 1, y: 4 },
-      ru: "Smolensk",
-      de: "Smolensk",
-      zh: "斯摩棱斯克",
-      roleEn: "[[the main supply base of the German army group]] before Moscow",
-      roleZh: "[[德军集团军群在莫斯科方向的主要补给基地]]",
-    },
-    { id: "roslavl", pos: { x: 2, y: 6 }, ru: "Roslavl", de: "Roslawl", zh: "罗斯拉夫利", roleEn: "[[the depot]] from which the enemy supplied his southern wing", roleZh: "敌人供应南翼的[[补给仓库]]" },
-    { id: "vyazma", pos: { x: 5, y: 3 }, from: VYAZMA_RAILHEAD_TURN, ru: "Vyazma", de: "Wjasma", zh: "维亚济马", roleEn: "[[the railhead]] of the line the enemy had converted to his gauge", roleZh: "敌人改轨铁路的[[卸载站]]" },
-  ];
+  TULA = cityPos("tula"),
+  // what each railhead was for the enemy, in the dispatch on its capture (the depots are RAILHEADS: js/mapdata.js)
+  DEPOT_ROLES = {
+    smolensk: { en: "[[the main supply base of the German army group]] before Moscow", zh: "[[德军集团军群在莫斯科方向的主要补给基地]]" },
+    roslavl: { en: "[[the depot]] from which the enemy supplied his southern wing", zh: "敌人南翼的[[补给仓库]]" },
+    vyazma: { en: "[[the railhead]] of the line the enemy had converted to his gauge", zh: "敌人改轨铁路的[[卸载站]]" },
+  },
+  // ru: the name in the Soviet dispatches (its English form), de: in the German ones
+  DEPOTS = RAILHEADS.map(function (r) {
+    const c = CITIES[r.id],
+      role = DEPOT_ROLES[r.id] || {};
+    return { id: r.id, pos: r.pos, from: r.from, ru: c.name.en, de: c.name.de, zh: c.name.zh, roleEn: role.en, roleZh: role.zh };
+  });
 function depotAt(hex) {
   return (
     DEPOTS.find(function (d) {
@@ -2301,12 +2246,12 @@ function depotEvent(d, side) {
         office: "Советское Информбюро",
         officeEn: "Soviet Information Bureau, Moscow radio",
         stamp: "В последний час",
-        slogan: { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "德国占领者必亡！" },
+        slogan: { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "消灭德国占领军！" },
         place: "Moscow radio",
         date: date.en,
         title: "The enemy's depots at " + d.ru + " are ours",
         text: [
-          "Our troops have taken " + d.ru + ", " + d.roleEn + ". In the warehouses and on the tracks of the station the German-fascist invaders left [[fuel, shells and rations]], and the warm clothes they had taken from the population: they had no time to set them on fire.",
+          "Our troops have liberated " + d.ru + ", " + d.roleEn + ". In the warehouses and on the tracks of the station the German-fascist invaders left [[fuel, shells and rations]], and the warm clothes they had taken from the population: they had no time to set them on fire.",
           "The trophies go to the front at once: fuel for our tanks, bread and felt boots for our soldiers. Cut off from " + d.ru + ", the Hitlerite divisions are left [[without shells, fuel or bread]].",
         ],
         options: [{ id: "onward", label: "Вперёд! Onward", order: "Put the captured stocks to use and keep advancing.", effects: depotRules(d) }],
@@ -2318,11 +2263,11 @@ function depotEvent(d, side) {
           date: date.zh,
           title: "我军夺取了敌人在" + d.zh + "的补给仓库",
           text: [
-            "我军攻占了" + d.zh + "，" + d.roleZh + "。德国法西斯侵略者在仓库里和车站的线路上丢下了[[燃料、炮弹和口粮]]，还有从居民那里抢来的冬衣：他们没来得及放火烧掉。",
-            "缴获的物资马上送往前线：燃料给我们的坦克，面包和毡靴给我们的战士。失去了" + d.zh + "，希特勒匪帮的各师[[断了炮弹、燃料和口粮]]。",
+            "我军解放了" + d.zh + "，" + d.roleZh + "。德国法西斯侵略者在仓库和车站线路上遗弃了大批[[燃料、炮弹和粮秣]]，以及从居民手中抢来的冬衣，未及焚毁。",
+            "缴获的物资立即补给前线：燃料补给我们的坦克，面包和毡靴发给我们的战士。失去" + d.zh + "以后，希特勒匪帮各师的[[炮弹、燃料和粮秣补给断绝]]。",
           ],
-          options: { onward: { label: "Вперёд！前进", order: "用好缴获的物资，继续进攻。", effects: depotRulesZh(d) } },
-          history: "军需人员清点战利品，大炮已经继续向前。在" + d.zh + "以西，德军的汽车运输纵队掉头开往下一个铁路卸载站，靠这个仓库补给的各师[[开始挨饿]]。",
+          options: { onward: { label: "Вперёд！前进", order: "利用缴获物资，继续进攻。", effects: depotRulesZh(d) } },
+          history: "后勤人员清点战利品，炮兵已继续前进。在" + d.zh + "以西，德军汽车运输纵队转向下一个铁路卸载站，原由该仓库补给的各师[[陷入断粮]]。",
         },
       }
     : {
@@ -2333,16 +2278,17 @@ function depotEvent(d, side) {
         office: "Oberkommando des Heeres",
         officeEn: "German Army High Command, Quartermaster General",
         stamp: "Geheime Kommandosache",
-        place: d.de,
+        place: "Mauerwald, East Prussia (headquarters of the OKH)",
         date: date.en,
         title: "The depot at " + d.de + " is lost",
         text: [
-          "The Russians have taken " + d.de + ". [[The depot and the railhead are lost]] with everything stored there: what could not be moved in time fell into the enemy's hands.",
+          "1. The Russians have taken " + d.de + ". [[The depot and the railhead are lost]] with all their stocks; what could not be moved back in time has fallen into the enemy's hands.",
           "smolensk" === d.id
-            ? "Smolensk was the supply base of the army group: until it is retaken or reconnected, [[no unit can rest and recover, and no replacements arrive]]."
-            : "The divisions that drew on " + d.de + " must now be supplied from the next railhead, by truck columns over roads that [[can barely carry them]].",
+            ? "2. Smolensk was the supply base of the army group: until it is retaken or reconnected, [[no unit can rest and recover, and no replacements can be brought up]]."
+            : "2. The divisions that drew on " + d.de + " must now be supplied from the next railhead, by truck columns over roads that [[can barely carry them]].",
         ],
-        quotes: [
+        // Guderian's letter of 17 November is quoted only from turn 6 (23 November), not by an earlier paper
+        quotes: currentTurn.turn < 6 ? [] : [
           {
             original: "С каждым днем увеличиваются трудности снабжения, осуществляемого по железным дорогам. Именно трудности снабжения являются главной причиной всех наших бедствий, ибо без горючего наши автомашины не могут передвигаться.",
             translation: "Every day the difficulties of supply by rail grow. It is precisely the difficulties of supply that are [[the main cause of all our troubles]], for without fuel our vehicles cannot move.",
@@ -2354,14 +2300,14 @@ function depotEvent(d, side) {
         history: "The truck columns turn back towards the next railhead and stick in the snow and the mud on the roads west of " + d.de + ". At the front the divisions [[count their last shells]].",
         zh: {
           officeEn: "德国陆军总司令部，军需总监",
-          place: d.zh,
+          place: "东普鲁士毛尔森林（陆军总司令部驻地）",
           date: date.zh,
           title: d.zh + "的补给仓库失守",
           text: [
-            "俄国人攻占了" + d.zh + "。[[仓库和铁路卸载站连同库存全部丢失]]：来不及运走的东西都落到了敌人手里。",
+            "一、俄国人已攻占" + d.zh + "。[[该地补给仓库和铁路卸载站连同全部库存丢失]]，未及后送的物资落入敌手。",
             "smolensk" === d.id
-              ? "斯摩棱斯克是集团军群的补给基地：在夺回或重新接通之前，[[部队无法休整恢复，补充兵员也到不了]]。"
-              : "靠" + d.zh + "补给的各师，现在只能从下一个铁路卸载站，用汽车运输纵队沿着[[几乎走不动车]]的道路运送。",
+              ? "二、斯摩棱斯克为集团军群补给基地。在夺回或恢复交通之前，[[各部队无法休整，补充兵员亦无法前运]]。"
+              : "二、原由" + d.zh + "补给的各师，今后须由下一个铁路卸载站以汽车运输纵队补给，而道路[[几乎无法通行]]。",
           ],
           quotes: [
             {
@@ -2369,7 +2315,7 @@ function depotEvent(d, side) {
               source: "古德里安 1941 年 11 月 17 日的信（据其回忆录俄译本《一个士兵的回忆》，1954 年，第 6 章）",
             },
           ],
-          options: { bring: { label: "Jawohl！遵命", order: "从下一个铁路卸载站把补给运上来。", effects: depotRulesZh(d) } },
+          options: { bring: { label: "Jawohl！遵命", order: "改由下一个铁路卸载站前运补给。", effects: depotRulesZh(d) } },
           history: "汽车运输纵队掉头开往下一个铁路卸载站，在" + d.zh + "以西的道路上陷进雪和泥里。前线各师开始[[清点最后的炮弹]]。",
         },
       };
@@ -2422,7 +2368,7 @@ function moscowRetakenEvent(side) {
         office: "Советское Информбюро",
         officeEn: "Soviet Information Bureau, Moscow radio",
         stamp: "В последний час",
-        slogan: { original: "Наше дело правое. Враг будет разбит. Победа будет за нами!", en: "Our cause is just. The enemy will be beaten. Victory will be ours!", zh: "我们的事业是正义的。敌人必将被击溃。胜利必将属于我们！" },
+        slogan: { original: "Наше дело правое. Враг будет разбит. Победа будет за нами!", en: "Our cause is just. The enemy will be beaten. Victory will be ours!", zh: "我们的事业是正义的。敌人一定会被击溃。胜利一定属于我们！" },
         photo: { src: "img/splash_kremlin_1941.jpg", caption: "Searchlights and tracer over the Kremlin, 1941", captionZh: "1941 年，克里姆林宫上空的探照灯和曳光弹" },
         place: "Moscow",
         date: date.en,
@@ -2454,8 +2400,8 @@ function moscowRetakenEvent(side) {
           ],
           quotes: [
             {
-              translation: "德国侵略者想要对苏联各族人民进行歼灭战。好吧，如果德国人想要进行歼灭战，他们就会得到歼灭战……[[决不饶恕德国占领者！消灭德国占领者！]]",
-              source: "И. В. 斯大林在莫斯科苏维埃庆祝大会上的报告，1941 年 11 月 6 日（《真理报》11 月 7 日）",
+              translation: "德国侵略者想要对苏联各族人民进行歼灭战。好吧，如果德国人想要进行歼灭战，他们就会得到歼灭战……[[对德国占领军决不留情！消灭德国占领军！]]",
+              source: "约·维·斯大林在莫斯科苏维埃庆祝大会上的报告，1941 年 11 月 6 日（《真理报》11 月 7 日）",
             },
           ],
           options: { west: { label: "На Запад！向西追击", order: "不停地追击敌人。", effects: moscowRetakenRulesZh() } },
@@ -2470,14 +2416,15 @@ function moscowRetakenEvent(side) {
         office: "Oberkommando des Heeres",
         officeEn: "German Army High Command",
         stamp: "Geheime Kommandosache",
-        place: "Moskau",
+        place: "Mauerwald, East Prussia (headquarters of the OKH)",
         date: date.en,
         title: "Moscow is lost",
         text: [
-          "The Russians have broken into Moscow; the garrison has been [[driven out of the ruins]] with heavy losses, and most of its heavy weapons stayed behind in the snow.",
-          "The capital the army group was sent to take is in enemy hands again. The troops are freezing, the trains do not come, and the enemy attacks along the whole front: [[the front must hold where it stands]].",
+          "1. The Russians have broken into Moscow. Our garrison has been [[driven out of the ruins]] with heavy losses, and most of its heavy weapons were left in the snow.",
+          "2. The capital the army group was sent to take is in enemy hands again. The troops are freezing, the supply trains do not come through, and the enemy attacks along the whole front: [[the front must hold where it stands]].",
         ],
-        quotes: [
+        // the stand-fast teletype of 18 December is quoted only when it is in force in this game (turn 9, obeyed)
+        quotes: "obey" !== decisions.haltOrder ? [] : [
           {
             translation: "The Fuehrer has ordered: Larger evasive movements cannot be made. They will lead to a total loss of heavy weapons and equipment. Commanding generals, commanders, and officers are to intervene in person to compel the troops to [[fanatical resistance]] in their positions without regard to enemy broken through on the flanks or to the rear.",
             source: "Teletype to Army Group Centre, 18 December 1941 (as translated in the US Army official history)",
@@ -2488,21 +2435,21 @@ function moscowRetakenEvent(side) {
         history: "Columns of exhausted men trudge west along roads choked with snow, past burning villages. Behind them the Russian cavalry and ski troops [[slip through the gaps]] in the front.",
         zh: {
           officeEn: "德国陆军总司令部",
-          place: "莫斯科",
+          place: "东普鲁士毛尔森林（陆军总司令部驻地）",
           date: date.zh,
           title: "莫斯科失守",
           text: [
-            "俄国人打进了莫斯科；守军伤亡惨重，[[被赶出了废墟]]，大部分重武器丢在了雪地里。",
-            "集团军群奉命夺取的首都又回到了敌人手里。部队在挨冻，火车不来，敌人在整条战线上进攻：[[战线必须原地守住]]。",
+            "一、俄国人已突入莫斯科。我守备部队伤亡惨重，[[被逐出废墟]]，重武器大部遗弃在雪地里。",
+            "二、集团军群奉命攻占的敌国首都复落敌手。部队冻伤严重，补给列车不能按时到达，敌人在全线进攻：[[战线必须就地坚守]]。",
           ],
           quotes: [
             {
-              translation: "元首命令：不得进行较大规模的后撤，那将导致重武器和装备的全部损失。各级指挥官和军官要亲自出面，迫使部队在阵地上进行[[狂热的抵抗]]，不管敌人是否已从侧翼或后方突破。",
+              translation: "元首命令：不得实施较大规模的退却。退却将导致重武器和器材全部损失。各司令官、部队长和军官须亲自出面，迫使部队在阵地上[[狂热抵抗]]，不顾已从侧翼和后方突入之敌。",
               source: "1941 年 12 月 18 日发给中央集团军群的电传（据美国陆军官方战史的英译）",
             },
           ],
           options: { hold: { label: "Halten！坚守", order: "守住城西的每一个阵地。", effects: moscowRetakenRulesZh() } },
-          history: "精疲力竭的队伍沿着积雪堵塞的道路向西跋涉，经过一座座燃烧的村庄。在他们身后，俄国骑兵和滑雪部队[[从战线的缺口钻了进来]]。",
+          history: "精疲力竭的队伍沿着积雪堵塞的道路向西跋涉，经过一座座燃烧的村庄。在他们身后，俄国人的骑兵和滑雪部队[[从战线缺口渗透进来]]。",
         },
       };
 }
@@ -2515,12 +2462,12 @@ function showMoscowRetaken() {
 function tulaRules() {
   return [
     "The units in Tula [[lose 4 fatigue]]: the siege is over.",
-    "Tula's stocks are [[full again]] (" + CITY_STOCK_CAP["10,6"] + ").",
+    "Tula's stocks are [[full again]] (" + CITY_STOCK_CAP[cityKey("tula")] + ").",
     "The Russians get [[+1 replacement step]] next turn.",
   ];
 }
 function tulaRulesZh() {
-  return ["图拉城内的部队[[疲劳 −4]]：围城结束了。", "图拉的储备[[重新补满]]（" + CITY_STOCK_CAP["10,6"] + " 点）。", "苏军下回合[[+1 级补充兵员]]。"];
+  return ["图拉城内的部队[[疲劳 −4]]：围城结束了。", "图拉的储备[[重新补满]]（" + CITY_STOCK_CAP[cityKey("tula")] + " 点）。", "苏军下回合[[+1 级补充兵员]]。"];
 }
 function tulaCheck(atTurnStart) {
   const h = grid.get(TULA);
@@ -2539,12 +2486,12 @@ function tulaRelievedEffects() {
     g = lookupUnit(h);
   let n = 0;
   (g && "soviet" === g.army && (addFatigue(g, -FATIGUE.perLevel), n++),
-    (cityStocks["10,6"] = { owner: "soviet", value: CITY_STOCK_CAP["10,6"] }),
+    (cityStocks[cityKey("tula")] = { owner: "soviet", value: CITY_STOCK_CAP[cityKey("tula")] }),
     liberationBonus++,
     scheduleStatusRefresh());
   return L(
-    "Now: " + n + " unit" + (1 === n ? "" : "s") + " in Tula −4 fatigue; stocks " + CITY_STOCK_CAP["10,6"] + "/" + CITY_STOCK_CAP["10,6"] + "; +1 Russian replacement step next turn.",
-    "现在：图拉城内 " + n + " 支部队疲劳 −4；储备 " + CITY_STOCK_CAP["10,6"] + "/" + CITY_STOCK_CAP["10,6"] + "；苏军下回合 +1 级补充兵员。",
+    "Now: " + n + " unit" + (1 === n ? "" : "s") + " in Tula −4 fatigue; stocks " + CITY_STOCK_CAP[cityKey("tula")] + "/" + CITY_STOCK_CAP[cityKey("tula")] + "; +1 Russian replacement step next turn.",
+    "现在：图拉城内 " + n + " 支部队疲劳 −4；储备 " + CITY_STOCK_CAP[cityKey("tula")] + "/" + CITY_STOCK_CAP[cityKey("tula")] + "；苏军下回合 +1 级补充兵员。",
   );
 }
 function tulaEvent(side) {
@@ -2556,7 +2503,7 @@ function tulaEvent(side) {
     },
     samsonovZh = {
       translation: "法西斯只差拿下一条 5 至 6 公里宽的狭长地带，但他们没能成功。[……]古德里安始终没能完全包围图拉，[[更不用说攻占它了]]。",
-      source: "А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 7 章",
+      source: "亚·米·萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 7 章",
     };
   return "soviet" === side
     ? {
@@ -2566,7 +2513,7 @@ function tulaEvent(side) {
         office: "Тульский городской комитет обороны",
         officeEn: "Tula City Defence Committee",
         stamp: "Совершенно секретно",
-        slogan: { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "德国占领者必亡！" },
+        slogan: { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "消灭德国占领军！" },
         place: "Tula",
         date: date.en,
         title: "Tula has held out!",
@@ -2579,17 +2526,17 @@ function tulaEvent(side) {
         outcomeTitle: ["What happens next", "接下来发生了什么"],
         history: "Trains come in from Moscow with shells and bread, and the wounded go out. The workshops that repaired guns and tanks all through the siege keep working, and the garrison [[sleeps for the first time in weeks]].",
         zh: {
-          officeEn: "图拉市国防委员会",
+          officeEn: "图拉城防委员会",
           place: "图拉",
           date: date.zh,
           title: "图拉守住了！",
           text: [
-            "几个星期以来，敌人一直想拿下图拉：古德里安的坦克先从南面进攻，又从东面和北面绕过城市，想[[合上包围圈]]。第 50 集团军、图拉工人团和内务人民委员部部队守住了每一条街。",
-            "现在包围圈被打破了：[[通往莫斯科的公路和铁路重新畅通]]。兵工之城图拉没有被攻占。",
+            "敌人连续数周企图攻占图拉：古德里安的坦克先从南面正面突击，继而从东面、北面迂回，企图[[合围该城]]。第 50 集团军、图拉工人团和内务人民委员部部队守住了每一条街道。",
+            "敌人的合围企图已被粉碎：[[通往莫斯科的公路和铁路已重新打通]]。兵工之城图拉屹立不倒。",
           ],
           quotes: [samsonovZh],
-          options: { stands: { label: "Тула выстояла！图拉屹立不倒", order: "让守军休整，把储备补满。", effects: tulaRulesZh() } },
-          history: "列车从莫斯科运来炮弹和面包，把伤员运出去。整个围城期间一直在修理火炮和坦克的工场继续开工，守军[[几个星期来第一次睡上了觉]]。",
+          options: { stands: { label: "Тула выстояла！图拉屹立不倒", order: "守备部队休整，补足储备。", effects: tulaRulesZh() } },
+          history: "列车从莫斯科运来炮弹和面包，后送伤员。整个围城期间一直在修理火炮和坦克的工场继续开工，守军[[几个星期来第一次睡上了觉]]。",
         },
       }
     : {
@@ -2604,7 +2551,8 @@ function tulaEvent(side) {
         date: date.en,
         title: "Tula is not taken",
         text: [
-          "The ring around Tula could not be closed: the Russians have reopened the road and the railway to Moscow. The garrison will be relieved and resupplied, and the divisions around the city are [[worn out by weeks of attacks]].",
+          "1. The ring round Tula could not be closed: the Russians have reopened the road and the railway to Moscow.",
+          "2. The enemy garrison will be resupplied and reinforced; our divisions round the city are [[worn out by weeks of attacks]].",
         ],
         quotes: [
           {
@@ -2621,10 +2569,10 @@ function tulaEvent(side) {
           place: "图拉",
           date: date.zh,
           title: "图拉没有拿下",
-          text: ["图拉周围的包围圈没能合上：俄国人重新打通了通往莫斯科的公路和铁路。守军会得到换防和补给，而城外各师已经[[被几个星期的进攻拖垮了]]。"],
+          text: ["一、图拉合围未能完成：俄国人已重新打通通往莫斯科的公路和铁路。", "二、敌守军将得到补给和加强；我围城各师经数周连续攻击，[[已极度疲惫]]。"],
           quotes: [
             {
-              translation: "由于无法从正面攻取图拉，盖尔·冯·施韦彭堡男爵将军建议[[从东面绕过这座城市]]。",
+              translation: "由于无法从正面攻取图拉，盖尔·冯·施韦彭堡男爵将军建议[[从东面迂回该城]]。",
               source: "古德里安《一个士兵的回忆》（俄译本，1954 年），第 6 章",
             },
           ],
@@ -2656,12 +2604,12 @@ function partisanEvent(side) {
         office: "Московский комитет ВКП(б)",
         officeEn: "Moscow Committee of the VKP(b)",
         stamp: "Совершенно секретно",
-        slogan: { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "德国占领者必亡！" },
+        slogan: { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "消灭德国占领军！" },
         place: "Moscow",
         date: date.en,
         title: "The partisan war flares up",
         text: [
-          "Behind the German lines the partisans have gone into the forests: Party members, NKVD detachments, men of the destroyer battalions, collective farmers. They blow up bridges and trains, ambush the supply columns and lead our troops round the enemy's flanks.",
+          "Behind the German lines the partisans have gone into the forests: Party members, NKVD detachments, men of the destroyer battalions, collective farmers. They blow up bridges, derail trains, ambush the enemy's transport columns and guide our troops round his flanks.",
           "The occupiers answer with gallows and burned villages, and every gallows sends more men into the forests. [[The ground burns under the occupiers' feet.]]",
         ],
         quotes: [
@@ -2675,53 +2623,127 @@ function partisanEvent(side) {
         outcomeTitle: ["What happens next", "接下来发生了什么"],
         history: "At night the trains of Army Group Centre go off the rails, the trucks burn on the forest roads, and the German garrisons do not leave their villages after dark. [[Every band ties down troops]] the front needs.",
         zh: {
-          officeEn: "联共（布）莫斯科委员会",
+          officeEn: "联共（布）莫斯科州委员会",
           place: "莫斯科",
           date: date.zh,
           title: "游击战争燃遍敌后",
           text: [
-            "在德军后方，游击队员们进了森林：党员、内务人民委员部的分队、歼击营的战士、集体农庄庄员。他们炸毁桥梁和火车，伏击补给车队，引导我军绕到敌人的侧翼。",
+            "在德军后方，游击队员转入了森林：共产党员、内务人民委员部的分队、歼击营战士、集体农庄庄员。他们炸毁桥梁，颠覆军列，伏击敌人的运输队，为我军部队担任向导、迂回敌人翼侧。",
             "占领者用绞架和烧毁的村庄来回答，而每一座绞架都把更多的人赶进森林。[[占领者脚下的土地在燃烧。]]",
           ],
           quotes: [
             {
-              translation: "在敌人占领的地区，必须组织骑兵和步兵游击队，组织破坏小组去同敌军部队作斗争，[[到处燃起游击战争]]……",
-              source: "И. В. 斯大林，1941 年 7 月 3 日广播演说",
+              translation: "在敌占区，必须建立骑兵和步兵游击队，建立破坏小组，以便同敌军部队斗争，[[以便遍地燃起游击战争的烽火]]……",
+              source: "约·维·斯大林，1941 年 7 月 3 日广播演说（中译据《斯大林文集》，人民出版社 1985 年）",
             },
           ],
-          options: { strike: { label: "За Родину！为了祖国", order: "在敌人后方打击敌人。", effects: [] } },
-          history: "夜里，中央集团军群的火车一列列出轨，卡车在林间道路上燃烧，德军守备队天黑后不敢走出村子。[[每一支游击队都牵制着]]前线急需的兵力。",
+          options: { strike: { label: "За Родину！为了祖国", order: "在敌后打击敌人。", effects: [] } },
+          history: "夜间，中央集团军群的军列一列列出轨，汽车在林间道路上燃烧，德军守备队天黑后不敢离开驻地村庄。[[每一支游击队都牵制着]]前线急需的兵力。",
         },
       }
     : {
+        // A report of the Befehlshaber des rückwärtigen Heeresgebietes Mitte (Berück Mitte, General of Infantry Max von
+        // Schenckendorff) in the form of a German staff report, “Betr.: Partisanentätigkeit”, numbered: enemy, lines of
+        // communication, own forces, security tasks, instructions from above. The Berück exercised his powers on the
+        // instructions of the commander-in-chief of the army group and reported also to the Quartermaster General of
+        // the Army (Wagner), hence the copy. His headquarters were at Mogilev from 7 September and at Smolensk by 19
+        // November 1941. The player initials the report (the user, 30 November 2026: a report for now, the story in
+        // full, in the military language and the style of each side). Sources: research/event_partisans_german.md,
+        // Shepherd's thesis (2000), Pohl (2008): three security divisions (221st, 286th, 403rd), second-line troops,
+        // reservists over thirty with some three months' training, no tanks or heavy artillery, few vehicles,
+        // two-thirds the strength of a field infantry division; up to 40,000 km² and two million people a division
+        // (403rd, 26 September); one battalion free for mobile operations (221st, 12 October); a railway guard post of
+        // 8 men with one pistol and two rifles (45th Landesschützen Regiment, 17 September); Hitler on 16 July (L-221,
+        // after Pohl): Stalin's call for a partisan war is to be met with the utmost brutality against any resistance;
+        // Keitel's order of 16 September (389-PS); the course at Mogilev, 24–26 September. What followed: tens of
+        // thousands of “partisans” reported shot against 254 German dead by the end of November; the slogan of the
+        // course; Bialystok, 27 June: Police Battalion 309 of the 221st Security Division shot nearly 2,000 Jews and
+        // burned 500 to 700 in the synagogue, and the division's war diary blamed shots fired from the synagogue; the
+        // SS Cavalry Brigade, after its massacres in the Pripyat marshes in August, sent in September to “cleanse”
+        // part of the 221st's area.
         id: "partisanWar",
         army: "german",
         musicSrc: "audio/erika.webm",
         kind: "order",
-        office: "Befehlshaber des rückwärtigen Heeresgebiets Mitte",
-        officeEn: "Commander of the Rear Area of Army Group Centre",
+        office: "Befehlshaber des rückwärtigen Heeresgebietes Mitte",
+        officeEn: "Commander of the Army Group Centre Rear Area",
         stamp: "Geheim",
-        place: "Smolensk",
+        from: "General of Infantry von Schenckendorff, Commander of the Army Group Centre Rear Area",
+        to: "Army Group Centre (Field Marshal von Bock); copy to the Quartermaster General of the Army",
+        place: currentTurn.turn >= 6 ? "Smolensk" : "Mogilev",
         date: date.en,
-        title: "Bands in the rear area",
+        title: "Partisan activity",
         text: [
-          "Partisan bands attack the supply columns and blow up the railways behind the front. The security divisions are far too few for the forests.",
-          "Under the order of 16 September 1941, fifty to a hundred hostages are to be shot for every German soldier killed. [[The terror only drives more men into the forests.]]",
+          "1. Enemy situation: partisan activity in the rear area has grown markedly since the summer. Its means: ambushes on supply columns and dispatch riders, demolition of bridges, cutting of telephone lines, raids on small guard detachments.",
+          "2. Lines of communication: the army group is supplied along a few main railway lines and highways. [[A bridge or a line destroyed cuts the fuel and ammunition supply of the divisions at the front]], and their signals with it.",
+          "3. Forces of this command: the 221st, 286th and 403rd Security Divisions. Security divisions are second-line troops: mostly reservists over thirty with a few months' training, no tanks, no heavy artillery, very few vehicles, two-thirds the strength of a field infantry division.",
+          "4. Security tasks: each division is responsible for up to 40,000 square kilometres and two million inhabitants, more than the whole of Belgium. Its battalions are dispersed guarding stations, bridges and strongpoints; [[only one battalion is available for mobile operations]]. One railway guard post of eight men has one pistol and two rifles.",
+          "5. Instructions from above: on 16 July the Führer directed that the partisan war called for by Stalin behind our lines is to be met with the utmost brutality against any resistance. On 16 September the Wehrmacht High Command ordered the execution of 50 to 100 Communists in atonement for every German soldier killed. From 24 to 26 September this command held a course on anti-partisan warfare at Mogilev for officers of the army, the SS and the police.",
         ],
-        options: [{ id: "secure", label: "Jawohl! Understood", order: "Secure the railways and the supply roads.", effects: [] }],
+        quotes: [
+          {
+            original: "Als Sühne für ein deutsches Soldatenleben muss in diesen Fällen im allgemeinen die Todesstrafe für 50–100 Kommunisten als angemessen gelten.",
+            translation: "As atonement for the life of one German soldier, the death penalty for [[50 to 100 Communists]] must in these cases generally be regarded as fitting.",
+            source: "Order of the Chief of the Wehrmacht High Command (Keitel), 16 September 1941 (Nuremberg document 389-PS)",
+          },
+        ].concat(
+          // the pamphlet of the rear area, printed on 12 October
+          currentTurn.turn >= 3
+            ? [
+                {
+                  original: "Der Feind muß vollständig vernichtet werden. … Richtig handelt, wer unter vollkommener Hinansetzung etwaiger persönlicher Gefühlsanwandlungen rücksichtslos und unbarmherzig zupackt.",
+                  translation: "The enemy must be destroyed completely. … He acts rightly who puts aside every personal feeling and strikes [[without consideration and without mercy]].",
+                  source: "Commander of the Army Group Centre Rear Area: «Der Partisan, seine Organisation und seine Bekämpfung», 12 October 1941",
+                },
+              ]
+            : [],
+        ),
+        ordersTitle: ["Your minute", "你的批示"],
+        initialStamp: "Gesehen",
+        options: [{ id: "secure", label: "Gesehen · Seen", order: "Carry on as ordered.", effects: [] }],
         outcomeTitle: ["What happens next", "接下来发生了什么"],
-        history: "Guards are doubled on the bridges and the stations, the columns drive only by day and in convoy, and still [[the trains go off the rails]].",
+        history:
+          "The guards on the bridges and stations are doubled, and the transport columns move only by day and in convoy. The rear area reports tens of thousands of “partisans” killed, against only 254 dead of its own by the end of November: [[most of those killed are Red Army stragglers, refugees and villagers]], and the armed bands withdraw deeper into the forests.\n" +
+          "The slogan of the Mogilev course was “where the Jew is, the partisan is”. From then on the war against the partisans and [[the murder of civilians and of the Jews]] are one.\n" +
+          "The most notorious: at Bialystok on 27 June, Police Battalion 309 of the 221st Security Division shot nearly 2,000 Jews and drove another 500 to 700 into the synagogue and burned them alive. The SS Cavalry Brigade, which had massacred the Jews of the Pripyat marshes in August, was sent in September to “cleanse” part of the 221st's area.",
+        historyQuote: {
+          original: "Es ist eindeutig geklärt, daß die Synagoge in Brand geschossen wurde, weil aus ihr geschossen worden war.",
+          translation: "It has been clearly established that the synagogue caught fire under gunfire because [[shots had been fired from it]].",
+          source: "War diary of the 221st Security Division, 28 June 1941: the division's excuse for the burning of hundreds of people in the synagogue at Bialystok by Police Battalion 309 (NA T-315/1666)",
+        },
         zh: {
-          officeEn: "中央集团军群后方地区司令",
-          place: "斯摩棱斯克",
+          officeEn: "中央集团军群后方地域司令",
+          from: "中央集团军群后方地域司令 冯·申肯多夫步兵上将",
+          to: "中央集团军群司令部（冯·博克元帅）；抄送陆军总司令部军需总监",
+          place: currentTurn.turn >= 6 ? "斯摩棱斯克" : "莫吉廖夫",
           date: date.zh,
-          title: "后方地区出现“匪帮”",
+          title: "游击队活动情况",
           text: [
-            "游击队袭击补给车队，炸毁前线后方的铁路。保安师的兵力远远不够搜遍这些森林。",
-            "按 1941 年 9 月 16 日的命令，每有一名德军士兵被杀，就要处决 50 到 100 名人质。[[恐怖只把更多的人赶进了森林。]]",
+            "一、敌情：本地域游击队活动较夏季明显增加。其主要手段为伏击补给车队和传令兵，破坏桥梁，切断电话线，袭击小股警戒部队。",
+            "二、交通线：集团军群的补给全赖少数几条铁路干线和公路干线。[[桥梁或线路一经破坏，前方各师的油料、弹药补给即告中断]]，通信联络亦随之中断。",
+            "三、本司令部兵力：辖第 221、第 286、第 403 保安师。保安师系二线部队，兵员多为年逾三十、仅受训数月的后备役人员，无坦克，无重炮，车辆奇缺，兵力仅及野战步兵师的三分之二。",
+            "四、警戒任务：每师负责地域达 4 万平方公里、居民 200 万，大于比利时全境。各营分散担任车站、桥梁和据点警戒，[[可用于机动清剿的仅一个营]]。个别铁路警戒哨 8 人，仅有手枪 1 支、步枪 2 支。",
+            "五、上级指示：元首 7 月 16 日指示，对斯大林号召的敌后游击战，须以最残酷的手段镇压一切反抗。国防军最高统帅部 9 月 16 日命令：每有一名德国士兵被杀，即处决共产党人 50 至 100 名以为抵偿。本司令部已于 9 月 24 日至 26 日在莫吉廖夫举办反游击训练班，国防军、党卫队和警察部队军官参训。",
           ],
-          options: { secure: { label: "Jawohl！遵命", order: "保障铁路和补给道路的安全。", effects: [] } },
-          history: "桥梁和车站的岗哨加了一倍，车队只在白天结队行驶，可[[火车还是一列列出轨]]。",
+          quotes: [
+            {
+              translation: "此种情况下，每一名德国士兵的生命，一般应以[[处决 50 至 100 名共产党人]]作为抵偿。",
+              source: "国防军最高统帅部长官凯特尔命令，1941 年 9 月 16 日（纽伦堡文件 389-PS）",
+            },
+            {
+              translation: "敌人必须彻底消灭。……谁能完全抛开个人感情，[[毫不留情、毫不怜悯地下手]]，谁就做得对。",
+              source: "中央集团军群后方地域司令部小册子《游击队员：组织与打击方法》，1941 年 10 月 12 日",
+            },
+          ],
+          options: { secure: { label: "Gesehen · 已阅", order: "按既定命令执行。", effects: [] } },
+          history:
+            "各桥梁、车站的警戒兵力加倍，运输车队改为昼间编队行驶。后方地域报称击毙“游击队员”数万名，而至 11 月底本身阵亡仅 254 人：[[被杀者多为红军散兵、难民和村民]]，武装游击队大多转入更深的林区。\n" +
+            "莫吉廖夫训练班灌输的口号是“犹太人在哪里，游击队员就在哪里”。此后，反游击作战与[[屠杀平民、屠杀犹太人]]合为一体。\n" +
+            "其中最臭名昭著的：6 月 27 日在比亚韦斯托克，第 221 保安师所属的第 309 警察营枪杀犹太人近 2000 名，又将 500 至 700 人驱入犹太会堂纵火烧死。党卫队骑兵旅 8 月在普里皮亚季沼泽地屠杀犹太人，9 月又奉命到第 221 保安师防区执行所谓“清洗”。",
+          historyQuote: {
+            translation: "现已查明：犹太会堂是遭射击起火的，原因是[[有人从会堂里向外开枪]]。",
+            source: "第 221 保安师作战日志，1941 年 6 月 28 日。师部用这句话为第 309 警察营在比亚韦斯托克烧死会堂里数百人开脱（美国国家档案馆缩微胶卷 T-315/1666）",
+          },
         },
       };
 }
@@ -2743,15 +2765,15 @@ function shockArmyEvent() {
         kind: "order",
         musicSrc: "audio/artillery_march.webm",
         office: "Ставка Верховного Главнокомандования",
-        officeEn: "Headquarters of the Supreme High Command",
+        officeEn: "Stavka of the Supreme High Command",
         stamp: "Совершенно секретно",
-        slogan: { original: "Наше дело правое. Враг будет разбит. Победа будет за нами!", en: "Our cause is just. The enemy will be beaten. Victory will be ours!", zh: "我们的事业是正义的。敌人必将被击溃。胜利必将属于我们！" },
+        slogan: { original: "Наше дело правое. Враг будет разбит. Победа будет за нами!", en: "Our cause is just. The enemy will be beaten. Victory will be ours!", zh: "我们的事业是正义的。敌人一定会被击溃。胜利一定属于我们！" },
         place: "Moscow",
         date: date.en,
         title: "A shock army goes into the line",
         text: [
           "A shock army has joined the front: an army built not to hold but [[to break the enemy's front]], with more guns, more mortars and more automatic weapons than any other, and the Katyushas of the Guards mortar units.",
-          "Its divisions come from the depths of the country, from the Urals and Siberia. Where it strikes, [[the enemy will not stand]].",
+          "Its formations come from the depths of the country, from the Urals and Siberia. Where it strikes, [[the enemy will not stand]].",
         ],
         options: [{ id: "fire", label: "Огонь! Fire", order: "Throw the shock army where the front must be broken.", effects: [] }],
         outcomeTitle: ["What happens next", "接下来发生了什么"],
@@ -2762,17 +2784,17 @@ function shockArmyEvent() {
           date: date.zh,
           title: "突击集团军开上前线",
           text: [
-            "一个突击集团军加入了前线：它不是用来坚守的，而是用来[[突破敌人战线]]的，火炮、迫击炮和自动武器比任何集团军都多，还配有近卫火箭炮部队的“喀秋莎”。",
-            "它的各师来自祖国的纵深，来自乌拉尔和西伯利亚。它打到哪里，[[敌人就守不住哪里]]。",
+            "一个突击集团军已开上前线。突击集团军不是用于防御，而是用于[[突破敌人防御]]的：火炮、迫击炮和自动武器多于其他集团军，并加强有近卫迫击炮部队的“喀秋莎”。",
+            "它的兵团来自祖国纵深，来自乌拉尔和西伯利亚。它打到哪里，[[敌人就守不住哪里]]。",
           ],
-          options: { fire: { label: "Огонь！开火", order: "把突击集团军投到必须突破战线的地方。", effects: [] } },
-          history: "列车在夜里卸车；天亮之前，火炮已经挖好阵地，用雪伪装起来。炮手们等着命令，[[命令一定会来]]。",
+          options: { fire: { label: "Огонь！开火", order: "将突击集团军用于必须突破敌人防御的地段。", effects: [] } },
+          history: "军列夜间卸载；拂晓前，火炮已进入发射阵地，并用雪伪装。炮手们等着命令，[[命令一定会来]]。",
         },
       };
 }
 // -------- the "European crusade against Bolshevism": at the start of the German turn 6 (23 November) the French
-// Legion of volunteers against Bolshevism (Infantry Regiment 638) comes up to the front west of Moscow, the only
-// foreign unit to fight in the battle; the Spanish Blue Division fights on the Volkhov. A German dispatch, once.
+// Legion of volunteers against Bolshevism (Infantry Regiment 638) comes up to the front west of Moscow (the Spanish
+// Blue Squadron flies in the same sector; the Blue Division fights on the Volkhov). A German dispatch, once.
 function crusadeCheck() {
   6 === currentTurn.turn &&
     !decisions.crusade &&
@@ -2791,27 +2813,29 @@ function crusadeEvent() {
     office: "Oberkommando des Heeres",
     officeEn: "German Army High Command",
     stamp: "Geheime Kommandosache",
-    place: "Moskau",
+    place: "Mauerwald, East Prussia (headquarters of the OKH)",
     date: date.en,
     title: "The European crusade",
     text: [
-      "Propaganda calls the war in the East [[a European crusade against Bolshevism]]. The French Legion of volunteers against Bolshevism, Infantry Regiment 638 of the Wehrmacht, is coming up to the front west of Moscow under the 7th Infantry Division: the only foreign unit in the battle for the capital. In the north the Spanish Blue Division holds the Volkhov.",
-      "Badly equipped, without winter clothing, the volunteers go into the line in the hardest frost of the year, in the snowbound woods west of Moscow, [[at twenty degrees of frost and below]].",
+      "1. The French Legion of volunteers against Bolshevism, Infantry Regiment 638 of the Wehrmacht, part of [[Europe's crusade against Bolshevism]], is coming up to the front west of Moscow under the 7th Infantry Division.",
+      "2. In the air before Moscow the Spanish “Blue Squadron” fights with the Luftwaffe; the Spanish Blue Division (250th Infantry Division) holds the Volkhov with Army Group North.",
+      "3. The legion is badly equipped and has no winter clothing. It goes into the line in the hardest frost of the year, in the snowbound woods west of Moscow, [[at twenty degrees of frost and below]].",
     ],
     options: [{ id: "noted", label: "Zur Kenntnis. Noted", order: "Put the legion into the line.", effects: [] }],
     outcomeTitle: ["What happens next", "接下来发生了什么"],
-    history: "The legion attacks in the snow at the beginning of December. Within days it has lost [[a large part of its men to fire and frostbite]], and it is pulled out of the line before the Soviet counter-offensive breaks.",
+    history: "On 1 December the legion attacks in the snow at Dyutkovo. Within days it has lost [[a large part of its men to fire and frostbite]], and between 6 and 9 December it is pulled out of the line, worn out, before the Soviet counter-offensive reaches its sector.",
     zh: {
       officeEn: "德国陆军总司令部",
-      place: "莫斯科",
+      place: "东普鲁士毛尔森林（陆军总司令部驻地）",
       date: date.zh,
       title: "欧洲十字军",
       text: [
-        "宣传把东方的战争叫作[[讨伐布尔什维主义的欧洲十字军]]。法国反布尔什维主义志愿军团，即国防军第 638 步兵团，正在第 7 步兵师指挥下开到莫斯科以西的前线：它是这场首都争夺战里唯一的外国部队。北面，西班牙蓝色师守着沃尔霍夫河。",
-        "这些志愿兵装备很差，没有冬装，在一年里最冷的时候开进战线，开进莫斯科以西积雪的森林，[[气温在零下二十度以下]]。",
+        "一、法国反布尔什维主义志愿军团（国防军第 638 步兵团）作为[[讨伐布尔什维主义的欧洲十字军]]的一部，正开赴莫斯科以西前线，配属第 7 步兵师。",
+        "二、莫斯科方向空中，西班牙“蓝色中队”随德国空军作战；西班牙蓝色师（第 250 步兵师）在北方集团军群的沃尔霍夫河一线。",
+        "三、该军团装备不足，没有冬季被服，将在入冬以来最严寒的时候，在莫斯科以西积雪的林地投入战斗，[[气温在零下二十度以下]]。",
       ],
-      options: { noted: { label: "Zur Kenntnis！已知悉", order: "把军团投入战线。", effects: [] } },
-      history: "12 月初，军团在雪地里发起进攻。几天之内，它就因[[战火和冻伤损失了大批人员]]，在苏军反攻打响之前被撤下了战线。",
+      options: { noted: { label: "Zur Kenntnis！已知悉", order: "将该军团投入战斗。", effects: [] } },
+      history: "12 月 1 日，军团在焦特科沃一带的雪地里发起进攻。几天之内，它就因[[战火和冻伤损失了大批人员]]，12 月 6 日至 9 日因减员过重被撤下战线，没有等到苏军反攻打到这一地段。",
     },
   };
 }
@@ -2829,19 +2853,19 @@ function townOccupied(hex) {
         L("After stubborn fighting our troops have abandoned " + n + ".", "经过顽强战斗，我军撤出了" + n + "。") +
         "<span>" +
         L(
-          "Behind our troops come the occupiers' gallows, requisitions and round-ups. The enemy will pay for every town: death to the German occupiers!",
-          "跟在我军身后进城的是占领者的绞架、征粮和搜捕。敌人要为每一座城镇付出代价：德国占领者必亡！",
+          "With the enemy come the occupiers' gallows, requisitions and round-ups. The enemy will pay for every town: death to the German occupiers!",
+          "敌军进城以后，随之而来的是占领者的绞架、强征和搜捕。敌人要为每一座城镇付出代价：消灭德国占领军！",
         ) +
         "</span>",
       6e3,
     );
   showEventBanner(
     '<small class="banner_kicker">Das Oberkommando der Wehrmacht gibt bekannt</small><img src="img/german_marker.png" />' +
-      L("German troops have taken " + n + ".", "德军占领了" + n + "。") +
+      L("German troops have taken " + n + ".", "德军已攻占" + n + "。") +
       "<span>" +
       L(
         "The occupation authorities follow the troops: registration of the inhabitants, requisitions of grain and cattle, forced labour, the hunt for Party members and Jews; notices and gallows go up in the square.",
-        "占领当局跟着部队进城：登记居民，征收粮食和牲畜，强征劳工，搜捕党员和犹太人；广场上贴出了告示，竖起了绞架。",
+        "占领机关随部队进驻：登记居民，征收粮食和牲畜，强征劳工，搜捕党员和犹太人；广场上贴出了告示，竖起了绞架。",
       ) +
       "</span>",
     6e3,
@@ -2878,15 +2902,15 @@ function pocketsEvent(side) {
         army: "soviet",
         kind: "order",
         office: "Ставка Верховного Главнокомандования",
-        officeEn: "Headquarters of the Supreme High Command",
+        officeEn: "Stavka of the Supreme High Command",
         stamp: "Совершенно секретно",
-        slogan: { original: "Наше дело правое. Враг будет разбит. Победа будет за нами!", en: "Our cause is just. The enemy will be beaten. Victory will be ours!", zh: "我们的事业是正义的。敌人必将被击溃。胜利必将属于我们！" },
+        slogan: { original: "Наше дело правое. Враг будет разбит. Победа будет за нами!", en: "Our cause is just. The enemy will be beaten. Victory will be ours!", zh: "我们的事业是正义的。敌人一定会被击溃。胜利一定属于我们！" },
         place: "Moscow",
         date: date.en,
         title: "The pockets of Vyazma and Bryansk",
         text: [
-          "The German panzer groups have broken through on both flanks and closed the ring behind Vyazma: the 19th, 20th, 24th and 32nd Armies are surrounded west of the city. To the south the 3rd, 13th and 50th Armies of the Bryansk Front are cut off and fight their way east through the forests.",
-          "Before the mud the Red Army has lost [[" + lost + " men]], as many as in the autumn of 1941. The surrounded armies fight on and tie down the enemy's divisions: every day they hold is [[a day won for the Mozhaisk line]].",
+          "Masses of enemy tanks and motorised troops have broken through our defence on both flanks and closed the ring behind Vyazma: the 19th, 20th, 24th and 32nd Armies are surrounded west of the city. To the south the 3rd, 13th and 50th Armies of the Bryansk Front are cut off and fight their way east through the forests.",
+          "Since 2 October the Red Army has lost [[" + lost + " men]]. The surrounded armies fight on and tie down the enemy's divisions: every day they hold is [[a day won for the Mozhaisk line]].",
         ],
         quotes: [
           {
@@ -2904,17 +2928,17 @@ function pocketsEvent(side) {
           date: date.zh,
           title: "维亚济马和布良斯克包围圈",
           text: [
-            "德军装甲集群在两翼突破，在维亚济马背后合上了包围圈：第 19、20、24、32 集团军被围在城西。南面，布良斯克方面军的第 3、13、50 集团军被切断，正穿过森林向东突围。",
-            "泥泞到来之前，红军已经损失了 [[" + lost + " 人]]，和 1941 年秋天一样多。被围的集团军仍在战斗，拖住敌人的师团：他们多守一天，[[莫扎伊斯克防线就多赢得一天]]。",
+            "敌人以大量坦克和摩托化兵团在两翼突破我军防御，在维亚济马以西合围了第 19、第 20、第 24、第 32 集团军。南面，布良斯克方面军的第 3、第 13、第 50 集团军被切断，正经森林向东突围。",
+            "10 月 2 日以来，红军已损失 [[" + lost + " 人]]。被围的集团军仍在战斗，牵制着敌人的大批兵力：他们每坚持一天，就为[[莫扎伊斯克防线赢得一天]]。",
           ],
           quotes: [
             {
               translation: "由于在维亚济马地区陷入包围的我军表现出顽强和坚定，我们赢得了组织莫扎伊斯克防线的宝贵时间。被围部队流的血、作出的牺牲[[没有白费]]。",
-              source: "Г. К. 朱可夫回忆录（引自 А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 7 章）",
+              source: "格·康·朱可夫回忆录（引自 亚·米·萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 7 章）",
             },
           ],
-          options: { hold: { label: "Ни шагу назад！一步也不许后退", order: "被围的集团军还在战斗，守住莫扎伊斯克防线。", effects: [] } },
-          history: "被围集团军的残部分成小股穿过森林突围；很多人留在德军后方，[[投入了游击队]]。在他们身后，莫扎伊斯克防线上布满了从预备队和远东调来的新锐师。",
+          options: { hold: { label: "Ни шагу назад！一步也不许后退", order: "被围集团军坚持战斗期间，坚守莫扎伊斯克防线。", effects: [] } },
+          history: "被围集团军的残部以小股经森林突围；不少人留在德军后方，[[参加了游击队]]。在他们身后，从大本营预备队和远东调来的新锐师陆续在莫扎伊斯克防线上展开。",
         },
       }
     : {
@@ -2929,8 +2953,8 @@ function pocketsEvent(side) {
         date: date.en,
         title: "The double battle of Vyazma and Bryansk",
         text: [
-          "The armies of Army Group Centre have closed two great pockets: at Vyazma the 3rd and 4th Panzer Groups have met behind four Soviet armies, and at Bryansk the 2nd Panzer Army and the 2nd Army have cut off three more.",
-          "Before the mud the Red Army has lost [[" + lost + " men]], as many as in the autumn of 1941. The Reich press chief tells the world that [[the war in the East is decided]].",
+          "From the Führer's headquarters: Army Group Centre has closed two great pockets. At Vyazma the 3rd and 4th Panzer Groups have met behind four enemy armies; at Bryansk the 2nd Panzer Army and the 2nd Army have cut off three more.",
+          "Since 2 October the enemy has lost [[" + lost + " men]]. On 9 October the Reich press chief, Dietrich, told the world: [[“The campaign in the East has been decided with the shattering of Timoshenko's army group!”]]",
         ],
         quotes: [
           {
@@ -2948,8 +2972,8 @@ function pocketsEvent(side) {
           date: date.zh,
           title: "维亚济马和布良斯克的双重合围战",
           text: [
-            "中央集团军群合上了两个大包围圈：在维亚济马，第 3、第 4 装甲集群在四个苏联集团军背后会师；在布良斯克，第 2 装甲集团军和第 2 集团军又切断了三个。",
-            "泥泞到来之前，红军已经损失了 [[" + lost + " 人]]，和 1941 年秋天一样多。帝国新闻局长向全世界宣布，[[东方的战争已经决出胜负]]。",
+            "元首大本营公告：中央集团军群已完成两个大包围圈的合围。在维亚济马，第 3、第 4 装甲集群在敌军四个集团军背后会师；在布良斯克，第 2 装甲集团军和第 2 集团军又合围了敌军三个集团军。",
+            "10 月 2 日以来，敌军已损失 [[" + lost + " 人]]。10 月 9 日，帝国新闻局长迪特里希向全世界宣布：[[“随着铁木辛哥集团军群被粉碎，东方战局已见分晓！”]]",
           ],
           quotes: [
             {
@@ -2958,7 +2982,7 @@ function pocketsEvent(side) {
             },
           ],
           options: { onward: { label: "Weiter nach Moskau！向莫斯科前进", order: "肃清包围圈，向莫斯科追击。", effects: [] } },
-          history: "肃清包围圈一直打到 10 月 20 日；国防军公报将宣布俘虏 663,000 人，坦克 1,242 辆，火炮 5,412 门。装甲师在等燃料，然后雨季来了：[[通往莫斯科的道路变成了烂泥]]。",
+          history: "肃清包围圈的战斗一直持续到 10 月 20 日前后；国防军公报宣布俘虏 663,000 人，缴获和击毁坦克 1,242 辆、火炮 5,412 门。装甲师等待油料补给，而秋雨已经开始：[[通往莫斯科的道路成了泥沼]]。",
         },
       };
 }
@@ -2987,13 +3011,13 @@ function typhoon2Event(side) {
         office: "Военный совет Западного фронта",
         officeEn: "Military Council of the Western Front",
         stamp: "Совершенно секретно",
-        slogan: { original: "Пусть осенит вас победоносное знамя великого Ленина!", en: "May the victorious banner of the great Lenin overshadow you!", zh: "让伟大列宁的胜利旗帜庇护你们！" },
+        slogan: { original: "Пусть осенит вас победоносное знамя великого Ленина!", en: "May the victorious banner of the great Lenin overshadow you!", zh: "让伟大的列宁的胜利旗帜引导你们！" },
         place: "Perkhushkovo",
         date: date.en,
         title: "The enemy resumes the offensive on Moscow",
         text: [
           "Having brought up as many as ten more divisions, the enemy has resumed the general offensive on the capital. The 3rd and 4th Panzer Groups are breaking through towards Klin, Solnechnogorsk and Istra to go round Moscow from the north-west; from the south-west Guderian's 2nd Panzer Army is preparing to go round Tula.",
-          "Before the Western Front stand [[51 divisions, 13 of them panzer]]; on the flanks, where the enemy strikes with his mobile formations, he has [[six to seven times as many tanks]]. In the first half of November the front has received 100,000 men, 300 tanks and 2,000 guns. At the Dubosekovo siding [[28 men of Panfilov's division]] have stopped the tanks with grenades, anti-tank rifles and bottles of incendiary mixture.",
+          "Before the Western Front stand [[51 divisions, 13 of them panzer]]; on the flanks, where the enemy strikes with his mobile formations, he has [[six to seven times as many tanks]]. In the first half of November the front has received 100,000 men, 300 tanks and 2,000 guns.",
         ],
         quotes: [
           {
@@ -3004,7 +3028,7 @@ function typhoon2Event(side) {
         ],
         options: [{ id: "stand", label: "Позади Москва! Moscow is behind us", order: "Wear the enemy down on every line before the capital.", effects: [] }],
         outcomeTitle: ["What happens next", "接下来发生了什么"],
-        history: "Day and night the fighting goes on at the near approaches to the capital. The armies give ground step by step, two or three kilometres a day, and make the enemy pay for every one; behind them the 1st Shock Army gathers at Zagorsk, the 10th at Ryazan and the 20th at Lobnya and Khimki, [[for the hour of the counter-blow]].",
+        history: "Day and night the fighting goes on at the near approaches to the capital. On 16 November, at the Dubosekovo siding, [[28 men of Panfilov's division]] stopped the enemy's tanks with grenades, anti-tank rifles and bottles of incendiary mixture. The armies give ground step by step, two or three kilometres a day, and make the enemy pay for every one; behind them the 1st Shock Army gathers at Zagorsk, the 10th at Ryazan and the 20th at Lobnya and Khimki, [[for the hour of the counter-blow]].",
         zh: {
           officeEn: "西方面军军事委员会",
           place: "佩尔胡什科沃",
@@ -3012,16 +3036,16 @@ function typhoon2Event(side) {
           title: "敌人恢复对莫斯科的进攻",
           text: [
             "敌人又从其他方向调来多达 10 个师，恢复了对首都的总攻。第 3、第 4 装甲集群正向克林、索尔涅奇诺戈尔斯克和伊斯特拉突破，企图从西北方向迂回莫斯科；在西南方向，古德里安的第 2 装甲集团军准备从图拉侧后迂回。",
-            "西方面军当面之敌有 [[51 个师，其中坦克师 13 个]]；在敌人用快速兵团实施主要突击的方面军两翼，[[敌人的坦克多出六七倍]]。11 月上半月，方面军补充了 10 万人、300 辆坦克和 2000 门火炮。在杜博谢科沃会让站，[[潘菲洛夫师的 28 名战士]]用手榴弹、反坦克枪和燃烧瓶挡住了敌人的坦克。",
+            "西方面军当面之敌有 [[51 个师，其中坦克师 13 个]]；在敌人以快速兵团实施主要突击的方面军两翼，[[敌人的坦克多于我军六至七倍]]。11 月上半月，方面军已补充 10 万人、300 辆坦克和 2000 门火炮。",
           ],
           quotes: [
             {
               translation: "我们不得不后退……经过三天连续战斗，集团军所属部队有些地方后退了 5 至 8 公里。但是[[德军哪里也没能突破我们的防御]]。",
-              source: "К. К. 罗科索夫斯基（第 16 集团军司令员）回忆录（引自 А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 7 章）",
+              source: "康·康·罗科索夫斯基（第 16 集团军司令员）回忆录（引自 亚·米·萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 7 章）",
             },
           ],
-          options: { stand: { label: "Позади Москва！身后就是莫斯科", order: "在首都前面的每一道防线上消耗敌人。", effects: [] } },
-          history: "首都近接近地上的战斗昼夜不停。各集团军一步一步地后退，每天两三公里，让敌人为每一公里付出代价；在他们身后，突击第 1 集团军在扎戈尔斯克、第 10 集团军在梁赞、第 20 集团军在洛布尼亚和希姆基集结，[[等待反突击的时刻]]。",
+          options: { stand: { label: "Позади Москва！身后就是莫斯科", order: "在首都接近地的每一道防线上消耗敌人。", effects: [] } },
+          history: "首都近接近地上的战斗昼夜不停。11 月 16 日，在杜博谢科沃会让站，[[潘菲洛夫师的 28 名战士]]用手榴弹、反坦克枪和燃烧瓶挡住了敌人的坦克。各集团军一步一步地后退，每天两三公里，让敌人为每一公里付出代价；在他们身后，突击第 1 集团军在扎戈尔斯克、第 10 集团军在梁赞、第 20 集团军在洛布尼亚和希姆基集结，[[等待反突击的时刻]]。",
         },
       }
     : {
@@ -3036,9 +3060,10 @@ function typhoon2Event(side) {
         date: date.en,
         title: "Typhoon, the second stage",
         text: [
-          "The frost has hardened the roads and the panzers can move again. At Orsha the chiefs of staff of the army groups have met the Chief of the General Staff: the North and the South want to dig in and wait for the spring, the Centre wants [[one last attempt to take Moscow]]. The Führer has settled the dispute: the offensive resumes, to finish with Moscow before the winter.",
-          "Before the Russian Western Front stand [[51 divisions, 13 of them panzer and 4 motorised]]. In the north the 3rd and 4th Panzer Groups break through towards Klin, Solnechnogorsk and Istra and go round Moscow from the north-west; in the south Guderian's 2nd Panzer Army goes round Tula towards Kashira and Kolomna.",
-          "The troops live off the land: felt boots, furs and food are taken from the inhabitants, and [[the people are driven out of their houses into the frost]] so that the soldiers can sleep warm.",
+          "1. The frost has hardened the roads: the panzers can move again.",
+          "2. At Orsha on 13 November the Chief of the General Staff of the Army, Colonel General Halder, has met the chiefs of staff of the army groups. North and South want to dig in and wait for the spring; Army Group Centre wants [[one last attempt to take Moscow]]. The High Command of the Army, with the Führer's agreement, has decided: the offensive goes on, to finish with Moscow before the winter.",
+          "3. Against the Russian Western Front the army group commits [[51 divisions, 13 of them panzer and 4 motorised]]. In the north the 3rd and 4th Panzer Groups break through towards Klin, Solnechnogorsk and Istra and go round Moscow from the north-west; in the south Colonel General Guderian's 2nd Panzer Army goes round Tula towards Kashira and Kolomna.",
+          "4. The troops live off the land: felt boots, furs and food are requisitioned from the inhabitants, and to quarter the troops [[the inhabitants are turned out of their houses]], in the frost.",
         ],
         quotes: [
           {
@@ -3049,25 +3074,26 @@ function typhoon2Event(side) {
         ],
         options: [{ id: "attack", label: "Angriff! Attack", order: "The army group resumes the offensive on Moscow.", effects: [] }],
         outcomeTitle: ["What happens next", "接下来发生了什么"],
-        history: "In the clear frost the panzer divisions roll out towards Klin and towards Tula, the infantry marching behind them in the snow" + (warm ? ", in the sheepskins and felt boots that came up with the clothing trains" : " in their summer coats") + ". Every village on the way is fought for, and every night [[the frost grows harder]].",
+        history: "In the clear frost the panzer divisions roll out towards Klin and towards Tula, the infantry marching behind them in the snow" + (warm ? ", in the sheepskins and felt boots that came up with the clothing trains" : " in their thin cloth greatcoats") + ". Every village on the way is fought for, and every night [[the frost grows harder]].",
         zh: {
           officeEn: "中央集团军群司令部",
           place: "斯摩棱斯克",
           date: date.zh,
           title: "台风行动第二阶段",
           text: [
-            "严寒把道路冻硬了，装甲部队又能开动了。在奥尔沙，各集团军群参谋长同陆军总参谋长开了会：北方和南方集团军群主张就地转入防御、等到开春，中央集团军群则主张[[最后再试一次，拿下莫斯科]]。元首平息了争论：恢复进攻，在入冬前解决莫斯科。",
-            "俄国西方面军当面有我军 [[51 个师，其中坦克师 13 个、摩托化师 4 个]]。北面，第 3、第 4 装甲集群向克林、索尔涅奇诺戈尔斯克和伊斯特拉突破，从西北方向迂回莫斯科；南面，古德里安的第 2 装甲集团军从图拉侧后迂回，向卡希拉和科洛姆纳进攻。",
-            "部队就地取给：毡靴、皮袄和粮食都从居民手里夺走，[[居民被赶出自己的房子，赶进严寒里]]，好让士兵睡个暖和觉。",
+            "一、严寒已使道路冻结，装甲部队恢复机动。",
+            "二、11 月 13 日，陆军总参谋长哈尔德大将在奥尔沙召集各集团军群参谋长开会。北方、南方集团军群主张转入防御，待来春再战；中央集团军群主张[[再作最后一次努力，攻占莫斯科]]。陆军总司令部经元首同意决定：继续进攻，务求在入冬前解决莫斯科。",
+            "三、集团军群对敌西方面军投入 [[51 个师（其中装甲师 13 个、摩托化师 4 个）]]。北面，第 3、第 4 装甲集群向克林、索尔涅奇诺戈尔斯克和伊斯特拉突破，由西北迂回莫斯科；南面，古德里安大将的第 2 装甲集团军从图拉侧后迂回，向卡希拉和科洛姆纳进攻。",
+            "四、部队就地征发：毡靴、皮衣和粮秣向居民征收；为保障部队宿营，[[居民一律逐出住房]]，时值严寒。",
           ],
           quotes: [
             {
               translation: "至于中央集团军群的代表，他们主张[[再作最后一次尝试，夺取莫斯科]]。",
-              source: "Г. 布卢门特里特（第 4 集团军参谋长）《致命的决策》（引自 А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 7 章）",
+              source: "G. 布卢门特里特（第 4 集团军参谋长）《致命的决策》（引自 亚·米·萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 7 章）",
             },
           ],
           options: { attack: { label: "Angriff！进攻", order: "集团军群恢复对莫斯科的进攻。", effects: [] } },
-          history: "装甲师在晴朗的严寒中开向克林和图拉，步兵" + (warm ? "穿着被服列车运来的羊皮袄和毡靴" : "穿着夏季军大衣") + "在雪地里跟在后面行军。沿途每个村庄都要争夺，而且[[一夜比一夜冷]]。",
+          history: "装甲师在晴朗的严寒中开向克林和图拉，步兵" + (warm ? "穿着被服列车运来的羊皮袄和毡靴" : "只穿着单薄的呢子大衣") + "在雪地里跟在后面行军。沿途每个村庄都要争夺，而且[[一夜比一夜冷]]。",
         },
       };
 }
@@ -3120,8 +3146,8 @@ function wipedEvent(lost, side) {
           date: date.en,
           title: "No Russian division stands before Moscow",
           text: [
-            "Special announcement from the Führer's headquarters: the Russian armies between Army Group Centre and Moscow have been destroyed. [[Not one Soviet unit holds the front any longer]], and the roads to the capital lie open to the panzer divisions.",
-            "Behind the troops come the Einsatzgruppen and the economic staffs: the commissars and the Jews are shot, the grain and the cattle go to the Reich, and [[the people of the conquered land are left to hunger]]. They are wanted only as slaves.",
+            "Special announcement from the Führer's headquarters: the Russian armies between Army Group Centre and Moscow have been destroyed. [[Not one enemy unit holds the front any longer]], and the roads to the capital lie open to the panzer divisions.",
+            "Behind the troops come the Einsatzgruppen and the economic staffs: the commissars and the Jews are shot, the grain and the cattle go to the Reich, and [[the people of the conquered land are left to hunger]]: they are wanted only as slave labour.",
           ],
           quotes: [
             {
@@ -3139,17 +3165,17 @@ function wipedEvent(lost, side) {
             date: date.zh,
             title: "莫斯科前面已没有一个俄国师",
             text: [
-              "元首大本营特别公报：中央集团军群和莫斯科之间的俄国各集团军已被歼灭。[[再也没有一支苏军部队守在战线上]]，通往首都的道路向装甲师敞开了。",
-              "跟在部队后面的是特别行动队和经济参谋部：政委和犹太人被枪决，粮食和牲畜运往帝国，[[被征服土地上的人民被丢给饥饿]]。要他们，只是要奴隶。",
+              "元首大本营特别公报：中央集团军群与莫斯科之间的敌军各集团军已被歼灭。[[敌军已无一支部队据守战线]]，通往首都的道路已向装甲师敞开。",
+              "随部队跟进的特别行动队和经济参谋部按既定方针行事：枪决政治委员和犹太人，粮食和牲畜运回德国本土，[[被征服地区的居民听任挨饿]]，只当作奴隶劳动力。",
             ],
             quotes: [
               {
                 translation: "一个民族是生活富足还是忍饥挨饿，我们关心的只是一点：[[我们的文化需要他们的奴隶劳动]]。",
-                source: "Г. 希姆莱（党卫队全国领袖）讲话（俄译文引自 А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 6 章）",
+                source: "H. 希姆莱（党卫队全国领袖）讲话（俄译文引自 亚·米·萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 6 章）",
               },
             ],
-            options: { onward: { label: "Vorwärts nach Moskau！向莫斯科前进", order: "趁俄国人还没堵上缺口，冲进空着的战线。", effects: [] } },
-            history: "俄国人已经从腹地用铁路把新的师往西运：[[必须赶在他们到达之前占领地盘]]。",
+            options: { onward: { label: "Vorwärts nach Moskau！向莫斯科前进", order: "趁俄国人尚未堵塞缺口，向空虚的正面突进。", effects: [] } },
+            history: "俄国人已从纵深经铁路向西输送新的师：[[必须在其到达之前夺取地域]]。",
           },
         }
       : {
@@ -3158,9 +3184,9 @@ function wipedEvent(lost, side) {
           kind: "order",
           musicSrc: "audio/dark_night.webm",
           office: "Ставка Верховного Главнокомандования",
-          officeEn: "Headquarters of the Supreme High Command",
+          officeEn: "Stavka of the Supreme High Command",
           stamp: "Совершенно секретно",
-          slogan: { original: "Враг будет разбит, победа будет за нами!", en: "The enemy will be beaten, victory will be ours!", zh: "敌人必将被击溃，胜利必将属于我们！" },
+          slogan: { original: "Враг будет разбит, победа будет за нами!", en: "The enemy will be beaten, victory will be ours!", zh: "敌人一定会被击溃，胜利一定属于我们！" },
           place: "Moscow",
           date: date.en,
           title: "The armies before Moscow have perished",
@@ -3182,19 +3208,19 @@ function wipedEvent(lost, side) {
             officeEn: "最高统帅部大本营",
             place: "莫斯科",
             date: date.zh,
-            title: "莫斯科前面的各集团军牺牲了",
+            title: "莫斯科城下的各集团军壮烈牺牲",
             text: [
-              "在首都前面的激战中，方面军的各集团军全部覆没。他们战斗到最后一个人、最后一发炮弹，[[战场上再也没有他们的一支部队]]。",
-              "大本营投入了手头的一切：从预备队、从西伯利亚和乌拉尔调来的新锐师正乘火车开赴前线。在敌后的森林里，[[游击队还在战斗]]。",
+              "在首都接近地的激战中，方面军各集团军全部壮烈牺牲。他们战斗到最后一人、最后一发炮弹，[[战场上已没有他们的一支部队]]。",
+              "大本营投入了全部力量：预备队和从西伯利亚、乌拉尔调来的新锐师正经铁路开赴前线。在敌后的森林里，[[游击队仍在战斗]]。",
             ],
             quotes: [
               {
                 translation: "你现在离我很远很远，我们之间隔着茫茫白雪。我要走到你身边很难，[[而离死亡只有四步]]。",
-                source: "А. 苏尔科夫《在掩蔽部里》，1941 年 11 月写于伊斯特拉附近前线",
+                source: "阿·苏尔科夫《在掩蔽部里》，1941 年 11 月写于伊斯特拉附近前线",
               },
             ],
             options: { reserves: { label: "Все силы — на защиту Москвы！全力保卫莫斯科", order: "调上预备队，重新建立战线。", effects: [] } },
-            history: "预备队的列车在莫斯科以东的车站卸载，新锐师下车就直接开进战线：[[战线正在重新建立]]。",
+            history: "预备队军列在莫斯科以东各车站卸载，新锐师下车后直接投入战斗：[[战线正在重新建立]]。",
           },
         };
   return "soviet" === side
@@ -3206,7 +3232,7 @@ function wipedEvent(lost, side) {
         office: "Советское Информбюро",
         officeEn: "Soviet Information Bureau, Moscow radio",
         stamp: "В последний час",
-        slogan: { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "德国占领者必亡！" },
+        slogan: { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "消灭德国占领军！" },
         place: "Moscow radio",
         date: date.en,
         title: "The German armies before Moscow are destroyed",
@@ -3235,8 +3261,8 @@ function wipedEvent(lost, side) {
           ],
           quotes: [
             {
-              translation: "在莫斯科州，希特勒匪徒[[烧毁了伊斯特拉]]，毁坏了斯大林诺戈尔斯克、纳罗-福明斯克、韦列亚、鲁扎、博罗夫斯克、米哈伊洛夫。",
-              source: "А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 7 章",
+              translation: "在莫斯科州，希特勒分子[[烧毁了伊斯特拉]]，毁坏了斯大林诺戈尔斯克、纳罗-福明斯克、韦列亚、鲁扎、博罗夫斯克、米哈伊洛夫。",
+              source: "亚·米·萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 7 章",
             },
           ],
           options: { onward: { label: "Вперёд, на Запад！向西前进", order: "不停顿地追击敌人。", effects: [] } },
@@ -3255,8 +3281,7 @@ function wipedEvent(lost, side) {
         date: date.en,
         title: "Army Group Centre is destroyed",
         text: [
-          "The communiqué speaks of “heavy defensive fighting in the central sector of the Eastern Front” and of divisions that fought “true to their oath, to the last cartridge”.",
-          "In truth [[the army group no longer exists]]: its divisions are destroyed, the survivors march into Soviet captivity, the wounded lie frozen in the snow along the roads. In the Reich the families wait for letters that will not come.",
+          "Wehrmacht communiqué: in the central sector of the Eastern Front the heavy defensive fighting goes on. Our divisions have fought [[true to their oath, to the last cartridge]].",
         ],
         quotes: [
           {
@@ -3267,24 +3292,23 @@ function wipedEvent(lost, side) {
         ],
         options: [{ id: "noted", label: "Zur Kenntnis. Noted", order: "Send the new divisions east to build the front again.", effects: [] }],
         outcomeTitle: ["What happens next", "接下来发生了什么"],
-        history: "In the depots of the Reich and of the West new divisions are loaded onto the trains for the East: [[the front must be built again]] before the Russians reach Smolensk.",
+        history: "In truth [[the army group no longer exists]]: its divisions are destroyed, the survivors march into Soviet captivity, the wounded lie frozen in the snow along the roads, and in the Reich the families wait for letters that will not come. In the depots of the Reich and of the West new divisions are loaded onto the trains for the East: the front must be built again before the Russians reach Smolensk.",
         zh: {
           officeEn: "德国国防军最高统帅部",
           place: "元首大本营",
           date: date.zh,
           title: "中央集团军群覆没",
           text: [
-            "公报里说的是“东线中段的激烈防御战”，说各师“忠于誓言，战斗到最后一发子弹”。",
-            "实际上[[集团军群已经不存在了]]：各师被歼灭，幸存者走向苏军的战俘营，伤员冻僵在路边的雪地里。帝国国内，家属们在等永远不会再来的信。",
+            "国防军公报：东线中段激烈的防御战仍在继续。我军各师[[忠于誓言，战斗到最后一发子弹]]。",
           ],
           quotes: [
             {
               translation: "对莫斯科的进攻失败了。我们英勇部队的一切牺牲和努力都白费了。[[我们遭到了严重的失败]]……",
-              source: "Г. 古德里安《一个士兵的回忆》（俄译文引自 А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 7 章）",
+              source: "H. 古德里安《一个士兵的回忆》（俄译文引自 亚·米·萨姆索诺夫《法西斯侵略的破产（1939—1945）》，1980 年，第 7 章）",
             },
           ],
-          options: { noted: { label: "Zur Kenntnis！已知悉", order: "把新的师派往东方，重新建立战线。", effects: [] } },
-          history: "帝国本土和西线的兵站里，新的师正装上开往东方的列车：[[必须赶在俄国人打到斯摩棱斯克之前重新建立战线]]。",
+          options: { noted: { label: "Zur Kenntnis！已知悉", order: "调新的师东运，重建战线。", effects: [] } },
+          history: "实际上[[集团军群已经不复存在]]：各师被歼灭，幸存者走向苏军的战俘营，伤员冻僵在路边的雪地里；帝国国内，家属们在等永远不会再来的信。帝国本土和西线的兵站里，新的师正装上开往东方的列车：必须赶在俄国人打到斯摩棱斯克之前重新建立战线。",
         },
       };
 }
@@ -3468,7 +3492,7 @@ function openAchievements(e) {
 }
 // ---------------------------------------------------------------- Units that can still act
 // In the special movement phase of a human player a faint golden frame breathes around every unit of his that may
-// still move: a unit that may move by rail (Russians) or a panzer corps (Germans) that has not moved and has
+// still move: a unit that may move by rail (Russians) or a motorised corps (Germans) that has not moved and has
 // somewhere to go. The frame goes as soon as the unit has moved. Checked twice a second, and drawn again only when
 // something has changed.
 let readyCanvas = null,
@@ -3498,7 +3522,7 @@ function readyStateKey() {
     }).join(";"),
   ].join("#");
 }
-// Only in the special movement phase, where few units may move (the panzer corps, the Russian units on a railway)
+// Only in the special movement phase, where few units may move (the motorised corps, the Russian units on a railway)
 // and it is not obvious which: in the other phases every unit can act, and frames would only clutter the map
 function readyUnits() {
   const army = currentTurn.army;
@@ -3549,7 +3573,7 @@ function drawReadyMarkers() {
   (g.save(), g.setTransform(1, 0, 0, 1, 0, 0), g.clearRect(0, 0, readyCanvas.width, readyCanvas.height), g.restore());
   for (const u of list) {
     const h = Hex(grid.get(u.position)),
-      c = h.center().add(h.toPoint());
+      c = hexCenterPx(h);
     // a thin frame with a faint glow: it points the unit out without covering the map
     (g.save(),
       (g.shadowColor = "rgba(255, 200, 40, 0.5)"),
@@ -3660,7 +3684,7 @@ function partisanSweep(unit) {
 // chain: { from: the battle hex, route: every hex of the retreat so far, notes: lines for the banner }
 function ambushStepLoss(unit, other) {
   const u = b4mUnits[b4mUnitsIndex(unit)],
-    p = Hex(unit.position).center().add(Hex(unit.position).toPoint());
+    p = hexCenterPx(Hex(unit.position));
   clearUnit(board, unit, p.x - 40, p.y - 40);
   if ("full" === unit.strength) return ((unit.strength = "reduced"), u && (u.strength = "reduced"), drawUnit(board, unit, p.x - 30, p.y - 30), !0);
   // destroyed: a unit of its own side passing the same hex is drawn again
@@ -3727,7 +3751,7 @@ function retreatGoesOn(unit, chain) {
     way = ambushRetreatRoute(unit, chain.from, steps);
   chain.notes.push(L("It must retreat " + steps + " more hex" + (steps > 1 ? "es." : "."), "它还要再撤退 " + steps + " 格。"));
   if (!way) {
-    const p = Hex(unit.position).center().add(Hex(unit.position).toPoint());
+    const p = hexCenterPx(Hex(unit.position));
     return (clearUnit(board, unit, p.x - 40, p.y - 40), (chain.dead = !0), chain.notes.push(L("With no way out, it is destroyed.", "它无路可退，被消灭。")), !1);
   }
   way.cost > 0 &&
@@ -3794,24 +3818,27 @@ function showSweepChoice(unit, band) {
     document.body.appendChild(box));
 }
 // ---------------------------------------------------------------- Victory points, stand-fast order and chronicle
-const CITY_VP = { "10,2": 5, "10,6": 3, "1,4": 3 },
+// the victory points of the cities by their "x,y" key (js/mapdata.js)
+const CITY_VP = cityTable(function (c) {
+    return c.vp;
+  }),
   // Hitler's stand-fast order of 16 December 1941 applies from this turn
   HALT_ORDER_TURN = 9,
   // Cities the Red Army held when each turn of the game ended, historically
   // (turn 9 ends before Kaluga is retaken on 30 December 1941 and Mozhaisk on 20 January 1942)
   // the cities the Red Army held at the end of a turn that can end a game: 17 October 1941 (Mozhaisk fell on the
   // 18th: Samsonov, ch. 7) and 15 December 1941
-  HISTORICAL_SOVIET_CITIES = { 2: ["10,2", "10,6", "13,5", "7,3"], 9: ["10,2", "10,6", "13,5"] },
+  HISTORICAL_SOVIET_CITIES = { 2: sovietCitiesAt(2), 9: sovietCitiesAt(9) },
   CHRONICLE = {
-    1: '2 October 1941. Operation Typhoon opens. Hitler\'s order of the day: "Today begins the last great, decisive battle of this year."',
-    2: '3 October: in a radio speech Hitler claims that the enemy "is already broken and will never recover his strength". 7 October: a directive of the German high command orders that a capitulation of Moscow is not to be accepted, even if offered.',
+    1: '2 October 1941. Operation Typhoon opens. Hitler\'s order of the day to the soldiers of the Eastern Front: "Today begins the last great, decisive battle of this year."',
+    2: '3 October: in his speech at the Berlin Sportpalast Hitler claims that the enemy "is already broken and will never rise again". 7 October: a directive of the Wehrmacht High Command orders that a capitulation of Moscow is not to be accepted, even if offered.',
     3: "Mid-October. The autumn mud slows every movement. Soviet historians stress that it hampered both armies alike and did not decide the battle.",
-    4: "Early November. The German advance stalls in the mud before the Mozhaisk defence line; on 7 November the Red Army parades on Red Square.",
+    4: "Early November. The Germans have broken through the Mozhaisk defence line in several places and are held in the mud east of Volokolamsk, at Naro-Fominsk, Aleksin and Tula; on 7 November the Red Army parades on Red Square.",
     5: "15-16 November. The Germans resume their offensive against Moscow, from the north-west and from the south.",
     6: "Late November. The German spearheads close in on Moscow while the Stavka gathers its reserves behind the front.",
     7: "Early December. The German offensive culminates at the gates of Moscow; its divisions are exhausted and short of supplies.",
-    8: "5-6 December. The Red Army strikes back. Rokossovsky: deep snow and hard frost made it hard to manoeuvre off the roads, and the retreating Germans burned every village. Troops marched only by night, at -28 to -35 °C.",
-    9: '16 December. Hitler\'s stand-fast order: Army Group Centre must not retreat significantly, and officers are to make the troops defend their positions "with fanatical stubbornness". The retreating units leave a desert behind them: Istra burned, the New Jerusalem Monastery blown up, the Borodino museum burned.',
+    8: "5-6 December. The Red Army goes over to the counteroffensive. Rokossovsky: deep snow and hard frost made it hard to manoeuvre off the roads, and the retreating Germans burned every village. Troops marched only by night, at -28 to -35 °C.",
+    9: '16 December. Hitler\'s stand-fast order: Army Group Centre must not retreat significantly, and officers are to make the troops defend their positions "with fanatical stubbornness". The retreating units leave a desert behind them: Istra burned and the New Jerusalem Monastery blown up.',
   };
 function cityVP(e) {
   return CITY_VP[e.x + "," + e.y] || 1;
@@ -3860,7 +3887,7 @@ function turnReportExtra() {
 function standardResult() {
   const e = victoryPoints(),
     t = historicalSovietVP(LAST_TURN),
-    n = grid.get({ x: 10, y: 2 }),
+    n = grid.get(MOSCOW),
     i = null === t ? 0 : e.soviet - t;
   let o, r;
   "german" === n.control
@@ -3895,7 +3922,8 @@ function standardResult() {
       paper = "" !== playAIAs ? ("soviet" === playAIAs ? "german" : "soviet") : 0 === g.indexOf("german") ? "german" : "soviet",
       T = own[paper] && own[paper][g];
     const facts = SCENARIO_ENDING_FACTS[scenarioId] ? SCENARIO_ENDING_FACTS[scenarioId](paper) : ["", ""];
-    T && (r = plainText(L(facts[0] + T[1][0], facts[1] + T[1][1])));
+    const line = T && (Array.isArray(T) ? T[1] : T.lead);
+    line && (r = plainText(L(facts[0] + line[0], facts[1] + line[1])));
   }
   let a = "";
   for (const e of b4mGrid) {
@@ -3949,7 +3977,7 @@ function standardResult() {
           "</div>") +
       // when Moscow stands: the masthead slogan of the newspapers of 13 December 1941
       ("campaign" === scenarioId && i >= 0 && "german" !== n.control
-        ? sloganHtml({ original: "Наше дело правое — победа будет за нами!", en: "Our cause is just: victory will be ours! (J. V. Stalin)", zh: "我们的事业是正义的——胜利必将属于我们！（И. В. 斯大林）" })
+        ? sloganHtml({ original: "Наше дело правое — победа будет за нами!", en: "Our cause is just: victory will be ours! (J. V. Stalin)", zh: "我们的事业是正义的——胜利必将属于我们！（约·维·斯大林）" })
         : ""),
   };
 }
@@ -4033,8 +4061,20 @@ function announceRising(result) {
 // Major cities stockpile supplies for their garrison: a stock point is added at the start of the
 // owner's turn while the city is in communication and no enemy unit is within 2 hexes (time and
 // distance from the front). A city that changes hands loses its stocks.
-const CITY_STOCK_CAP = { "10,2": 4, "10,6": 3 };
-let cityStocks = { "10,2": { owner: "soviet", value: 4 }, "10,6": { owner: "soviet", value: 3 } };
+// the cities with stocks and their caps, by their "x,y" key (js/mapdata.js)
+const CITY_STOCK_CAP = cityTable(function (c) {
+  return c.stockCap || void 0;
+});
+// the stocks at the start of a game: full, owned by the side that holds the city (soviet(id) says which)
+function fullCityStocks(soviet) {
+  const t = {};
+  for (const id of cityIds())
+    CITIES[id].stockCap && (t[cityKey(id)] = { owner: soviet(id) ? "soviet" : "german", value: CITIES[id].stockCap });
+  return t;
+}
+let cityStocks = fullCityStocks(function (id) {
+  return "soviet" === cityHex(id).control;
+});
 // Every hex around the unit is an enemy unit or in an enemy ZOC: it cannot break out even one hex
 function isFullyRinged(e, t) {
   const n = "german" === t ? "soviet" : "german";
@@ -4052,7 +4092,7 @@ function isFullyRinged(e, t) {
 function cityStock(e, t) {
   const n = e.x + "," + e.y,
     i = cityStocks[n];
-  return CITY_STOCK_CAP[n] && i && i.owner === t && e.control === t && !("10,2" === n && moscowRuined()) ? i : null;
+  return CITY_STOCK_CAP[n] && i && i.owner === t && e.control === t && !(cityKey("moscow") === n && moscowRuined()) ? i : null;
 }
 function buildCityStocks(e, t) {
   for (const n in CITY_STOCK_CAP) {
@@ -4061,7 +4101,7 @@ function buildCityStocks(e, t) {
     if (!r || r.control !== e) continue;
     const a = cityStocks[n] || (cityStocks[n] = { owner: e, value: 0 });
     // the stocks of Moscow went up with the depots: the ruin stockpiles nothing
-    if ("10,2" === n && moscowRuined()) {
+    if (cityKey("moscow") === n && moscowRuined()) {
       ((a.owner = e), (a.value = 0));
       continue;
     }
@@ -4792,10 +4832,11 @@ function applyMapArt() {
 // German army (German headings), or, for two players at one screen, a neutral table in the manner of a NATO field
 // manual. The terrain samples are cut from the map in use, so they look like the hexes on the board.
 // They stand to the right of the map in two sheets: terrain and combat; air power, fatigue and the turns.
-const CHART_A = { x: 1262, y: 290 },
-  CHART_B = { x: 2400, y: 290 },
-  CHART_W = 1120,
-  BOARD_WIDTH = 3540;
+// (js/mapdata.js: boardSplit is where the hexes end and the charts begin, chartTop where the charts begin)
+const CHART_W = 1120,
+  CHART_A = { x: B4M_MAP.boardSplit + 12, y: B4M_MAP.chartTop },
+  CHART_B = { x: CHART_A.x + CHART_W + 18, y: B4M_MAP.chartTop },
+  BOARD_WIDTH = CHART_B.x + CHART_W + 20;
 // The map's canvases are drawn at the resolution of the screen, so that the counters and the charts stay sharp on
 // high-density displays: the canvas has more pixels than its size on the page, and its drawing is scaled to match.
 function screenScale() {
@@ -4924,13 +4965,13 @@ function chartHexSample(ctx, x, y, w, hx, hy, marks) {
   const map = document.getElementById("map"),
     h = grid.get([hx, hy]);
   if (!map || !map.naturalWidth || !h) return;
-  const c = h.center().add(h.toPoint()),
-    k = w / 114.55;
+  const c = hexCenterPx(h),
+    k = w / B4M_MAP.hex.w;
   (ctx.save(), ctx.translate(x, y), ctx.scale(k, k), ctx.beginPath());
-  h.corners().forEach(function (p, i) {
-    i ? ctx.lineTo(p.x - 57.275, p.y - 50.95) : ctx.moveTo(p.x - 57.275, p.y - 50.95);
+  hexCornersPx(h).forEach(function (p, i) {
+    i ? ctx.lineTo(p.x - c.x, p.y - c.y) : ctx.moveTo(p.x - c.x, p.y - c.y);
   });
-  (ctx.closePath(), ctx.save(), ctx.clip(), ctx.drawImage(map, c.x + 6 - 60, c.y - 55, 120, 110, -60, -55, 120, 110));
+  (ctx.closePath(), ctx.save(), ctx.clip(), ctx.drawImage(map, c.x + B4M_MAP.ox - 60, c.y - 55, 120, 110, -60, -55, 120, 110));
   if (marks) {
     ctx.beginPath();
     for (let q = 0; q < 10; q++) {
@@ -4952,11 +4993,13 @@ function renderChartSheetA(look) {
   ctx.scale(k, k);
   ((ctx.fillStyle = look.paper), ctx.fillRect(0, 0, cv.width, cv.height));
   const none = L("No effect", "无影响"),
-    icon = function (hx, hy, marks) {
+    // the hexes of the map the samples are cut from (js/mapdata.js, chartSamples)
+    CS = B4M_MAP.chartSamples,
+    icon = function (at, marks) {
       return {
         h: 50,
         draw: function (x, y, w, h) {
-          chartHexSample(ctx, x + w / 2, y + h / 2, 48, hx, hy, marks);
+          chartHexSample(ctx, x + w / 2, y + h / 2, 48, at[0], at[1], marks);
         },
       };
     },
@@ -4971,15 +5014,15 @@ function renderChartSheetA(look) {
   // terrain
   let y = chartHead(ctx, look, 0, 0, 700, "terrain");
   const rows = [
-    [icon(11, 8), { text: L("Open", "开阔地"), bold: !0 }, none, none, "—"],
-    [icon(1, 8), { text: L("Forest", "森林"), bold: !0 }, L("Counts as 2 hexes (1 in Russian rail movement)", "算 2 格（苏军铁路机动算 1 格）"), L("1 column left (none against ski troops in winter)", "左移 1 栏（冬季对滑雪部队无效）"), L("Cover 1 from aircraft", "对空防护 1")],
-    [icon(7, 9), { text: L("Town", "城镇"), bold: !0 }, none, none, L("Replacements come in here. Recovers " + FATIGUE.city + " fatigue a turn; air cover 1; 1 VP", "补充兵员进入地。每回合恢复 " + FATIGUE.city + " 点疲劳；对空防护 1；1 胜利点")],
-    [icon(10, 6), { text: L("Major city (Tula, Smolensk)", "大城市（图拉、斯摩棱斯克）"), bold: !0 }, none, L("1 column left; a full-strength defender takes a step loss instead of a DR", "左移 1 栏；满编守军遇 DR 改为损失 1 级、不撤退"), L("Recovers " + FATIGUE.majorCity + "; air cover 2; 3 VP. Smolensk is the German supply base", "恢复 " + FATIGUE.majorCity + "；对空防护 2；3 胜利点。斯摩棱斯克是德军补给基地")],
-    [icon(10, 2), { text: L("Moscow", "莫斯科"), bold: !0 }, none, L("2 columns left against the Soviet garrison; a DR has no effect on it. Once taken: an ordinary town, for both sides", "攻击苏军守军左移 2 栏；DR 对守军无效。一旦被攻占：双方都只按普通城镇算"), L("Garrison safe from aircraft, Soviet cover 2 within 2 hexes. Recovers " + FATIGUE.moscow + "; 5 VP. If the Germans take it, it is a ruin for good (no air defence, stocks or depots), and every Soviet unit gains " + FATIGUE.moscowLost + " fatigue a turn until it is retaken", "守军不受空袭，周围 2 格苏军对空防护 2。恢复 " + FATIGUE.moscow + "；5 胜利点。被德军攻占后永久成为废墟（没有防空、储备和仓库），夺回之前苏军全军每回合 +" + FATIGUE.moscowLost + " 疲劳")],
-    [icon(7, 4), { text: L("Defence line", "防线"), bold: !0 }, none, L("1 column left for Soviet defenders only", "仅苏军防守时左移 1 栏"), L("Cover 1 for Soviet units", "苏军对空防护 1")],
-    [icon(6, 4), { text: L("River", "河流"), bold: !0 }, none, L("1 column left if all the attackers are across it", "所有进攻部队都隔河时左移 1 栏"), "—"],
-    [icon(5, 2), { text: L("Railway", "铁路"), bold: !0 }, L("Russian rail movement phase: any number of units", "苏军铁路机动阶段：支数不限"), none, L("German supply: within " + RAILHEAD_RANGE + " hexes of a railhead (" + RAILHEAD_RANGE_MUD + " in the mud): Smolensk, Roslavl, from turn " + VYAZMA_RAILHEAD_TURN + " Vyazma", "德军补给：距铁路卸载站 " + RAILHEAD_RANGE + " 格内（泥泞时 " + RAILHEAD_RANGE_MUD + " 格）：斯摩棱斯克、罗斯拉夫利，第 " + VYAZMA_RAILHEAD_TURN + " 回合起加维亚济马")],
-    [icon(11, 8, !0), { text: L("Star or cross", "红星或十字"), bold: !0 }, none, none, L("Set-up hexes: Russian (star), German (cross)", "初始部署位置：苏军（红星）、德军（十字）")],
+    [icon(CS.open), { text: L("Open", "开阔地"), bold: !0 }, none, none, "—"],
+    [icon(CS.forest), { text: L("Forest", "森林"), bold: !0 }, L("Counts as 2 hexes (1 in Russian rail movement)", "算 2 格（苏军铁路机动算 1 格）"), L("1 column left (none against ski troops in winter)", "左移 1 栏（冬季对滑雪部队无效）"), L("Cover 1 from aircraft", "对空防护 1")],
+    [icon(CS.town), { text: L("Town", "城镇"), bold: !0 }, none, none, L("Replacements come in here. Recovers " + FATIGUE.city + " fatigue a turn; air cover 1; 1 VP", "补充兵员进入地。每回合恢复 " + FATIGUE.city + " 点疲劳；对空防护 1；1 胜利点")],
+    [icon(CS.major), { text: L("Major city (Tula, Smolensk)", "大城市（图拉、斯摩棱斯克）"), bold: !0 }, none, L("1 column left; a full-strength defender takes a step loss instead of a DR", "左移 1 栏；满编守军遇 DR 改为损失 1 级、不撤退"), L("Recovers " + FATIGUE.majorCity + "; air cover 2; 3 VP. Smolensk is the German supply base", "恢复 " + FATIGUE.majorCity + "；对空防护 2；3 胜利点。斯摩棱斯克是德军补给基地")],
+    [icon(CS.moscow), { text: L("Moscow", "莫斯科"), bold: !0 }, none, L("2 columns left against the Soviet garrison; a DR has no effect on it. Once taken: an ordinary town, for both sides", "攻击苏军守军左移 2 栏；DR 对守军无效。一旦被攻占：双方都只按普通城镇算"), L("Garrison safe from aircraft, Soviet cover 2 within 2 hexes. Recovers " + FATIGUE.moscow + "; 5 VP. If the Germans take it, it is a ruin for good (no air defence, stocks or depots), and every Soviet unit gains " + FATIGUE.moscowLost + " fatigue a turn until it is retaken", "守军不受空袭，周围 2 格苏军对空防护 2。恢复 " + FATIGUE.moscow + "；5 胜利点。被德军攻占后永久成为废墟（没有防空、储备和仓库），夺回之前苏军全军每回合 +" + FATIGUE.moscowLost + " 疲劳")],
+    [icon(CS.line), { text: L("Defence line", "防线"), bold: !0 }, none, L("1 column left for Soviet defenders only", "仅苏军防守时左移 1 栏"), L("Cover 1 for Soviet units", "苏军对空防护 1")],
+    [icon(CS.river), { text: L("River", "河流"), bold: !0 }, none, L("1 column left if all the attackers are across it", "所有进攻部队都隔河时左移 1 栏"), "—"],
+    [icon(CS.rail), { text: L("Railway", "铁路"), bold: !0 }, L("Russian rail movement phase: any number of units", "苏军铁路机动阶段：支数不限"), none, L("German supply: within " + RAILHEAD_RANGE + " hexes of a railhead (" + RAILHEAD_RANGE_MUD + " in the mud): " + railheadsText(), "德军补给：距铁路卸载站 " + RAILHEAD_RANGE + " 格内（泥泞时 " + RAILHEAD_RANGE_MUD + " 格）：" + railheadsText(!0))],
+    [icon(CS.marks, !0), { text: L("Star or cross", "红星或十字"), bold: !0 }, none, none, L("Set-up hexes: Russian (star), German (cross)", "初始部署位置：苏军（红星）、德军（十字）")],
     [badge("3–4"), { text: L("Mud", "泥泞"), bold: !0 }, L("1 hex per move outside the rail phase", "铁路机动以外每次只能走 1 格"), L("Panzer attack strength halved", "装甲部队进攻力减半"), L("Game turns 3 and 4", "第 3、4 回合")],
     [badge(WINTER_START + "–9"), { text: L("Winter", "冬季"), bold: !0 }, L("Ski troops cross forests at no extra cost", "滑雪部队穿越森林不额外消耗移动力"), L("Forests give no shift against ski troops", "森林对滑雪部队不左移"), L("Germans without winter clothing: +" + FATIGUE.winterOutsideCity + " fatigue a turn outside towns, where rest does not offset it, +" + FATIGUE.winterInTown + " in towns, none in major cities", "德军若无冬装：城外每回合 +" + FATIGUE.winterOutsideCity + " 疲劳，且休整不能抵消；城镇里 +" + FATIGUE.winterInTown + "，大城市里不加")],
   ];
@@ -5079,10 +5122,10 @@ function renderChartSheetB(look) {
     WINTER = L("WINTER: Germans without winter clothing +" + FATIGUE.winterOutsideCity + " fatigue a turn outside towns (rest does not offset it), +" + FATIGUE.winterInTown + " in towns; ski armies enter a forest for 1 hex, no forest shift against them", "冬季：没有冬装的德军城外每回合疲劳 +" + FATIGUE.winterOutsideCity + "（休整不能抵消），城镇里 +" + FATIGUE.winterInTown + "；滑雪集团军进森林只算 1 格，森林对它不左移"),
     // [weather in a word, what the turn changes in the game]
     TURNS = {
-      1: [L("Dry", "干燥"), L("Typhoon begins. German railheads: Smolensk, Roslavl", "“台风”开始。德军铁路卸载站：斯摩棱斯克、罗斯拉夫利")],
+      1: [L("Dry", "干燥"), L("Typhoon begins. German railheads: " + railheadsFirst(), "“台风”开始。德军铁路卸载站：" + railheadsFirst(!0))],
       2: [L("First snow", "初雪"), L("Last turn before the mud; the pockets of Vyazma and Bryansk are reckoned when it begins", "泥泞前最后一回合；泥泞开始时检查维亚济马、布良斯克包围圈")],
       3: [L("Mud", "泥泞"), MUD],
-      4: [L("Mud", "泥泞"), MUD + L(". 1st Shock Army; Vyazma a railhead", "。突击第 1 集团军到达；维亚济马成为铁路卸载站")],
+      4: [L("Mud", "泥泞"), MUD + L(". 1st Shock Army", "。突击第 1 集团军到达")],
       5: [L("Frozen ground", "地面冻硬"), L("The mud is over: Typhoon resumes. German decision: winter clothing or ammunition", "泥泞结束，“台风”恢复进攻。德军决策：冬装还是弹药")],
       6: [L("Snow", "积雪"), L("Winter map only: no change to the rules", "只换冬季地图，规则不变")],
       7: [L("Hard frost", "严寒"), L("Soviet decision: commit the Stavka reserves or keep them", "苏军决策：大本营预备队现在投入还是留给反攻")],
@@ -5093,6 +5136,10 @@ function renderChartSheetB(look) {
     _scenarioEnd = 2 === LAST_TURN && (TURNS[2] = [L("First snow", "初雪"), L("Last turn of the scenario: the result is judged against the line of 17 October 1941", "剧本最后一回合：回合结束时对照 1941 年 10 月 17 日的战线评定结果")]),
     // the introductory scenario of 5 December begins with the Russian turn 8, the cavalry already in the line
     _scenarioStart = "counter" === scenarioId && (TURNS[8] = [L("Deep frost", "酷寒深雪"), WINTER + L(". The scenario begins with the Russian turn: there is no German turn 8. Ski battalions, partisans", "。剧本从苏方回合开始，德方第 8 回合不打。滑雪营、游击队到达")]),
+    // the railheads opened on a later turn (RAILHEADS): "; Vyazma a railhead" on turn 4
+    _railheads = RAILHEADS.forEach(function (r) {
+      r.from > 1 && TURNS[r.from] && (TURNS[r.from] = [TURNS[r.from][0], TURNS[r.from][1] + L("; " + CITIES[r.id].name.en + " a railhead", "；" + CITIES[r.id].name.zh + "成为铁路卸载站")]);
+    }),
     MUD_BG = "rgba(139, 94, 52, 0.22)",
     WINTER_BG = "rgba(70, 120, 185, 0.2)",
     rowsT = [];
@@ -5128,7 +5175,7 @@ function drawBoardCharts() {
     a = renderChartSheetA(look),
     b = renderChartSheetB(look);
   if ("undefined" != typeof board && board) {
-    board.clearRect(1250, 280, BOARD_WIDTH - 1250, 1139 - 280);
+    board.clearRect(B4M_MAP.boardSplit, B4M_MAP.chartTop - 10, BOARD_WIDTH - B4M_MAP.boardSplit, B4M_MAP.image.h - (B4M_MAP.chartTop - 10));
     const k = screenScale();
     board.drawImage(a, CHART_A.x, CHART_A.y, a.width / k, a.height / k);
     board.drawImage(b, CHART_B.x, CHART_B.y, b.width / k, b.height / k);
@@ -5275,7 +5322,7 @@ const HISTORY_EVENTS = [
     photo: {
       src: "img/partisans_borovsk_1941.jpg",
       caption: "Partisans of the Borovsk district on reconnaissance. Photograph by V. Zunin, Moscow region, November-December 1941.",
-      captionZh: "博罗夫斯克区游击队在侦察。V. 兹宁摄，莫斯科州，1941 年 11 月至 12 月。",
+      captionZh: "博罗夫斯克区游击队在侦察。兹宁摄，莫斯科州，1941 年 11 月至 12 月。",
     },
     office: "Народный комиссариат внутренних дел СССР",
     officeEn: "People's Commissariat for Internal Affairs of the USSR (NKVD)",
@@ -5285,20 +5332,20 @@ const HISTORY_EVENTS = [
       "en": "All as one to the defence of the Fatherland!",
       "zh": "全体一致，保卫祖国！"
     },
-    to: "P. A. Sudoplatov, head of the Special Group of the NKVD",
+    to: "P. A. Sudoplatov, head of the 2nd Department of the NKVD of the USSR",
     place: "Moscow, Lubyanka",
     date: "17 October 1941",
     title: "The special-purpose brigade of the NKVD",
     text: [
-      "Comrade Sudoplatov! The German-fascist hordes are tearing towards our red capital. On the night of 14 to 15 October the enemy threw masses of tanks and motorised infantry against our units and [[broke through our defences]] on the Western direction. Our troops are offering him heroic resistance, but in one sector they were forced to fall back.",
-      "The Independent Motorised Rifle Brigade of Special Purpose of the NKVD (OMSBON), athletes, Chekists and Communists of the fraternal parties raised this summer at the Dynamo stadium, has been trained to fight [[behind the enemy lines]]. Comrade Stalin has called for partisan war to be kindled everywhere in the occupied regions. But the front before Moscow needs every bayonet.",
-      "Throw the brigade's picked men into the line, or [[drop its detachments into the forests]] in the enemy's rear?"
+      "Comrade Sudoplatov! The German-fascist hordes are tearing towards our red capital. During the night of 14 to 15 October the situation on the Western direction grew worse: the German-fascist troops threw masses of tanks and motorised infantry against our troops and in one sector [[broke through our defence]]. Our troops are offering the enemy heroic resistance and inflicting heavy losses on him, but in that sector they were forced to fall back.",
+      "The Independent Motorised Rifle Brigade of Special Purpose of the NKVD (OMSBON), athletes, Chekists and Communists of the fraternal parties raised this summer at the Dynamo stadium, has been trained to fight [[behind the enemy lines]]. Comrade Stalin has called for partisan war to be kindled everywhere in the occupied regions; but the front before Moscow needs every fighting man too.",
+      "Throw the brigade's picked men into the line, or [[send its detachments across the front]] into the forests in the enemy's rear?"
     ],
     quotes: [
       {
-        "original": "Над Москвой нависла угроза. Но за Москву будем драться упорно, ожесточенно, до последней капли крови.",
-        "translation": "A threat hangs over Moscow. But we will fight for Moscow stubbornly, fiercely, [[to the last drop of blood]].",
-        "source": "A. S. Shcherbakov, secretary of the Moscow Committee of the VKP(b), radio address to the working people of Moscow, 17 October 1941"
+        "original": "За Москву будем драться упорно, ожесточенно, до последней капли крови.",
+        "translation": "We will fight for Moscow stubbornly, fiercely, [[to the last drop of blood]].",
+        "source": "A. S. Shcherbakov, secretary of the Central Committee and first secretary of the Moscow regional and city committees of the VKP(b), radio address to the working people of Moscow, 17 October 1941 (as quoted in «Московская битва в хронике», 2004)"
       },
       {
         "original": "В занятых врагом районах нужно создавать партизанские отряды, конные и пешие, создавать диверсионные группы для борьбы с частями вражеской армии, для разжигания партизанской войны всюду и везде…",
@@ -5324,8 +5371,8 @@ const HISTORY_EVENTS = [
       },
       {
         id: "drop",
-        label: "Drop it behind the German lines",
-        order: "Parachute the detachments into the forests: make conditions intolerable for the enemy at every step.",
+        label: "Send it behind the German lines",
+        order: "The detachments cross the front into the forests: make conditions unbearable for the enemy and all his accomplices.",
         effects: function () {
           return [
             "2 partisan bands of strength 2 form now on forest hexes behind the German lines (you place them). They act from your next turn.",
@@ -5342,7 +5389,7 @@ const HISTORY_EVENTS = [
     historyQuote: {
       "original": "Государственный Комитет Обороны призывает всех трудящихся столицы соблюдать порядок и спокойствие и оказывать Красной Армии, обороняющей Москву, всяческое содействие.",
       "translation": "The State Defence Committee calls on all the working people of the capital to keep order and calm and to give the Red Army defending Moscow [[every assistance]].",
-      "source": "Decree of the State Defence Committee on the state of siege in Moscow, 19 October 1941, signed by its chairman J. Stalin"
+      "source": "Decree No. 813 of the State Defence Committee on the state of siege in Moscow and the adjoining districts, 19 October 1941, signed by its chairman J. Stalin"
     },
   },
   {
@@ -5363,7 +5410,7 @@ const HISTORY_EVENTS = [
     title: "The 24th anniversary of October: a parade on Red Square?",
     text: [
       "On 7 November the peoples of the Soviet Union celebrate the [[24th anniversary of the Great October Socialist Revolution]]. Comrade Stalin proposes to hold the traditional parade on Red Square with the front [[less than 100 km away]]: the units will march past the Mausoleum of V. I. Lenin and [[straight on to the front]].",
-      "Tonight the ceremonial session of the Moscow Soviet meets deep underground, in the Mayakovskaya station of the metro. The fascist aircraft can reach Moscow in minutes: only low clouds and snow will keep them on the ground."
+      "Tonight the ceremonial session of the Moscow Soviet meets deep underground, in the Mayakovskaya station of the metro. From their forward airfields the fascist aircraft can be over Moscow in minutes: only low cloud and snow will keep them on the ground."
     ],
     quotes: [
       {
@@ -5378,7 +5425,7 @@ const HISTORY_EVENTS = [
         label: "Hold the parade",
         order: "From Red Square straight to the front, under the banner of Lenin.",
         effects: function () {
-          const moscow = grid.get({ x: 10, y: 2 }),
+          const moscow = grid.get(MOSCOW),
             near = unitsOf("soviet").filter(function (unit) {
               return Hex(unit.position).distance(moscow) <= 1;
             });
@@ -5391,7 +5438,7 @@ const HISTORY_EVENTS = [
           ];
         },
         apply: function () {
-          const moscow = grid.get({ x: 10, y: 2 });
+          const moscow = grid.get(MOSCOW);
           for (const unit of b4mUnits)
             "soviet" === unit.army && unit.position && Hex(unit.position).distance(moscow) <= 1 && addFatigue(unit, -FATIGUE.perLevel);
           liberationBonus++;
@@ -5404,7 +5451,7 @@ const HISTORY_EVENTS = [
               : unit && addFatigue(unit, FATIGUE.perLevel);
             return L("This time the die rolled a 1: the Luftwaffe bombs the parade.", "这次掷出了 1：德国空军轰炸了阅兵。");
           }
-          return L("Snow keeps the Luftwaffe on the ground: the troops march straight to the front.", "大雪让德国空军无法起飞：部队直接开赴前线。");
+          return L("Snow keeps the Luftwaffe on the ground: the troops march straight to the front.", "大雪使德国空军无法出动：受阅部队直接开赴前线。");
         },
       },
       { id: "cancel", label: "Cancel the parade", order: "Take no risk with the garrison.", effects: ["No effect."] },
@@ -5425,13 +5472,14 @@ const HISTORY_EVENTS = [
     officeEn: "High Command of the Army, Quartermaster General",
     stamp: "Geheime Kommandosache",
     to: "Colonel General F. Halder, Chief of the General Staff of the Army",
-    from: "General E. Wagner, Quartermaster General",
+    from: "Major General E. Wagner, Quartermaster General",
     place: "Orsha, conference of the chiefs of staff",
     date: "13 November 1941",
     title: "Winter clothing or ammunition?",
     text: [
-      "Army Group Centre needs some [[26 to 30 trains a day]]. The worn-out Russian railways bring [[8 to 10 a day]] up to its railheads.",
-      "The winter clothing of the army group, sweaters, gloves, caps, socks and woollen underwear for nearly two million men, would fill [[some 20 trains]], two days of everything that reaches the front. It lies in the depots in Poland. Every train of clothing is [[a train less of shells, fuel and replacements]] for the offensive that must take Moscow before the winter.",
+      "1. Requirement: Army Group Centre needs [[26 to 30 trains a day]]. Over the Russian railways, of low capacity, [[8 to 10 a day]] reach its railheads.",
+      "2. Winter clothing: the sweaters, gloves, caps, socks and woollen underwear of the army group, nearly two million men, would fill [[some 20 trains]], two days of all the trains that arrive. They lie in the clothing depots in the rear.",
+      "3. Conclusion: every train of clothing is [[a train less of ammunition, fuel or replacements]], and the offensive must take Moscow before the winter. A decision on the order of transport is requested.",
     ],
     quotes: [
       {
@@ -5485,15 +5533,15 @@ const HISTORY_EVENTS = [
     slogan: {
       "original": "Усилить отпор врагу, задержать его, выпустить из него кровь!",
       "en": "Stiffen the resistance to the enemy, hold him, bleed him white!",
-      "zh": "加强对敌人的抵抗，挡住他，让他流尽鲜血！"
+      "zh": "加强对敌人的回击，阻住敌人，让敌人流尽鲜血！"
     },
-    to: "Marshal B. M. Shaposhnikov, Chief of the General Staff",
+    to: "Marshal of the Soviet Union B. M. Shaposhnikov, Chief of the General Staff of the Red Army",
     place: "Moscow, the General Staff",
     date: "1 December 1941",
     title: "The Stavka reserves",
     text: [
-      "Comrade Shaposhnikov! Regardless of his enormous losses, the enemy keeps throwing new forces at Moscow. His pincers stand at Krasnaya Polyana, [[some 30 km from the Kremlin]], and before Tula. The heroic defenders of the capital are bleeding the Hitlerite hordes white.",
-      "Behind the front the new armies of the Stavka reserve have assembled in secret, the 10th south-east of Moscow and the 20th to the north. Feed them into the battle now, where the line is breaking, or [[hold them back]] for the blow that will rout the enemy?"
+      "Comrade Shaposhnikov! Regardless of his enormous losses, the enemy keeps throwing new forces at Moscow. His flank strike groups stand at Krasnaya Polyana in the north, [[some 30 km from the Kremlin]], and before Tula in the south. The heroic defenders of the capital are bleeding the Hitlerite hordes white.",
+      "Behind the front the new armies of the Stavka reserve have assembled in secret, the 10th south-east of Moscow and the 20th to the north. Feed them into the battle now, where the defence is being broken, or [[hold them back]] for the blow that will rout the enemy?"
     ],
     quotes: [
       {
@@ -5511,7 +5559,7 @@ const HISTORY_EVENTS = [
       {
         id: "commit",
         label: "Commit them now",
-        order: "Throw the new divisions in where the line is breaking: the capital must not fall.",
+        order: "Throw the new divisions in where the defence is breaking: the capital must not fall.",
         effects: ["+2 Russian replacement steps this turn."],
       },
       {
@@ -5535,20 +5583,20 @@ const HISTORY_EVENTS = [
     army: "soviet",
     music: !0,
     office: "Ставка Верховного Главнокомандования",
-    officeEn: "Stavka of the Supreme High Command, to the Western Front",
+    officeEn: "Stavka of the Supreme High Command",
     stamp: "Совершенно секретно",
     slogan: {
       "original": "Смерть немецким оккупантам!",
       "en": "Death to the German occupiers!",
-      "zh": "消灭德国占领者！"
+      "zh": "消灭德国占领军！"
     },
-    to: "The armies of the Kalinin, Western and South-Western Fronts",
-    place: "Perkhushkovo, headquarters of the Western Front",
+    to: "The armies of the Kalinin and Western Fronts and of the right wing of the South-Western Front",
+    place: "Moscow",
     date: "5 and 6 December 1941",
     title: "The counteroffensive",
     text: [
-      "The second general offensive of the Hitlerite hordes on Moscow [[has spent itself]]. Guderian's panzers are stuck before Tula and Kashira; in the north the enemy stands at Krasnaya Polyana and on the Moscow-Volga canal, 25 to 30 km from the Kremlin. The frost has fallen to [[-25 and -35 °C]], and the German-fascist divisions, exhausted and short of fuel, dig in where they stopped.",
-      "Behind our front the reserves of the Stavka have reached their start lines, moving only by night and without fires. At dawn the whole front from Kalinin to Yelets [[goes over to the counteroffensive]]. Comrades! The hour of reckoning has come: [[the rout of the enemy begins at Moscow]]."
+      "The second general offensive of the Hitlerite hordes on Moscow [[has spent itself]]. Guderian's panzers have been stopped before Tula and Kashira; in the north the enemy has been stopped at Krasnaya Polyana and on the Moscow-Volga canal, 25 to 30 km from the Kremlin. The frost has fallen to [[-25 and -35 °C]], and the German-fascist divisions, exhausted and short of fuel, are forced to go over to the defence where they stand.",
+      "Behind our front the reserves of the Stavka have reached their assembly areas in strict concealment, moving only by night and without fires. At dawn the whole front from Kalinin to Yelets [[goes over to the counteroffensive]]. Comrades! The hour of reckoning has come: [[the rout of the enemy begins at Moscow]]."
     ],
     quotes: [
       {
@@ -5586,7 +5634,7 @@ const HISTORY_EVENTS = [
       },
     ],
     ai: "attack",
-    history: "The Kalinin Front attacked on 5 December, the Western Front on 6 December. [[Within ten days]] the Red Army freed Yakhroma, Istra, Solnechnogorsk and Klin, and on 16 December the troops of the Kalinin Front captured the city of Kalinin.",
+    history: "The Kalinin Front attacked on 5 December, the Western Front on 6 December. [[Within ten days]] the Red Army freed Yakhroma, Istra, Solnechnogorsk and Klin, and on 16 December the troops of the Kalinin Front liberated the city of Kalinin.",
     historyQuote: {
       "original": "6 декабря 1941 г. войска нашего Западного фронта, измотав противника в предшествующих боях, перешли в контрнаступление против его ударных фланговых группировок. В результате начатого наступления обе эти группировки разбиты и поспешно отходят, бросая технику, вооружение и неся огромные потери.",
       "translation": "On 6 December 1941 the troops of our Western Front, having worn the enemy down in the preceding battles, went over to the counteroffensive against his flank strike groups. As a result [[both these groups have been smashed]] and are hastily withdrawing, abandoning their equipment and arms and suffering enormous losses.",
@@ -5601,12 +5649,14 @@ const HISTORY_EVENTS = [
     office: "Oberkommando des Heeres",
     officeEn: "High Command of the Army, teletype to Army Group Centre",
     stamp: "Geheime Kommandosache",
-    to: "Field Marshal F. von Bock, Army Group Centre",
+    to: "Field Marshal F. von Bock, Commander-in-Chief of Army Group Centre",
     place: "Führer Headquarters, East Prussia",
     date: "16 to 18 December 1941",
     title: "Hitler's stand-fast order",
     text: [
-      "Army Group Centre is reeling back in the snow. Guderian and Hoepner want to pull back to shorter lines before their divisions are cut off. Hitler fears a rout like Napoleon's in 1812 and [[forbids any retreat]].",
+      "1. Enemy: since 5 and 6 December the enemy has gone over to the offensive along the whole front of the army group and has broken into our lines at Kalinin, at Klin and south of Tula.",
+      "2. Colonel General Guderian (2nd Panzer Army) and Colonel General Hoepner (4th Panzer Group) report that unless they pull back to shorter lines their divisions will be cut off.",
+      "3. The Führer has decided: [[no larger withdrawal]]. The order follows.",
     ],
     quotes: [
       {
@@ -5649,7 +5699,7 @@ const HISTORY_EVENTS = [
     ],
     ai: "obey",
     history:
-      "Hitler imposed the order. Bock went on sick leave, Brauchitsch was dismissed and [[Hitler took over the command of the army himself]]; Guderian was relieved on 26 December, and Hoepner in January for withdrawing without leave.",
+      "Hitler upheld the order. Bock went on sick leave on 18 December; on the 19th Brauchitsch was dismissed and [[Hitler took over the command of the army himself]]. Guderian was relieved on 26 December, and Hoepner on 8 January 1942 for withdrawing without leave.",
   },
   {
     id: "radio",
@@ -5669,7 +5719,7 @@ const HISTORY_EVENTS = [
     date: "13 December 1941",
     title: "Attention, this is Moscow speaking!",
     text: [
-      "Attention, this is Moscow speaking! At the microphone Yuri Levitan reads a special bulletin, «In the last hour». For the first time since 22 June the radio announces [[a great defeat of the German-fascist troops]]: the boastful plan to encircle and take Moscow has failed with a crash, the enemy's flank groups are smashed and falling back, abandoning their equipment, and town after town is freed.",
+      "Attention, this is Moscow speaking! At the microphone Yuri Levitan reads a special bulletin of the Soviet Information Bureau, «In the last hour»: [[the German-fascist troops have been defeated on the approaches to Moscow]]. The boastful plan to encircle and take Moscow has failed with a crash, the enemy's flank strike groups are smashed and falling back, abandoning their equipment, and town after town is freed.",
       "In the factories, in the dugouts and in the partisan forests, [[the whole Soviet people is listening]]."
     ],
     quotes: [
@@ -5867,7 +5917,8 @@ function showDispatch(event, decide, next) {
     "</div>" +
     eventQuotes(event, "quotes").map(quoteHtml).join("") +
     '<div class="dispatch_orders_title">' +
-    (event.options.length > 1 ? L("Your orders", "你的命令") : L("Your order", "你的命令")) +
+    // a report from below is initialled, not ordered (event.ordersTitle)
+    (event.ordersTitle ? L(event.ordersTitle[0], event.ordersTitle[1]) : event.options.length > 1 ? L("Your orders", "你的命令") : L("Your order", "你的命令")) +
     '</div><div class="dispatch_orders"></div><div class="dispatch_estimate"><div class="estimate_title">' +
     L("Effect on the game", "对游戏的影响") +
     '</div><ul><li class="estimate_hint">' +
@@ -5902,7 +5953,7 @@ function showDispatch(event, decide, next) {
         button.classList.add("given"),
         button.insertAdjacentHTML(
           "beforeend",
-          '<span class="order_stamp">' + ("german" === event.army ? "Genehmigt" : "radio" === event.kind ? "Передано" : "Утверждаю") + "</span>",
+          '<span class="order_stamp">' + (event.initialStamp || ("german" === event.army ? "Genehmigt" : "radio" === event.kind ? "Передано" : "Утверждаю")) + "</span>",
         ),
         (overlay.querySelector(".dispatch_estimate").style.display = "none"));
       const outcome = overlay.querySelector(".dispatch_outcome");
@@ -5911,9 +5962,13 @@ function showDispatch(event, decide, next) {
         (event.outcomeTitle ? L(event.outcomeTitle[0], event.outcomeTitle[1]) : L("What happened in 1941", "1941 年实际发生了什么")) +
         "</div>" +
         (result.outcome ? '<p class="outcome_now">' + result.outcome + "</p>" : "") +
-        "<p>" +
-        richText(ev(event, "history")) +
-        "</p>" +
+        // a history of several paragraphs is written with line breaks
+        String(ev(event, "history"))
+          .split("\n")
+          .map(function (p) {
+            return "<p>" + richText(p) + "</p>";
+          })
+          .join("") +
         eventQuotes(event, "historyQuote").map(quoteHtml).join("") +
         '<button type="button" class="dispatch_continue">' +
         L("Continue", "继续") +
@@ -5964,29 +6019,29 @@ function showDispatch(event, decide, next) {
 const DISPATCH_ZH = {
   nkvd: {
     officeEn: "苏联内务人民委员部（NKVD）",
-    to: "NKVD 特别组组长 P. A. 苏多普拉托夫",
+    to: "苏联内务人民委员部第 2 处处长 帕·阿·苏多普拉托夫",
     place: "莫斯科，卢比扬卡",
     date: "1941 年 10 月 17 日",
     title: "内务人民委员部特种旅",
     text: [
-      "苏多普拉托夫同志！德国法西斯匪帮正向我们的红色首都扑来。10 月 14 日夜至 15 日，敌人以大批坦克和摩托化步兵攻击我军部队，在西方向[[突破了我军防线]]。我军正给敌人以英勇抵抗，但在一个地段被迫后撤。",
-      "内务人民委员部独立特种摩托化步兵旅（OMSBON）由运动员、契卡工作人员和各兄弟党的共产党员组成，今年夏天在迪纳摩体育场组建，受训的任务是[[在敌人后方作战]]。斯大林同志号召在敌占区到处燃起游击战争。但莫斯科前方的战线需要每一把刺刀。",
-      "是把这个旅的精兵投入防线，还是把它的分队[[空投到敌人后方的森林里]]？"
+      "苏多普拉托夫同志！德国法西斯匪帮正向我们的红色首都扑来。10 月 14 日夜间至 15 日，西方向的局势恶化：德国法西斯军队以大量坦克和摩托化步兵向我军进攻，在一个地段[[突破了我军防御]]。我军英勇抵抗，使敌人遭受重大损失，但在该地段被迫后撤。",
+      "内务人民委员部独立特种摩托化步兵旅（OMSBON）今年夏天在迪纳摩体育场组建，由运动员、契卡工作人员和各兄弟党的共产党员编成，专门训练[[在敌后作战]]。斯大林同志号召在敌占区到处燃起游击战争；而莫斯科方向的防线也需要每一个战斗员。",
+      "是把这个旅的精兵投入防线，还是把它的分队[[越过战线派往敌后]]，深入森林开展游击战争？"
     ],
     quotes: [
       {
-        "translation": "莫斯科面临着威胁。但我们将为莫斯科顽强地、殊死地战斗，[[直到流尽最后一滴血]]。",
-        "source": "A. S. 谢尔巴科夫（联共（布）莫斯科委员会书记）对莫斯科劳动人民的广播讲话，1941 年 10 月 17 日"
+        "translation": "我们将为莫斯科顽强地、殊死地战斗，[[直到流尽最后一滴血]]。",
+        "source": "亚·谢·谢尔巴科夫（联共（布）中央书记、莫斯科州委和市委第一书记）对莫斯科劳动人民的广播讲话，1941 年 10 月 17 日（据《莫斯科会战纪事》，2004 年）"
       },
       {
-        "translation": "在敌人占领的地区，必须组织骑兵和步兵游击队，组织破坏小组去同敌军部队作斗争，[[到处燃起游击战争]]……",
-        "source": "И. В. 斯大林，1941 年 7 月 3 日广播演说"
+        "translation": "在敌占区，必须建立骑兵和步兵游击队，建立破坏小组，以便同敌军部队斗争，[[以便遍地燃起游击战争的烽火]]……",
+        "source": "约·维·斯大林，1941 年 7 月 3 日广播演说（中译据《斯大林文集》，人民出版社 1985 年）"
       }
     ],
     options: {
       infantry: {
         label: "作为步兵投入防线",
-        order: "每一个契卡战士都上防线：红色首都必须守住。",
+        order: "全旅契卡战士开赴防线：一定要守住红色首都。",
         effects: function () {
           const candidates = nkvdCandidates();
           return [
@@ -5996,8 +6051,8 @@ const DISPATCH_ZH = {
         },
       },
       drop: {
-        label: "空投到德军后方",
-        order: "把各分队伞降到森林里：让敌人处处陷入不堪忍受的境地。",
+        label: "派往德军后方",
+        order: "各分队越过战线进入敌后森林：要造成使敌人及其所有走狗无法安身的条件。",
         effects: function () {
           return [
             "立即在德军后方的森林格里组建 [[2 支力量为 2 的游击队]]（由你放置），从你的下一回合起行动。",
@@ -6007,10 +6062,10 @@ const DISPATCH_ZH = {
         },
       },
     },
-    history: "两样都做了。1941 年 10 月至 11 月，旅的战士们在首都的要害目标埋设炸药，防守城市防线的一些地段，同时[[派出分队深入敌后]]开展游击战争。",
+    history: "两件事都做了。1941 年 10—11 月，该旅对首都各要害目标做好了爆破准备，担任市区防线部分地段的防御，同时[[派出分队深入敌后]]开展游击战争。",
     historyQuote: {
       "translation": "国防委员会号召首都全体劳动人民遵守秩序、保持镇静，[[全力协助]]保卫莫斯科的红军。",
-      "source": "国防委员会关于莫斯科戒严的决定，1941 年 10 月 19 日，国防委员会主席 И. 斯大林签署"
+      "source": "国防委员会关于在莫斯科及其毗连地区实行戒严的决定（第 813 号），1941 年 10 月 19 日，国防委员会主席 约·斯大林签署"
     },
   },
   parade: {
@@ -6021,12 +6076,12 @@ const DISPATCH_ZH = {
     title: "十月革命 24 周年：在红场阅兵？",
     text: [
       "11 月 7 日，苏联各族人民庆祝[[伟大十月社会主义革命 24 周年]]。斯大林同志提议照常在红场举行阅兵，而前线离这里[[不到 100 公里]]：部队将走过列宁墓，[[直接开赴前线]]。",
-      "今晚，莫斯科苏维埃庆祝大会在地下深处的马雅可夫斯基地铁站举行。法西斯飞机几分钟就能飞到莫斯科上空，只有低云和大雪能让它们飞不起来。"
+      "今晚，莫斯科苏维埃庆祝大会在马雅可夫斯基地铁站的深层站厅举行。法西斯航空兵从前进机场起飞，数分钟即可飞临莫斯科上空；只有低云和降雪能使其无法出动。"
     ],
     quotes: [
       {
-        "translation": "德国侵略者想要对苏联各族人民进行歼灭战。好吧，如果德国人想要进行歼灭战，他们就会得到歼灭战……[[决不饶恕德国占领者！消灭德国占领者！]]",
-        "source": "И. В. 斯大林在莫斯科苏维埃庆祝大会上的报告，1941 年 11 月 6 日（《真理报》11 月 7 日）"
+        "translation": "德国侵略者想要对苏联各族人民进行歼灭战。好吧，如果德国人想要进行歼灭战，他们就会得到歼灭战……[[对德国占领军决不留情！消灭德国占领军！]]",
+        "source": "约·维·斯大林在莫斯科苏维埃庆祝大会上的报告，1941 年 11 月 6 日（《真理报》11 月 7 日）"
       }
     ],
     options: {
@@ -6034,7 +6089,7 @@ const DISPATCH_ZH = {
         label: "举行阅兵",
         order: "在列宁的旗帜下，从红场直接开赴前线。",
         effects: function () {
-          const moscow = grid.get({ x: 10, y: 2 }),
+          const moscow = grid.get(MOSCOW),
             near = unitsOf("soviet").filter(function (unit) {
               return Hex(unit.position).distance(moscow) <= 1;
             });
@@ -6047,28 +6102,29 @@ const DISPATCH_ZH = {
       },
       cancel: { label: "取消阅兵", order: "不拿卫戍部队冒险。", effects: ["没有效果。"] },
     },
-    history: "11 月 7 日的阅兵在[[暴风雪]]中照常举行，法西斯飞机没能起飞。部队走过列宁墓，直接开赴前线；阅兵的新闻纪录片在全国放映，告诉苏联人民：[[莫斯科屹立不倒]]。",
+    history: "11 月 7 日的阅兵在[[暴风雪]]中照常举行，法西斯航空兵未能出动。部队走过列宁墓，直接开赴前线；阅兵的新闻纪录片在全国放映，告诉苏联人民：[[莫斯科屹立不倒]]。",
     historyQuote: {
-      "translation": "全世界都把你们看作能够消灭德国侵略者强盗匪帮的力量。……[[在列宁的旗帜下，前进，夺取胜利！]]",
-      "source": "И. В. 斯大林在红场阅兵式上的讲话，1941 年 11 月 7 日（《真理报》11 月 8 日）"
+      "translation": "全世界都注视着你们，把你们看作是能够消灭德国侵略者匪军的力量。……[[在列宁的旗帜下向胜利前进！]]",
+      "source": "约·维·斯大林在红场阅兵式上的讲话，1941 年 11 月 7 日（《真理报》11 月 8 日）"
     },
   },
   trains: {
     officeEn: "陆军总司令部，军需总监",
     to: "陆军总参谋长 F. 哈尔德大将",
-    from: "军需总监 E. 瓦格纳上将",
+    from: "军需总监 E. 瓦格纳少将",
     place: "奥尔沙，各集团军群参谋长会议",
     date: "1941 年 11 月 13 日",
     title: "冬装还是弹药？",
     text: [
-      "中央集团军群每天需要 [[26 到 30 列火车]]，而残破的俄国铁路每天只能把 [[8 到 10 列]]送到它的铁路卸载站。",
-      "全集团军群近两百万人的冬衣——毛衣、手套、帽子、袜子和羊毛内衣——要装满[[约 20 列火车]]，相当于前线两天的全部到货。它们还堆在波兰的仓库里。每多运一列冬衣，就[[少运一列炮弹、燃料和补充兵]]，而这次攻势必须在冬天之前拿下莫斯科。",
+      "一、补给需要：中央集团军群每日需列车 [[26 至 30 列]]；经运力低下的俄国铁路到达集团军群各铁路卸载站的，每日仅 [[8 至 10 列]]。",
+      "二、冬季被服：集团军群近 200 万人的冬季被服（毛衣、手套、护耳帽、袜子、毛织内衣）需列车[[约 20 列]]，相当于两日的全部到达量，现存于后方各被服仓库。",
+      "三、结论：每前运一列被服列车，即须[[少运一列弹药、油料或补充兵员列车]]；而攻势必须在入冬以前攻占莫斯科。请求决定运输顺序。",
     ],
     quotes: [{ translation: "……这个敌人[[已经被打垮]]，再也站不起来了！", source: "希特勒在柏林体育宫的演讲，1941 年 10 月 3 日" }],
     options: {
       ammo: {
-        label: "弹药和燃料优先",
-        order: "冬衣先留在仓库，等拿下莫斯科再说。",
+        label: "弹药、油料优先",
+        order: "冬季被服暂存仓库，攻占莫斯科后再行前运。",
         effects: function () {
           const german = unitsOf("german"),
             outside = german.filter(function (unit) {
@@ -6083,61 +6139,61 @@ const DISPATCH_ZH = {
       },
       clothing: {
         label: "冬装优先",
-        order: "二十列冬衣赶在炮弹前面运往东线。",
+        order: "20 列被服列车先于弹药列车前运东线。",
         effects: [
           "德军[[不再有冬季疲劳]]，和红军一样。",
           "这些火车挤占了补充兵的运力：[[第 6、7 回合德军没有补充兵]]（本回合之后剩下的 4 次里少 2 次）。",
         ],
       },
     },
-    history: "弹药、燃料和口粮仍然优先。霜冻来临时，冬衣还堆在铁路卸载站的仓库里：到 12 月中旬，[[发到部队手里的还不到三分之一]]。12 月 20 日，戈培尔号召德国民众为东线士兵捐献皮衣和毛织品。",
-    historyQuote: { translation: "弹药、汽油和口粮的运输[[必须享有绝对优先]]。", source: "美国陆军官方战史（E. F. 齐姆克《从莫斯科到斯大林格勒》），据德方档案" },
+    history: "弹药、油料和给养仍居优先。严寒到来时，冬季被服仍积压在各铁路卸载站的仓库里：至 12 月中旬，[[下发到部队的还不足三分之一]]。12 月 20 日，戈培尔号召德国国民为东线将士捐献皮衣和毛织品。",
+    historyQuote: { translation: "弹药、汽油和给养的运输[[必须享有铁定的优先权]]。", source: "美国陆军官方战史（E. F. 齐姆克《从莫斯科到斯大林格勒》），据德方档案" },
   },
   reserves: {
     officeEn: "最高统帅部大本营",
-    to: "总参谋长 B. M. 沙波什尼科夫元帅",
+    to: "红军总参谋长 鲍·米·沙波什尼科夫苏联元帅",
     place: "莫斯科，总参谋部",
     date: "1941 年 12 月 1 日",
     title: "大本营预备队",
     text: [
-      "沙波什尼科夫同志！敌人不顾惨重损失，继续向莫斯科投入新的兵力。它的钳形攻势已推进到克拉斯纳亚波利亚纳，[[离克里姆林宫只有约 30 公里]]，南面已到图拉城下。首都的英勇保卫者们正在让希特勒匪帮流尽鲜血。",
-      "在前线后方，大本营预备队的新集团军已经秘密集结：第 10 集团军在莫斯科东南，第 20 集团军在北面。是现在就把它们投入战线崩溃的地方，还是[[留着]]给敌人以歼灭性的打击？"
+      "沙波什尼科夫同志！敌人不顾惨重损失，继续向莫斯科投入新的兵力。其两翼突击集团北面已进抵克拉斯纳亚波利亚纳，[[距克里姆林宫只有约 30 公里]]，南面已迫近图拉。首都英勇的保卫者正在使希特勒匪帮流尽鲜血。",
+      "在前线后方，大本营预备队的新组建集团军已秘密集中：第 10 集团军在莫斯科东南，第 20 集团军在莫斯科以北。是现在就把它们投入防御被突破的地段，还是[[保留下来]]，用于对敌实施歼灭性突击？"
     ],
     quotes: [
       {
         "translation": "形势对我们来说极其紧张、极其困难，但是我们能够而且必须[[经受住这种紧张]]，我们能够而且必须克服这些困难。",
-        "source": "《红星报》社论《对敌人的粉碎必须从莫斯科城下开始》，1941 年 11 月 27 日"
+        "source": "《红星报》社论《粉碎敌人必须从莫斯科城下开始》，1941 年 11 月 27 日"
       },
       {
         "translation": "“您有把握守住莫斯科吗？我是怀着痛苦的心情问您的。请您像一个共产党员那样诚实地回答。”“[[莫斯科我们守得住。]]”",
-        "source": "1941 年 11 月 И. В. 斯大林与 G. K. 朱可夫的电话，据朱可夫 1966 年的回忆"
+        "source": "1941 年 11 月 约·维·斯大林与 格·康·朱可夫的电话，据朱可夫 1966 年的回忆"
       }
     ],
     options: {
-      commit: { label: "现在投入", order: "把新组建的师投到战线崩溃的地方：首都决不能丢。", effects: ["本回合苏军 [[+2 级补充兵员]]。"] },
-      keep: { label: "留给反攻", order: "前线必须用现有的兵力坚持到最后一人。", effects: ["第 8 回合反攻开始时，苏军 [[+2 级补充兵员]]。"] },
+      commit: { label: "现在投入", order: "将新组建各师投入防御被突破的地段：决不让出首都。", effects: ["本回合苏军 [[+2 级补充兵员]]。"] },
+      keep: { label: "留给反攻", order: "各方面军以现有兵力坚守，直至最后一人。", effects: ["第 8 回合反攻开始时，苏军 [[+2 级补充兵员]]。"] },
     },
-    history: "最高统帅部大本营只给各方面军补充了挡住敌人钳形攻势所必需的兵力，把新组建的集团军[[留给了 12 月 5 日和 6 日的决定性打击]]。",
-    historyQuote: { translation: "对我们来说，重要的是[[坚持到预备队赶到]]。", source: "G. K. 朱可夫，1966 年" },
+    history: "最高统帅部大本营只给各方面军补充了阻止敌两翼突击集团所必需的兵力，把新组建的集团军[[留给了 12 月 5 日和 6 日的决定性打击]]。",
+    historyQuote: { translation: "对我们来说，重要的是[[坚持到预备队赶到]]。", source: "格·康·朱可夫，1966 年" },
   },
   counteroffensive: {
-    officeEn: "最高统帅部大本营致西方面军",
-    to: "加里宁方面军、西方面军和西南方面军各集团军",
-    place: "佩尔胡什科沃，西方面军司令部",
+    officeEn: "最高统帅部大本营",
+    to: "加里宁方面军、西方面军和西南方面军右翼各集团军",
+    place: "莫斯科",
     date: "1941 年 12 月 5 日和 6 日",
     title: "反攻",
     text: [
-      "希特勒匪帮对莫斯科的第二次总攻[[已经耗尽]]。古德里安的坦克被挡在图拉和卡希拉城下；北面的敌人停在克拉斯纳亚波利亚纳和莫斯科—伏尔加运河一线，离克里姆林宫 25 到 30 公里。气温已降到[[零下 25 到 35 度]]，筋疲力尽、缺少燃料的德国法西斯各师就地挖壕。",
-      "在我们的战线后方，大本营预备队已经进入出发阵地，只在夜间行军，不生火。拂晓时分，从加里宁到叶列茨的整条战线[[转入反攻]]。同志们！清算的时刻到了：[[对敌人的粉碎就从莫斯科城下开始]]。"
+      "希特勒匪帮对莫斯科的第二次总攻势[[已告衰竭]]。古德里安的坦克在图拉、卡希拉城下被阻；北面之敌被阻于克拉斯纳亚波利亚纳和莫斯科—伏尔加运河一线，距克里姆林宫 25 至 30 公里。气温已降至[[零下 25 至 35 度]]，精疲力竭、油料匮乏的德国法西斯各师被迫就地转入防御。",
+      "在我们的战线后方，大本营预备队严格隐蔽，只在夜间行军、不准生火，已进入出发地区。拂晓，从加里宁到叶列茨的整个战线[[转入反攻]]。同志们！清算的时刻到了：[[粉碎敌人，就从莫斯科城下开始]]。"
     ],
     quotes: [
       {
-        "translation": "千百万苏联人民和他们的红军只有彻底粉碎敌人，才会结束这场战争。[[对敌人的粉碎必须从莫斯科城下开始。]]",
+        "translation": "千百万苏联人民和他们的红军，只有彻底粉碎敌人才会结束这场战争。[[粉碎敌人必须从莫斯科城下开始。]]",
         "source": "《红星报》，1941 年 11 月 27 日当期标语"
       },
       {
-        "translation": "我们的事业是正义的。敌人必将被粉碎。[[胜利必将属于我们。]]",
-        "source": "V. M. 莫洛托夫，1941 年 6 月 22 日广播讲话"
+        "translation": "我们的事业是正义的。敌人一定会被击溃。[[胜利一定属于我们。]]",
+        "source": "维·米·莫洛托夫，1941 年 6 月 22 日广播讲话"
       }
     ],
     options: {
@@ -6155,32 +6211,34 @@ const DISPATCH_ZH = {
         },
       },
     },
-    history: "加里宁方面军 12 月 5 日发起进攻，西方面军 12 月 6 日跟进。[[十天之内]]，红军解放了亚赫罗马、伊斯特拉、索尔涅奇诺戈尔斯克和克林；12 月 16 日，加里宁方面军部队攻克加里宁城。",
+    history: "加里宁方面军 12 月 5 日转入进攻，西方面军 12 月 6 日转入反攻。[[十天之内]]，红军解放了亚赫罗马、伊斯特拉、索尔涅奇诺戈尔斯克和克林；12 月 16 日，加里宁方面军部队解放了加里宁市。",
     historyQuote: {
-      "translation": "1941 年 12 月 6 日，我西方面军部队在此前的战斗中消耗了敌人之后，向敌人的两翼突击集团转入反攻。反攻的结果，[[这两个集团都被击溃]]，正丢下技术装备和武器仓皇后撤，伤亡惨重。",
-      "source": "苏联情报局《最后一小时》公报，1941 年 12 月 12 日"
+      "translation": "1941 年 12 月 6 日，我西方面军部队在以往的战斗中消耗了敌人之后，对敌人的两翼突击集团转入反攻。反攻的结果，[[这两个集团均被击溃]]，正丢弃技术装备和武器仓皇后退，遭受巨大损失。",
+      "source": "苏联情报局公报《最新消息》，1941 年 12 月 12 日"
     },
   },
   haltOrder: {
     officeEn: "陆军总司令部，致中央集团军群电传",
-    to: "中央集团军群司令 F. 冯·博克元帅",
+    to: "中央集团军群总司令 F. 冯·博克元帅",
     place: "东普鲁士，元首大本营",
     date: "1941 年 12 月 16 日至 18 日",
     title: "希特勒的死守令",
     text: [
-      "中央集团军群在雪地里节节后退。古德里安和霍普纳想在部队被切断之前撤到较短的防线上。希特勒担心重演 1812 年拿破仑的溃败，[[禁止任何撤退]]。",
+      "一、敌情：敌军自 12 月 5 日、6 日起在集团军群全线转入攻势，已在加里宁、克林和图拉以南突入我军战线。",
+      "二、第 2 装甲集团军司令古德里安大将、第 4 装甲集群司令霍普纳大将报告：如不撤至较短防线，各师有被切断之虞。",
+      "三、元首决定：[[不准实施较大规模的退却]]。命令如下。",
     ],
     quotes: [
       {
         translation:
-          "元首命令：不得进行较大规模的后撤，那将导致重武器和装备的全部损失。各级指挥官和军官要亲自出面，迫使部队在阵地上进行[[狂热的抵抗]]，不管敌人是否已从侧翼或后方突破。",
+          "元首命令：不得实施较大规模的退却。退却将导致重武器和器材全部损失。各司令官、部队长和军官须亲自出面，迫使部队在阵地上[[狂热抵抗]]，不顾已从侧翼和后方突入之敌。",
         source: "1941 年 12 月 18 日发给中央集团军群的电传（据美国陆军官方战史的英译）",
       },
     ],
     options: {
       obey: {
         label: "服从：坚守每一个阵地",
-        order: "每个人都在原地战斗。",
+        order: "全体官兵就地坚守。",
         effects: function () {
           const held = unitsOf("german").filter(function (unit) {
             return "full" === unit.strength && "none" !== grid.get(unit.position).city;
@@ -6190,7 +6248,7 @@ const DISPATCH_ZH = {
       },
       elastic: {
         label: "按古德里安的建议后撤",
-        order: "在各师被切断之前缩短防线。",
+        order: "趁各师尚未被切断，撤至较短的防线。",
         effects: function () {
           const vp = victoryPoints().soviet;
           return [
@@ -6201,7 +6259,7 @@ const DISPATCH_ZH = {
         },
       },
     },
-    history: "希特勒强行下达了这道命令。博克请了病假，布劳希奇被解职，[[希特勒亲自接管陆军指挥]]；古德里安 12 月 26 日被撤职，霍普纳在 1 月因擅自撤退被撤职。",
+    history: "希特勒坚持了这道命令。博克 12 月 18 日因病离职；19 日布劳希奇被解除陆军总司令职务，[[希特勒亲自兼任陆军总司令]]。古德里安 12 月 26 日被解职，霍普纳 1942 年 1 月 8 日因擅自后撤被撤职。",
   },
   radio: {
     officeEn: "苏联情报局，莫斯科广播电台",
@@ -6209,16 +6267,16 @@ const DISPATCH_ZH = {
     date: "1941 年 12 月 13 日",
     title: "注意，这里是莫斯科！",
     text: [
-      "注意，这里是莫斯科！列维坦在话筒前宣读一份特别公报《最后一小时》。自 6 月 22 日以来，电台第一次宣布[[德国法西斯军队遭到大败]]：敌人包围和夺取莫斯科的狂妄计划已经彻底破产，它的两翼集团被击溃，丢下装备后撤，城镇一个接一个获得解放。",
+      "注意，这里是莫斯科！播音员列维坦宣读苏联情报局特别公报《最新消息》：[[德国法西斯军队在莫斯科近郊遭到失败]]。敌人包围和夺取莫斯科的狂妄计划已经彻底破产，其两翼突击集团被击溃，正丢弃技术装备后退，城镇一个接一个获得解放。",
       "在工厂里，在掩蔽部里，在游击队的森林里，[[全体苏联人民都在收听]]。"
     ],
     quotes: [
       {
-        "translation": "最后一小时。德军包围和夺取莫斯科的计划破产。德军在莫斯科近郊遭到失败。……现在已经毫无疑问，这个狂妄的包围和夺取莫斯科的计划[[已经彻底破产]]。",
+        "translation": "最新消息。德军包围和夺取莫斯科的计划破产。德军在莫斯科近郊遭到失败。……现在已经毫无疑问，这个狂妄的包围和夺取莫斯科的计划[[已经彻底破产]]。",
         "source": "苏联情报局公报，1941 年 12 月 12 日发布，13 日见报"
       }
     ],
-    options: { press: { label: "За Родину！继续进攻", order: "不停地追击敌人，不给他喘息之机！", effects: [] } },
+    options: { press: { label: "За Родину！继续进攻", order: "不停顿地追击敌人，不给敌人以喘息之机！", effects: [] } },
     history: "这份公报配上西方面军将领们的照片，刊登在各家报纸上。它宣告了红军在卫国战争中的[[第一次伟大胜利]]。",
     historyQuote: {
       "translation": "德军包围和夺取莫斯科的计划彻底破产了。德军在莫斯科近郊遭到了失败。[[在整个卫国战争中，还没有比这更令我们欢欣的消息]]，也没有比这更重大的消息。",
@@ -6377,7 +6435,7 @@ function indexOfHex(e, t) {
   return -1;
 }
 function highlightHex(e, t, n) {
-  const i = t.corners().map((e) => e.add(t.toPoint()));
+  const i = hexCornersPx(t);
   (e.beginPath(), (e.lineWidth = 0.1), e.moveTo(i[0].x, i[0].y));
   for (let t = 1; t < i.length; t++) e.lineTo(i[t].x, i[t].y);
   (e.lineTo(i[0].x, i[0].y),
@@ -6392,8 +6450,8 @@ function highlightMoveHex(e, t) {
   // the white wash of the original reads well on the Red Army and painted maps; only on the pale German staff map
   // does a hex the unit can reach need the gold rim
   if ("german" !== mapArtStyle()) return void highlightHex(e, t, "rgba(255, 255, 255, 0.35)");
-  const i = t.corners().map((p) => p.add(t.toPoint())),
-    c = t.center().add(t.toPoint()),
+  const i = hexCornersPx(t),
+    c = hexCenterPx(t),
     path = function (k) {
       e.beginPath();
       i.forEach(function (p, n) {
@@ -6514,7 +6572,7 @@ function moveUnit(e, t, n, retreat, chain) {
   // its marks stay with the counter until it stops
   unitDisplayPos[e.id] = { x: e.position.x, y: e.position.y };
   let i = { x: e.position.x, y: e.position.y },
-    o = Hex(i).center().add(Hex(i).toPoint()),
+    o = hexCenterPx(Hex(i)),
     r = null;
   setTimeout(function () {
     let a = setInterval(function () {
@@ -6550,7 +6608,7 @@ function moveUnit(e, t, n, retreat, chain) {
         r && r.id !== e.id && drawUnit(board, r, o.x - 30, o.y - 30),
         (i = t.shift()),
         (r = lookupUnit(Hex(i))),
-        (o = Hex(i).center().add(Hex(i).toPoint())),
+        (o = hexCenterPx(Hex(i))),
         (e.position = { x: i.x, y: i.y }),
         (unitDisplayPos[e.id] = { x: i.x, y: i.y }),
         refreshStatusMarkers(),
@@ -6601,12 +6659,12 @@ function drawPositionedUnits() {
       canvasCountersHighlights.width,
       canvasCountersHighlights.height,
     ),
-    board.clearRect(0, 0, canvasBoard.width > 1250 ? 1250 : canvasBoard.width, canvasBoard.height));
+    board.clearRect(0, 0, canvasBoard.width > B4M_MAP.boardSplit ? B4M_MAP.boardSplit : canvasBoard.width, canvasBoard.height));
   cityChangeQuiet++;
   for (let e = 0; e < b4mUnits.length; e++)
     if (b4mUnits[e].position) {
       let t = Hex(b4mUnits[e].position),
-        n = t.center().add(t.toPoint());
+        n = hexCenterPx(t);
       drawUnit(board, b4mUnits[e], n.x - 30, n.y - 30);
     }
   (cityChangeQuiet--, drawPartisans());
@@ -6698,7 +6756,7 @@ function refreshBattles() {
     let e = grid.get(t.defendingUnit.position);
     highlightHex(hexHighlights, e);
     let n = grid.neighborsOf(e),
-      i = e.corners();
+      i = hexCornersPx(e);
     for (let o = 0; o < n.length; o++) {
       let r = lookupUnit(n[o]);
       if (
@@ -6715,8 +6773,8 @@ function refreshBattles() {
           0,
           arrows.height,
           arrows.height,
-          e.toPoint().x + (t.x + r.x) / 2 - arrows.height / 4,
-          e.toPoint().y + (t.y + r.y) / 2 - arrows.height / 4,
+          (t.x + r.x) / 2 - arrows.height / 4,
+          (t.y + r.y) / 2 - arrows.height / 4,
           arrows.height / 2,
           arrows.height / 2,
         );
@@ -6793,10 +6851,7 @@ function updateDashboardCombat() {
             highlightHex(hexHighlights, grid.get(e.position), t);
           const i = grid.get(battles[n].defendingUnit.position);
           (highlightHex(hexHighlights, i, t),
-            window.scrollTo(
-              i.toPoint().x - window.innerWidth / 2,
-              i.toPoint().y - window.innerHeight / 2,
-            ));
+            scrollToHex(i));
         }),
         document.getElementById("dashboard_combat").firstChild.appendChild(t));
     }
@@ -6912,10 +6967,10 @@ function turn1GermanSetupPhase() {
       return "german" === e.army;
     });
   (drawAvailableUnits(e, t),
-    (handleStep0 = function (n) {
+    (handleStep0 = function (n, unit) {
       let i = grid.get(n);
       if (i && i.germanStart) {
-        let n = i.center().add(i.toPoint()),
+        let n = hexCenterPx(i),
           o = lookupUnit(i);
         if (o)
           (clearUnit(board, o, n.x - 40, n.y - 40),
@@ -6923,7 +6978,9 @@ function turn1GermanSetupPhase() {
             t.unshift(o),
             drawAvailableUnits(e, t));
         else {
-          let o = t.shift();
+          const k = unit ? t.indexOf(unit) : 0;
+          if (k < 0) return;
+          let o = t.splice(k, 1)[0];
           ((o.position = { x: i.x, y: i.y }),
             drawUnit(board, o, n.x - 30, n.y - 30),
             countersHighlights.drawImage(
@@ -6947,121 +7004,36 @@ function turn1GermanSetupPhase() {
     }),
     (handleStep0Click = function (e) {
       if ("counters_highlights" === e.target.id) {
-        const t = Grid.pointToHex(e.offsetX, e.offsetY);
+        const t = pickHex(e);
         handleStep0(t);
       }
     }));
   if ("german" !== playAIAs) document.addEventListener("click", handleStep0Click);
   else {
-    const e = [
-      [
-        { x: 3, y: 6 },
-        { x: 3, y: 7 },
-        { x: 3, y: 8 },
-        { x: 3, y: 4 },
-        { x: 2, y: 4 },
-        { x: 2, y: 5 },
-        { x: 1, y: 4 },
-        { x: 1, y: 3 },
-        { x: 1, y: 1 },
-        { x: 1, y: 2 },
-        { x: 3, y: 9 },
-        { x: 3, y: 10 },
-        { x: 2, y: 6 },
-        { x: 1, y: 5 },
-        { x: 1, y: 6 },
-        { x: 0, y: 2 },
-        { x: 0, y: 3 },
-        { x: 2, y: 8 },
-        { x: 2, y: 9 },
-        { x: 0, y: 5 },
-        { x: 1, y: 9 },
-        { x: 1, y: 10 },
-      ],
-      [
-        { x: 3, y: 8 },
-        { x: 3, y: 7 },
-        { x: 3, y: 6 },
-        { x: 2, y: 5 },
-        { x: 2, y: 4 },
-        { x: 3, y: 4 },
-        { x: 1, y: 4 },
-        { x: 1, y: 3 },
-        { x: 1, y: 2 },
-        { x: 1, y: 1 },
-        { x: 3, y: 10 },
-        { x: 3, y: 9 },
-        { x: 2, y: 9 },
-        { x: 2, y: 8 },
-        { x: 2, y: 6 },
-        { x: 1, y: 6 },
-        { x: 1, y: 5 },
-        { x: 0, y: 5 },
-        { x: 0, y: 3 },
-        { x: 0, y: 2 },
-        { x: 1, y: 9 },
-        { x: 1, y: 10 },
-      ],
-      [
-        { x: 1, y: 1 },
-        { x: 1, y: 2 },
-        { x: 1, y: 3 },
-        { x: 1, y: 4 },
-        { x: 2, y: 4 },
-        { x: 3, y: 4 },
-        { x: 3, y: 6 },
-        { x: 3, y: 7 },
-        { x: 3, y: 8 },
-        { x: 3, y: 9 },
-        { x: 3, y: 10 },
-        { x: 2, y: 9 },
-        { x: 2, y: 8 },
-        { x: 2, y: 6 },
-        { x: 2, y: 5 },
-        { x: 1, y: 6 },
-        { x: 1, y: 5 },
-        { x: 0, y: 2 },
-        { x: 0, y: 3 },
-        { x: 0, y: 5 },
-        { x: 1, y: 9 },
-        { x: 1, y: 10 },
-      ],
-      [
-        { x: 3, y: 6 },
-        { x: 3, y: 9 },
-        { x: 3, y: 10 },
-        { x: 3, y: 4 },
-        { x: 2, y: 4 },
-        { x: 1, y: 1 },
-        { x: 3, y: 7 },
-        { x: 3, y: 8 },
-        { x: 1, y: 3 },
-        { x: 1, y: 2 },
-        { x: 1, y: 4 },
-        { x: 2, y: 5 },
-        { x: 2, y: 8 },
-        { x: 2, y: 9 },
-        { x: 2, y: 6 },
-        { x: 1, y: 6 },
-        { x: 1, y: 5 },
-        { x: 0, y: 2 },
-        { x: 0, y: 3 },
-        { x: 0, y: 5 },
-        { x: 1, y: 9 },
-        { x: 1, y: 10 },
-      ],
-    ][Math.floor(4 * Math.random())];
-    for (let t = 0; t < e.length; t++)
+    // one of the set-ups of the computer (js/mapdata.js, deploy.aiSetups: the hex of each unit); a unit a second, in the
+    // order of the units
+    const e = B4M_MAP.deploy.aiSetups[Math.floor(B4M_MAP.deploy.aiSetups.length * Math.random())],
+      order = t.filter(function (u) {
+        return e[u.id];
+      });
+    for (let k = 0; k < order.length; k++)
       setTimeout(
         function () {
-          (window.scrollTo(0, grid.get(e[t]).toPoint().y - window.innerHeight / 2),
-            handleStep0(e[t]));
+          const h = { x: e[order[k].id][0], y: e[order[k].id][1] };
+          (scrollToHex(grid.get(h), !0), handleStep0(h, order[k]));
         },
-        1e3 * (t + 1),
+        1e3 * (k + 1),
       );
   }
 }
 let hexSelectedForRedeployment = null;
+// the start hex of a Russian reserve army the tournament lets redeploy (js/mapdata.js, deploy.tournamentReserve)
+function tournamentReserveStart(id) {
+  const u = b4mDefaultUnits.find(function (e) {
+    return e.id === id;
+  });
+  return { x: u.position.x, y: u.position.y };
+}
 function redeploymentPhase(e) {
   (e && e.stopPropagation(),
     cleanAndSaveBeforeNewPhase("redeploymentPhase"),
@@ -7089,11 +7061,10 @@ function redeploymentPhase(e) {
           : "inline-block"));
     }),
     (hexSelectedForRedeployment = null));
-  const t = [
-      { x: 4, y: 2 },
-      { x: 5, y: 8 },
-      { x: 7, y: 3 },
-    ],
+  // a Russian unit on the start hex of a reserve army can be redeployed
+  const t = B4M_MAP.deploy.tournamentReserve.map(function (id) {
+      return tournamentReserveStart(id);
+    }),
     n = function () {
       t.forEach(function (e) {
         const t = lookupUnit(Hex(e));
@@ -7117,15 +7088,13 @@ function redeploymentPhase(e) {
         if (
           !lookupUnit(o) &&
           "off" !== o.terrain &&
-          ((3 === o.x && (1 === o.y || 2 === o.y)) ||
-            (4 === o.x && (0 === o.y || 1 === o.y || 2 === o.y)) ||
-            o.x >= 5)
+          inZone("tournament", o)
         ) {
           hexHighlights.clearRect(0, 0, canvasHexHighlights.width, canvasHexHighlights.height);
-          const e = hexSelectedForRedeployment.center().add(hexSelectedForRedeployment.toPoint());
+          const e = hexCenterPx(hexSelectedForRedeployment);
           let t = lookupUnit(hexSelectedForRedeployment);
           ((t.position.x = o.x), (t.position.y = o.y), clearUnit(board, t, e.x - 40, e.y - 40));
-          const i = o.center().add(o.toPoint());
+          const i = hexCenterPx(o);
           (drawUnit(board, t, i.x - 30, i.y - 30),
             countersHighlights.drawImage(
               document.getElementById("check_counter"),
@@ -7147,56 +7116,34 @@ function redeploymentPhase(e) {
             return r.position.x === e.x && r.position.y === e.y;
           }).length > 0)
       ) {
-        ((hexSelectedForRedeployment = o),
-          i(grid.get({ x: 3, y: 1 })),
-          i(grid.get({ x: 3, y: 2 })),
-          i(grid.get({ x: 4, y: 0 })),
-          i(grid.get({ x: 4, y: 1 })),
-          i(grid.get({ x: 4, y: 2 })));
-        for (let e = 5; e < 14; e++) for (let t = 0; t < 11; t++) i(grid.get({ x: e, y: t }));
+        hexSelectedForRedeployment = o;
+        for (const z of B4M_MAP.zones.tournament) i(grid.get({ x: z[0], y: z[1] }));
       }
     };
   handleRedeploymentClick = function (e) {
-    const t = Grid.pointToHex(e.offsetX, e.offsetY);
+    const t = pickHex(e);
     o(t);
   };
   if ("" === playAIAs || playAIAs !== currentTurn.army)
     document.addEventListener("click", handleRedeploymentClick);
   else {
     hexHighlights.clearRect(0, 0, canvasHexHighlights.width, canvasHexHighlights.height);
+    // the plans of the computer: which reserve army goes where (a city or a named place)
     const e = [
       [],
       [
-        [
-          { x: 4, y: 2 },
-          { x: 5, y: 3 },
-        ],
-        [
-          { x: 7, y: 3 },
-          { x: 8, y: 4 },
-        ],
-        [
-          { x: 5, y: 8 },
-          { x: 6, y: 7 },
-        ],
+        ["s16", "vyazma"],
+        ["s43", "ai_detchino"],
+        ["s30", "ai_khvastovichi"],
       ],
+      [["s43", "ai_ilyinskoye"]],
       [
-        [
-          { x: 7, y: 3 },
-          { x: 7, y: 4 },
-        ],
+        ["s43", "kaluga"],
+        ["s30", "orel"],
       ],
-      [
-        [
-          { x: 7, y: 3 },
-          { x: 7, y: 5 },
-        ],
-        [
-          { x: 5, y: 8 },
-          { x: 7, y: 9 },
-        ],
-      ],
-    ][Math.floor(4 * Math.random())];
+    ][Math.floor(4 * Math.random())].map(function (m) {
+      return [tournamentReserveStart(m[0]), spotPos(m[1])];
+    });
     if (e.length > 0) {
       document.getElementById("step_redeployment_tournament_tip").innerText =
         "The enemy has decided to redeploy " +
@@ -7207,10 +7154,7 @@ function redeploymentPhase(e) {
       for (let t = 0; t < e.length; t++)
         setTimeout(
           function () {
-            (window.scrollTo(
-              grid.get(e[t][0]).toPoint().x - window.innerWidth / 2,
-              grid.get(e[t][0]).toPoint().y - window.innerHeight / 2,
-            ),
+            (scrollToHex(grid.get(e[t][0])),
               o(e[t][0]),
               o(e[t][1]),
               t === e.length - 1 &&
@@ -7312,7 +7256,7 @@ function combatAnnouncePhase(e) {
     };
   handleCombatAnnounceClick = function (e) {
     if ("counters_highlights" === e.target.id) {
-      const t = Grid.pointToHex(e.offsetX, e.offsetY);
+      const t = pickHex(e);
       n(t);
     }
   };
@@ -7330,40 +7274,32 @@ function combatAnnouncePhase(e) {
       (r.length > 0 &&
         ((battle = { attackingUnits: r, defendingUnit: i }),
         computeBattleOdds(),
-        ((((10 === i.position.x && 2 === i.position.y) ||
-          (10 === i.position.x && 6 === i.position.y)) &&
+        (((atCity(i.position, "moscow") ||
+          atCity(i.position, "tula")) &&
           battle.battleOdds >= 1) ||
-          (Hex(i.position).distance(Hex({ x: 10, y: 2 })) <= 2 &&
+          (Hex(i.position).distance(spotHex("moscow")) <= 2 &&
             battle.battleOdds >= 1 &&
             r.length > 1) ||
           battle.battleOdds >= 2) &&
           n.push(battle)),
         (battle = null));
     };
-    let o = [
-      { x: 10, y: 2 },
-      { x: 10, y: 1 },
-      { x: 11, y: 2 },
-      { x: 11, y: 3 },
-      { x: 10, y: 3 },
-      { x: 9, y: 3 },
-      { x: 9, y: 2 },
-      { x: 13, y: 5 },
-      { x: 10, y: 6 },
-      { x: 4, y: 5 },
-      { x: 4, y: 6 },
-      { x: 4, y: 7 },
-    ];
+    // the hexes looked at first: Moscow and its ring, Ryazan, Tula, the line of the Russian armies at the start
+    let o = hexAndRing(spotPos("moscow")).concat(
+      ["ryazan", "tula", "ai_spas_demensk", "ai_kirov", "ai_dyatkovo"].map(function (id) {
+        return spotPos(id);
+      }),
+    );
     for (const t of o) {
       let n = lookupUnit(Hex(t));
-      n && n.army === e && n.position && n.position.x >= 4 && i(n);
+      n && n.army === e && n.position && eastOfLine(n.position, "announce_east") && i(n);
     }
     for (const t of b4mUnits
       .filter(function (t) {
         return (
           t.army === e &&
           t.position &&
-          t.position.x >= 2 &&
+          eastOfLine(t.position, "announce_rest_east") &&
           !(function (e, t) {
             for (const n of o) if (n.x === e && n.y === t) return !0;
             return !1;
@@ -7391,10 +7327,7 @@ function combatAnnouncePhase(e) {
       for (let t = 0; t < e.length; t++)
         setTimeout(
           function () {
-            (window.scrollTo(
-              grid.get(e[t]).toPoint().x - window.innerWidth / 2,
-              grid.get(e[t]).toPoint().y - window.innerHeight / 2,
-            ),
+            (scrollToHex(grid.get(e[t])),
               n(e[t]),
               battles.push(battle),
               (battle = null),
@@ -7451,11 +7384,11 @@ function handleRetreatSelection(e) {
   }
 }
 function handleRetreatSelectionClick(e) {
-  handleRetreatSelection(Grid.pointToHex(e.offsetX, e.offsetY));
+  handleRetreatSelection(pickHex(e));
 }
 function findRetreat(e) {
   const t = grid.get(currentDefendingUnit.position);
-  let n = t.center().add(t.toPoint()),
+  let n = hexCenterPx(t),
     i = document.querySelector(".table_battle div.battle_result");
   validRetreat = [];
   let o = "soviet" === currentDefendingUnit.army ? "german" : "soviet",
@@ -7490,16 +7423,16 @@ function findRetreat(e) {
           }
         if (!n) {
           singleValidRetreat.push(e);
-          let n = Hex(e).center().add(Hex(e).toPoint());
+          let n = hexCenterPx(Hex(e));
           (hexHighlights.setLineDash([10, 10]),
             (hexHighlights.strokeStyle = "rgba(0, 0, 255, 0.3)"),
             (hexHighlights.lineWidth = 7),
             hexHighlights.beginPath());
-          const i = t.center().add(t.toPoint());
+          const i = hexCenterPx(t);
           let o;
           hexHighlights.moveTo(i.x, i.y);
           for (const t of e.from)
-            ((o = Hex(t).center().add(Hex(t).toPoint())), hexHighlights.lineTo(o.x, o.y));
+            ((o = hexCenterPx(Hex(t))), hexHighlights.lineTo(o.x, o.y));
           (hexHighlights.lineTo(n.x, n.y),
             hexHighlights.stroke(),
             hexHighlights.beginPath(),
@@ -7574,7 +7507,7 @@ function handleAdvanceAfterCombat(e) {
     document.removeEventListener("click", handleAdvanceAfterCombatClick));
 }
 function handleAdvanceAfterCombatClick(e) {
-  handleAdvanceAfterCombat(Grid.pointToHex(e.offsetX, e.offsetY));
+  handleAdvanceAfterCombat(pickHex(e));
 }
 function advanceAfterCombat() {
   takeVacatedCity();
@@ -7584,13 +7517,13 @@ function advanceAfterCombat() {
       document.addEventListener("click", handleAdvanceAfterCombatClick));
   else if (
     "none" !== grid.get(currentBattle.defendingUnit.position).city ||
-    Hex(currentBattle.defendingUnit.position).distance(Hex({ x: 10, y: 2 })) <= 1 ||
-    currentBattle.defendingUnit.position.x <= 8
+    Hex(currentBattle.defendingUnit.position).distance(spotHex("moscow")) <= 1 ||
+    westOfLine(currentBattle.defendingUnit.position, "advance_west")
   )
     for (const e of currentBattle.attackingUnits.sort(function (e, t) {
       const n = "full" === e.strength ? e.combatFull : e.combatReduced,
         i = "full" === t.strength ? t.combatFull : t.combatReduced;
-      return (currentBattle.defendingUnit.position.x <= 8 && e.position.x - t.position.x) || i - n;
+      return (westOfLine(currentBattle.defendingUnit.position, "advance_west") && e.position.x - t.position.x) || i - n;
     })) {
       const t = grid.get(e.position);
       if (b4mUnits[b4mUnitsIndex(e)].position && !isMajorCity(t)) {
@@ -7616,9 +7549,7 @@ function handleMatchLoss(e) {
     let e = 0,
       t = document.querySelector(".table_battle div.battle_result"),
       i = document.querySelector(".table_battle div.battle_result_action"),
-      o = Hex(currentBattle.attackingUnits[n].position)
-        .center()
-        .add(Hex(currentBattle.attackingUnits[n].position).toPoint());
+      o = hexCenterPx(Hex(currentBattle.attackingUnits[n].position));
     (clearUnit(board, currentBattle.attackingUnits[n], o.x - 40, o.y - 40),
       "reduced" === currentBattle.attackingUnits[n].strength
         ? ((e = currentBattle.attackingUnits[n].combatReduced),
@@ -7652,7 +7583,7 @@ function handleMatchLoss(e) {
   }
 }
 function handleMatchLossClick(e) {
-  handleMatchLoss(Grid.pointToHex(e.offsetX, e.offsetY));
+  handleMatchLoss(pickHex(e));
 }
 let matchLossValue = 0,
   totalMatchedLoss = 0;
@@ -7664,9 +7595,7 @@ function matchLoss() {
     1 === currentBattle.attackingUnits.length)
   ) {
     let e = document.querySelector(".table_battle div.battle_result"),
-      t = Hex(currentBattle.attackingUnits[0].position)
-        .center()
-        .add(Hex(currentBattle.attackingUnits[0].position).toPoint());
+      t = hexCenterPx(Hex(currentBattle.attackingUnits[0].position));
     (clearUnit(board, currentBattle.attackingUnits[0], t.x - 40, t.y - 40),
       "reduced" === currentBattle.attackingUnits[0].strength ||
       currentBattle.attackingUnits[0].combatFull - currentBattle.attackingUnits[0].combatReduced <
@@ -7694,11 +7623,7 @@ function matchLoss() {
       }),
       t = [];
     for (const n of e)
-      if (
-        (10 === n.position.x && 2 === n.position.y) ||
-        (10 === n.position.x && 6 === n.position.y) ||
-        (13 === n.position.x && 5 === n.position.y)
-      )
+      if (atCity(n.position, "moscow") || atCity(n.position, "tula") || atCity(n.position, "ryazan"))
         t.push(n);
       else if ((handleMatchLoss(n.position), 0 === matchLossValue)) break;
     0 !== matchLossValue && handleMatchLoss(t[0].position);
@@ -7712,7 +7637,7 @@ function handleAttackingUnitLoss(e) {
   });
   if (n.length > 0) {
     let e = document.querySelector(".table_battle div.battle_result"),
-      t = Hex(n[0].position).center().add(Hex(n[0].position).toPoint());
+      t = hexCenterPx(Hex(n[0].position));
     (clearUnit(board, n[0], t.x - 40, t.y - 40),
       "reduced" === n[0].strength
         ? (e.innerText += " The attacking unit strength is already reduced so it is eliminated.")
@@ -7725,7 +7650,7 @@ function handleAttackingUnitLoss(e) {
   }
 }
 function handleAttackingUnitLossClick(e) {
-  handleAttackingUnitLoss(Grid.pointToHex(e.offsetX, e.offsetY));
+  handleAttackingUnitLoss(pickHex(e));
 }
 function resolveNextBattle(e) {
   (finalizeBattleLosses(),
@@ -7754,8 +7679,8 @@ function resolveNextBattle(e) {
       (battleSnapshot = snapshotBattle(currentBattle)));
     const t = grid.get(currentDefendingUnit.position);
     highlightHex(hexHighlights, t, e);
-    let i = t.center().add(t.toPoint());
-    window.scrollTo(t.toPoint().x - window.innerWidth / 2, t.toPoint().y - window.innerHeight / 2);
+    let i = hexCenterPx(t);
+    scrollToHex(t);
     const o = Math.floor(6 * Math.random()) + 1;
     let r = document.createElement("tr");
     ((r.innerHTML =
@@ -7784,7 +7709,7 @@ function resolveNextBattle(e) {
           currentBattle.battleOdds +
           ")",
       ).style.fontWeight = "bold"));
-    let s = t.toPoint(),
+    let s = hexBoxPx(t),
       c = document.createElement("div");
     (c.setAttribute("class", "explosion"),
       (c.style.display = "block"),
@@ -7876,9 +7801,7 @@ function resolveNextBattle(e) {
           ((d.innerText = "One attacking unit needs to lose 1 step."),
           1 === currentBattle.attackingUnits.length)
         ) {
-          let e = Hex(currentBattle.attackingUnits[0].position)
-            .center()
-            .add(Hex(currentBattle.attackingUnits[0].position).toPoint());
+          let e = hexCenterPx(Hex(currentBattle.attackingUnits[0].position));
           (clearUnit(board, currentBattle.attackingUnits[0], e.x - 40, e.y - 40),
             "reduced" === currentBattle.attackingUnits[0].strength
               ? (d.innerText +=
@@ -8060,12 +7983,12 @@ function aiSelectMovesToFocus(e, t, n, i) {
             n.army === currentTurn.army &&
             ("soviet" === n.army || n.movement >= r - t.credit || 1 === t.distance(a[0])) &&
             t.distance(e) > a[2] &&
-            (e.equals(Hex({ x: 10, y: 2 })) ||
-              Hex(n.position).distance(Hex({ x: 10, y: 2 })) >
+            (e.equals(spotHex("moscow")) ||
+              Hex(n.position).distance(spotHex("moscow")) >
                 ("german" === currentTurn.army ? 2 : 1)) &&
-            (e.equals(Hex({ x: 13, y: 5 })) ||
-              Hex(n.position).distance(Hex({ x: 13, y: 5 })) > 1) &&
-            (e.equals(Hex({ x: 10, y: 6 })) || Hex(n.position).distance(Hex({ x: 10, y: 6 })) > 1)
+            (e.equals(spotHex("ryazan")) ||
+              Hex(n.position).distance(spotHex("ryazan")) > 1) &&
+            (e.equals(spotHex("tula")) || Hex(n.position).distance(spotHex("tula")) > 1)
           ) &&
           (!i || i === n.type)
         );
@@ -8255,7 +8178,7 @@ function movementPhase(e) {
     (available = []),
     (hasMoved = []),
     (handleMovementClick = function (e) {
-      handleMovement(Grid.pointToHex(e.offsetX, e.offsetY), getValidNormalDestinations);
+      handleMovement(pickHex(e), getValidNormalDestinations);
     }));
   "" === playAIAs || playAIAs !== currentTurn.army
     ? document.addEventListener("click", handleMovementClick)
@@ -8265,21 +8188,21 @@ function movementPhase(e) {
         const e = (function () {
           let e = [];
           if ("soviet" === currentTurn.army) {
-            aiSelectMovesToFocus(Hex({ x: 10, y: 2 }), 1, e);
-            const t = Hex({ x: 10, y: 6 }),
+            aiSelectMovesToFocus(spotHex("moscow"), 1, e);
+            const t = spotHex("tula"),
               n = lookupUnit(t);
             ((!n ||
               "soviet" === n.army ||
               ("german" === n.army &&
                 ("full" === n.strength ? n.combatFull : n.combatReduced) <= 8)) &&
               aiSelectMovesToFocus(t, 1, e),
-              aiSelectMovesToFocus(Hex({ x: 13, y: 5 }), 1, e),
-              aiSelectMovesToFocus(Hex({ x: 10, y: 0 }), 0, e),
-              aiSelectMovesToFocus(Hex({ x: 12, y: 3 }), 0, e),
-              aiSelectMovesToFocus(Hex({ x: 12, y: 2 }), 0, e),
-              aiSelectMovesToFocus(Hex({ x: 13, y: 3 }), 0, e));
+              aiSelectMovesToFocus(spotHex("ryazan"), 1, e),
+              aiSelectMovesToFocus(spotHex("ai_zaprudnya"), 0, e),
+              aiSelectMovesToFocus(spotHex("ai_yegoryevsk"), 0, e),
+              aiSelectMovesToFocus(spotHex("ai_orekhovo_zuyevo"), 0, e),
+              aiSelectMovesToFocus(spotHex("ai_yegoryevsk_e"), 0, e));
           } else {
-            let t = Hex({ x: 10, y: 2 }),
+            let t = spotHex("moscow"),
               n = lookupUnit(t);
             currentTurn.turn > 1 &&
               aiSelectMovesToFocus(
@@ -8288,9 +8211,9 @@ function movementPhase(e) {
                 e,
                 currentTurn.turn < 5 ? "tank" : null,
               );
-            let i = Hex({ x: 10, y: 6 }),
+            let i = spotHex("tula"),
               o = lookupUnit(i),
-              r = Hex({ x: 13, y: 5 });
+              r = spotHex("ryazan");
             currentTurn.turn > 1 &&
               (aiSelectMovesToFocus(r, 1, e),
               (o && "german" === o.army) || aiSelectMovesToFocus(i, 1, e));
@@ -8299,7 +8222,7 @@ function movementPhase(e) {
                 return (
                   t.army === currentTurn.army &&
                   t.position &&
-                  t.position.x < 8 &&
+                  westOfLine(t.position, "tank_west") &&
                   "tank" === t.type &&
                   0 ===
                     e.filter(function (e) {
@@ -8330,8 +8253,8 @@ function movementPhase(e) {
                   return currentTurn.turn <= 3
                     ? e.distance(t) - i.distance(t) ||
                         i.x - e.x ||
-                        (n.position.y > 4 ? e.y - i.y : i.y - e.y)
-                    : i.x - e.x || (n.position.y > 4 ? e.y - i.y : i.y - e.y);
+                        (southOfLine(n.position, "mid_row") ? e.y - i.y : i.y - e.y)
+                    : i.x - e.x || (southOfLine(n.position, "mid_row") ? e.y - i.y : i.y - e.y);
                 });
               o.length > 0 && e.push([n.position, { x: o[0].x, y: o[0].y }]);
             }
@@ -8340,7 +8263,8 @@ function movementPhase(e) {
                 return (
                   "soviet" === e.army &&
                   e.position &&
-                  (e.position.x < 9 || (e.position.x >= 9 && e.position.y >= 6))
+                  (westOfLine(e.position, "target_west") ||
+                    (eastOfLine(e.position, "target_west") && southOfLine(e.position, "target_south")))
                 );
               })
               .sort(function (e, t) {
@@ -8350,21 +8274,21 @@ function movementPhase(e) {
             (currentTurn.turn > 4 &&
               grid.forEach(function (t) {
                 t &&
-                  t.x < 9 &&
+                  westOfLine(t, "city_target_west") &&
                   t.city &&
                   "soviet" === t.control &&
                   aiSelectMovesToFocus(Hex({ x: t.x, y: t.y }), 0, e);
               }),
               currentTurn.turn > 4 &&
-                (aiSelectMovesToFocus(Hex({ x: 9, y: 10 }), 0, e),
-                aiSelectMovesToFocus(Hex({ x: 12, y: 9 }), 0, e)));
+                (aiSelectMovesToFocus(spotHex("ai_verkhovye"), 0, e),
+                aiSelectMovesToFocus(spotHex("ai_lipetsk_n"), 0, e)));
           }
           for (const t of b4mUnits
             .filter(function (t) {
               return (
                 t.army === currentTurn.army &&
                 t.position &&
-                t.position.x < 9 &&
+                westOfLine(t.position, "push_west") &&
                 0 ===
                   e.filter(function (e) {
                     return t.position.x === e[0].x && t.position.y === e[0].y;
@@ -8379,7 +8303,7 @@ function movementPhase(e) {
               .filter(function (t) {
                 return (
                   t.x > n.x &&
-                  t.x <= 10 &&
+                  westOfLine(t, "push_limit") &&
                   (!lookupUnit(t) ||
                     (lookupUnit(t) &&
                       e.filter(function (e) {
@@ -8392,7 +8316,7 @@ function movementPhase(e) {
                 );
               })
               .sort(function (e, n) {
-                return n.x - e.x || (t.position.y > 4 ? e.y - n.y : n.y - e.y);
+                return n.x - e.x || (southOfLine(t.position, "mid_row") ? e.y - n.y : n.y - e.y);
               });
             i.length > 0 && e.push([t.position, { x: i[0].x, y: i[0].y }]);
           }
@@ -8407,10 +8331,7 @@ function movementPhase(e) {
           for (let t = 0; t < e.length; t++)
             setTimeout(
               function () {
-                (window.scrollTo(
-                  grid.get(e[t][0]).toPoint().x - window.innerWidth / 2,
-                  grid.get(e[t][0]).toPoint().y - window.innerHeight / 2,
-                ),
+                (scrollToHex(grid.get(e[t][0])),
                   handleMovement(e[t][0], getValidNormalDestinations),
                   handleMovement(e[t][1], getValidNormalDestinations));
               },
@@ -8506,7 +8427,7 @@ function reinforcementPhase(e) {
     },
     // behind the German lines: cut off from Russian communication, or farther from Moscow than the German front
     partisanHexes = function () {
-      const moscow = grid.get({ x: 10, y: 2 }),
+      const moscow = grid.get(MOSCOW),
         front = Math.min.apply(
           null,
           germanPositions().map(function (e) {
@@ -8708,11 +8629,11 @@ function reinforcementPhase(e) {
         ((t = partisanHexes()),
           (tip.innerText = isHuman
             ? (nkvdDrop
-                ? "The NKVD detachments parachute behind the German lines: place them as partisan bands of strength 2"
+                ? "The NKVD detachments cross the front into the German rear: place them as partisan bands of strength 2"
                 : "New partisan bands form behind the German lines: place them") +
               " on forest hexes behind the German lines, not next to German units (optional)."
             : nkvdDrop
-              ? "The NKVD detachments parachute behind the German lines."
+              ? "The NKVD detachments cross the front into the German rear."
               : "New partisan bands form behind the German lines."),
           (count.innerHTML = "New bands left: <strong>" + partisansLeft + "</strong>"),
           drawReinforcementTokens(canvas, "partisans", partisansLeft));
@@ -8745,7 +8666,7 @@ function reinforcementPhase(e) {
     act = function (e) {
       if (!e) return;
       const t = stage(),
-        n = e.center().add(e.toPoint());
+        n = hexCenterPx(e);
       if ("units" === t) {
         if (
           !unitHexes().some(function (t) {
@@ -8808,7 +8729,7 @@ function reinforcementPhase(e) {
     };
   if (
     ((handleReinforcementClick = function (e) {
-      "counters_highlights" === e.target.id && act(grid.get(Grid.pointToHex(e.offsetX, e.offsetY)));
+      "counters_highlights" === e.target.id && act(grid.get(pickHex(e)));
     }),
     refresh(),
     isHuman)
@@ -8880,10 +8801,7 @@ function reinforcementPhase(e) {
         );
       }
       i &&
-        (window.scrollTo(
-          i.toPoint().x - window.innerWidth / 2,
-          i.toPoint().y - window.innerHeight / 2,
-        ),
+        (scrollToHex(i),
         act(i),
         setTimeout(t, 1500));
     };
@@ -8895,7 +8813,7 @@ const isInCommunication = function (e, t) {
   if ("soviet" === t ? n.sovietReplacement : n.germanReplacement) return !0;
   // Russian units in or next to a partisan hex are supplied by the partisans
   if ("soviet" === t && nearPartisans(n)) return !0;
-  const i = "soviet" === t ? 10 * (13 - n.x) : 10 * n.x,
+  const i = "soviet" === t ? 10 * (B4M_MAP.cols - 1 - n.x) : 10 * n.x,
     o = "german" === t ? "soviet" : "german";
   ((n.credit = i), (n.path = []));
   let r = [n],
@@ -9113,13 +9031,13 @@ function replacementPhase(e) {
       return -1;
     },
     clearCheck = function (hex) {
-      const c = hex.center().add(hex.toPoint());
+      const c = hexCenterPx(hex);
       countersHighlights.clearRect(c.x - 40, c.y - 40, 80, 80);
     },
     undoStep = function (k) {
       const s = steps.splice(k, 1)[0],
         hex = Hex(grid.get({ x: s.x, y: s.y })),
-        c = hex.center().add(hex.toPoint()),
+        c = hexCenterPx(hex),
         u = b4mUnits[s.index];
       clearCheck(hex);
       if ("place" === s.kind) {
@@ -9171,7 +9089,7 @@ function replacementPhase(e) {
           if (r) {
             steps.push({ kind: "place", x: a.x, y: a.y, index: b4mUnitsIndex(r), strength: r.strength, ski: r.ski, fatigue: r.fatigue });
             clearHex(hexHighlights, a);
-            let i = a.center().add(a.toPoint());
+            let i = hexCenterPx(a);
             ((r.position = { x: a.x, y: a.y }),
               drawUnit(board, r, i.x - 30, i.y - 30),
               countersHighlights.drawImage(
@@ -9209,7 +9127,7 @@ function replacementPhase(e) {
           if (e > -1) {
             steps.push({ kind: "restore", x: a.x, y: a.y, index: b4mUnitsIndex(r[e]), fatigue: b4mUnits[b4mUnitsIndex(r[e])].fatigue || 0 });
             ((r[e].strength = "full"), (b4mUnits[b4mUnitsIndex(r[e])].fatigue = 0), clearHex(hexHighlights, a));
-            let i = a.center().add(a.toPoint());
+            let i = hexCenterPx(a);
             (drawUnit(board, r[e], i.x - 30, i.y - 30),
               countersHighlights.drawImage(
                 document.getElementById("check_counter"),
@@ -9226,7 +9144,7 @@ function replacementPhase(e) {
             if (e && restable(e)) {
               steps.push({ kind: "rest", x: a.x, y: a.y, index: b4mUnitsIndex(e), fatigue: e.fatigue || 0 });
               ((e.fatigue = 0), clearHex(hexHighlights, a));
-              const i = a.center().add(a.toPoint());
+              const i = hexCenterPx(a);
               (countersHighlights.drawImage(document.getElementById("check_counter"), i.x - 40, i.y - 40, 80, 80),
                 scheduleStatusRefresh(),
                 t--,
@@ -9240,7 +9158,7 @@ function replacementPhase(e) {
   // only clicks on the map count (not on the panel, nor on the charts beyond the grid)
   handleReplacementClick = function (e) {
     if ("counters_highlights" !== e.target.id) return;
-    const t = Grid.pointToHex(e.offsetX, e.offsetY);
+    const t = pickHex(e);
     a(t);
   };
   if ("" === playAIAs || playAIAs !== currentTurn.army)
@@ -9249,32 +9167,30 @@ function replacementPhase(e) {
     const e = (function () {
       let e = [];
       ((isStrategicCityHex = function (e, t) {
+        const p = { x: e, y: t };
         if (
-          (10 === e && 2 === t) ||
-          (10 === e && 6 === t) ||
-          (currentTurn.turn > 1 && 13 === e && 5 === t) ||
-          (currentTurn.turn < 4 && 7 === e && 3 === t)
+          atCity(p, "moscow") ||
+          atCity(p, "tula") ||
+          (currentTurn.turn > 1 && atCity(p, "ryazan")) ||
+          (currentTurn.turn < 4 && atCity(p, "mozhaisk"))
         )
           return !0;
       }),
         (isStrategicMoscowAreaHex = function (e, t) {
-          return Hex({ x: e, y: t }).distance(Hex({ x: 10, y: 2 })) < 2;
+          return Hex({ x: e, y: t }).distance(spotHex("moscow")) < 2;
         }),
         (isStrategicTulaAreaHex = function (e, t) {
-          return Hex({ x: e, y: t }).distance(Hex({ x: 10, y: 6 })) < 2;
+          return Hex({ x: e, y: t }).distance(spotHex("tula")) < 2;
         }),
         (isStrategicRyazanAreaHex = function (e, t) {
-          return Hex({ x: e, y: t }).distance(Hex({ x: 13, y: 5 })) < 2;
+          return Hex({ x: e, y: t }).distance(spotHex("ryazan")) < 2;
         }),
+        // the railway hexes east of Moscow
         (isStrategicRailwayHex = function (e, t) {
-          return (
-            (13 === e && 3 === t) ||
-            (13 === e && 2 === t) ||
-            (13 === e && 1 === t) ||
-            (11 === e && 1 === t) ||
-            (11 === e && 3 === t) ||
-            (12 === e && 0 === t)
-          );
+          const p = { x: e, y: t };
+          return ["ai_yegoryevsk_e", "ai_orekhovo_zuyevo_e", "ai_kirzhach_e", "ai_zagorsk", "ai_bronnitsy", "ai_berendeyevo"].some(function (id) {
+            return atSpot(p, id);
+          });
         }),
         "soviet" === currentTurn.army
           ? r.sort(function (e, t) {
@@ -9384,10 +9300,7 @@ function replacementPhase(e) {
       for (let i = 0; i < e.length; i++)
         setTimeout(
           function () {
-            (window.scrollTo(
-              grid.get(e[i]).toPoint().x - window.innerWidth / 2,
-              grid.get(e[i]).toPoint().y - window.innerHeight / 2,
-            ),
+            (scrollToHex(grid.get(e[i])),
               a(e[i]),
               i === e.length - 1 && t > 0 && ((t = 0), n()));
           },
@@ -9468,7 +9381,7 @@ function specialMovementPhase(e) {
     (available = []),
     (hasMoved = []),
     (handleSpecialMovementClick = function (e) {
-      const t = Grid.pointToHex(e.offsetX, e.offsetY);
+      const t = pickHex(e);
       "soviet" === currentTurn.army
         ? handleMovement(t, getValidRailDestinations)
         : handleMovement(t, getValidPanzerDestinations);
@@ -9516,7 +9429,7 @@ function specialMovementPhase(e) {
                                 n &&
                                 "soviet" === n.army &&
                                 Hex(n.position).distance(t) > Hex(o.position).distance(t) &&
-                                Hex(n.position).distance(Hex({ x: 10, y: 2 })) > 1
+                                Hex(n.position).distance(spotHex("moscow")) > 1
                               );
                             })
                             .sort(function (e, t) {
@@ -9564,19 +9477,19 @@ function specialMovementPhase(e) {
                         }).length &&
                       e.push([t, n]);
                   };
-                (t(Hex({ x: 10, y: 2 })),
-                  n({ x: 13, y: 3 }, { x: 12, y: 3 }),
-                  n({ x: 12, y: 0 }, { x: 11, y: 1 }),
-                  n({ x: 13, y: 1 }, { x: 12, y: 1 }),
-                  n({ x: 13, y: 2 }, { x: 12, y: 2 }),
-                  t(Hex({ x: 13, y: 5 })),
-                  t(Hex({ x: 10, y: 6 })));
+                (t(spotHex("moscow")),
+                  n(spotPos("ai_yegoryevsk_e"), spotPos("ai_yegoryevsk")),
+                  n(spotPos("ai_berendeyevo"), spotPos("ai_zagorsk")),
+                  n(spotPos("ai_kirzhach_e"), spotPos("ai_kirzhach")),
+                  n(spotPos("ai_orekhovo_zuyevo_e"), spotPos("ai_orekhovo_zuyevo")),
+                  t(spotHex("ryazan")),
+                  t(spotHex("tula")));
                 for (const t of b4mUnits
                   .filter(function (t) {
                     return (
                       t.army === currentTurn.army &&
                       t.position &&
-                      t.position.x < 9 &&
+                      westOfLine(t.position, "push_west") &&
                       0 ===
                         e.filter(function (e) {
                           return t.position.x === e[0].x && t.position.y === e[0].y;
@@ -9591,7 +9504,7 @@ function specialMovementPhase(e) {
                     .filter(function (t) {
                       return (
                         t.x > n.x &&
-                        t.x <= 10 &&
+                        westOfLine(t, "push_limit") &&
                         (!lookupUnit(t) ||
                           (lookupUnit(t) &&
                             e.filter(function (e) {
@@ -9604,7 +9517,7 @@ function specialMovementPhase(e) {
                       );
                     })
                     .sort(function (e, n) {
-                      return n.x - e.x || (t.position.y > 4 ? e.y - n.y : n.y - e.y);
+                      return n.x - e.x || (southOfLine(t.position, "mid_row") ? e.y - n.y : n.y - e.y);
                     });
                   i.length > 0 && e.push([t.position, { x: i[0].x, y: i[0].y }]);
                 }
@@ -9612,18 +9525,18 @@ function specialMovementPhase(e) {
               })()
             : (function () {
                 let e = [],
-                  t = Hex({ x: 10, y: 2 }),
+                  t = spotHex("moscow"),
                   n = lookupUnit(t);
                 (aiSelectMovesToFocus(t, n && "german" === n.army ? 1 : 2, e, "tank"),
-                  aiSelectMovesToFocus(Hex({ x: 10, y: 6 }), 1, e, "tank"),
-                  aiSelectMovesToFocus(Hex({ x: 13, y: 5 }), 1, e, "tank"));
+                  aiSelectMovesToFocus(spotHex("tula"), 1, e, "tank"),
+                  aiSelectMovesToFocus(spotHex("ryazan"), 1, e, "tank"));
                 for (const t of b4mUnits
                   .filter(function (t) {
                     return (
                       t.army === currentTurn.army &&
                       "tank" === t.type &&
                       t.position &&
-                      t.position.x < 9 &&
+                      westOfLine(t.position, "push_west") &&
                       0 ===
                         e.filter(function (e) {
                           return t.position.x === e[0].x && t.position.y === e[0].y;
@@ -9638,7 +9551,7 @@ function specialMovementPhase(e) {
                     .filter(function (t) {
                       return (
                         t.x > n.x &&
-                        t.x <= 10 &&
+                        westOfLine(t, "push_limit") &&
                         (!lookupUnit(t) ||
                           (lookupUnit(t) &&
                             e.filter(function (e) {
@@ -9651,7 +9564,7 @@ function specialMovementPhase(e) {
                       );
                     })
                     .sort(function (e, n) {
-                      return n.x - e.x || (t.position.y > 4 ? e.y - n.y : n.y - e.y);
+                      return n.x - e.x || (southOfLine(t.position, "mid_row") ? e.y - n.y : n.y - e.y);
                     });
                   i.length > 0 && e.push([t.position, { x: i[0].x, y: i[0].y }]);
                 }
@@ -9665,10 +9578,7 @@ function specialMovementPhase(e) {
           for (let t = 0; t < e.length; t++)
             setTimeout(
               function () {
-                (window.scrollTo(
-                  grid.get(e[t][1]).toPoint().x - window.innerWidth / 2,
-                  grid.get(e[t][1]).toPoint().y - window.innerHeight / 2,
-                ),
+                (scrollToHex(grid.get(e[t][1])),
                   handleMovement(
                     e[t][0],
                     "soviet" === currentTurn.army
@@ -9724,100 +9634,153 @@ function finalResults(e) {
         : "");
   showEnding(standardGrade(), plain, standardResult().details + "<br /><br />" + lossesLine);
 }
-// What the result of a game ending on 15 December 1941 brings for the war after it, told as a fact (the campaign and
-// the counter-blow of 5 December share it). In 1941: by early January 1942 Army Group Centre was thrown back 100 to
-// 250 km; the plan of a "lightning" war was buried before Moscow; to fill the gaps the Germans brought 39 divisions and
-// 6 brigades from other countries by April 1942 (Samsonov, ch. 7, pp. 237, 245-246). What the Germans hoped for: to hold
-// their lines over the winter and attack again in the spring (the Stavka's letter of 10 January 1942, quoted there,
-// p. 253).
-const DECEMBER_OUTLOOK = {
-  soviet: {
-    germanDecisive: ["The junction of the railways and the depots of the fronts are in the enemy's hands: our armies are supplied by roundabout lines, and the enemy winters in the capital and will strike on from it in the spring. The government is in Kuibyshev; [[the whole country will go on fighting]].", "首都的铁路枢纽和各方面军的仓库落入敌手，我军只能绕道补给；敌人在首都过冬，春天将从这里继续进攻。政府已经在古比雪夫，[[全国的斗争不会停止]]。"],
-    germanMajor: ["The enemy keeps his lines a few dozen kilometres from Moscow. He has the breathing space he wanted: he winters there, gathers his forces and [[will attack Moscow again in the spring]], from close at hand. The capital stays a front-line city.", "敌人在离莫斯科只有几十公里的地方守住了阵地，得到了他想要的喘息：他在这里过冬、集结兵力，[[春天将从近在咫尺的出发阵地再攻莫斯科]]。首都仍是前线城市。"],
-    germanWin: ["The enemy has dug in near Moscow. He lasts out the winter there, brings up his reserves and [[goes over to the offensive again in the spring]]: the threat to the capital is not removed.", "敌人在莫斯科近郊站稳了脚跟，在那里熬过冬天、调来预备队，[[春天重新转入进攻]]：首都的威胁没有解除。"],
-    historical: ["By early January 1942 Army Group Centre is thrown back 100 to 250 km from the capital; the Moscow and Tula regions, Kalinin and Kaluga are freed. Fascist Germany has suffered its first great defeat of the Second World War, and [[the plan of a “lightning” war is buried before Moscow]]; to fill the gaps the enemy must bring 39 divisions from other countries.", "到 1942 年 1 月初，“中央”集团军群被赶离首都 100 至 250 公里，莫斯科州和图拉州、加里宁和卡卢加获得解放。法西斯德国遭到了第二次世界大战中的第一次重大失败，[[“闪电战”计划被埋葬在莫斯科郊外]]；为了堵住缺口，敌人不得不从其他国家调来 39 个师。"],
-    sovietWin: ["The enemy does not get the breathing space he counted on: he is driven from the lines where he meant to winter, and must spend his reserves before the spring. [[His spring offensive against Moscow has lost its starting line.]]", "敌人没有得到他指望的喘息：他被赶出了准备过冬的阵地，不得不在春天以前耗掉预备队。[[他春天再攻莫斯科的出发阵地丢掉了。]]"],
-    sovietDecisive: ["The main forces of the enemy on the Moscow direction are broken. He has neither the troops nor the lines for an offensive in the spring, and to stop the gaps he must strip [[his garrisons in the West and his armies in North Africa]].", "敌人在莫斯科方向的主力被打垮了，春天既没有兵力也没有阵地再发动进攻；为了堵住缺口，他只能从[[西欧的守备部队和北非的军队]]里抽调兵力。"],
-  },
-  german: {
-    germanDecisive: ["The Russian fronts have lost the junction of their railways and the depots from which they were supplied. The army group winters in the city, and in the spring [[the advance goes on from Moscow]].", "俄国人的各方面军失去了铁路枢纽和供应它们的仓库。集团军群在城里过冬，[[春天从莫斯科继续前进]]。"],
-    germanMajor: ["The army group winters 25 to 40 km from the Kremlin. In the spring the divisions, filled up again, [[attack Moscow once more from an excellent starting line]].", "集团军群在离克里姆林宫 25 到 40 公里的阵地上过冬。春天各师补充完毕，[[从这条极好的出发阵地再攻莫斯科]]。"],
-    germanWin: ["The front stays close to Moscow. The troops winter on it, and [[the spring offensive will start from here]]; the price is paid in frostbite, by the divisions in the open.", "战线离莫斯科仍然不远。部队在这条战线上过冬，[[春季攻势将从这里发起]]；代价是野外的各师大批冻伤。"],
-    historical: ["By early January 1942 the army group stands 100 to 250 km from Moscow. The war in the East will not be won in one campaign: the commander-in-chief of the army is dismissed, Hitler takes command himself, and [[39 divisions come east from the other theatres]] to hold the front.", "到 1942 年 1 月初，集团军群已被赶到离莫斯科 100 至 250 公里的地方。东线的战争不可能一个战局就打赢了：陆军总司令被解职，希特勒亲自指挥陆军，[[从其他战场往东线调来 39 个师]]稳住战线。"],
-    sovietWin: ["The army group has been driven from the lines where it meant to winter, and with them from the starting line of its spring offensive against Moscow. [[The East is held with divisions taken from the other fronts.]]", "集团军群被赶出了准备过冬的阵地，春天再攻莫斯科的出发阵地也丢了。[[东线要靠从其他战场抽调来的师稳住。]]"],
-    sovietDecisive: ["The centre of the Eastern Front is giving way. In 1942 the question is no longer the attack on Moscow, but [[whether the army group can be saved at all]].", "东线的中央在崩溃。1942 年要考虑的已经不是进攻莫斯科，而是[[集团军群还能不能保住]]。"],
-  },
-};
 // ---------------------------------------------------------------- The end of the game, on the whole screen
 // The result is announced in the paper of the side at the table (for two players at one screen, the side that
 // came out ahead): the Soviet Information Bureau or the communiqué of the Wehrmacht High Command, with its music.
-// The campaign: the paper of 15 December 1941 tells what happened in the game (endingFacts), then the line of the
-// grade, then what the result brings for the war after it (DECEMBER_OUTLOOK). The grade is measured against what the
-// Red Army held on 15 December 1941, but the paper never compares itself with "1941".
+// The campaign and the counter-blow of 5 December end on 15 December 1941 (the campaign earlier, if Moscow falls), and
+// share their papers: a short after-action report in five paragraphs with no headings, as for Vyazma and Bryansk —
+// what was freed, lost and held (endingFacts), what it cost us and the enemy (endingCosts, then the line of the grade),
+// what the high command decides now, and what that brings for the war after it. The grade is measured against what
+// the Red Army held on 15 December 1941, but the paper never compares itself with "1941". Every line is true of any
+// game that ends with its grade; a decision for a result that did not happen is the one the command of the time would
+// take on it. Sources (Samsonov, ch. 7, pp. 237–253): the Soviet Information Bureau of 12 and 13 December (1,434 tanks,
+// 5,416 lorries and 575 guns taken or destroyed from 16 November to 10 December); the German command believed to the
+// last day that the Red Army had no reserves left; Hitler's order of 16 December: the troops to defend their positions
+// "with fanatical stubbornness"; by early January 1942 Army Group Centre thrown back 100 to 250 km, the plan of a
+// "lightning" war buried before Moscow, 39 divisions brought east from other countries; the Stavka's letter of 10
+// January 1942 on the enemy's hope to hold over the winter and attack in the spring (p. 253). Directive No. 39 of 8
+// December 1941 (OKW): the winter forces the Eastern army to stop all larger attacks and go over to the defence.
+// When the German player has pulled back as Guderian urged (decisions.haltOrder "elastic"), the decision of the paper
+// says so ("elastic") in place of the stand-fast order.
+const HALT_ORDER_QUOTE = {
+  original: "…заставить войска с фанатическим упорством оборонять занимаемые позиции…",
+  translation: ["…to make the troops defend the positions they hold [[with fanatical stubbornness]]…", "……迫使部队[[以狂热的顽强]]坚守现有阵地……"],
+  source: ["Order of Hitler's headquarters to Army Group Centre, 16 December 1941 (Russian text quoted by A. M. Samsonov, ch. 7)", "希特勒大本营给中央集团军群的命令，1941 年 12 月 16 日（俄译见萨姆索诺夫第 7 章）"],
+};
+const DIRECTIVE_39_QUOTE = {
+  translation: ["The severe winter weather which has come surprisingly early in the East, and the consequent difficulties in bringing up supplies, compel us [[to abandon immediately all major offensive operations and to go over to the defensive]].", "东线出人意料地提早到来的严冬，以及由此造成的补给困难，迫使我们[[立即放弃一切较大规模的进攻，转入防御]]。"],
+  source: ["Directive No. 39 of the Wehrmacht High Command, 8 December 1941 (English translation)", "国防军最高统帅部第 39 号指令，1941 年 12 月 8 日（据英译本）"],
+};
+const ELASTIC_DECISION = ["As Guderian urged, the army group has pulled back to shorter lines before its divisions were cut off; the Führer takes it as disobedience, and [[the generals will be called to account]].", "集团军群按古德里安的建议，赶在各师被切断之前撤至较短的战线；元首视之为违抗命令，[[有关将领将被追究]]。"];
 const ENDING_TEXTS = {
   soviet: {
-    germanDecisive: [
-      ["Moscow is in the hands of the enemy", "莫斯科落入敌手"],
-      ["The capital has fallen and has not been taken back. Behind the new front east of the city the country is forming new armies: [[the war is not over]], and the Soviet people will take Moscow back.", "首都陷落了，也没能夺回来。在城东的新战线后面，全国正在组建新的集团军：[[战争还没有结束]]，苏联人民一定会把莫斯科夺回来。"],
-      DECEMBER_OUTLOOK.soviet.germanDecisive,
-    ],
-    germanMajor: [
-      ["Hard days for the Motherland", "祖国的艰难日子"],
-      ["Moscow stands, but the enemy holds a great part of our land around it. [[Not a step back]]: the reserves of the Stavka are gathering for the next blow.", "莫斯科屹立不倒，但它周围大片国土还在敌人手中。[[一步也不许后退]]：大本营预备队正在为下一次打击集结。"],
-      DECEMBER_OUTLOOK.soviet.germanMajor,
-    ],
-    germanWin: [
-      ["Moscow stands, and the enemy is still near", "莫斯科屹立，敌人仍在近旁"],
-      ["The capital has held, but the enemy still holds a great part of our land. [[The fight for every town goes on.]]", "首都守住了，但敌人还占着大片国土。[[为每一座城镇的战斗还在继续。]]"],
-      DECEMBER_OUTLOOK.soviet.germanWin,
-    ],
-    historical: [
-      ["The German plan to take Moscow has failed", "德军夺取莫斯科的计划破产了"],
-      ["Moscow is saved, and the German plan to take it has [[failed with a crash]].", "莫斯科得救了，德军夺取莫斯科的计划[[彻底破产]]。"],
-      DECEMBER_OUTLOOK.soviet.historical,
-    ],
-    sovietWin: [
-      ["Victory of the Red Army!", "红军的胜利！"],
-      ["The Red Army has won the battle before Moscow: [[the German plan to take the capital has failed with a crash]].", "红军打赢了莫斯科城下的会战：[[德军夺取首都的计划彻底破产]]。"],
-      ["The enemy goes into the winter stopped before the towns we hold, and most of his divisions must winter in the open frost. [[Our winter counter-offensive starts from a strong position.]]", "敌人入冬时停在我们守住的城市前面，大部分师只能在野外的严寒里过冬。[[我军的冬季反攻从有利的态势开始。]]"],
-    ],
-    sovietDecisive: [
-      ["Decisive victory of the Red Army!", "红军的决定性胜利！"],
-      ["The enemy's offensive on Moscow has ended in a heavy defeat. [[The myth of the invincibility of the Hitlerite army is broken.]]", "敌人对莫斯科的攻势遭到了惨败。[[希特勒军队不可战胜的神话被打破了。]]"],
-      ["The enemy winters before the towns we hold, his divisions freezing in the open. [[He has neither the lines nor the strength for an offensive in the spring.]]", "敌人在我们守住的城市前面过冬，各师在野外受冻。[[春天他既没有出发阵地，也没有兵力再发动进攻。]]"],
-    ],
+    germanDecisive: {
+      title: ["The enemy has broken into the capital", "敌人攻入了首都"],
+      lead: ["Moscow is in the hands of the enemy. [[The war is not over: the Soviet people will take Moscow back!]]", "莫斯科落入了敌手。[[战争还没有结束：苏联人民一定会把莫斯科夺回来！]]"],
+      ours: ["The defenders of the capital fought for every street, and [[their blood was not shed in vain]].", "首都的保卫者为每一条街道战斗，[[他们的血没有白流]]。"],
+      theirs: ["The enemy holds the city, but he has paid for it with whole divisions, and [[he holds it among ruins and in the frost]].", "敌人占着这座城市，却为它赔上了整整的师，[[而他守着的是一片废墟和严寒]]。"],
+      decision: ["The State Defence Committee has decided: behind a new front east of the city the reserves of the Stavka gather, and [[the country raises new armies to take the capital back]].", "国防委员会决定：在城东的新战线后面集结大本营预备队，[[全国组建新的集团军，准备夺回首都]]。"],
+      outlook: ["The junction of the railways and the depots of the fronts are in the enemy's hands, and our armies are supplied by roundabout lines; the enemy winters in the capital. The government is in Kuibyshev, and [[the whole country will go on fighting]].", "首都的铁路枢纽和各方面军的仓库落入敌手，我军只能绕道补给；敌人在首都过冬。政府已经在古比雪夫，[[全国的斗争不会停止]]。"],
+    },
+    germanMajor: {
+      title: ["Stubborn fighting before the capital", "首都城下的顽强战斗"],
+      lead: ["Moscow stands, but the enemy keeps his lines close to it: [[the counter-offensive has come to a halt]].", "莫斯科屹立不倒，可敌人仍在近旁守着阵地：[[反攻陷入了停顿]]。"],
+      ours: ["Our troops attacked again and again through the deep snow, and [[many divisions have lost more than half their men]].", "我军在深雪中反复冲击，[[许多师减员过半]]。"],
+      theirs: ["The enemy has lost heavily before Moscow, and [[his divisions are freezing in the open]], but he has held.", "敌人在莫斯科城下损失惨重，[[他的各师在野外受冻]]，可他守住了。"],
+      decision: ["The Stavka forbids a single step back before the capital and gathers its new armies behind it: [[the next blow must be stronger]].", "大本营下令在首都前面一步也不许后退，把新组建的集团军集结在后面：[[下一次打击必须更有力]]。"],
+      outlook: ["The enemy keeps his lines a few dozen kilometres from Moscow and has the breathing space he wanted: he winters there, gathers his forces and [[will attack Moscow again in the spring]], from close at hand. The capital stays a front-line city.", "敌人在离莫斯科只有几十公里的地方守住了阵地，得到了他想要的喘息：他在这里过冬、集结兵力，[[春天将从近在咫尺的出发阵地再攻莫斯科]]。首都仍是前线城市。"],
+    },
+    germanWin: {
+      title: ["The counter-offensive is held up", "反攻受阻"],
+      lead: ["Our troops fight fiercely in the snow, but [[the enemy's flank groupings have not been smashed]].", "我军在雪地里激烈战斗，但[[敌人的两翼突击集团还没有被粉碎]]。"],
+      ours: ["Our troops stormed the enemy's strongpoints again and again through the deep snow: [[every village was paid for in blood]].", "我军在深雪里一次次冲击敌人的支撑点：[[每一个村庄都是用鲜血换来的]]。"],
+      theirs: ["The enemy has left guns and vehicles in the snow, but [[he has found his footing near Moscow]].", "敌人丢下了大批火炮和车辆，可[[还是在莫斯科近郊站住了脚]]。"],
+      decision: ["The Stavka orders the fronts to keep attacking and [[not to let the enemy build his winter positions]].", "大本营命令各方面军继续进攻，[[不让敌人在此构筑冬季阵地]]。"],
+      outlook: ["The enemy has dug in near Moscow. He lasts out the winter there, brings up his reserves and [[goes over to the offensive again in the spring]]: the threat to the capital is not removed.", "敌人在莫斯科近郊站稳了脚跟，在那里熬过冬天、调来预备队，[[春天重新转入进攻]]：首都的威胁没有解除。"],
+    },
+    historical: {
+      title: ["The enemy's plan to take Moscow has failed", "敌人夺取莫斯科的计划破产了"],
+      lead: ["The enemy's offensive on the capital has failed: [[the German plan to encircle and take Moscow has collapsed]].", "敌人对首都的进攻失败了：[[德军包围和夺取莫斯科的计划破产了]]。"],
+      ours: ["Our troops attack day and night in the frost and the deep snow, and [[drive the enemy back from the capital step by step]].", "我军在严寒和深雪里不分昼夜地进攻，[[一步一步把敌人赶离首都]]。"],
+      theirs: ["The fascist hordes are falling back in haste, [[leaving behind tanks, guns and thousands of their dead]].", "法西斯匪帮仓皇后撤，[[丢下了坦克、火炮和成千上万具尸体]]。"],
+      decision: ["The Stavka orders the fronts to pursue without a pause, to give the enemy no time to stand on the lines behind him, and [[to widen the counter-offensive into a general offensive]].", "大本营命令各方面军不停顿地追击，不让敌人在后方的阵地上站稳，[[把反攻扩大为全线进攻]]。"],
+      quote: {
+        original: "6 декабря 1941 г. войска нашего Западного фронта, измотав противника в предшествующих боях, перешли в контрнаступление против его ударных фланговых группировок. В результате начатого наступления обе эти группировки разбиты и поспешно отходят, бросая технику, вооружение и неся огромные потери.",
+        translation: ["On 6 December 1941 the troops of our Western Front, having worn the enemy down in the preceding battles, went over to the counter-offensive against his flank strike groups. As a result [[both these groups have been smashed]] and are hastily withdrawing, abandoning their equipment and arms and suffering enormous losses.", "1941 年 12 月 6 日，我西方面军部队在此前的战斗中消耗了敌人以后，向敌人的两翼突击集团转入反攻。反攻开始以后，[[这两个集团都被击溃了]]，正在丢下技术装备和武器仓皇后撤，遭受了巨大的损失。"],
+        source: ["Soviet Information Bureau, «In the last hour», 12 December 1941", "苏联情报局《最新消息》，1941 年 12 月 12 日"],
+      },
+      outlook: ["By early January 1942 Army Group Centre is thrown back 100 to 250 km from the capital; the Moscow and Tula regions, Kalinin and Kaluga are freed. Fascist Germany has suffered its first great defeat of the Second World War, and [[the plan of a “lightning” war is buried before Moscow]]; to fill the gaps the enemy must bring 39 divisions from other countries.", "到 1942 年 1 月初，“中央”集团军群被赶离首都 100 至 250 公里，莫斯科州和图拉州、加里宁和卡卢加获得解放。法西斯德国遭到了第二次世界大战中的第一次重大失败，[[“闪电战”计划被埋葬在莫斯科郊外]]；为了堵住缺口，敌人不得不从其他国家调来 39 个师。"],
+    },
+    sovietWin: {
+      title: ["The enemy has been routed", "敌人被击溃了"],
+      lead: ["The Red Army has won the battle before Moscow: [[the German plan to take the capital has failed completely]].", "红军打赢了莫斯科城下的会战：[[德军夺取首都的计划彻底破产]]。"],
+      ours: ["Our soldiers pursue the enemy through snow up to their waists, and [[neither the frost nor tiredness stops them]].", "战士们踏着齐腰深的雪追击敌人，[[严寒和疲劳都挡不住他们]]。"],
+      theirs: ["Leaving tanks, guns and lorries behind, the enemy [[has been driven out of the lines where he meant to winter]].", "敌人丢下坦克、火炮和汽车，[[从准备过冬的阵地上被赶了出来]]。"],
+      decision: ["The Stavka orders the fronts to pursue without a pause and to cut the enemy's roads of retreat with cavalry and ski troops: [[he must not be let go]].", "大本营命令各方面军不停顿地追击，用骑兵和滑雪部队切断敌人的退路：[[决不让敌人逃脱]]。"],
+      quote: {
+        original: "С 16 ноября по 10 декабря захвачено и уничтожено, без учета действий авиации: танков — 1434, автомашин — 5416, орудий — 575.",
+        translation: ["From 16 November to 10 December, not counting the work of the air force, [[1,434 tanks, 5,416 lorries and 575 guns]] have been taken or destroyed.", "从 11 月 16 日到 12 月 10 日，不算空军的战果，[[缴获和击毁坦克 1434 辆、汽车 5416 辆、火炮 575 门]]。"],
+        source: ["Soviet Information Bureau: “The failure of the German plan to encircle and take Moscow”, 13 December 1941 («Заря Востока», 14 December 1941)", "苏联情报局《德军包围和夺取莫斯科的计划破产》，1941 年 12 月 13 日（《东方曙光报》12 月 14 日）"],
+      },
+      outlook: ["The enemy does not get the breathing space he counted on: he must spend his reserves before the spring. [[His spring offensive against Moscow has lost its starting line.]]", "敌人没有得到他指望的喘息：他不得不在春天以前耗掉预备队。[[他春天再攻莫斯科的出发阵地丢掉了。]]"],
+    },
+    sovietDecisive: {
+      title: ["The rout of the Germans before Moscow", "德军在莫斯科城下的覆灭"],
+      lead: ["The enemy's offensive on Moscow has ended in a crushing defeat: [[the myth of the invincible Hitlerite army is broken]].", "敌人对莫斯科的攻势遭到了惨败：[[希特勒军队不可战胜的神话被打破了]]。"],
+      ours: ["Our soldiers pursue day and night without rest, and [[the frost cannot stop them]].", "战士们日夜追击，顾不上休息，[[严寒挡不住他们]]。"],
+      theirs: ["The enemy is fleeing through the snow, and [[whole divisions of the “invincible” army have been broken up]].", "敌人在雪地里溃逃，[[“不可战胜”的军队一个个师被打散]]。"],
+      decision: ["The Stavka widens the counter-offensive into a general offensive: the Western and Kalinin Fronts and the right wing of the South-Western Front strike together, [[to smash Army Group Centre before it can stand]].", "大本营把反攻扩大为全线进攻：西方面军、加里宁方面军和西南方面军右翼一齐出击，[[要在“中央”集团军群站稳以前把它打垮]]。"],
+      outlook: ["The main forces of the enemy on the Moscow direction are broken. He has neither the troops nor the lines for an offensive in the spring, and to stop the gaps he must strip [[his garrisons in the West and his armies in North Africa]].", "敌人在莫斯科方向的主力被打垮了，春天既没有兵力也没有阵地再发动进攻；为了堵住缺口，他只能从[[西欧的守备部队和北非的军队]]里抽调兵力。"],
+    },
   },
   german: {
-    germanDecisive: [
-      ["Moscow is taken", "莫斯科已被攻占"],
-      ["Moscow has been taken and held to the end of the battle. The city lies in ruins and its people are left to the famine; the Red Army holds a new front to the east, and [[the war in the East goes on]].", "莫斯科被攻占，并一直守到会战结束。城市成了废墟，居民被丢给饥荒；红军在城东守着新的战线，[[东线的战争还在继续]]。"],
-      DECEMBER_OUTLOOK.german.germanDecisive,
-    ],
-    germanMajor: [
-      ["The front holds far to the east", "战线远远守在东面"],
-      ["The Russian winter attacks have broken down before the lines of Army Group Centre. Moscow is not taken, and [[the winter has only begun]].", "俄国人的冬季进攻在中央集团军群的阵地前垮了。莫斯科没有拿下，而[[冬天才刚刚开始]]。"],
-      DECEMBER_OUTLOOK.german.germanMajor,
-    ],
-    germanWin: [
-      ["The front holds", "战线守住了"],
-      ["Army Group Centre holds its lines in the frost, but [[Moscow was not taken]].", "中央集团军群在严寒中守住了阵地，但[[莫斯科没有拿下]]。"],
-      DECEMBER_OUTLOOK.german.germanWin,
-    ],
-    historical: [
-      ["Halted before Moscow", "在莫斯科城下止步"],
-      ["The offensive on Moscow has failed. The divisions, worn out and frozen, go over to the defence; [[Hitler takes over the command of the army himself]].", "对莫斯科的攻势失败了。各师精疲力竭、冻得半死，转入防御；[[希特勒亲自接管陆军指挥]]。"],
-      DECEMBER_OUTLOOK.german.historical,
-    ],
-    sovietWin: [
-      ["Setback in the central sector", "中路受挫"],
-      ["The offensive of Army Group Centre has fallen short of its goals: [[Moscow is not taken, nor all the towns on the way]].", "中央集团军群的攻势没有达到目标：[[莫斯科没有拿下，沿途的城市也没有全部拿下]]。"],
-      ["The winter finds the army group stopped before the towns it did not take, its divisions in the open frost. [[The Russian winter attacks fall on a front with nothing to lean on.]]", "冬天到了，集团军群停在没有拿下的城市前面，各师在野外的严寒里过冬。[[俄国人的冬季进攻落在一条无依无靠的战线上。]]"],
-    ],
-    sovietDecisive: [
-      ["The offensive of Army Group Centre has failed", "中央集团军群的攻势失败了"],
-      ["The offensive on Moscow has failed with heavy losses: [[Moscow is not taken, nor most of the towns]].", "对莫斯科的攻势损失惨重地失败了：[[莫斯科没有拿下，大部分城市也没有拿下]]。"],
-      ["Most of the divisions winter in the open frost, and the centre of the Eastern Front is shaking. [[In 1942 the question is whether the army group can be saved at all.]]", "大部分师在野外的严寒里过冬，东线的中央摇摇欲坠。[[1942 年要考虑的是集团军群还能不能保住。]]"],
-    ],
+    germanDecisive: {
+      title: ["Moscow has been taken", "莫斯科已被攻占"],
+      lead: ["Moscow has been taken and held: [[the Soviet capital is in German hands]].", "莫斯科已被攻占并守住：[[苏联首都已在德军手中]]。"],
+      ours: ["The victory has used up the last fighting strength of the divisions: [[many battalions are down to a few dozen men]].", "这一胜利耗尽了各师最后的战斗力：[[许多营只剩数十人]]。"],
+      theirs: ["The Russian counter-attacks to retake the capital have been smashed before the city.", "俄国人夺回首都的反攻在城下被粉碎。"],
+      decision: ["The high command holds what it has won: the army group winters in Moscow, holding the city and the railway junction, and [[in the spring the attack goes on eastwards from here]].", "统帅部巩固既得战果：集团军群在莫斯科越冬，扼守城市和铁路枢纽，[[春季由此继续向东进攻]]。"],
+      outlook: ["The Russian fronts have lost the railway junction and the depots that supplied them. The city is a ruin and its people are left to hunger, and [[the war in the East goes on]].", "俄国人的各方面军失去了铁路枢纽和后方仓库。城市已成废墟，居民被弃于饥荒之中，[[东线战争仍在继续]]。"],
+    },
+    germanMajor: {
+      title: ["The Russian attack has been beaten off", "俄国人的进攻已被击退"],
+      lead: ["The Russian winter offensive has broken down before the positions of Army Group Centre, but [[Moscow has not been taken]].", "敌军冬季攻势在中央集团军群阵地前失败，但[[莫斯科未能拿下]]。"],
+      ours: ["The frost and the fighting have worn the divisions down hard, and [[the losses to frostbite rise every day]].", "严寒和战斗使各师严重消耗，[[冻伤减员与日俱增]]。"],
+      theirs: ["The Russians threw in fresh divisions and ski troops, and [[bled them white before our lines]].", "敌军投入了新锐师和滑雪部队，[[在我军阵地前伤亡殆尽]]。"],
+      decision: ["The high command stops all larger attacks and goes over to the winter defence, as Directive No. 39 orders: the army group holds its lines 25 to 40 km from the Kremlin, and [[waits for the spring]].", "统帅部按第 39 号指令停止一切较大规模的进攻，转入冬季防御：集团军群固守距克里姆林宫 25 至 40 公里的阵地，[[等待春季]]。"],
+      quote: DIRECTIVE_39_QUOTE,
+      outlook: ["In the spring the divisions, filled up again, [[attack Moscow once more from an excellent starting line]].", "春季各师补充完毕后，[[将从这一有利的出发阵地再次进攻莫斯科]]。"],
+    },
+    germanWin: {
+      title: ["The front has held", "战线已经稳住"],
+      lead: ["Army Group Centre has held its positions in the frost, but [[Moscow has not been taken]].", "中央集团军群在严寒中守住了阵地，但[[莫斯科未能拿下]]。"],
+      ours: ["Guns and lorries are frozen fast in the snow, and [[the losses to frostbite rise every day]].", "火炮和车辆冻结在雪中无法开动，[[冻伤减员与日俱增]]。"],
+      theirs: ["The Russians threw in fresh divisions and ski troops in numbers, but [[could not break our front]].", "俄国人投入了大批新锐师和滑雪部队，[[但未能突破我军战线]]。"],
+      decision: ["The high command stops all larger attacks and goes over to the winter defence, as Directive No. 39 orders: [[the troops hold the front where they stand]] and wait for the spring.", "统帅部按第 39 号指令停止一切较大规模的进攻，转入冬季防御：[[部队就地固守]]，等待春季。"],
+      quote: DIRECTIVE_39_QUOTE,
+      elastic: ELASTIC_DECISION,
+      outlook: ["The front stays close to Moscow. The troops winter on it, and [[the spring offensive will start from here]]; the price is paid in frostbite by the divisions in the open.", "战线距莫斯科仍然不远。部队在此越冬，[[春季攻势将由此发起]]；代价是野外各师大量冻伤减员。"],
+    },
+    historical: {
+      title: ["Going over to the winter defence before Moscow", "莫斯科城下转入冬季防御"],
+      lead: ["The offensive on Moscow has failed. The divisions, worn out and frostbitten, [[go over to the defence]].", "对莫斯科的攻势失败了。各师精疲力竭、冻伤累累，[[转入防御]]。"],
+      ours: ["The divisions fall back through the snow, [[abandoning guns and vehicles]], and the losses to frostbite rise every day.", "各师在雪中节节后撤，[[大批火炮和车辆被遗弃]]，冻伤减员与日俱增。"],
+      theirs: ["The Russians threw in fresh armies that, by our reckoning, they no longer had, and [[came out of the forests on skis, in white]].", "俄国人投入了我方判断其已不再拥有的新锐集团军，[[身着白色伪装服、踏着滑雪板从森林中突击]]。"],
+      decision: ["The Führer forbids any larger withdrawal: the commanders are to make the troops [[defend their positions with fanatical stubbornness]], even with the enemy in their flanks and rear, until reinforcements come from the West.", "元首禁止大规模后撤：各级指挥官须迫使部队[[以狂热的顽强坚守阵地]]，即使敌人已出现在侧翼和后方，直至援兵从西线调到。"],
+      quote: HALT_ORDER_QUOTE,
+      elastic: ELASTIC_DECISION,
+      outlook: ["By early January 1942 the army group stands 100 to 250 km from Moscow. The war in the East cannot be won in one campaign: the commander-in-chief of the army is dismissed, Hitler takes command of the army himself, and [[39 divisions come east from the other theatres]] to hold the front.", "至 1942 年 1 月初，集团军群已被逐退至距莫斯科 100 至 250 公里处。东线战争已不可能在一个战局内结束：陆军总司令被解职，希特勒亲自兼任陆军总司令，[[从其他战场向东线调来 39 个师]]以稳定战线。"],
+    },
+    sovietWin: {
+      title: ["The front is giving way", "战线正在后退"],
+      lead: ["Guns and vehicles are left in the snow: [[the army group is fighting for its life]].", "火炮和车辆被遗弃在雪地中：[[集团军群正为生存而战]]。"],
+      ours: ["The retreat has become a struggle through the snow: [[guns and lorries are left in rows along the roads]], and many battalions are down to a few dozen men.", "撤退已成为雪地中的挣扎：[[成排的火炮和汽车被遗弃在路旁]]，许多营只剩数十人。"],
+      theirs: ["The Russian cavalry and ski troops go round behind us and [[cut one road of retreat after another]].", "俄国人的骑兵和滑雪部队迂回到我军后方，[[切断了一条又一条退路]]。"],
+      decision: ["The Führer forbids any larger withdrawal: the troops are to [[defend their positions with fanatical stubbornness]], even with the enemy in their flanks and rear.", "元首禁止大规模后撤：部队须[[以狂热的顽强坚守阵地]]，即使敌人已出现在侧翼和后方。"],
+      quote: HALT_ORDER_QUOTE,
+      elastic: ELASTIC_DECISION,
+      outlook: ["The army group has been driven from the lines where it meant to winter, and with them from the starting line of its spring offensive on Moscow. [[The East can only be held with divisions taken from the other fronts.]]", "集团军群被逐出了准备越冬的阵地，春季再攻莫斯科的出发阵地也随之丢失。[[东线只能靠从其他战场抽调的师来稳定。]]"],
+    },
+    sovietDecisive: {
+      title: ["Rout in the snow", "雪地中的溃败"],
+      lead: ["The army group has been beaten before Moscow. [[What befell Napoleon in 1812 has befallen the army group.]]", "集团军群在莫斯科城下被击败。[[1812 年拿破仑的遭遇，落到了集团军群头上。]]"],
+      ours: ["The army group is falling back in disorder through the snow, and [[whole divisions have been broken up]].", "集团军群在雪地中溃退，[[成建制的师被打散]]。"],
+      theirs: ["The Russian attacks come on wave after wave, and [[their losses do not stop them]].", "俄国人的进攻一波接一波，[[伤亡并不能阻止他们]]。"],
+      decision: ["The Führer forbids any withdrawal: the troops are to [[hold where they stand with fanatical stubbornness]]. Where the line has already broken, the order can only be carried out at the cost of whole units.", "元首禁止任何后撤：部队须[[以狂热的顽强就地坚守]]。在战线已被突破的地段，执行这道命令只能以成建制的覆灭为代价。"],
+      quote: HALT_ORDER_QUOTE,
+      elastic: ELASTIC_DECISION,
+      outlook: ["The centre of the Eastern Front is giving way. In 1942 the question is no longer the attack on Moscow, but [[whether the army group can be saved at all]].", "东线中央正在崩溃。1942 年面临的问题已不是进攻莫斯科，而是[[集团军群能否保全]]。"],
+    },
   },
 };
 // the music of the endings: the Red Army's complete victory, its narrow victory, the historical result, its defeat;
@@ -9882,7 +9845,7 @@ function standardGrade() {
   const e = victoryPoints(),
     t = historicalSovietVP(LAST_TURN),
     i = null === t ? 0 : e.soviet - t;
-  return "german" === grid.get({ x: 10, y: 2 }).control
+  return "german" === grid.get(MOSCOW).control
     ? "germanDecisive"
     : i >= 3
       ? "sovietDecisive"
@@ -9911,9 +9874,14 @@ function showEnding(grade, resultLabel, details) {
           "</figcaption></figure>"
       : "",
     // what happened in the game played (the towns, the losses), when the scenario tells it
-    facts = SCENARIO_ENDING_FACTS[scenarioId] ? SCENARIO_ENDING_FACTS[scenarioId](paper) : ["", ""],
+    // an ending written as an after-action report (an object) tells the losses in its own paragraphs
+    report = !Array.isArray(T),
+    facts = SCENARIO_ENDING_FACTS[scenarioId] ? SCENARIO_ENDING_FACTS[scenarioId](paper, report) : ["", ""],
+    title = report ? T.title : T[0],
     // what the result brings for the war after it (the third line of an ending text), told as a fact, with no heading
-    outlook = T[2] ? '<p class="ending_outlook">' + richText(L(T[2][0], T[2][1])) + "</p>" : "";
+    body = report
+      ? endingReportHtml(T, facts, paper)
+      : "<p>" + richText(L(facts[0] + T[1][0], facts[1] + T[1][1])) + "</p>" + (T[2] ? '<p class="ending_outlook">' + richText(L(T[2][0], T[2][1])) + "</p>" : "");
   let overlay = document.getElementById("decision_overlay");
   overlay || ((overlay = document.createElement("div")), (overlay.id = "decision_overlay"), document.body.appendChild(overlay));
   overlay.innerHTML =
@@ -9949,19 +9917,17 @@ function showEnding(grade, resultLabel, details) {
     "</th><td>" +
     resultLabel +
     '</td></tr></table><div class="dispatch_title">' +
-    L(T[0][0], T[0][1]) +
-    '</div><div class="dispatch_text"><p>' +
-    richText(L(facts[0] + T[1][0], facts[1] + T[1][1])) +
-    "</p>" +
-    outlook +
+    L(title[0], title[1]) +
+    '</div><div class="dispatch_text">' +
+    body +
     '<div class="ending_details">' +
     details +
     "</div></div>" +
     (soviet
       ? sloganHtml(
           won
-            ? { original: "Наше дело правое — победа будет за нами!", en: "Our cause is just: victory will be ours! (J. V. Stalin)", zh: "我们的事业是正义的——胜利必将属于我们！（И. В. 斯大林）" }
-            : { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "德国占领者必亡！" },
+            ? { original: "Наше дело правое — победа будет за нами!", en: "Our cause is just: victory will be ours! (J. V. Stalin)", zh: "我们的事业是正义的——胜利必将属于我们！（约·维·斯大林）" }
+            : { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "消灭德国占领军！" },
         )
       : "") +
     '<div class="ending_buttons"><button type="button" class="dispatch_continue ending_closing">' +
@@ -10069,42 +10035,8 @@ function scenarioOpening(army) {
 // rest of the wear is fatigue). [x, y, strength, fatigue]. Not on the map, because they no longer existed, had left the
 // front or fought wholly off the map (Kalinin to the north, Kursk to the south): s19, s24, s29, s32, s40, g6, g8, g23,
 // g27, g48. Moscow, Tula and Ryazan are Russian, every other city German; Tula is half encircled, not cut off.
-const COUNTER_START = {
-  units: {
-    s30: [10, 0, "full", 2],
-    s1sh: [10, 1, "full", 2],
-    s16: [10, 2, "full", 7],
-    s20: [11, 2, "full", 1],
-    s5: [9, 3, "reduced", 5],
-    s2gc: [10, 3, "reduced", 5],
-    s33: [9, 4, "reduced", 6],
-    s43: [10, 4, "reduced", 5],
-    s49: [10, 5, "reduced", 5],
-    s50: [10, 6, "reduced", 6],
-    s1gc: [11, 5, "full", 6],
-    s10: [12, 5, "full", 1],
-    s3: [11, 8, "reduced", 5],
-    s13: [11, 9, "reduced", 5],
-    g41: [8, 0, "reduced", 9],
-    g56: [9, 1, "reduced", 8],
-    g46: [9, 2, "full", 9],
-    g5: [8, 1, "full", 8],
-    g40: [7, 2, "full", 9],
-    g9: [8, 2, "full", 8],
-    g7: [7, 3, "full", 5],
-    g20: [8, 3, "full", 9],
-    g57: [7, 4, "reduced", 5],
-    g12: [8, 4, "full", 4],
-    g13: [9, 5, "full", 5],
-    g42: [9, 6, "full", 8],
-    g24: [11, 6, "reduced", 9],
-    g53: [11, 7, "reduced", 8],
-    g47: [12, 6, "reduced", 8],
-    g35: [10, 8, "reduced", 6],
-    g34: [11, 10, "full", 7],
-  },
-  soviet: ["10,2", "10,6", "13,5"],
-};
+// js/mapdata.js, deploy.counter: units {id: [x, y, strength, fatigue]}, soviet [the ids of the cities in Russian hands]
+const COUNTER_START = B4M_MAP.deploy.counter;
 // The game of 5 December starts as a game saved at the end of the German turn 8: the Russian turn 8 begins with its
 // reinforcement step (the counteroffensive order, the ski battalions and the new partisan bands). The two bands
 // fighting since the summer are behind the German lines; the stay-behind groups of the towns lost in October are not
@@ -10122,7 +10054,7 @@ function startCounterScenario() {
         return h.city && "none" !== h.city;
       })
       .map(function (h) {
-        return { position: { x: h.x, y: h.y }, control: COUNTER_START.soviet.indexOf(h.x + "," + h.y) > -1 ? "soviet" : "german" };
+        return { position: { x: h.x, y: h.y }, control: COUNTER_START.soviet.indexOf(h.cityId) > -1 ? "soviet" : "german" };
       }),
     battles: [],
     current_turn: { turn: WINTER_START, army: "german", phase: "movement", subphase: "" },
@@ -10137,7 +10069,9 @@ function startCounterScenario() {
     decisions: { shockArmy: 4 },
     casualties: { german: 0, soviet: 0 },
     railCuts: [],
-    cityStocks: { "10,2": { owner: "soviet", value: CITY_STOCK_CAP["10,2"] }, "10,6": { owner: "soviet", value: CITY_STOCK_CAP["10,6"] } },
+    cityStocks: fullCityStocks(function (id) {
+      return COUNTER_START.soviet.indexOf(id) > -1;
+    }),
     partisanGuides: [],
     partisanTowns: [],
     stayBehindPending: [],
@@ -10176,7 +10110,7 @@ function showScenarioBriefing() {
             return '<div><span class="st_typed">' + (i + 1) + (su ? ". " : ".) ") + "</span>" + T(t) + "</div>";
           }).join("") +
           "</div>" + (B.situation ? '<div class="st_situation st_zh">' + T(B.situation) + "</div>" : "") +
-          '<div class="st_note">' + T(B.note) + '</div><div class="st_fill" style="flex: 1;"></div><div class="st_foot">' + next + skip + "</div></div>" +
+          (B.note ? '<div class="st_note">' + T(B.note) + "</div>" : "") + '<div class="st_fill" style="flex: 1;"></div><div class="st_foot">' + next + skip + "</div></div>" +
           '<div class="st_mapcol" style="width: ' + Math.min(600, Math.round(640 * briefMapAspect(B.map))) + 'px;"><div class="st_mapbox">' + briefMapSvg(B.map) + '</div><div class="st_legend st_zh">' + T(B.legend) + "</div></div></div>";
       else if (1 === page)
         body =
@@ -10472,146 +10406,148 @@ function initMenu() {
 // Typhoon resumed in mid-November, on frozen ground.
 const SCENARIO_ENDING_TEXTS = {
   typhoon: {
-    // every line is true of any game that ends with its grade: what only some games see (the pockets, a given town)
-    // is told by the facts of the game before it
+    // Each grade is a short after-action report in five paragraphs, with no headings: what was taken and held (the
+    // facts of the game, endingFacts), what it cost us and what it cost the enemy (the losses of the game, endingCosts,
+    // then the line of the grade), what the high command decides now, and what that brings. Every line is true of any
+    // game that ends with its grade. The decisions are those of 7–17 October 1941 (Samsonov, ch. 7, pp. 213–220: Hitler's
+    // radio speech of 3 October, Halder's diary of 4 October, the OKH directive of 12 October, the Völkischer Beobachter
+    // of 13 October, the order of the army group of 14 October; the Western Front under Zhukov from 10 October, eleven
+    // rifle divisions, sixteen tank brigades and more than forty artillery regiments sent to the Mozhaisk line; the
+    // government offices sent to Kuibyshev on 15 October, Stalin and the Stavka staying in Moscow), or for a result that
+    // did not happen the decision the command of the time would take on it.
     german: {
-      germanDecisive: [
-        ["Moscow has fallen", "莫斯科陷落了"],
-        ["The panzer spearheads did not wait for the rain: they broke into Moscow and hold it. [[Moscow is in German hands]].", "装甲先头部队没有等秋雨来，就冲进了莫斯科并守住了它。[[莫斯科落入德军手中]]。"],
-        ["The Bolsheviks have lost their capital and the junction of their railways before the winter. The army group winters in the city, and [[the advance goes on from Moscow in the spring]].", "布尔什维克在入冬以前丢了首都和铁路枢纽。集团军群在城里过冬，[[春天从莫斯科继续前进]]。"],
-      ],
-      germanMajor: [
-        ["The Russian front has collapsed", "俄国人的战线崩溃了"],
-        ["The panzer corps have broken through on both wings: [[the Russian front before Moscow is torn open]].", "装甲军在两翼突破：[[莫斯科前面的俄国战线被撕开了]]。"],
-        ["The road to Moscow lies open, and the Russians cannot close it before the panzers come. [[The mud slows the pursuit, but does not stop it.]]", "通往莫斯科的路敞开了，俄国人来不及赶在装甲部队之前把它堵上。[[泥泞拖慢了追击，却挡不住它。]]"],
-      ],
-      germanWin: [
-        ["The breakthrough has succeeded", "突破成功"],
-        ["The Wehrmacht communiqué reads out the towns taken; [[then the rain begins]].", "国防军公报在宣读攻占的城市；[[然后秋雨来了]]。"],
-        ["The pursuit sinks into the mud. The Russians use the time to bring their reserves to the lines before Moscow, and [[Moscow must wait for a second offensive]].", "追击陷进了泥泞。俄国人利用这段时间把预备队调上莫斯科前面的防线，[[莫斯科要等第二次攻势了]]。"],
-      ],
-      historical: [
-        ["The mud has come", "泥泞来了"],
-        ["The Russians still bar the road to Moscow, and [[the roads are turning to mud]].", "俄国人仍挡在通往莫斯科的路上，[[道路正在变成烂泥]]。"],
-        ["The offensive stalls in the mud, and the Russians man the lines before Moscow behind it. [[It starts again only in mid-November, on frozen ground.]]", "攻势在泥泞中停顿，俄国人趁机在莫斯科前面布防。[[要到 11 月中旬地面冻硬，攻势才重新开始。]]"],
-      ],
-      sovietWin: [
-        ["The Russians have held", "俄国人守住了"],
-        ["The Russian front has not been broken. [[The decisive battle has not been won.]]", "俄国人的战线没有被打垮。[[决定性的会战没有打赢。]]"],
-        ["The army group meets the mud [[with no decisive battle behind it]], and before it a Russian front that holds together.", "集团军群迎来泥泞时，[[身后没有一场决定性的胜仗]]，前面是一条连成一线的俄国战线。"],
-      ],
-      sovietDecisive: [
-        ["The offensive is stuck", "攻势受阻"],
-        ["The panzer pincers could not tear the Russian front open, and [[the mud is coming]].", "装甲钳形没能撕开俄国人的战线，[[而泥泞就要来了]]。"],
-        ["The first blow of Typhoon has missed: the Russian armies before Moscow stand unbroken, and [[the army group has to begin again in the mud]].", "“台风”的第一击落空了：莫斯科前面的俄国集团军没有被打垮，[[集团军群只能在泥泞里重新开始]]。"],
-      ],
+      germanDecisive: {
+        title: ["Moscow has been taken", "莫斯科已被攻占"],
+        lead: ["The panzer spearheads broke into Moscow ahead of the autumn rains and held it: [[the Bolshevik capital is in our hands]].", "装甲先头部队赶在秋雨之前突入莫斯科并守住了它：[[布尔什维克的首都已在我军手中]]。"],
+        ours: ["The spearheads are far ahead of the infantry, their flanks and supply routes exposed, and [[the fighting strength of the divisions is spent]].", "先头部队远离步兵主力，侧翼和补给线暴露在外，[[各师战斗力已消耗殆尽]]。"],
+        theirs: ["The Russian fronts west of Moscow have broken up, and the government and the factories are being moved east.", "莫斯科以西的敌军各方面军已经瓦解，苏联政府和工厂正向东撤离。"],
+        decision: ["The high command keeps to the directive of 12 October: no capitulation is accepted, and the army does not feed the population. The army group winters in Moscow, and [[in the spring the attack goes on eastwards from here]].", "统帅部按 10 月 12 日的指示处置：不接受投降，不负担城内居民的给养。集团军群在莫斯科越冬，[[春季由此继续向东进攻]]。"],
+        outlook: ["The Russian fronts have lost the railway junction of Moscow and the depots behind them: [[the war in the East goes on, but the Russians have lost their centre]].", "俄国人的各方面军失去了莫斯科铁路枢纽和后方仓库：[[东线战争仍将继续，但俄国人已经失去了中枢]]。"],
+      },
+      germanMajor: {
+        title: ["The Russian front has collapsed", "俄国人的战线已经崩溃"],
+        lead: ["The motorised corps have broken through on both wings: [[the Russian front west of Moscow is torn open]].", "摩托化军在两翼实现突破：[[莫斯科以西的敌军战线已被撕开]]。"],
+        ours: ["The divisions have marched and fought for two weeks without rest; the infantry lags far behind the panzers, and [[the fuel comes up in fits and starts]].", "各师连续行军作战两周，未得休整；步兵远远落在装甲部队之后，[[油料补给时断时续]]。"],
+        theirs: ["The Russians threw in every unit at hand against our panzers, to no avail: [[their reserves are used up]].", "敌军投入手头全部兵力阻击我装甲部队，未能奏效：[[其预备队已经耗尽]]。"],
+        decision: ["The high command gives the Russians no respite: the motorised corps pursue along the main roads at once, [[without waiting for the infantry or for the roads to dry]].", "统帅部不给敌人喘息之机：摩托化军立即沿公路干线追击，[[不待步兵跟进，也不待道路干燥]]。"],
+        quote: {
+          original: "Враг уже разбит и никогда больше не восстановит своих сил.",
+          translation: ["The enemy is already beaten and will never recover his strength again.", "敌人已被击溃，再也无法恢复元气。"],
+          source: ["Hitler on the radio, 3 October 1941 (Russian text quoted by A. M. Samsonov, ch. 7)", "希特勒 1941 年 10 月 3 日广播讲话（俄译见萨姆索诺夫第 7 章）"],
+        },
+        outlook: ["The mud slows the pursuit but cannot stop it: [[the Russians have no time to build a new front west of Moscow]].", "泥泞迟滞了追击，但阻止不了它：[[俄国人已来不及在莫斯科以西重建防线]]。"],
+      },
+      germanWin: {
+        title: ["The breakthrough has succeeded", "突破成功"],
+        lead: ["The Wehrmacht communiqué announces the towns taken one by one, and [[the road to Moscow seems open]].", "国防军公报逐一宣布攻占的城市，[[通往莫斯科的道路似已打开]]。"],
+        ours: ["The victory has worn the divisions down: the panzers are short of fuel, the infantry of boots and horses, and [[since 7 October rain and snow have been turning the roads to mud]].", "胜利也使各师严重消耗：装甲部队缺油料，步兵缺靴子和马匹；[[10 月 7 日以来，雨雪正使道路陷于泥泞]]。"],
+        theirs: ["The Russians resisted to the last at every village and crossroads, and [[tied down forces meant for the Moscow direction]].", "敌军在每个村庄、每个路口都抵抗到底，[[牵制了原定用于莫斯科方向的兵力]]。"],
+        decision: ["The high command orders the pursuit: by the order of 14 October the army group is to encircle Moscow from the south, the west and the north while its wings push on to Kalinin and Tula, and [[its forces spread ever thinner]].", "统帅部下令追击：按 10 月 14 日的命令，集团军群从南、西、北三面合围莫斯科，两翼同时向加里宁和图拉推进，[[兵力随之越来越分散]]。"],
+        quote: {
+          original: "На обширном фронте маршируют и катятся на восток наступающие немецкие части. Нет слов для описания размеров советского поражения!",
+          translation: ["On a vast front the attacking German units march and roll eastwards. [[There are no words to describe the size of the Soviet defeat!]]", "在宽大的正面上，进攻的德军部队正向东挺进。[[苏军失败的规模之大，非笔墨所能形容！]]"],
+          source: ["«Völkischer Beobachter», 13 October 1941 (Russian text quoted by A. M. Samsonov, ch. 7)", "《人民观察家报》1941 年 10 月 13 日（俄译见萨姆索诺夫第 7 章）"],
+        },
+        outlook: ["The pursuit bogs down in the mud. The Russians use the time to bring reserves to the Mozhaisk line, and [[Moscow must wait for a second offensive]].", "追击陷入泥泞。俄国人利用这段时间向莫扎伊斯克防线调集预备队，[[莫斯科只能留待第二次攻势]]。"],
+      },
+      historical: {
+        title: ["The pockets are closed; Moscow is not yet taken", "合围战告捷，莫斯科仍未拿下"],
+        lead: ["The Russians still bar the roads to Moscow, and [[the roads are sinking into mud]].", "敌军仍扼守着通往莫斯科的道路，[[而道路正陷于泥泞]]。"],
+        ours: ["After two weeks of battle the divisions are exhausted and their losses mount; [[in the mud the infantry cannot keep up with the panzers, and the panzers wait for fuel]].", "两周作战之后，各师疲惫不堪，减员日增；[[道路泥泞，步兵跟不上装甲部队，装甲部队又等不到油料]]。"],
+        theirs: ["The Russians did not lay down their arms: the encircled troops fought on and [[held our infantry divisions for days]].", "俄国人并未放下武器：被合围的部队仍在战斗，[[将我步兵师牵制了数日]]。"],
+        decision: ["The high command does not wait for the roads to dry: on 14 October it orders the pursuit, to encircle Moscow from three sides, with the wings turning off to Kalinin and Tula. The Führer has ruled again that [[no capitulation of Moscow is to be accepted]].", "统帅部不待道路干燥：10 月 14 日下令追击，从三面合围莫斯科，两翼分别转向加里宁和图拉。元首再次决定：[[莫斯科即使投降，也不予接受]]。"],
+        quote: {
+          original: "Фюрер вновь решил, что капитуляция Москвы не должна быть принята, даже если она будет предложена противником.",
+          translation: ["The Führer has decided again that [[a capitulation of Moscow is not to be accepted]], even if the enemy offers it.", "元首再次决定：[[不接受莫斯科投降]]，即使敌人提出投降，也不予接受。"],
+          source: ["Directive of the Army High Command to Army Group Centre, 12 October 1941 (Russian text quoted by A. M. Samsonov, ch. 7)", "陆军总司令部给中央集团军群的指示，1941 年 10 月 12 日（俄译见萨姆索诺夫第 7 章）"],
+        },
+        outlook: ["The pursuing forces spread out and bog down in the mud, and the Russians strengthen the Mozhaisk line behind them. [[Only in mid-November, when the ground freezes, can the offensive be resumed.]]", "追击兵力越拉越散，又陷于泥泞；俄国人乘机加强了莫扎伊斯克防线。[[直到 11 月中旬地面封冻，攻势才得以恢复。]]"],
+      },
+      sovietWin: {
+        title: ["The Russians have held", "俄国人守住了战线"],
+        lead: ["The Russian front has not been broken, and [[the decisive battle has not been won]].", "敌军战线没有被击破，[[决战没有取胜]]。"],
+        ours: ["The motorised corps have spent their striking power against a stubborn Russian front; [[the divisions are worn out, and the season of mud is coming]].", "摩托化军在敌军的顽强抵抗面前耗尽了突击力；[[各师疲惫不堪，而泥泞季节即将到来]]。"],
+        theirs: ["The Russians paid for every town they held, but [[their armies west of Moscow are intact]].", "俄国人为守住每一座城市付出了代价，但[[其莫斯科以西的集团军依然完整]]。"],
+        decision: ["The high command still orders the advance on Moscow as if the Russian front had been broken, and [[the army group goes into the mud with no decisive victory behind it]].", "统帅部仍按敌军战线已被击破的判断，下令向莫斯科进军；[[集团军群未取得决定性胜利，便陷入了泥泞]]。"],
+        quote: {
+          original: "Противник перед фронтом группы армий разбит. Остатки отступают, переходя местами в контратаки. Группа армий преследует противника.",
+          translation: ["The enemy before the front of the army group is beaten. Its remnants are falling back, counter-attacking in places. [[The army group is pursuing the enemy.]]", "集团军群当面之敌已被击溃，其残部正在退却，局部仍有反冲击。[[集团军群正在追击敌人。]]"],
+          source: ["Order of Army Group Centre, 14 October 1941 (Russian text quoted by A. M. Samsonov, ch. 7)", "中央集团军群命令，1941 年 10 月 14 日（俄译见萨姆索诺夫第 7 章）"],
+        },
+        outlook: ["As the season of mud begins, the army group faces an unbroken Russian front, and [[Moscow is much further away than the communiqués say]].", "集团军群进入泥泞季节时，面对的是一条完整的敌军战线，[[莫斯科远比公报所说的遥远]]。"],
+      },
+      sovietDecisive: {
+        title: ["The offensive has stalled", "攻势受阻"],
+        lead: ["The panzer pincers could not tear the Russian front open, and [[the season of mud is coming]].", "装甲钳形攻势未能撕开敌军战线，[[而泥泞季节即将到来]]。"],
+        ours: ["The panzer divisions have fought for two weeks against the Russian defences with heavy losses: [[the striking power meant for Moscow has been spent on the way]].", "装甲师在敌军防线前苦战两周，伤亡惨重：[[用于进攻莫斯科的突击力在半途已经耗尽]]。"],
+        theirs: ["The Russians fell back only where they had to and counter-attacked wherever they could; [[their armies west of Moscow have not been beaten]].", "俄国人只在被迫时后退，一有机会即行反击；[[其莫斯科以西的集团军未被击溃]]。"],
+        decision: ["The high command halts the offensive: the army group goes over to the defence where it stands, brings up fuel and ammunition, and [[attacks again once the ground freezes]].", "统帅部下令停止进攻：集团军群就地转入防御，前送油料和弹药，[[待地面封冻后再发起进攻]]。"],
+        quote: {
+          original: "Операция «Тайфун» развивается почти классически.",
+          translation: ["Operation Typhoon is going almost by the textbook.", "“台风”行动的进展几乎是教科书式的。"],
+          source: ["Halder's diary, 4 October 1941 (Russian text quoted by A. M. Samsonov, ch. 7)", "哈尔德日记，1941 年 10 月 4 日（俄译见萨姆索诺夫第 7 章）"],
+        },
+        outlook: ["The first blow of Typhoon has missed. [[The army group must begin again, in the mud, against a front that holds.]]", "“台风”的第一击落空了。[[集团军群只能在泥泞中，面对一条坚固的战线重新开始。]]"],
+      },
     },
     soviet: {
-      germanDecisive: [
-        ["The enemy has broken into the capital", "敌人攻入了首都"],
-        ["The fronts before Moscow have been broken, and the enemy holds the capital. [[The war is not over: the Soviet people will take Moscow back!]]", "莫斯科前面的各方面军被突破，敌人占领了首都。[[战争还没有结束：苏联人民一定会把莫斯科夺回来！]]"],
-        ["The government is in Kuibyshev, and the factories have gone east. Behind a new front the country forms new armies: [[the whole people will go on fighting]].", "政府已在古比雪夫，工厂已经东迁。全国在新的战线后面组建新的集团军：[[全体人民的斗争不会停止]]。"],
-      ],
-      germanMajor: [
-        ["Heavy fighting on the Western direction", "西方向激战"],
-        ["Our fronts fall back in heavy fighting; [[the reserves of the Stavka are hurrying to the capital]].", "我们的各方面军在激战中后退；[[大本营预备队正赶往首都]]。"],
-        ["The enemy is close to the capital. From 20 October Moscow is under a state of siege, and [[the whole city goes out to dig its defences]].", "敌人逼近了首都。10 月 20 日起莫斯科实行戒严，[[全城的人都出去修筑工事]]。"],
-      ],
-      germanWin: [
-        ["The situation on the Western direction is grave", "西方向局势危急"],
-        ["Our troops fall back fighting: [[every day they hold is a day won for the defence of Moscow]].", "我军边打边退：[[多坚持一天，就为保卫莫斯科多赢得一天]]。"],
-        ["The enemy is nearer the capital. The Stavka brings its reserves to the lines before Moscow, and from 20 October the city is under a state of siege: [[the capital prepares to fight in its streets]].", "敌人离首都更近了。大本营把预备队调上莫斯科前面的防线，10 月 20 日起莫斯科实行戒严：[[首都准备在街道上战斗]]。"],
-      ],
-      historical: [
-        ["The capital holds", "首都守住了"],
-        ["The armies of the Western direction have paid for time with their blood: [[the road to the capital has not been opened]].", "西方向的各集团军用鲜血换来了时间：[[通往首都的路没有被打开]]。"],
-        ["The enemy's offensive stops in the mud. The Stavka uses the time to bring its reserves to the lines before Moscow: [[the road to the capital is barred again]].", "敌人的进攻在泥泞里停了下来。大本营利用这段时间把预备队调上莫斯科前面的防线：[[通往首都的路重新被堵住了]]。"],
-      ],
-      sovietWin: [
-        ["The enemy is held", "敌人被挡住了"],
-        ["Our troops have held their ground: [[the enemy's plan is failing]].", "我军守住了阵地：[[敌人的计划正在破产]]。"],
-        ["The enemy has not broken our armies before the winter. The mud has come, and [[the front before Moscow has not been opened]].", "敌人没能在入冬前打垮我们的集团军。泥泞来了，[[莫斯科前面的战线没有被打开]]。"],
-      ],
-      sovietDecisive: [
-        ["The enemy's offensive has failed", "敌人的进攻失败了"],
-        ["The fascist pincers have been broken: [[the road to Moscow is barred]].", "法西斯的钳形攻势被打破了：[[通往莫斯科的路被堵死了]]。"],
-        ["Our armies before Moscow stand unbroken, and the enemy's “decisive battle” has come to nothing. [[He must begin again in the mud, against a front that holds.]]", "我们在莫斯科前面的集团军没有被打垮，敌人的“决战”落空了。[[他只能在泥泞里，对着一条守得住的战线重新开始。]]"],
-      ],
+      germanDecisive: {
+        title: ["The enemy has broken into the capital", "敌人攻入了首都"],
+        lead: ["The fronts before Moscow have been broken and the enemy holds the capital. [[The war is not over: the Soviet people will take Moscow back!]]", "莫斯科前面的各方面军被突破，敌人占领了首都。[[战争还没有结束：苏联人民一定会把莫斯科夺回来！]]"],
+        ours: ["The armies of the Western direction fought to the last man at the gates of the capital: [[their blood was not shed in vain]].", "西方向的各集团军在首都城下战斗到最后一人：[[他们的血没有白流]]。"],
+        theirs: ["The Hitlerite hordes have paid for Moscow with mountains of their dead, and [[every street of it will cost them dearer still]].", "希特勒匪帮为莫斯科付出了堆积如山的尸体，[[这座城市的每一条街道，还要让他们付出更大的代价]]。"],
+        decision: ["The State Defence Committee has decided: the government offices and the foreign missions go to Kuibyshev, the factories go east, and [[behind a new front the country raises new armies]].", "国防委员会决定：政府机关和外国使团迁往古比雪夫，工厂东迁；[[全国在新的战线后面组建新的集团军]]。"],
+        outlook: ["The capital is in the enemy's hands, but not the country: [[the whole Soviet people will fight on until the invaders are driven out]].", "首都落入敌手，但国家没有：[[全体苏联人民将继续战斗，直到把侵略者赶出去]]。"],
+      },
+      germanMajor: {
+        title: ["Heavy fighting on the Western direction", "西方向激战"],
+        lead: ["Our fronts fall back in heavy fighting, and [[the enemy is close to the capital]].", "我们的各方面军在激战中后退，[[敌人逼近了首都]]。"],
+        ours: ["Whole armies have been cut off and fight on in the enemy's rear, [[breaking out in small groups through the forests]].", "一个个集团军被切断后仍在敌人后方战斗，[[分成小股穿过森林突围]]。"],
+        theirs: ["The enemy advances over the bodies of his own soldiers: [[every kilometre costs him dear]].", "敌人踏着自己士兵的尸体前进：[[每前进一公里，都要付出沉重的代价]]。"],
+        decision: ["The Stavka throws every reserve it has to the capital: cadets, militia, NKVD divisions and the divisions coming from the east go into the Mozhaisk line. On 15 October the State Defence Committee sends the government offices to Kuibyshev; [[Comrade Stalin and the Stavka stay in Moscow]].", "大本营把一切能动用的预备队调往首都：军校学员、民兵、内务人民委员部的师和从东方开来的师，一齐开上莫扎伊斯克防线。10 月 15 日，国防委员会决定把政府机关迁往古比雪夫；[[斯大林同志和大本营留在莫斯科]]。"],
+        outlook: ["The enemy is at the gates of the capital. Moscow prepares to fight in its streets, and [[the whole city goes out to dig its defences]].", "敌人到了首都门前。莫斯科准备在街道上战斗，[[全城的人都出去修筑工事]]。"],
+      },
+      germanWin: {
+        title: ["The situation on the Western direction is grave", "西方向局势危急"],
+        lead: ["Our troops fall back fighting: [[every day they hold is a day won for the defence of Moscow]].", "我军边打边退：[[多坚持一天，就为保卫莫斯科多赢得一天]]。"],
+        ours: ["Many units cut off by the enemy fight on in his rear, and [[their stubbornness holds his divisions fast]].", "许多部队被切断后仍在敌后战斗，[[他们的顽强拖住了敌人的一个个师]]。"],
+        theirs: ["The enemy has bought each town with heavy losses in men and tanks, and [[his offensive is losing its force]].", "敌人为每一座城市都付出了大量人员和坦克的代价，[[其攻势正在衰竭]]。"],
+        decision: ["The Stavka has joined the Western and the Reserve Fronts under General of the Army Zhukov, and is bringing eleven rifle divisions, sixteen tank brigades and more than forty artillery regiments to the Mozhaisk line: [[a new front is being built before the capital]].", "大本营把西方面军和预备队方面军合并，交给朱可夫大将指挥，正把 11 个步兵师、16 个坦克旅和 40 多个炮兵团调上莫扎伊斯克防线：[[首都前面正在筑起一道新的战线]]。"],
+        outlook: ["The enemy is nearer the capital, but before it a new front is closing. [[Moscow will be defended.]]", "敌人离首都更近了，可首都前面的新战线正在合拢。[[莫斯科一定守得住。]]"],
+      },
+      historical: {
+        title: ["Time bought with blood", "用鲜血换来的时间"],
+        lead: ["The armies of the Western direction have paid for time with their blood: [[the road to the capital has not been opened]].", "西方向的各集团军用鲜血换来了时间：[[通往首都的路没有被打开]]。"],
+        ours: ["At Vyazma and Bryansk our troops fought to the end: [[they held down the enemy's divisions]], and the time they won is the time the capital needed.", "在维亚济马和布良斯克城下，我们的部队战斗到了最后：[[他们拖住了敌人的一个个师]]，他们赢得的时间，正是首都最需要的时间。"],
+        theirs: ["The fascist hordes have strewn the roads to Moscow with their dead and their burnt-out tanks, and [[the “decisive battle” Hitler promised has not destroyed the Red Army]].", "法西斯匪帮在通往莫斯科的路上留下了遍地尸体和烧毁的坦克，[[希特勒许诺的“决战”没有消灭红军]]。"],
+        decision: ["The Stavka has put the Western Front under General of the Army Zhukov. Eleven rifle divisions, sixteen tank brigades and more than forty artillery regiments are going into the Mozhaisk line, and until they come [[cadets, militia and NKVD troops hold the roads]].", "大本营把西方面军交给朱可夫大将指挥。11 个步兵师、16 个坦克旅和 40 多个炮兵团正开上莫扎伊斯克防线；主力到来以前，[[军校学员、民兵和内务人民委员部部队先守住各条大路]]。"],
+        outlook: ["The enemy's offensive is sinking into the mud, and behind it the Mozhaisk line fills up day by day: [[the road to the capital is barred again]].", "敌人的进攻正陷进泥泞，莫扎伊斯克防线却一天天充实起来：[[通往首都的路重新被堵住了]]。"],
+      },
+      sovietWin: {
+        title: ["The enemy is held", "敌人被挡住了"],
+        lead: ["Our troops have held their ground: [[the enemy's plan is failing]].", "我军守住了阵地：[[敌人的计划正在破产]]。"],
+        ours: ["The fighting has been fierce, but [[our armies before Moscow have kept their line]].", "战斗异常激烈，但[[我们在莫斯科前面的集团军守住了战线]]。"],
+        theirs: ["The enemy has thrown his tanks at our positions again and again, and [[they burn before our trenches]].", "敌人一次又一次把坦克投向我军阵地，[[它们在我军堑壕前燃烧]]。"],
+        decision: ["The Stavka holds the line before Moscow with the troops in it and keeps its fresh divisions gathering behind the capital: [[the reserves are kept for the decisive blow to come]].", "大本营以现有部队坚守莫斯科前面的战线，把新锐师集结在首都后方：[[预备队留待今后的决定性打击]]。"],
+        outlook: ["The enemy has not broken our armies before the winter. The mud has come, and [[the front before Moscow has not been opened]].", "敌人没能在入冬前打垮我们的集团军。泥泞来了，[[莫斯科前面的战线没有被打开]]。"],
+      },
+      sovietDecisive: {
+        title: ["The enemy's offensive has failed", "敌人的进攻失败了"],
+        lead: ["The fascist pincers have been broken: [[the road to Moscow is barred]].", "法西斯的钳形攻势被打破了：[[通往莫斯科的路被堵死了]]。"],
+        ours: ["Our troops stood firm and struck back wherever the enemy broke in: [[the front stands]].", "我军顽强坚守，敌人在哪里突入，就在哪里反击：[[战线屹立不动]]。"],
+        theirs: ["The enemy's panzer groups have bled white before our lines, and [[his “decisive battle” has come to nothing]].", "敌人的装甲集群在我们的防线前流尽了血，[[他的“决战”落空了]]。"],
+        decision: ["The Stavka orders the fronts to strike at the flanks of the enemy groupings that have broken in, and [[to give the invaders no rest]].", "大本营命令各方面军向突入的敌军集团侧翼实施反突击，[[不给侵略者喘息的机会]]。"],
+        outlook: ["Our armies before Moscow stand unbroken. [[The enemy must begin again in the mud, against a front that holds.]]", "我们在莫斯科前面的集团军没有被打垮。[[敌人只能在泥泞里，对着一条守得住的战线重新开始。]]"],
+      },
     },
   },
-  // The counter-blow before Moscow (turns 8 and 9). The grade is measured against what the Red Army held on 15 December
-  // 1941 (Moscow, Tula, Ryazan), but the papers, dated that day, tell only what happened in the game played
-  // (endingFacts), then the line of the grade, then what the result brings for the war after it (DECEMBER_OUTLOOK).
-  counter: {
-    soviet: {
-      germanDecisive: [
-        ["The enemy has broken into the capital", "敌人攻入了首都"],
-        ["Our counter-offensive did not stop the fascist hordes. [[The war is not over: the Soviet people will take Moscow back!]]", "我军的反攻没能挡住法西斯匪帮。[[战争还没有结束：苏联人民一定会把莫斯科夺回来！]]"],
-        DECEMBER_OUTLOOK.soviet.germanDecisive,
-      ],
-      germanMajor: [
-        ["Stubborn fighting before the capital", "首都城下的顽强战斗"],
-        ["The counter-offensive has come to a halt; [[the reserves must be thrown in again]].", "反攻陷入停顿，[[必须再次投入预备队]]。"],
-        DECEMBER_OUTLOOK.soviet.germanMajor,
-      ],
-      germanWin: [
-        ["The counter-offensive is held up", "反攻受阻"],
-        ["Our troops fight fiercely in the snow, but [[the enemy's flank groupings have not been smashed]].", "我军在雪地里激烈战斗，但[[敌人的两翼突击集团还没有被粉碎]]。"],
-        DECEMBER_OUTLOOK.soviet.germanWin,
-      ],
-      historical: [
-        ["The enemy's plan to take Moscow has failed", "敌人夺取莫斯科的计划破产了"],
-        ["The enemy's offensive on the capital has failed: [[the German plan to encircle and take Moscow has collapsed]].", "敌人对首都的进攻失败了：[[德军包围和夺取莫斯科的计划破产了]]。"],
-        DECEMBER_OUTLOOK.soviet.historical,
-      ],
-      sovietWin: [
-        ["The enemy is routed", "敌人被击溃了"],
-        ["The German-fascist divisions retreat, abandoning their guns and vehicles in the snow: [[the rout that began at Moscow rolls on to the west]].", "德国法西斯各师丢下火炮和车辆在雪地里后撤：[[对敌人的粉碎从莫斯科城下开始，正滚滚向西]]。"],
-        DECEMBER_OUTLOOK.soviet.sovietWin,
-      ],
-      sovietDecisive: [
-        ["The rout of the German armies before Moscow", "德军在莫斯科城下的覆灭"],
-        ["The enemy has been beaten before Moscow. [[The myth of the invincibility of the Hitlerite army lies buried in the snows before Moscow.]]", "敌人在莫斯科城下被打败了。[[希特勒军队不可战胜的神话被埋葬在莫斯科城下的雪地里。]]"],
-        DECEMBER_OUTLOOK.soviet.sovietDecisive,
-      ],
-    },
-    german: {
-      germanDecisive: [
-        ["Moscow has fallen", "莫斯科陷落了"],
-        ["The Russian counter-offensive has broken down. [[The capital of the Bolsheviks is in German hands.]]", "俄国人的反攻垮了。[[布尔什维克的首都落入德军手中。]]"],
-        DECEMBER_OUTLOOK.german.germanDecisive,
-      ],
-      germanMajor: [
-        ["The Russian offensive is beaten off", "俄国人的进攻被击退了"],
-        ["The Russian attacks broke down before our positions: [[the line before Moscow holds]].", "俄国人的进攻在我军阵地前垮了：[[莫斯科城下的战线守住了]]。"],
-        DECEMBER_OUTLOOK.german.germanMajor,
-      ],
-      germanWin: [
-        ["The front holds", "战线守住了"],
-        ["The troops stand in the frost without their winter clothing, but [[the Russian attacks have been held]].", "部队没有冬装，站在严寒里，但[[俄国人的进攻被挡住了]]。"],
-        DECEMBER_OUTLOOK.german.germanWin,
-      ],
-      historical: [
-        ["Winter defence before Moscow", "莫斯科城下转入冬季防御"],
-        ["The attack on Moscow has been called off, and the divisions go over to the defence in the frost: [[Moscow has not been taken]].", "对莫斯科的进攻停止了，各师在严寒中转入防御：[[莫斯科没有拿下]]。"],
-        DECEMBER_OUTLOOK.german.historical,
-      ],
-      sovietWin: [
-        ["The front gives way", "战线在后退"],
-        ["Guns and vehicles are left in the snow; [[the army group is fighting for its life]].", "火炮和车辆被丢在雪地里；[[集团军群在为生存而战]]。"],
-        DECEMBER_OUTLOOK.german.sovietWin,
-      ],
-      sovietDecisive: [
-        ["Rout in the snow", "雪地里的溃败"],
-        ["The army group has been beaten before Moscow. [[What befell Napoleon in 1812 has befallen the army group.]]", "集团军群在莫斯科城下被打败了。[[1812 年拿破仑的遭遇，落到了集团军群头上。]]"],
-        DECEMBER_OUTLOOK.german.sovietDecisive,
-      ],
-    },
-  },
+  // The counter-blow before Moscow (turns 8 and 9) ends on 15 December 1941, as the campaign does, and shares its
+  // papers (ENDING_TEXTS); only the facts of the game (since 5 December) are its own
+  counter: ENDING_TEXTS,
 };
 // What happened in the game, told by the paper that announces the result: the towns freed and lost since the start of
 // the scenario and the enemy's losses in men. [english, chinese]
-function endingFacts(paper, startSoviet, since) {
+function endingFacts(paper, startSoviet, since, noLosses) {
   const soviet = "soviet" === paper,
     key = function (h) {
       return h.x + "," + h.y;
@@ -10672,15 +10608,82 @@ function endingFacts(paper, startSoviet, since) {
     ? (freed.length && (e.push("Our troops have liberated " + en(freed) + "."), z.push("我军解放了" + zh(freed) + "。")),
       lost.length && (e.push("The enemy has occupied " + en(lost) + "."), z.push("敌人占领了" + zh(lost) + "。")),
       held.length && (e.push(heldEn([" remains in our hands.", " remain in our hands."])), z.push(heldZh("仍在我们手中。"))),
-      enemyLost > 0 && (e.push("In these battles the enemy has lost " + fmtMen(enemyLost) + " men."), z.push("敌人在这些战斗中损失了 " + fmtMen(enemyLost) + " 人。")))
+      !noLosses && enemyLost > 0 && (e.push("In these battles the enemy has lost " + fmtMen(enemyLost) + " men."), z.push("敌人在这些战斗中损失了 " + fmtMen(enemyLost) + " 人。")))
     : (lost.length && (e.push("Our troops have taken " + en(lost) + "."), z.push("我军攻占了" + zh(lost) + "。")),
       freed.length && (e.push("The Russians have retaken " + en(freed) + "."), z.push("俄国人夺回了" + zh(freed) + "。")),
       held.length && (e.push(heldEn([" is still in Russian hands.", " are still in Russian hands."])), z.push(heldZh("仍在俄国人手中。"))),
-      enemyLost > 0 && (e.push("The Russians have lost " + fmtMen(enemyLost) + " men."), z.push("俄国人损失了 " + fmtMen(enemyLost) + " 人。")));
+      !noLosses && enemyLost > 0 && (e.push("The Russians have lost " + fmtMen(enemyLost) + " men."), z.push("敌军损失 " + fmtMen(enemyLost) + " 人。")));
   // the first sentence says since when
-  e.length && (e[0] = since[0] + ", " + e[0].charAt(0).toLowerCase() + e[0].slice(1));
+  // ("Our troops …" and "The enemy …" go on in lower case; a town's name keeps its capital)
+  e.length && (e[0] = since[0] + ", " + (/^(Our|The) /.test(e[0]) ? e[0].charAt(0).toLowerCase() + e[0].slice(1) : e[0]));
   z.length && (z[0] = since[1] + "，" + z[0]);
   return [e.join(" ") + " ", z.join("")];
+}
+// What the battle cost each side, as the paper of that side tells it: the losses of the game in round figures, and as
+// many corps (25,000 men) or armies (40,000) as that is, the units of the game. [english, chinese] for us and the enemy
+function endingCosts(paper) {
+  const soviet = "soviet" === paper,
+    l = currentLosses(),
+    men = function (n) {
+      const r = n >= 1e4 ? Math.round(n / 1e3) * 1e3 : Math.round(n / 100) * 100;
+      return ["some " + fmtMen(r), r >= 1e4 ? "约 " + +(r / 1e4).toFixed(1) + " 万" : "约 " + fmtMen(r) + " "];
+    },
+    formations = function (n, army) {
+      const k = Math.round((n / ("soviet" === army ? MEN.soviet : MEN.german)) * 2) / 2,
+        w = Math.floor(k),
+        half = k > w,
+        en = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+        zh = ["", "一", "两", "三", "四", "五", "六", "七", "八", "九", "十"],
+        wEn = w > 10 ? String(w) : en[w],
+        wZh = w > 10 ? String(w) : zh[w];
+      if (k < 0.5) return null;
+      return "soviet" === army
+        ? [(w ? wEn + (half ? " and a half" : "") + (k > 1 ? " armies" : " army") : "half an army"), (w ? wZh + "个" + (half ? "半" : "") : "半个") + "集团军"]
+        : [(w ? wEn + (half ? " and a half" : "") : "half a") + " corps at full strength", (w ? wZh + "个" + (half ? "半" : "") : "半个") + "满编军"];
+    },
+    ourArmy = soviet ? "soviet" : "german",
+    theirArmy = soviet ? "german" : "soviet",
+    ours = soviet ? l.soviet : l.german,
+    theirs = soviet ? l.german : l.soviet,
+    om = men(ours),
+    tm = men(theirs),
+    of = formations(ours, ourArmy),
+    tf = formations(theirs, theirArmy),
+    as = function (f) {
+      return f ? [", as many men as " + f[0], "，相当于" + f[1]] : ["", ""];
+    },
+    oa = as(of),
+    ta = as(tf);
+  return {
+    ours: ours < 100
+      ? ["", ""]
+      : soviet
+        ? ["We have paid dearly: " + om[0] + " Red Army commanders and men killed, wounded or missing" + oa[0] + ". ", "我军付出了沉重的代价：" + om[1] + "名红军指战员阵亡、负伤或失踪" + oa[1] + "。"]
+        : ["In this battle the army group has lost " + om[0] + " men" + oa[0] + ". ", "集团军群在这次战役中损失" + om[1] + "人" + oa[1] + "。"],
+    theirs: theirs < 100
+      ? ["", ""]
+      : soviet
+        ? ["The enemy has lost " + tm[0] + " men" + ta[0] + ". ", "敌人损失了" + tm[1] + "人" + ta[1] + "。"]
+        : ["The Russians have lost " + tm[0] + " men" + ta[0] + ". ", "敌军损失" + tm[1] + "人" + ta[1] + "。"],
+  };
+}
+// An ending told as an after-action report: five short paragraphs with no headings (what was taken and held, our cost,
+// the enemy's cost, the decision of the high command with a document of the time, what it brings)
+function endingReportHtml(T, facts, paper) {
+  const c = endingCosts(paper),
+    // the German player who pulled back as Guderian urged (the stand-fast decision of turn 9)
+    elastic = !!T.elastic && "elastic" === decisions.haltOrder,
+    p = function (a, b) {
+      return "<p>" + richText(L(a[0] + b[0], a[1] + b[1])) + "</p>";
+    };
+  return (
+    p(facts, T.lead) +
+    p(c.ours, T.ours) +
+    p(c.theirs, T.theirs) +
+    p(["", ""], elastic ? T.elastic : T.decision) +
+    (T.quote && !elastic ? quoteHtml({ original: T.quote.original, translation: L(T.quote.translation[0], T.quote.translation[1]), source: L(T.quote.source[0], T.quote.source[1]) }) : "") +
+    '<p class="ending_outlook">' + richText(L(T.outlook[0], T.outlook[1])) + "</p>"
+  );
 }
 // the cities the Russians held when the scenario began: on 2 October 1941 (the data of the map) or on 5 December
 const OPENING_SOVIET_CITIES = b4mGrid
@@ -10691,14 +10694,14 @@ const OPENING_SOVIET_CITIES = b4mGrid
     return h.x + "," + h.y;
   });
 const SCENARIO_ENDING_FACTS = {
-  typhoon: function (paper) {
-    return endingFacts(paper, OPENING_SOVIET_CITIES, ["Since 2 October", "10 月 2 日以来"]);
+  typhoon: function (paper, noLosses) {
+    return endingFacts(paper, OPENING_SOVIET_CITIES, ["Since 2 October", "10 月 2 日以来"], noLosses);
   },
-  counter: function (paper) {
-    return endingFacts(paper, COUNTER_START.soviet, ["Since 5 December", "12 月 5 日以来"]);
+  counter: function (paper, noLosses) {
+    return endingFacts(paper, COUNTER_START.soviet.map(cityKey), ["Since 5 December", "12 月 5 日以来"], noLosses);
   },
-  campaign: function (paper) {
-    return endingFacts(paper, OPENING_SOVIET_CITIES, ["Since 2 October", "10 月 2 日以来"]);
+  campaign: function (paper, noLosses) {
+    return endingFacts(paper, OPENING_SOVIET_CITIES, ["Since 2 October", "10 月 2 日以来"], noLosses);
   },
 };
 // ---------------------------------------------------------------- The closing scene
@@ -10713,7 +10716,7 @@ const CLOSING_CREDITS = [
   [
     ["Films", "影像"],
     [
-      ["«Разгром немецких войск под Москвой» (Moscow Strikes Back), Central Studio of Documentary Films, 1942, directed by L. Varlamov and I. Kopalin: the Soviet closing scene, the title screen and the Soviet artillery", "《莫斯科城下德军的覆灭》，中央新闻纪录片制片厂，1942 年，Л. 瓦尔拉莫夫、И. 科帕林导演：苏方片尾影像、开场画面、苏军炮声"],
+      ["«Разгром немецких войск под Москвой» (Moscow Strikes Back), Central Studio of Documentary Films, 1942, directed by L. Varlamov and I. Kopalin: the Soviet closing scene, the title screen and the Soviet artillery", "《莫斯科城下德军的覆灭》，中央新闻纪录片制片厂，1942 年，列·瓦尔拉莫夫、伊·科帕林导演：苏方片尾影像、开场画面、苏军炮声"],
       ["«Die Deutsche Wochenschau» Nr. 585 and 588, November and December 1941: the German closing scene", "《德意志新闻周报》第 585、588 期，1941 年 11—12 月：德方片尾影像"],
       ["Photographs of 1941 on the title screen and in the dispatches", "开场画面和文书里的 1941 年新闻照片"],
     ],
@@ -10721,12 +10724,12 @@ const CLOSING_CREDITS = [
   [
     ["Music", "音乐"],
     [
-      ["«Песня защитников Москвы» — B. Mokrousov, A. Surkov, recording of 1941; and the Hearts of Iron IV arrangement", "《莫斯科保卫者之歌》——Б. 莫克罗乌索夫曲，А. 苏尔科夫词，1941 年录音；《钢铁雄心 4》改编版"],
+      ["«Песня защитников Москвы» — B. Mokrousov, A. Surkov, recording of 1941; and the Hearts of Iron IV arrangement", "《莫斯科保卫者之歌》——鲍·莫克罗乌索夫曲，阿·苏尔科夫词，1941 年录音；《钢铁雄心 4》改编版"],
       ["«По долинам и по взгорьям» — Red Army Song and Dance Ensemble, 1939", "《远东游击队之歌》——红军歌舞团，1939 年"],
-      ["«Марш артиллеристов» — T. Khrennikov, V. Gusev", "《炮兵进行曲》——Т. 赫连尼科夫曲，В. 古谢夫词"],
-      ["«Соловьи» — V. Solovyov-Sedoi, A. Fatyanov", "《夜莺》——В. 索洛维约夫-谢多伊曲，А. 法季亚诺夫词"],
-      ["«Я убит подо Ржевом» — A. Tvardovsky, Ivan Karpov", "《我在勒热夫城下阵亡》——А. 特瓦尔多夫斯基词，伊万·卡尔波夫曲"],
-      ["«Тёмная ночь» — N. Bogoslovsky, V. Agatov; Mark Bernes, 1943", "《黑夜》——Н. 博戈斯洛夫斯基曲，В. 阿加托夫词；马克·别尔涅斯演唱，1943 年"],
+      ["«Марш артиллеристов» — T. Khrennikov, V. Gusev", "《炮兵进行曲》——吉·赫连尼科夫曲，维·古谢夫词"],
+      ["«Соловьи» — V. Solovyov-Sedoi, A. Fatyanov", "《夜莺》——瓦·索洛维约夫-谢多伊曲，阿·法季亚诺夫词"],
+      ["«Я убит подо Ржевом» — A. Tvardovsky, Ivan Karpov", "《我在勒热夫城下阵亡》——亚·特瓦尔多夫斯基词，伊万·卡尔波夫曲"],
+      ["«Тёмная ночь» — N. Bogoslovsky, V. Agatov; Mark Bernes, 1943", "《黑夜》——尼·博戈斯洛夫斯基曲，弗·阿加托夫词；马克·别尔涅斯演唱，1943 年"],
       ["„Lili Marleen“ — N. Schultze, H. Leip; Lale Andersen, 1939", "《莉莉·玛莲》——N. 舒尔策曲，H. 莱普词；拉莉·安德森演唱，1939 年"],
       ["„Russlandlied“, 1941", "《俄罗斯之歌》，1941 年"],
       ["„Erika“ — Herms Niel", "《Erika》——赫姆斯·尼尔"],
@@ -10755,9 +10758,9 @@ const CLOSING_CREDITS = [
   [
     ["Sources", "史料"],
     [
-      ["A. M. Samsonov, «Крах фашистской агрессии 1939–1945», Moscow: Nauka, 1980", "А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，莫斯科：科学出版社，1980 年"],
-      ["B. M. Shaposhnikov (ed.), «Разгром немецких войск под Москвой», General Staff, 1943", "Б. М. 沙波什尼科夫主编《莫斯科城下德军的覆灭》，总参谋部，1943 年"],
-      ["G. K. Zhukov, «Воспоминания и размышления»; K. K. Rokossovsky, «Солдатский долг»", "Г. К. 朱可夫《回忆与思考》；К. К. 罗科索夫斯基《军人的天职》"],
+      ["A. M. Samsonov, «Крах фашистской агрессии 1939–1945», Moscow: Nauka, 1980", "亚·米·萨姆索诺夫《法西斯侵略的破产（1939—1945）》，莫斯科：科学出版社，1980 年"],
+      ["B. M. Shaposhnikov (ed.), «Разгром немецких войск под Москвой», General Staff, 1943", "鲍·米·沙波什尼科夫主编《莫斯科城下德军的覆灭》，总参谋部，1943 年"],
+      ["G. K. Zhukov, «Воспоминания и размышления»; K. K. Rokossovsky, «Солдатский долг»", "格·康·朱可夫《回忆与思考》；康·康·罗科索夫斯基《军人的天职》"],
       ["The communiqués of the Soviet Information Bureau and of the Wehrmacht; «Красная звезда», 1941", "苏联情报局公报和德国国防军公报；《红星报》，1941 年"],
       ["F. Halder, war diary; H. Guderian, G. Blumentritt (in Russian translation)", "F. 哈尔德的战时日记；H. 古德里安、G. 布卢门特里特的回忆（俄译本）"],
     ],
@@ -11014,18 +11017,18 @@ function startGame() {
           (e.width = document.getElementById("map").width),
           (e.height = document.getElementById("map").height));
         let t = e.getContext("2d"),
-          n = grid.get({ x: 10, y: 2 }),
+          n = grid.get(MOSCOW),
           i = n.control;
         highlightHex(t, n, "rgb(0, 0, 0, 0.4)");
         let o = document.getElementById(i + "_marker"),
-          r = n.center().add(n.toPoint());
+          r = hexCenterPx(n);
         t.drawImage(o, r.x - 15, r.y - 15, 30, 30);
         let a = 0;
         grid.forEach(function (e) {
           if (e && e.city && "moscow" !== e.city && "german" === e.control) {
             (a++, highlightHex(t, e, "rgb(0, 0, 0, 0.4)"));
             let n = document.getElementById(e.control + "_marker"),
-              i = e.center().add(e.toPoint());
+              i = hexCenterPx(e);
             t.drawImage(n, i.x - 15, i.y - 15, 30, 30);
           }
         });
@@ -11034,7 +11037,7 @@ function startGame() {
           if (e && e.city && "moscow" !== e.city && "soviet" === e.control) {
             (l++, highlightHex(t, e, "rgb(0, 0, 0, 0.4)"));
             let n = document.getElementById(e.control + "_marker"),
-              i = e.center().add(e.toPoint());
+              i = hexCenterPx(e);
             t.drawImage(n, i.x - 15, i.y - 15, 30, 30);
           }
         }),
@@ -11091,7 +11094,7 @@ function startGame() {
 // (Наука, 1980), with a translation and the source under each. Behind the panel: photographs of 1941 and two
 // pieces of the 1942 film «Разгром немецких войск под Москвой» (the defence lines; searchlights and guns over Moscow).
 const SAMSONOV_EN = "A. M. Samsonov, «Крах фашистской агрессии 1939–1945» (The Collapse of Fascist Aggression), Moscow: Nauka, 1980, ch. ",
-  SAMSONOV_ZH = "А. М. 萨姆索诺夫《法西斯侵略的破产（1939—1945）》，莫斯科：科学出版社，1980 年，第 ",
+  SAMSONOV_ZH = "亚·米·萨姆索诺夫《法西斯侵略的破产（1939—1945）》，莫斯科：科学出版社，1980 年，第 ",
   SPLASH_CHRONICLE = [
     {
       head: ["I · Kiev · September 1941", "一 · 基辅合围 · 1941 年 9 月"],
@@ -11112,7 +11115,7 @@ const SAMSONOV_EN = "A. M. Samsonov, «Крах фашистской агрес�
       ],
     },
     {
-      head: ["II · Yelnya · September 1941", "二 · 耶利尼亚反击 · 1941 年 9 月"],
+      head: ["II · Yelnya · September 1941", "二 · 耶利尼亚反突击 · 1941 年 9 月"],
       scenes: [{ img: "img/splash_yelnya_1941.jpg", dur: 8 }, { img: "img/splash_yelnya_women_1941.jpg", dur: 8 }],
       quotes: [
         {
@@ -11136,16 +11139,16 @@ const SAMSONOV_EN = "A. M. Samsonov, «Крах фашистской агрес�
         {
           orig: "«…на строительстве ржевско-вяземской линии обороны ежедневно работало 300 — 400 тыс. человек. <…> За два месяца здесь было отрыто 2250 км противотанковых рвов и эскарпов…»",
           en: "…300 to 400 thousand people worked every day on building the Rzhev–Vyazma defence line. <…> In two months 2,250 km of anti-tank ditches and escarpments were dug here…",
-          zh: "……每天有 30 万至 40 万人在修筑勒热夫—维亚济马防线。〈……〉两个月里，这里挖出了 2250 公里反坦克壕和削壁……",
+          zh: "……每天有 30 万至 40 万人在修筑勒热夫—维亚济马防线。〈……〉两个月里，这里挖出了 2250 公里防坦克壕和崖壁……",
           src: [SAMSONOV_EN + "7", SAMSONOV_ZH + "7 章"],
         },
         {
           orig: "«Трудящиеся Москвы проделали поистине гигантскую работу. Достаточно сказать, что объем выполненных земляных работ был в два раза больше, чем при строительстве Днепрогэса.»",
           en: "The working people of Moscow did truly gigantic work. Suffice it to say that the volume of earth they moved was twice that of the building of the Dnieper hydroelectric station.",
-          zh: "莫斯科的劳动者完成了真正巨大的工作。只需指出一点：完成的土方量是修建第聂伯河水电站时的两倍。",
+          zh: "莫斯科劳动人民完成了真正巨大的工程。只需指出一点：完成的土方量是修建第聂伯河水电站时的两倍。",
           src: [
-            "Col.-Gen. P. A. Artemyev, commander of the Moscow Military District, in «Битва за Москву» (The Battle for Moscow), Moscow, 1966",
-            "П. А. 阿尔捷米耶夫上将（时任莫斯科军区司令），文集《莫斯科会战》，莫斯科工人出版社，1966 年",
+            "P. A. Artemyev, in 1941 commander of the Moscow Military District and of the Moscow garrison, in «Битва за Москву» (The Battle for Moscow), Moscow, 1966",
+            "帕·阿·阿尔捷米耶夫（1941 年任莫斯科军区司令员、莫斯科卫戍司令），文集《莫斯科会战》，莫斯科工人出版社，1966 年",
           ],
         },
       ],
@@ -11158,12 +11161,12 @@ const SAMSONOV_EN = "A. M. Samsonov, «Крах фашистской агрес�
           orig: "„Heute ist nun der Beginn der letzten großen Entscheidungsschlacht dieses Jahres.“",
           en: "Today, then, is the beginning of the last great decisive battle of this year.",
           zh: "今天，今年最后一场伟大的决战就此开始。",
-          src: ["Hitler, order of the day to the soldiers of the Eastern Front, 2 October 1941", "希特勒《告东线士兵书》，1941 年 10 月 2 日"],
+          src: ["Hitler, order of the day to the soldiers of the Eastern Front, 2 October 1941", "希特勒《告东线将士书》，1941 年 10 月 2 日"],
         },
         {
           orig: "«Главные силы группы армий «Центр» перешли в наступление 2 октября, действуя против Западного и Резервного фронтов. Запланированное врагом наступление на Москву началось.»",
           en: "The main forces of Army Group Centre went over to the offensive on 2 October, against the Western and Reserve Fronts. The offensive on Moscow that the enemy had planned had begun.",
-          zh: "10 月 2 日，中央集团军群主力转入进攻，矛头指向西方面军和预备队方面军。敌人计划好的对莫斯科的进攻开始了。",
+          zh: "10 月 2 日，中央集团军群主力转入进攻，矛头指向西方面军和预备队方面军。敌人策划的对莫斯科的进攻开始了。",
           src: [SAMSONOV_EN + "7", SAMSONOV_ZH + "7 章"],
         },
       ],
@@ -11317,19 +11320,10 @@ window.addEventListener("load", function () {
 // appears on the page (whole labels, then sentences, then sentences with numbers and names), and put back
 // in English when the switch goes back. Names, dates, the weather and the chronicle are written in
 // Chinese at the source; the dispatches and the help have a Chinese twin of their own.
-const CITY_NAMES_ZH = {
-  "1,4": "斯摩棱斯克",
-  "2,6": "罗斯拉夫利",
-  "4,8": "布良斯克",
-  "5,1": "勒热夫",
-  "5,3": "维亚济马",
-  "7,3": "莫扎伊斯克",
-  "7,5": "卡卢加",
-  "7,9": "奥廖尔",
-  "10,2": "莫斯科",
-  "10,6": "图拉",
-  "13,5": "梁赞",
-};
+// the Chinese names of the cities by their "x,y" key (js/mapdata.js)
+const CITY_NAMES_ZH = cityTable(function (c) {
+  return c.name.zh;
+});
 function cityNameOf(key, fallbackEn, fallbackZh) {
   return L(CITY_NAMES[key] || fallbackEn, CITY_NAMES_ZH[key] || fallbackZh);
 }
@@ -11345,15 +11339,15 @@ const WEATHER_ZH = {
   9: "深雪，约 -20 °C",
 };
 const CHRONICLE_ZH = {
-  1: "1941 年 10 月 2 日。“台风”行动开始。希特勒的当日命令：“今天，开始了今年最后一场伟大的决战。”",
-  2: "10 月 3 日：希特勒在广播讲话中宣称敌人“已经被打垮，再也无法恢复元气”。10 月 7 日：德军最高统帅部的一道指令规定，即使莫斯科提出投降，也不予接受。",
+  1: "1941 年 10 月 2 日。“台风”行动开始。希特勒《告东线将士书》：“今天，今年最后一场伟大的决战就此开始。”",
+  2: "10 月 3 日：希特勒在柏林体育宫讲话中宣称，敌人“已经被打垮，再也站不起来了”。10 月 7 日：国防军最高统帅部的一道指令规定，即使莫斯科提出投降，也不予接受。",
   3: "10 月中旬。秋季的泥泞拖慢了一切行动。苏联历史学家强调，泥泞对双方同样不利，并没有决定这场会战。",
-  4: "11 月初。德军在莫扎伊斯克防线前的泥泞中停滞不前；11 月 7 日，红军在红场举行阅兵。",
+  4: "11 月初。德军已在多处突破莫扎伊斯克防线，在泥泞中被阻于沃洛科拉姆斯克以东、纳罗-福明斯克、阿列克辛和图拉一线；11 月 7 日，红军在红场举行阅兵。",
   5: "11 月 15 日至 16 日。德军从西北和南面恢复对莫斯科的进攻。",
   6: "11 月下旬。德军先头部队逼近莫斯科，大本营则在前线后方集结预备队。",
   7: "12 月初。德军攻势在莫斯科城下达到顶点；各师筋疲力尽，补给短缺。",
-  8: "12 月 5 日至 6 日。红军开始反击。罗科索夫斯基回忆：深雪和严寒使部队很难离开道路机动，撤退的德军烧毁了每一个村庄。部队只在夜间行军，气温零下 28 至 35 度。",
-  9: "12 月 16 日。希特勒的死守令：中央集团军群不得大规模后撤，军官们要让部队“以狂热的顽强”坚守阵地。撤退的德军身后留下一片废墟：伊斯特拉被烧毁，新耶路撒冷修道院被炸毁，博罗季诺博物馆被焚。",
+  8: "12 月 5 日至 6 日。红军转入反攻。罗科索夫斯基回忆：深雪和严寒使部队很难离开道路机动，撤退的德军烧毁了每一个村庄。部队只在夜间行军，气温零下 28 至 35 度。",
+  9: "12 月 16 日。希特勒的死守令：中央集团军群不得大规模后撤，军官们要让部队“以狂热的顽强”坚守阵地。撤退的德军身后留下一片废墟：伊斯特拉被烧毁，新耶路撒冷修道院被炸毁。",
 };
 const TURN_DATES_ZH = ["", "1941 年 10 月 2 日", "1941 年 10 月 10 日", "1941 年 10 月 17 日", "1941 年 11 月 1 日", "1941 年 11 月 16 日", "1941 年 11 月 23 日", "1941 年 12 月 1 日", "1941 年 12 月 5 日", "1941 年 12 月 15 日"];
 function turnTitleZh(turn) {
@@ -11377,7 +11371,7 @@ function unitNameZh(e) {
         : "cavalry" === e.type
           ? "近卫骑兵第 " + t + " 军"
           : "第 " + t + " 集团军"
-    : "第 " + t + ("tank" === e.type ? " 装甲军" : " 军");
+    : "第 " + t + ("tank" === e.type ? " 摩托化军" : " 军");
 }
 // Whole labels: a text that is exactly one of these
 const ZH_WORDS = {
@@ -11503,9 +11497,9 @@ const ZH_PHRASES = [
   ["The NKVD brigade joins an army in the line.", "NKVD 旅加入了前线的一个集团军。"],
   ["Ski battalions arrive: select infantry armies in communication to reinforce them (optional). In winter, ski-reinforced armies move through forests at 1 MP per hex and ignore the forest shift when they attack.", "滑雪营到达：选择有补给的步兵集团军进行加强（可选）。冬季里，滑雪加强的集团军穿越森林每格只需 1 点移动力，进攻时森林不再使兵力比左移。"],
   ["The enemy reinforces infantry armies with ski battalions.", "敌方用滑雪营加强了步兵集团军。"],
-  ["The NKVD detachments parachute behind the German lines: place them as partisan bands of strength 2 on forest hexes behind the German lines, not next to German units (optional).", "NKVD 分队伞降到德军后方：把它们作为力量 2 的游击队，放到德军后方、不与德军相邻的森林格里（可选）。"],
+  ["The NKVD detachments cross the front into the German rear: place them as partisan bands of strength 2 on forest hexes behind the German lines, not next to German units (optional).", "NKVD 分队越过战线进入德军后方：把它们作为力量 2 的游击队，放到德军后方、不与德军相邻的森林格里（可选）。"],
   ["New partisan bands form behind the German lines: place them on forest hexes behind the German lines, not next to German units (optional).", "新的游击队在德军后方组建：把它们放到德军后方、不与德军相邻的森林格里（可选）。"],
-  ["The NKVD detachments parachute behind the German lines.", "NKVD 分队伞降到德军后方。"],
+  ["The NKVD detachments cross the front into the German rear.", "NKVD 分队越过战线进入德军后方。"],
   ["New partisan bands form behind the German lines.", "新的游击队在德军后方组建。"],
   ["Partisan operations behind the German lines.", "游击队在德军后方行动。"],
   ["All the reinforcements have been deployed and the partisans have acted.", "增援已全部部署，游击队也已行动。"],
@@ -11564,7 +11558,6 @@ const ZH_PATTERNS = [
   [/ \(historically the Red Army held (\d+) at the end of the game\)/g, "（1941 年同期红军实际为 $1 点）"],
   [/Victory points at the end of Game Turn (\d+): /g, "第 $1 回合结束时的胜利点："],
   [/Russians (\d+), Germans (\d+)/g, "苏军 $1，德军 $2"],
-  [/\. In 1941 the Red Army held Moscow, Tula and Ryazan at this date \((\d+) points\)\./g, "。1941 年同期，红军控制着莫斯科、图拉和梁赞（$1 点）。"],
   [/The enemy has decided to redeploy (.+?) for this turn\./g, "敌方决定本回合重新部署$1。"],
   [/Exhausted attackers pay for the victory: the (.+?) loses 1 step\. /g, "疲惫的进攻部队为胜利付出了代价：$1损失 1 级。"],
   [/ ?([^.>]+?) is eliminated\. /g, "$1被消灭。"],

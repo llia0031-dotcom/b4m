@@ -16,7 +16,7 @@ const MENU_DESK = {
   newsCaption: "«Комсомольская правда», 13 января 1942 г., стр. 3",
   newsLabel: [
     "«Komsomolskaya Pravda», 13 January 1942: “The Hitlerite vandals shall not hide their crimes at Yasnaya Polyana”",
-    "《共青团真理报》1942 年 1 月 13 日：“希特勒的野蛮匪徒休想掩盖他们在雅斯纳亚波利亚纳的罪行”",
+    "《共青团真理报》1942 年 1 月 13 日：“希特勒的野蛮匪徒休想掩盖他们在雅斯纳亚·波良纳的罪行”",
   ],
   prints: [
     {
@@ -29,7 +29,7 @@ const MENU_DESK = {
       id: "menu_print_school",
       src: "img/staritsa_1942.jpg",
       caption: "Старица. Здание школы, сожжённое немецкими оккупантами. 2 января 1942 г. Фото Б. Вдовенко.",
-      label: ["Staritsa: the school burned by the Germans, 2 January 1942 (photo B. Vdovenko)", "斯塔里察：被德军烧毁的学校，1942 年 1 月 2 日（B. 弗多文科摄）"],
+      label: ["Staritsa: the school burned by the Germans, 2 January 1942 (photo B. Vdovenko)", "斯塔里察：被德军烧毁的学校，1942 年 1 月 2 日（弗多文科摄）"],
     },
     {
       id: "menu_print_church",
@@ -37,7 +37,7 @@ const MENU_DESK = {
       caption: "Истра. Развалины Ново-Иерусалимского монастыря, взорванного немецко-фашистскими захватчиками при отступлении. Фото С. Иванова-Аллилуева (Фотохроника ТАСС).",
       label: [
         "Istra: the ruins of the New Jerusalem Monastery, blown up by the Germans as they fell back (photo S. Ivanov-Alliluev, TASS)",
-        "伊斯特拉：新耶路撒冷修道院的废墟，德军撤退时炸毁（С. 伊万诺夫—阿利卢耶夫摄，塔斯社）",
+        "伊斯特拉：新耶路撒冷修道院的废墟，德军撤退时炸毁（谢·伊万诺夫-阿利卢耶夫摄，塔斯社）",
       ],
     },
   ],
@@ -53,7 +53,7 @@ const SCENARIO_PAPERS = {
       "Panzer Groups 3 and 4 break through from Dukhovshchina and Roslavl and meet behind Vyazma; Panzer Group 2 swings round through Orel and closes the ring at Bryansk with the 2nd Army. Destroy what is inside first, then pursue towards Moscow.",
       "第 3、第 4 装甲集群从杜霍夫希纳和罗斯拉夫利两路突破，在维亚济马背后会师；第 2 装甲集群经奥廖尔迂回，会同第 2 集团军合围布良斯克。先歼灭圈内之敌，再向莫斯科追击。",
     ],
-    learn: ["zones of control, odds, special panzer movement", "控制区、兵力比、装甲军特殊移动"],
+    learn: ["zones of control, odds, the special movement of the motorised corps", "控制区、兵力比、摩托化军特殊移动"],
     print: ["img/scen_typhoon_1941.jpg", "German infantry attacking, autumn 1941 («Die Deutsche Wochenschau»)", "德军步兵进攻，1941 年秋（《德意志新闻周报》画面）"],
     brief: {
       side: "german",
@@ -64,22 +64,27 @@ const SCENARIO_PAPERS = {
         "Encircle and destroy the Soviet armies east of Smolensk in a double envelopment at <u>Vyazma</u> and <u>Bryansk</u>; only then pursue towards Moscow.",
         "以双重包围，在<u>维亚济马</u>和<u>布良斯克</u>合围并歼灭斯摩棱斯克以东的苏军；歼灭以后，才向莫斯科追击。",
       ],
+      // the tasks as the orders of 16 and 26 September set them (兵棋素材/design/routes/routes.md 1.1; the infantry:
+      // Bock's directive of 16 September, Московская битва в хронике, 2004, note 865): only what the order could know
+      // when it was written, nothing of the game (turns, hexes, rules: they go on the sheet of notes). No margin note.
       tasks: [
-        ["Panzer Group 3: from Dukhovshchina, break through south of Bely and turn on Vyazma.", "装甲第 3 集群：从杜霍夫希纳出发，在别雷以南突破，转向维亚济马。"],
-        ["Panzer Group 4: from Roslavl, break through along the Warsaw highway and, by Yukhnov, go north to Vyazma.", "装甲第 4 集群：从罗斯拉夫利沿华沙公路突破，经尤赫诺夫，北上维亚济马。"],
-        ["Panzer Group 2: two days earlier, on 30 September, through Sevsk to Orel, then back to close the ring at Bryansk with the 2nd Army.", "装甲第 2 集群：9 月 30 日先发，经谢夫斯克攻奥廖尔，回头会同第 2 集团军合围布良斯克。"],
+        ["Panzer Group 3, with the 9th Army: from the Dukhovshchina area, break through south of Bely, cut the Vyazma – Rzhev road and turn on Vyazma.", "第 3 装甲集群会同第 9 集团军：从杜霍夫希纳地区出发，在别雷以南突破，切断维亚济马—勒热夫公路，转向维亚济马。"],
+        ["Panzer Group 4, with the 4th Army: break through along the Roslavl – Moscow road, turn north by Spas-Demensk and cut the Smolensk – Moscow highway at Vyazma.", "第 4 装甲集群会同第 4 集团军：沿罗斯拉夫利—莫斯科公路突破，经斯帕斯-杰缅斯克北转，在维亚济马切断斯摩棱斯克—莫斯科公路。"],
+        ["Panzer Group 2: two days earlier, on 30 September, from the Shostka area through Sevsk and Kromy on Orel; with the 2nd Army, destroy the enemy round Bryansk.", "第 2 装甲集群：提前两天，9 月 30 日从绍斯特卡地区出发，经谢夫斯克、克罗梅向奥廖尔；会同第 2 集团军，歼灭布良斯克地区之敌。"],
+        ["The infantry divisions: pin down the Soviet forces facing them.", "各步兵师：牵制当面苏军。"],
       ],
-      note: ["Only two turns: from turn 3 the autumn rain turns the roads to mud, and units move one hex at a time.", "只有两个回合：第 3 回合起秋雨成泥，每次只能走 1 格。"],
       map: "typhoon",
+      // what the order sets, not what happened (DECISIONS 2026-11-30)
       legend: [
-        "Blue: the German advance as it happened, 30 September – 12 October. Red: the Soviet front on 1 October and the three pockets.",
-        "蓝：德军实际推进路线（9 月 30 日—10 月 12 日）。红：10 月 1 日苏军前沿和三个包围圈。",
+        "Blue: the directions of attack the order sets; the pincers are to close at Vyazma and Bryansk.",
+        "蓝：命令规定的突击方向；钳形在维亚济马、布良斯克合拢。",
       ],
       steps: [
+        ["Two turns only", "The game is settled when turn 2 ends.", "只有 2 个回合", "第 2 回合结束就结算胜负。"],
         ["Turn 1 · set-up", "Put one German corps on each black cross: your start line.", "第 1 回合 · 部署", "把 22 个军各放到一个黑十字格上：这就是出发阵地。"],
         ["Turn 1 · combat", "Attack the Soviet line and open gaps.", "第 1 回合 · 战斗", "进攻苏军防线，打开缺口。"],
         ["Turn 1 · movement", "Drive into the gaps. A unit entering an enemy zone of control* must stop.", "第 1 回合 · 移动", "部队冲进缺口。一进入敌方控制区*就必须停下。"],
-        ["Turn 2 · special movement", "Only the panzer corps move. Go round behind the Soviet armies and close the ring.", "第 2 回合 · 特殊移动", "只有装甲军能动。从两翼绕到苏军背后，合拢包围圈。"],
+        ["Turn 2 · special movement", "Only the motorised corps move. Go round behind the Soviet armies and close the ring.", "第 2 回合 · 特殊移动", "只有摩托化军能动。从两翼绕到苏军背后，合拢包围圈。"],
         ["Turn 2 · combat, movement", "Destroy the armies inside the ring and take the towns.", "第 2 回合 · 战斗、移动", "歼灭圈内苏军，占领城市。"],
       ],
       footnote: ["* Zone of control: the 6 hexes round a unit.", "* 控制区：每支部队周围的 6 个格子。"],
@@ -113,27 +118,37 @@ const SCENARIO_PAPERS = {
     print: ["img/scen_counter_1941.jpg", "Soviet cavalry charging in the snow, December 1941 (the 1942 film «Разгром немецких войск под Москвой»)", "苏军骑兵在雪原上冲锋，1941 年 12 月（1942 年纪录片《莫斯科城下德军的覆灭》画面）"],
     brief: {
       side: "soviet",
-      head: ["Штаб Западного фронта", "30 ноября 1941 г.<br>Контрнаступление: 6.12.41"],
+      // dated 3 December: the plan of 30 November (approved by the Stavka) as the front's directive of 3 December set it
+      // for the right wing. The plan of 30 November itself still had the attack on 3–4 December (its explanatory note, as
+      // Вестник МГИМО quotes it) and no task for Kryukovo, so a sheet of 30 November could not carry these tasks
+      // (Sokolovsky 1964, pp. 180–184: the right wing by the directive of 3 December, the left wing by the plan)
+      head: ["Штаб Западного фронта", "3 декабря 1941 г.<br>Контрнаступление: 6.12.41"],
       stamp: "Сов. секретно",
       title: ["ПЛАН КОНТРНАСТУПЛЕНИЯ", "The counter-offensive · the plan in brief", "反攻计划 · 要点"],
       mission: [
         "Smash the striking groups of Army Group Centre on both flanks of the capital and lift the direct threat to Moscow: in the north towards <u>Klin – Solnechnogorsk – Istra</u>, in the south towards <u>Uzlovaya – Bogoroditsk</u>.",
         "在首都两翼粉碎“中央”集团军群的突击集团，解除对莫斯科的直接威胁：北面打<u>克林—索尔涅奇诺戈尔斯克—伊斯特拉</u>，南面直插<u>乌兹洛瓦亚—博戈罗季茨克</u>。",
       ],
+      // the tasks of the plan and of the directive of 3 December as Sokolovsky (1964, pp. 181–184) quotes them: only what
+      // could be written on 3 December, nothing of the game (turns, hexes, rules: they go on the sheet of notes)
       tasks: [
-        ["30th and 1st Shock Armies: outflank Klin from the north and the south, encircle it and take it.", "第 30 集团军、突击第 1 集团军：从北、南两面迂回，合围并夺取克林。"],
-        ["20th and 16th Armies: strike towards Solnechnogorsk and Istra.", "第 20、第 16 集团军：向索尔涅奇诺戈尔斯克、伊斯特拉突击。"],
-        ["10th Army and Belov's group: from Mikhailov and Kashira on Uzlovaya and Bogoroditsk, into Guderian's flank and rear.", "第 10 集团军、别洛夫集群：从米哈伊洛夫、卡希拉向乌兹洛瓦亚、博戈罗季茨克，直插古德里安的侧后。"],
+        ["30th and 1st Shock Armies: outflank Klin from the north-west and from the south, encircle and destroy the Klin group, take Klin.", "第 30 集团军、突击第 1 集团军：从西北、南面两路迂回克林，合围并歼灭克林集团，夺取克林。"],
+        ["20th Army: the main blow with its left flank, along Khimki – Solnechnogorsk. 16th Army: on the morning of 7 December, take Kryukovo; main forces on Istra.", "第 20 集团军：以左翼沿希姆基—索尔涅奇诺戈尔斯克方向实施主要突击。第 16 集团军：12 月 7 日晨转入反攻，夺取克留科沃，主力向伊斯特拉方向进攻。"],
+        ["10th Army and Belov's group: strike on Stalinogorsk and Uzlovaya, into Guderian's flank and rear.", "第 10 集团军、别洛夫集群：向斯大林诺戈尔斯克、乌兹洛瓦亚突击，直插古德里安的侧后。"],
+        ["50th Army: from 8 December, strike south on Shchekino. 5th, 33rd, 43rd and 49th Armies: attack with limited aims and pin down the enemy facing them.", "第 50 集团军：12 月 8 日起向南突击谢基诺。第 5、第 33、第 43、第 49 集团军：以有限目标进攻，牢牢牵制当面之敌。"],
       ],
+      // the enemy as the plan names him (p. 181: “обе ударные группировки противника”; the counter-offensive “без паузы”)
       situation: [
-        "<b>The enemy</b>: since 16 November he has lost more than 155,000 men and some 800 tanks, and has been stopped 25 to 40 km from Moscow, on the line Kalinin – Yakhroma – Kryukovo – Naro-Fominsk – west of Tula – Mikhailov – Yelets. <b>Destroy the German invaders!</b>",
-        "<b>敌情</b>：11 月 16 日以来，敌人损失 15.5 万余人、约 800 辆坦克，被阻止在离莫斯科 25—40 公里的加里宁—亚赫罗马—克留科沃—纳罗-福明斯克—图拉以西—米哈伊洛夫—叶列茨一线。<b>消灭德国侵略者！</b>",
+        "<b>The enemy</b>: the two striking groups of Army Group Centre stand before the capital, the Klin – Solnechnogorsk group in the north and Guderian's 2nd Panzer Army in the south. Go over from the defence to the counter-offensive without a pause. <b>Destroy the German invaders!</b>",
+        "<b>敌情</b>：“中央”集团军群的两个突击集团逼近首都：北面是克林—索尔涅奇诺戈尔斯克集团，南面是古德里安的第 2 装甲集团军。由防御直接转入反攻，不作间歇。<b>消灭德国侵略者！</b>",
       ],
-      note: ["You move first: the game begins with your turn 8; the Germans have no turn 8.", "你先走：本局从你的第 8 回合开始，德方没有第 8 回合。"],
+      // p. 184: “план … был утвержден Ставкой Верховного Главнокомандования”
+      note: ["The front's plan of 30 November has been approved by the Supreme Command.", "方面军 11 月 30 日的计划，已经最高统帅部大本营批准。"],
       map: "counter",
+      // what the plan sets, not what happened (DECISIONS 2026-11-30)
       legend: [
-        "Red: the Soviet attacks as they happened, 6–16 December. Blue: the German front on 5 December (the towns Samsonov names).",
-        "红：苏军实际突击路线（12 月 6—16 日）。蓝：12 月 5 日德军前沿（萨姆索诺夫列出的地点）。",
+        "Red: the directions of attack the plan sets, and their objectives.",
+        "红：计划规定的突击方向和目标。",
       ],
       steps: [
         ["Turn 8 · you move first", "The Germans have no turn 8; then come their turn 9 and yours.", "第 8 回合 · 你先走", "德方没有第 8 回合；之后是德方和你的第 9 回合。"],
@@ -142,7 +157,7 @@ const SCENARIO_PAPERS = {
         ["Second line", "The 20th Army and the 2nd Guards Cavalry Corps cannot attack in turn 8.", "第二梯队", "第 20 集团军和近卫骑兵第 2 军第 8 回合打不了仗。"],
         ["The enemy is worn out", "A German corps at fatigue* 8–11 attacks at half strength; at 12 it cannot attack. Outside the towns the frost adds 2 fatigue a turn.", "敌人已经疲惫", "疲劳*8—11 的德军进攻只有一半兵力，12 不能进攻；在城镇以外，严寒每回合再加 2 疲劳。"],
       ],
-      footnote: ["* Fatigue: it rises with fighting, with being cut off and with the frost; the higher it is, the weaker the unit.", "* 疲劳：打仗、断了补给、严寒都会让它上升；越高，部队越打不动。"],
+      footnote: ["* Fatigue: it rises with fighting, with being cut off and with the frost; the higher it is, the weaker the unit.", "* 疲劳：打仗、交通线被切断、严寒都会让它上升；越高，部队越打不动。"],
       tip: ["The panel at the top right always says which phase it is.", "右上角的面板会写出现在是哪个阶段。"],
       resultAt: ["settled when turn 9 ends", "第 9 回合结束时结算"],
       lead: [
@@ -179,44 +194,16 @@ function paperTitle(t) {
 }
 
 // ---------------------------------------------------------------- latitude and longitude on the map images
-// Affine fit (longitude, latitude → pixels of the 1600×1139 map images) of the 33 towns printed on the map, corrected by
-// their residuals (inverse distance), so that a route passes exactly through a printed town (兵棋素材/design/routes/
-// calc_routes.py). The routes below are stored in latitude and longitude: a new map only needs new numbers here.
-const MAP_PROJECTION = {
-  ax: [136.49658070245417, 16.546817826437533, -5146.284305428063],
-  ay: [12.255860386587003, -249.70447436289933, 13710.452830517163],
-  // [latitude, longitude, x, y where the town is printed]
-  towns: [
-    [56.25, 34.3167, 492, 108], [55.8333, 34.2833, 465, 191], [55.55, 35.0, 548, 251], [55.2107, 34.2912, 494, 312], [54.9167, 33.3, 335, 381],
-    [54.7828, 32.0453, 150, 418], [54.5667, 33.1667, 296, 484], [53.95, 32.8833, 230, 668], [53.2425, 34.3667, 406, 870], [52.9686, 36.0694, 666, 922],
-    [53.2783, 36.575, 735, 840], [54.1, 35.35, 547, 621], [54.7444, 35.2297, 550, 447], [54.55, 36.2833, 666, 516], [54.9667, 35.8667, 624, 412],
-    [55.0167, 36.4667, 709, 408], [55.5167, 36.0333, 663, 318], [55.5269, 35.8211, 622, 299], [56.0333, 35.95, 673, 168], [56.3339, 36.7125, 803, 100],
-    [55.9167, 36.8667, 806, 206], [56.1833, 36.9833, 842, 141], [56.35, 37.5333, 918, 105], [55.7558, 37.6178, 922, 255], [55.3833, 36.7667, 768, 332],
-    [54.9167, 37.4, 868, 454], [54.5, 37.0667, 816, 555], [54.2, 37.6167, 922, 668], [54.35, 38.2667, 1011, 640], [54.0333, 38.2667, 978, 717],
-    [54.8333, 38.15, 985, 486], [55.0833, 38.7833, 1066, 401], [54.63, 39.7425, 1181, 516],
-  ],
-};
-function mapAffine(lat, lon) {
-  const a = MAP_PROJECTION.ax, b = MAP_PROJECTION.ay;
-  return [a[0] * lon + a[1] * lat + a[2], b[0] * lon + b[1] * lat + b[2]];
-}
-function mapProject(lat, lon) {
-  const p = mapAffine(lat, lon);
-  let w = 0, sx = 0, sy = 0;
-  for (const t of MAP_PROJECTION.towns) {
-    const q = mapAffine(t[0], t[1]),
-      d2 = (t[0] - lat) * (t[0] - lat) + (t[1] - lon) * 0.57 * ((t[1] - lon) * 0.57) + 1e-4,
-      k = 1 / (d2 * d2);
-    ((w += k), (sx += k * (t[2] - q[0])), (sy += k * (t[3] - q[1])));
-  }
-  return [p[0] + sx / w, p[1] + sy / w];
-}
+// The routes and places below are stored in latitude and longitude; js/mapdata.js turns them into pixels of the map
+// images (B4M_MAP.project), so a new map only needs its own map data.
 
 // ---------------------------------------------------------------- the briefing maps
-// The routes day by day of 兵棋素材/design/routes/routes.json (each point there with its date and source), drawn as a
-// staff officer of 1941 drew them: a broad arrow in coloured pencil, outlined and hatched. Both armies drew the Germans
-// in blue and the Russians in red (German H.Dv. 272: own forces blue, the enemy red; Soviet maps: own red, enemy blue).
-// [latitude, longitude]
+// The directions of attack the order sets, from where it sends each army to its objective (DECISIONS 2026-11-30: the
+// map of an order shows the order, not what happened), drawn as a staff officer of 1941 drew them: a broad arrow in
+// coloured pencil, outlined and hatched. The maps of the routes as they happened (兵棋素材/design/routes/routes.json)
+// are kept in 兵棋素材/design/brief_maps_v1. Both armies drew the Germans in blue and the Russians in red (German
+// H.Dv. 272: own forces blue, the enemy red; Soviet maps: own red, enemy blue). A map may have a front ({pts, color,
+// shift}) and pockets; these two have none. [latitude, longitude]
 const BRIEF_PLACES = {
   dukhovshchina: [55.1908, 32.406], kanyutino: [55.5338, 33.2504], kholmZh: [55.5139, 33.4886], vyazma: [55.2107, 34.2912],
   roslavl: [53.95, 32.8833], snopot: [53.8893, 33.673], kirov: [54.0833, 34.3], mosalsk: [54.4873, 34.979], yukhnov: [54.7444, 35.2297],
@@ -233,6 +220,9 @@ const BRIEF_PLACES = {
   kazaki: [52.6237, 38.2704], verkhovye: [52.8106, 37.2391], tula: [54.2, 37.6167], yasnayaPolyana: [54.0762, 37.5263], shchekino: [54.0045, 37.5179],
   kalinin: [56.8578, 35.9219], lobnya: [56.0128, 37.4744], zvenigorod: [55.7297, 36.8556], naroFominsk: [55.3833, 36.7667], aleksin: [54.5, 37.0667],
   ryazan: [54.63, 39.7425],
+  // the orders' own places: Shostka, Khimki and Skhodnya, where the 16th Army stood east of Kryukovo (Wikipedia); “south of Bely” is a point picked on the map for the order's
+  // words (inferred)
+  shostka: [51.8667, 33.4833], khimki: [55.8892, 37.445], skhodnya: [55.95, 37.3], southOfBely: [55.6, 33.05],
 };
 const BRIEF_MAPS = {
   typhoon: {
@@ -240,75 +230,61 @@ const BRIEF_MAPS = {
     view: [110, 20, 900, 1119],
     own: "#2b3a7a",
     enemy: "#b0302a",
-    // the Soviet front on 1 October 1941 (routes.md 2.2: the line ran just west of these places)
-    front: { pts: ["andreapol", "zharkovsky", "yartsevo", "yelnya", "yekimovichi", "snopot", "zhukovka", "pochep", "pogar", "glukhov"], color: "enemy", shift: [-8, 0] },
-    pockets: [
-      ["kholmZh", "vyazma", "spasDemensk", "yelnya", "dorogobuzh"],
-      ["pochep", [52.8271, 34.4994], [52.3161, 34.0759], "pogar"],
-      [[53.6004, 34.3336], "khvastovichi", [53.1167, 34.9833], "bryansk"],
-    ],
+    // the orders of 16 and 26 September (routes.md 1.1): Panzer Group 3 from the Dukhovshchina area, through south of
+    // Bely, across the Vyazma – Rzhev road on Vyazma; Panzer Group 4 along the Roslavl – Moscow road, north by
+    // Spas-Demensk on Vyazma; Panzer Group 2 from the Shostka area through Sevsk and Kromy on Orel, and at Bryansk with
+    // the 2nd Army. No front, no pockets, no dates: nothing the order could not know.
+    pockets: [],
     arrows: [
-      { pts: ["dukhovshchina", "kanyutino", "kholmZh", "vyazma"], w: 26, trim: 26 },
-      { pts: ["roslavl", "snopot", "kirov", "mosalsk", "yukhnov", "vyazma"], w: 26, trim: 26 },
-      { pts: ["yekimovichi", "spasDemensk", "vyazma"], w: 18, trim: 26 },
-      { pts: ["glukhov", "khinel", "sevsk", "dmitrovsk", "kromy", "orel", "mtsensk"], w: 26 },
-      { pts: ["yampol", "sevsk", "lokot", "bryansk"], w: 22, trim: 20 },
+      { pts: ["dukhovshchina", "southOfBely", "vyazma"], w: 26, trim: 26 },
+      { pts: ["roslavl", "yekimovichi", "spasDemensk", "vyazma"], w: 26, trim: 26 },
+      { pts: ["shostka", "sevsk", "kromy", "orel"], w: 26, trim: 20 },
+      { pts: ["sevsk", "bryansk"], w: 18, trim: 20 },
       { pts: ["zhukovka", "bryansk"], w: 16, trim: 20 },
     ],
     // [place, dx, dy, English, Chinese, class]
     labels: [
-      ["kanyutino", -74, -32, "Pz.Gr. 3", "装甲第3集群", "own"],
-      ["kirov", -41, -21, "Pz.Gr. 4", "装甲第4集群", "own"],
-      ["dmitrovsk", 0, 57, "Pz.Gr. 2", "装甲第2集群", "own"],
+      ["kanyutino", -74, -32, "Pz.Gr. 3", "第3装甲集群", "own"],
+      ["yekimovichi", -60, 50, "Pz.Gr. 4", "第4装甲集群", "own"],
+      ["dmitrovsk", 0, 57, "Pz.Gr. 2", "第2装甲集群", "own"],
       ["zhukovka", -79, -42, "2. Armee", "第2集团军", "own small"],
-      ["vyazma", 26, -26, "7 Oct", "10月7日会师", "date"],
-      ["orel", 34, 38, "3 Oct", "10月3日", "date"],
-      ["bryansk", -34, 70, "6 Oct", "10月6日", "date"],
-      ["dorogobuzh", 60, 39, "Vyazma pocket", "维亚济马圈", "pocket"],
-      ["pogar", 60, 50, "pocket 9 Oct", "南圈 10月9日", "pocket"],
-      ["khvastovichi", 17, 46, "pocket 12 Oct", "北圈 10月12日", "pocket"],
-      ["yelnya", -146, 76, "front 1 Oct", "10月1日苏军前沿", "front"],
     ],
     // the names in Chinese under the German names of the map
     towns: [["vyazma", 33, "维亚济马"], ["bryansk", 35, "布良斯克"], ["rzhev", 57, "勒热夫"], ["kaluga", 44, "卡卢加"], ["orel", -37, "奥廖尔"], ["moscow", 45, "莫斯科"], ["mozhaisk", 27, "莫扎伊斯克"]],
   },
   counter: {
     image: "img/map_soviet_winter.webp",
-    view: [600, -10, 640, 1100],
+    view: [600, -10, 640, 830],
     own: "#b0302a",
     enemy: "#2b3a7a",
-    // the German front on 5 December 1941, through the places Samsonov names (round Tula drawn by the map)
-    front: { pts: ["kalinin", "yakhroma", "lobnya", "kryukovo", "zvenigorod", "naroFominsk", "aleksin", [54.2, 37.45], [54.07, 37.62], [54.2, 37.86], "mordves", "mikhailov", "yepifan", "yelets"], color: "enemy", shift: [0, 0] },
+    // the plan of 30 November and the directive of 3 December (Sokolovsky 1964, pp. 181–184): 30th Army round Klin
+    // from the north-west, 1st Shock Army from the south; 20th Army along Khimki – Solnechnogorsk; 16th Army by Kryukovo
+    // on Istra; 50th Army on Shchekino; Belov on Stalinogorsk (Novomoskovsk) and Uzlovaya; 10th Army by Mikhailov on
+    // Uzlovaya. The 13th Army belongs to the South-Western Front, not to this plan. No front, no dates.
     pockets: [],
     arrows: [
       { pts: ["konakovo", "yamuga", "klin"], w: 22, trim: 18 },
       { pts: ["yakhroma", "klin"], w: 22, trim: 18 },
-      { pts: ["krasnayaPolyana", "solnechnogorsk", "kuznetsovo"], w: 20 },
-      { pts: ["kryukovo", "istra", "novopetrovskoye"], w: 22 },
-      { pts: ["tula", "yasnayaPolyana", "shchekino"], w: 14 },
-      { pts: ["kashira", "mordves", "venev", "stalinogorsk", "uzlovaya", "dedilovo"], w: 20 },
-      { pts: ["fyodorovskoye", "mikhailov", "yepifan", "bogoroditsk"], w: 22 },
-      { pts: ["maslovo", "yelets", "kazaki", "verkhovye"], w: 20 },
+      { pts: ["khimki", "solnechnogorsk"], w: 14, trim: 10 },
+      { pts: ["skhodnya", "kryukovo", "istra"], w: 14, trim: 6 },
+      { pts: ["tula", "shchekino"], w: 14, trim: 10 },
+      { pts: ["kashira", "venev", "stalinogorsk"], w: 20, trim: 18 },
+      { pts: ["fyodorovskoye", "mikhailov", "uzlovaya"], w: 22, trim: 18 },
     ],
     labels: [
       ["konakovo", 20, 40, "30 A", "第30集团军", "own"],
       ["yakhroma", 34, -6, "1 Ud. A", "突击第1集团军", "own"],
-      ["krasnayaPolyana", 40, 26, "20 A", "第20集团军", "own"],
+      ["khimki", 50, -30, "20 A", "第20集团军", "own"],
       ["kryukovo", -170, 74, "16 A", "第16集团军", "own"],
-      ["tula", 20, 52, "50 A", "第50集团军", "own small"],
+      ["tula", -185, 40, "50 A", "第50集团军", "own small"],
       ["kashira", 18, -14, "Belov", "别洛夫集群", "own"],
-      ["mikhailov", 6, -20, "10 A", "第10集团军", "own"],
-      ["yelets", 16, 40, "13 A", "第13集团军", "own"],
-      ["klin", -10, -26, "15 Dec", "12月15日", "date"],
-      ["stalinogorsk", -96, 20, "11 Dec", "12月11日", "date"],
-      ["yelets", -70, -16, "9 Dec", "12月9日", "date"],
-      ["naroFominsk", -150, 10, "front 5 Dec", "12月5日德军前沿", "front"],
+      ["mikhailov", -60, 80, "10 A", "第10集团军", "own"],
     ],
-    towns: [["klin", 30, "克林"], ["istra", 30, "伊斯特拉"], ["moscow", 45, "莫斯科"], ["tula", 36, "图拉"], ["mikhailov", 30, "米哈伊洛夫"], ["yelets", 30, "叶列茨"], ["ryazan", 36, "梁赞"]],
+    towns: [["klin", 30, "克林"], ["istra", 30, "伊斯特拉"], ["moscow", 45, "莫斯科"], ["tula", 36, "图拉"], ["mikhailov", 30, "米哈伊洛夫"], ["ryazan", 36, "梁赞"]],
   },
 };
 function briefPoint(p) {
-  return mapProject.apply(null, "string" === typeof p ? BRIEF_PLACES[p] : p);
+  return B4M_MAP.project.apply(B4M_MAP, "string" === typeof p ? BRIEF_PLACES[p] : p);
 }
 // Catmull–Rom through the points, so that a route bends as a pencil does
 function briefSmooth(pts, per) {
@@ -352,15 +328,17 @@ function briefMapSvg(key) {
   const M = BRIEF_MAPS[key],
     own = M.own,
     enemy = M.enemy,
-    lineColor = "enemy" === M.front.color ? enemy : own,
+    lineColor = M.front && "enemy" === M.front.color ? enemy : own,
     poly = function (list, shift) {
       return "M" + list.map(function (p) { const q = briefPoint(p); return (q[0] + shift[0]).toFixed(1) + "," + (q[1] + shift[1]).toFixed(1); }).join(" L");
     };
   let g = "";
   // the front: a line with short strokes on the side of the enemy of whoever holds it
-  const front = poly(M.front.pts, M.front.shift);
-  g += '<g filter="url(#st_pencil)"><path d="' + front + '" style="fill:none;stroke:' + lineColor + ';stroke-width:5"/>' +
-    '<path d="' + front + '" style="fill:none;stroke:' + lineColor + ';stroke-width:16;stroke-dasharray:3 12;opacity:.8" transform="translate(-7,0)"/></g>';
+  if (M.front) {
+    const front = poly(M.front.pts, M.front.shift);
+    g += '<g filter="url(#st_pencil)"><path d="' + front + '" style="fill:none;stroke:' + lineColor + ';stroke-width:5"/>' +
+      '<path d="' + front + '" style="fill:none;stroke:' + lineColor + ';stroke-width:16;stroke-dasharray:3 12;opacity:.8" transform="translate(-7,0)"/></g>';
+  }
   for (const p of M.pockets) g += '<path d="' + poly(p, [0, 0]) + ' Z" filter="url(#st_pencil)" style="fill:url(#st_hatch_red);stroke:' + enemy + ';stroke-width:3.5;stroke-dasharray:12 7"/>';
   for (const a of M.arrows) g += briefArrow(a, own);
   for (const t of M.labels) {
@@ -375,7 +353,7 @@ function briefMapSvg(key) {
   return (
     '<svg viewBox="' + M.view.join(" ") + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + L("Map of the operation", "作战要图") + '">' +
     '<rect x="-400" y="-400" width="2400" height="2000" style="fill:#e4dcb4"/>' +
-    '<image href="' + M.image + '" x="0" y="0" width="1600" height="1139" style="filter:sepia(.3) contrast(.92) brightness(1.03)"/>' +
+    '<image href="' + M.image + '" x="0" y="0" width="' + B4M_MAP.image.w + '" height="' + B4M_MAP.image.h + '" style="filter:sepia(.3) contrast(.92) brightness(1.03)"/>' +
     '<rect x="-400" y="-400" width="2400" height="2000" style="fill:rgba(246,243,232,.3)"/>' +
     g + "</svg>"
   );
