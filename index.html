@@ -20,14 +20,14 @@
     <!-- Apple touch icons -->
     <link rel="apple-touch-icon" href="icons/icon-152x152.png">
     <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-192x192.png">
-    <link rel="stylesheet" type="text/css" href="css/font-awesome.min.css?v=1.10.61">
-    <link rel="stylesheet" type="text/css" href="css/b4m.css?v=1.10.61" />
-    <script src="js/honeycomb.min.js?v=1.10.61"></script>
-    <script src="js/mapdata.js?v=1.10.61"></script>
-    <script src="js/briefings.js?v=1.10.61"></script>
-    <script src="js/b4m.js?v=1.10.61"></script>
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.min.css?v=1.11.17">
+    <link rel="stylesheet" type="text/css" href="css/b4m.css?v=1.11.17" />
+    <script src="js/honeycomb.min.js?v=1.11.17"></script>
+    <script src="js/mapdata.js?v=1.11.17"></script>
+    <script src="js/briefings.js?v=1.11.17"></script>
+    <script src="js/b4m.js?v=1.11.17"></script>
     <!-- the interactive tutorials of the two introductory scenarios (research/tutorial_design.md): after b4m.js -->
-    <script src="js/tutorial.js?v=1.10.61"></script>
+    <script src="js/tutorial.js?v=1.11.17"></script>
   </head>
   <body style="overflow: hidden;">
     <!-- Title screens, as the papers on a staff officer's desk in 1941 (built by b4m.js; the papers themselves are in
@@ -47,8 +47,6 @@
       <filter id="st_stamp" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".035 .07" numOctaves="2" seed="5" result="blot"/><feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.95" result="m1"/><feComposite in="d" in2="m1" operator="in" result="d1"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9" result="sp"/><feColorMatrix in="sp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 0 0 0 3.2" result="m2"/><feComposite in="d1" in2="m2" operator="in"/></filter>
       <filter id="st_stamp_light" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9" result="sp"/><feColorMatrix in="sp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 0 0 2.2" result="m2"/><feComposite in="d" in2="m2" operator="in"/></filter>
       <filter id="st_pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.5 0 0 0 2.6" result="gm"/><feComposite in="SourceGraphic" in2="gm" operator="in" result="grain"/><feTurbulence type="turbulence" baseFrequency=".03" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="grain" in2="w" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter>
-      <pattern id="st_hatch_blue" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="9" style="stroke:#2b3a7a;stroke-width:3.2;opacity:.85"/></pattern>
-      <pattern id="st_hatch_red" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="10" style="stroke:#b0302a;stroke-width:2.6;opacity:.7"/></pattern>
     </defs></svg>
     <div id="splash_title">
       <div id="splash_heading">
@@ -81,6 +79,7 @@
           </div>
           <div class="st_menu st_zh">
             <button type="button" id="next_continue_button" class="st_mi" style="display: none;"></button>
+            <div id="menu_old_save" class="st_oldsave st_paper" role="note" style="display: none;"><b id="menu_old_save_head"></b><span id="menu_old_save_do"></span></div>
             <button type="button" id="menu_new_button" class="st_mi"></button>
             <button type="button" id="achievements_button" class="st_mi"></button>
             <a id="menu_kb_button" class="st_mi" href="kb/" target="_blank"></a>
@@ -107,7 +106,7 @@
         <div id="splash_chronicle"></div>
         <div id="next_start">
           <img id="rotate" src="img/rotate.gif" style="width: 100px; display: none; margin: auto; margin-bottom: 60px;" />
-          <div id="next_solitaire_button" class="menu_button"></div>
+          <div id="next_solitaire_button" class="menu_button"></div><div id="next_solitaire_note" class="closed_note"></div>
           <div class="menu_back" data-to="scenarios"></div>
         </div>
         <div id="next_human_vs_soviet_button" class="splash_side left"><img src="img/german_marker.png" /><div class="side_label"></div><div class="side_sub"></div></div>
@@ -124,8 +123,9 @@
     <img id="soviet_marker" src="img/soviet_marker.png" style="display: none;">
     <img id="german_marker" src="img/german_marker.png" style="display: none;">
     <img id="soviets_cavalry" src="img/counters_soviets_cavalry.png" style="display: none;">
+    <img id="soviets_groups" src="img/counters_soviets_groups.png" style="display: none;">
     <!-- Map and canvas -->
-    <img id="map" src="img/map_soviet_autumn.webp" width="1600" height="1139">
+    <img id="map" src="img/map_soviet_autumn.webp" width="1686" height="1496">
     <canvas id="season_overlay"></canvas>
     <canvas id="partisan_markers"></canvas>
     <canvas id="hex_highlights"></canvas>
@@ -344,8 +344,9 @@
       <div id="help_body" class="help_short">
       <h3>1 · A turn</h3>
       <p>The campaign has nine turns (2 October to 15 December 1941); an introductory scenario plays two of them. The Germans play first, then the Russians, each in four phases (the introductory scenario of 5 December begins with the Russian turn 8: there is no German turn 8). The panel at the top right says what to do now; when you are done, tick the box in it (“No more movement required” and the like), then press the arrow button that appears.</p>
+      <p>For now you play <strong>against the computer</strong>: two players at one screen is being reorganised for the new map and is <strong>not open yet</strong>.</p>
       <ol>
-        <li><strong>Replacements</strong> — bring back an eliminated unit in a lit hex, or bring a half-strength unit back to full strength. Click the same hex again to take a step back.</li>
+        <li><strong>Replacements</strong> — bring back an eliminated unit in a lit hex, or bring a half-strength unit back to full strength. (The Russians first place the units arriving this turn.) Click the same hex again to take a step back.</li>
         <li><strong>Special movement</strong> — Germans: only the motorised corps move. Russians: only units that start on a railway, along it.</li>
         <li><strong>Combat</strong> — first announce every battle: click an enemy unit; every unit of yours next to it that can attack joins in, and the odds are shown. Click one of them to leave it out, click it again to bring it back, then press <i class="fa fa-plus-circle" aria-hidden="true"></i>. Then the battles are fought one by one.</li>
         <li><strong>Movement</strong> — every unit may move, even one that moved in phase 2.</li>
@@ -361,15 +362,29 @@
       <h3>3 · What you must know</h3>
       <dl>
         <dt>Zones of control</dt>
-        <dd>The six hexes around a unit. A unit entering an enemy zone must stop. A retreat may not end in one. One unit per hex.</dd>
+        <dd>The six hexes around a unit. A unit entering an enemy zone must stop. A retreat may not end in one. One unit per hex. A routed unit has no zone of control.</dd>
+        <dt>Grey hatched hexes</dt>
+        <dd>The sector of Army Group North: <strong>no unit may enter</strong>, no line of communication runs through it. The boundary falls back on turns 3 and 4, and these hexes come into play.</dd>
+        <dt>Reinforcements and withdrawals</dt>
+        <dd>Some units <strong>arrive later</strong>, at the start of their side's turn, on the hex where they arrived in 1941 (lit; if it cannot take them, the nearest one that can). Some are <strong>withdrawn</strong> by their high command: they leave the map, do not count as lost and are never rebuilt. A unit that has not arrived yet cannot be rebuilt either. Chart B (the turns) lists who comes and who goes.</dd>
         <dt>Combat</dt>
-        <dd>Attackers' strength ÷ defender's strength = the odds (rounded down; 6:1 at most, below 1:1 no effect). One column to the left for a defender in forest, in a major city or (Russian) in a fortified line, and when every attacker is across a river; Moscow counts two. Roll on the combat results table.</dd>
+        <dd><ol>
+          <li><strong>Ratio</strong> = attackers' strength ÷ defender's strength; for a German attack on turn 1, multiplied first by ×2 (see German offensive power). Take the column it reaches: 1:2, 1:1, 3:2, 2:1, 3:1, 4:1, 6:1. <strong>Below 1:2: no attack.</strong></li>
+          <li><strong>Shifts to the left</strong>, one column each: forest, major city, a fortified line held by the Russians (held by the Germans: only in a forest), a <strong>narrow</strong> water obstacle (river, canal, dam crossing) with every attacker across it. A <strong>wide</strong> one (reservoir or lake over 1 km): two. Moscow's garrison: one more.</li>
+          <li>Shift first, then cap at 6:1: 9:1 and 12:1 count one and two columns beyond it.</li>
+          <li>Roll the die: the higher, the better for the attacker. <strong>DR</strong>: the defender retreats 1 hex. <strong>DRL</strong>: it loses a step and retreats 2. <strong>EX</strong>: it loses a step and holds; the attackers lose as much.</li>
+          <li><strong>Routed</strong> (a starred result, or a spent defender that retreats): no zone of control, cannot attack, defends at half. It rallies at the end of its side's turn, in communication and out of contact.</li>
+        </ol></dd>
+        <dt>Dams and inundations</dt>
+        <dd>When the enemy comes near a dam, the side holding it may <strong>blow</strong> it or let the water out: a dispatch asks at the start of its turn or of the enemy's combat phase. A blown dam loses its crossing <strong>for good, for both sides</strong>: across it, two columns instead of one. Water let out makes an <strong>inundated sector</strong>: two columns while it lasts. Both are marked on the map.</dd>
         <dt>Supply and fatigue</dt>
-        <dd>A unit cut off from its map edge (red dashed frame in the supply layer) gains 3 fatigue a turn; fighting tires too. Level 2 (exhausted) attacks at half strength; level 3 (broken) cannot attack and defends at half. Resting, the rear and the cities bring it down.</dd>
+        <dd>A unit cut off from its map edge (red dashed frame in the supply layer) gains 3 fatigue a turn; fighting tires too. Level 2 (exhausted) attacks at half strength; level 3 (spent) cannot attack, defends at half and is routed if it retreats. Resting, the rear and the cities bring it down.</dd>
+        <dt>German offensive power</dt>
+        <dd>The German offensive is strongest when Typhoon opens: on <strong>turn 1</strong> every German attack multiplies its ratio by <strong>×2</strong> (the ammunition and fuel stocked before the operation). From turn 2 on: ×1. The counters and the defence are not affected; the battle panel shows it as a grey badge.</dd>
         <dt>Mud and winter</dt>
         <dd>Turns 3–4, mud: one hex per move except by rail, panzers attack at half. Turns 8–9, winter: Germans without winter clothing gain 2 fatigue a turn outside the towns.</dd>
         <dt>Victory</dt>
-        <dd>Cities are worth points: Moscow 5, Tula 3, Smolensk 3, any other 1. <strong>Campaign</strong>: after turn 9 the Russian points are compared with December 1941 (Moscow, Tula, Ryazan: 9): more is a Russian win, fewer a German one, equal the historical result. <strong>Introductory scenario Vyazma and Bryansk</strong>: the comparison comes after turn 2, with 17 October 1941 (Moscow, Tula, Ryazan, Mozhaisk: 10). <strong>Introductory scenario The counter-blow before Moscow</strong>: after turn 9, with 15 December 1941 (9), as the campaign; the Russians start with exactly these 9 points. Germans holding Moscow at the end win outright.</dd>
+        <dd>Cities are worth points: Moscow 5, Tula 3, Smolensk 3, any other 1. <strong>Campaign</strong>: after turn 9 the Russian points are compared with December 1941 (Moscow, Tula, Ryazan, Kalinin, Klin, Yelets, Torzhok: 13): more is a Russian win, fewer a German one, equal the historical result. <strong>Introductory scenario Vyazma and Bryansk</strong>: the comparison comes after turn 2, with 17 October 1941 (Moscow, Tula, Ryazan, Mozhaisk, Klin, Yelets, Torzhok, Kursk: 14). <strong>Introductory scenario The counter-blow before Moscow</strong>: after turn 9, with mid-December 1941 (13), as the campaign; the Russians start with 10 points (Moscow, Tula, Ryazan, Torzhok). Germans holding Moscow at the end win outright.</dd>
       </dl>
       <h3>4 · Tutorial</h3>
       <p>The two introductory scenarios, against the computer, <strong>teach you while you play</strong>.</p>
@@ -391,10 +406,11 @@
       <div id="help_body_zh" class="help_zh help_short" style="display: none;">
       <h3>一 · 一回合怎么打</h3>
       <p>完整会战共 9 回合（1941 年 10 月 2 日至 12 月 15 日），入门剧本只打其中两个回合。德军先走，苏军后走，每方四个阶段（12 月 5 日的入门剧本从苏方第 8 回合开始，德方没有第 8 回合）。右上角的面板会提示现在该做什么；做完先勾选面板里“不再移动”这类选项，再点随后出现的带箭头的按钮。</p>
+      <p>目前只能<strong>对战电脑</strong>：双人对战正随新地图整编，<strong>暂不开放</strong>。</p>
       <ol>
-        <li><strong>补充兵员</strong>：在点亮的格子里放回被消灭的部队，或把减员部队补成满编。再点一次刚操作的格子可以撤销这一步。</li>
+        <li><strong>补充兵员</strong>：在点亮的格子里放回被消灭的部队，或把减员部队补成满编。（苏军先放本回合到达的部队。）再点一次刚操作的格子可以撤销这一步。</li>
         <li><strong>特殊移动</strong>：德军只有摩托化军能动；苏军只有开始时就在铁路上的部队能沿铁路机动。</li>
-        <li><strong>战斗</strong>：先宣告本回合的全部战斗——点要进攻的敌军，相邻且能进攻的己方部队会自动编入，兵力比随即算出；不想让哪支参加，就点它一下撤出，再点一次重新编入；然后按 <i class="fa fa-plus-circle" aria-hidden="true"></i>。宣告完后逐场掷骰结算。</li>
+        <li><strong>战斗</strong>：先宣告本回合的全部战斗——点要进攻的敌军，相邻且能进攻的己方部队会自动编入，战斗力比随即算出；不想让哪支参加，就点它一下撤出，再点一次重新编入；然后按 <i class="fa fa-plus-circle" aria-hidden="true"></i>。宣告完后逐场掷骰结算。</li>
         <li><strong>移动</strong>：所有部队都能移动，特殊移动里动过的也行。</li>
       </ol>
       <h3>二 · 怎么操作</h3>
@@ -408,15 +424,29 @@
       <h3>三 · 必须懂的机制</h3>
       <dl>
         <dt>控制区</dt>
-        <dd>部队周围的 6 个格子。进入敌方控制区必须停下；撤退不能停在敌方控制区里。一格只能有一支部队。</dd>
+        <dd>部队周围的 6 个格子。进入敌方控制区必须停下；撤退不能停在敌方控制区里。一格只能有一支部队。溃散的部队没有控制区。</dd>
+        <dt>灰色斜线格</dt>
+        <dd>北方集团军群的地段：<strong>任何部队都不能进入</strong>，交通线也不能通过。第 3、4 回合分界线向西北退开，这些格逐步开放。</dd>
+        <dt>增援和撤下</dt>
+        <dd>有些部队<strong>后到</strong>：在本方回合开始时，到达 1941 年它到达的那一格（亮起；那一格放不下时，放最近能放的格）。有些部队被上级<strong>撤下</strong>：离开地图，不算损失，也不能重建。还没到的部队同样不能重建。哪一回合谁到、谁撤，见图表 B 的回合记录。</dd>
         <dt>战斗</dt>
-        <dd>进攻方兵力合计 ÷ 守方兵力 = 兵力比（向下取整，最高 6:1，低于 1:1 无效）。守方在森林、大城市或（苏军）筑垒地带里，以及进攻方全部隔河进攻时，兵力比各左移一栏；莫斯科算两栏。掷骰查战斗结果表。</dd>
+        <dd><ol>
+          <li><strong>战斗力比</strong> = 攻方合计 ÷ 守方；第 1 回合德军进攻，先乘 ×2（见“德军攻势力”）。取不超过它的那一栏：1:2、1:1、3:2、2:1、3:1、4:1、6:1。<strong>不到 1:2 不能进攻。</strong></li>
+          <li><strong>左移</strong>，各一栏：森林、大城市、苏军守的筑垒地带（德军守的只算林中的）、攻方全部隔着<strong>窄水障碍</strong>（河流、运河、坝上通道）。<strong>宽水障碍</strong>（宽 1 公里以上的水库、湖泊）左移两栏。莫斯科守军再左移一栏。</li>
+          <li>先移栏，再封顶：9:1、12:1 分别算 6:1 右边一栏、两栏，移完最高 6:1。</li>
+          <li>掷骰：点数越大对攻方越好。<strong>DR</strong> 守方后撤 1 格；<strong>DRL</strong> 损失 1 级、后撤 2 格；<strong>EX</strong> 守方损失 1 级、原地不退，攻方损失同等战斗力。</li>
+          <li><strong>击溃</strong>（表里带 * 的结果，或力竭的守方撤退）：没有控制区，不能进攻，防守减半。本方回合结束时，在交通线上、不与敌军相邻就收拢。</li>
+        </ol></dd>
+        <dt>水坝和淹没地段</dt>
+        <dd>敌军接近水坝时，守坝的一方可以<strong>爆破</strong>水坝或放水：本方回合开始或敌方战斗阶段开始时，文书会请示。坝被爆破后，坝上通道<strong>永久毁坏，双方都不能用</strong>：经坝上进攻从左移一栏变成两栏。放水形成<strong>淹没地段</strong>，淹没期间左移两栏。两者都在地图上标出。</dd>
         <dt>补给与疲劳</dt>
-        <dd>和己方地图边缘断了联系的部队（补给图层里的红色虚线框）每回合疲劳 +3；打仗也会疲劳。第 2 级（疲惫）进攻减半，第 3 级（崩溃）不能进攻、防守减半。原地休整、待在后方或城市里可以恢复。</dd>
+        <dd>和己方地图边缘断了联系的部队（补给图层里的红色虚线框）每回合疲劳 +3；打仗也会疲劳。第 2 级（疲惫）进攻减半，第 3 级（力竭）不能进攻、防守减半，一撤退就被击溃。原地休整、待在后方或城市里可以恢复。</dd>
+        <dt>德军攻势力</dt>
+        <dd>“台风”战役发起时德军攻势最猛：<strong>第 1 回合</strong>德军每次进攻，战斗力比乘以 <strong>×2</strong>（战役发起前储备了弹药、油料）。第 2 回合起 ×1。算子数字和防守不受影响；战斗面板上是灰色标签。</dd>
         <dt>泥泞与冬季</dt>
         <dd>第 3、4 回合泥泞：除铁路机动外每次只走 1 格，装甲部队进攻减半。第 8、9 回合冬季：没有冬装的德军在城外每回合疲劳 +2。</dd>
         <dt>胜负</dt>
-        <dd>城市有胜利点：莫斯科 5，图拉 3，斯摩棱斯克 3，其他各 1。<strong>完整会战</strong>：第 9 回合结束后，把苏军的点数和 1941 年 12 月的实际情况（莫斯科、图拉、梁赞，9 点）比：多于 9 点苏军胜，少于 9 点德军胜，相等是历史结果。<strong>入门剧本“维亚济马—布良斯克合围”</strong>：第 2 回合结束后就比，对照 1941 年 10 月 17 日的实际情况（莫斯科、图拉、梁赞、莫扎伊斯克，10 点）。<strong>入门剧本“莫斯科城下的反突击”</strong>：和完整会战一样，第 9 回合结束后对照 1941 年 12 月 15 日（9 点）；苏军开局正好是这 9 点。德军守住莫斯科到最后就是德军决定性胜利。</dd>
+        <dd>城市有胜利点：莫斯科 5，图拉 3，斯摩棱斯克 3，其他各 1。<strong>完整会战</strong>：第 9 回合结束后，把苏军的点数和 1941 年 12 月的实际情况（莫斯科、图拉、梁赞、加里宁、克林、叶列茨、托尔若克，13 点）比：多于 13 点苏军胜，少于 13 点德军胜，相等是历史结果。<strong>入门剧本“维亚济马—布良斯克合围”</strong>：第 2 回合结束后就比，对照 1941 年 10 月 17 日的实际情况（莫斯科、图拉、梁赞、莫扎伊斯克、克林、叶列茨、托尔若克、库尔斯克，14 点）。<strong>入门剧本“莫斯科城下的反突击”</strong>：和完整会战一样，第 9 回合结束后对照 1941 年 12 月中旬（13 点）；苏军开局 10 点（莫斯科、图拉、梁赞、托尔若克）。德军守住莫斯科到最后就是德军决定性胜利。</dd>
       </dl>
       <h3>四 · 教程</h3>
       <p>两个入门剧本（对战电脑）<strong>一边打一边教</strong>。</p>

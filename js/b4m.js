@@ -456,6 +456,7 @@ let b4mUnits = [
     combatReduced: 4,
     movement: 4,
     strength: "full",
+    name: { en: "Higher Command XXXV", zh: "第 35 高级指挥部", ru: "35-е высшее командование особого назначения", de: "Höheres Kommando z.b.V. XXXV" },
   },
   {
     id: "g7",
@@ -529,7 +530,8 @@ let b4mUnits = [
     army: "german",
     type: "infantry",
     size: "XXX",
-    combatFull: 6,
+    // 7-3 from turn 1 (DECISIONS 2026-11-29, second group ③: four divisions and the 900th Lehr Brigade in December)
+    combatFull: 7,
     combatReduced: 3,
     movement: 4,
     strength: "full",
@@ -551,8 +553,9 @@ let b4mUnits = [
     army: "german",
     type: "infantry",
     size: "XXX",
-    combatFull: 5,
-    combatReduced: 2,
+    // 6-3 from turn 1 (DECISIONS 2026-11-29, second group ③: the 26th, 6th and 110th Divisions from 17 November)
+    combatFull: 6,
+    combatReduced: 3,
     movement: 4,
     strength: "full",
   },
@@ -577,8 +580,10 @@ let b4mUnits = [
     combatReduced: 2,
     movement: 4,
     strength: "full",
+    name: { en: "Higher Command XXXIV", zh: "第 34 高级指挥部", ru: "34-е высшее командование особого назначения", de: "Höheres Kommando z.b.V. XXXIV" },
   },
   {
+    // the id stays g42; the unit is the XLIII Corps (Heinrici): the XLII Corps was in the Crimea (research/dec5_final.md, B.2)
     id: "g42",
     pos: 21,
     army: "german",
@@ -588,8 +593,9 @@ let b4mUnits = [
     combatReduced: 2,
     movement: 4,
     strength: "full",
+    name: { en: "XLIII Corps", zh: "第 43 军", ru: "43-й армейский корпус", de: "XXXXIII. Armeekorps" },
   },
-  // Winter counteroffensive: Stavka reserves committed on turn 8
+  // The two cavalry corps (they arrive on turns 2 and 4: js/mapdata.js, unitEvents; their names change on the way)
   {
     id: "s1gc",
     pos: 0,
@@ -614,6 +620,62 @@ let b4mUnits = [
     movement: 6,
     strength: "full",
   },
+  // The full map (talk 15; research/geo/units/catalog.json): the 22nd and 31st Armies north of the old map, the
+  // Yermakov Operational Group on the southern edge, the Kostenko Operational Group of December. The operational
+  // groups, and the cavalry corps under the names they bore on the way (TITLE_ART), are on a sheet of their own.
+  {
+    id: "s22",
+    pos: 17,
+    army: "soviet",
+    type: "infantry",
+    size: "XXXX",
+    combatFull: 8,
+    combatReduced: 4,
+    movement: 4,
+    strength: "full",
+  },
+  {
+    // on turn 3 it comes back as the Vatutin Operational Group, renamed the 31st Army on turn 4 (js/mapdata.js, unitEvents)
+    id: "s31",
+    pos: 18,
+    army: "soviet",
+    type: "infantry",
+    size: "XXXX",
+    combatFull: 8,
+    combatReduced: 4,
+    movement: 4,
+    strength: "full",
+  },
+  {
+    // 8-4 (DECISIONS 2026-11-30, Q7); 33,562 men on 28 September (Lopukhovsky)
+    id: "sErm",
+    pos: 0,
+    sheet: "soviets_groups",
+    army: "soviet",
+    type: "infantry",
+    size: "XXXX",
+    combatFull: 8,
+    combatReduced: 4,
+    movement: 4,
+    strength: "full",
+    men: 33562,
+    name: { en: "Yermakov Operational Group", zh: "叶尔马科夫战役集群", ru: "Оперативная группа Ермакова", de: "Operative Gruppe Jermakow" },
+  },
+  {
+    // reduced when it arrives (DECISIONS 2026-11-29 ④, 2026-11-30); about 20,000 men about 5 December (Bagramyan)
+    id: "sKos",
+    pos: 2,
+    sheet: "soviets_groups",
+    army: "soviet",
+    type: "cavalry",
+    size: "XXX",
+    combatFull: 4,
+    combatReduced: 2,
+    movement: 6,
+    strength: "reduced",
+    men: 2e4,
+    name: { en: "Kostenko Operational Group", zh: "科斯坚科战役集群", ru: "Оперативная группа Костенко", de: "Operative Gruppe Kostenko" },
+  },
 ];
 // Where the units stand on 2 October (js/mapdata.js, deploy.campaign: [x, y, strength, fatigue]); the copy below is taken
 // after this, so a new game starts from the same set-up. A fatigue of 0 is not written (the units have no fatigue yet).
@@ -628,11 +690,11 @@ const b4mDefaultUnits = JSON.parse(JSON.stringify(b4mUnits));
 let LAST_TURN = 9;
 const WINTER_START = 8,
   MAX_PARTISANS = 6,
+  // What the Russian reinforcement step brings besides the units (their arrivals are in js/mapdata.js, unitEvents):
+  // turn 3 the NKVD brigade (a command decision); the ski battalions and the partisan bands of the winter
   SPECIAL_ARRIVALS = {
-    // turn 3: the NKVD brigade (a command decision)
     3: {},
-    4: { units: ["s1sh"] },
-    8: { units: ["s1gc", "s2gc"], ski: 3, partisans: 2 },
+    8: { ski: 3, partisans: 2 },
     9: { partisans: 1 },
   };
 let partisans = [],
@@ -641,19 +703,210 @@ let partisans = [],
 function isWinterTurn() {
   return currentTurn.turn >= WINTER_START;
 }
-function arrivalTurnOf(e) {
-  for (const t in SPECIAL_ARRIVALS)
-    if ((SPECIAL_ARRIVALS[t].units || []).indexOf(e) > -1) return Number(t);
-  return 0;
-}
-// The Guards cavalry corps arrive on turn 8 of the campaign; in the scenario of 5 December they are in the line already
-function cavalryStillToArrive() {
-  return (SPECIAL_ARRIVALS[WINTER_START].units || []).some(function (id) {
-    const u = b4mUnits.find(function (e) {
-      return e.id === id;
-    });
-    return u && !u.position && !u.absent;
+// ---------------------------------------------------------------- Arrivals, withdrawals and renamings
+// js/mapdata.js, unitEvents (research/geo/units/arrivals.json; full-map talk 15): each by scenario, turn and the side
+// whose turn it begins. A unit arrives on its entry hexes (B4M_MAP.entries) with the strength and fatigue of its
+// arrival; a withdrawn unit leaves the map: it is not destroyed (no losses) and is never rebuilt; a renamed unit keeps
+// its strength and fatigue. unit.title is the event whose name the unit bears now (saved with the game).
+const UNIT_EVENTS = B4M_MAP.unitEvents || [];
+function unitEventsAt(kind, turn, side) {
+  return UNIT_EVENTS.filter(function (ev) {
+    return ev.kind === kind && ev.turn === turn && (!side || ev.side === side) && ev.scenarios.indexOf(scenarioId) > -1;
   });
+}
+function unitById(id) {
+  return (
+    b4mUnits.find(function (u) {
+      return u.id === id;
+    }) || null
+  );
+}
+// The last turn a unit arrives on in this scenario (0: it does not arrive). Until then it cannot be rebuilt.
+function arrivalTurnOf(id) {
+  let t = 0;
+  for (const ev of UNIT_EVENTS) "arrive" === ev.kind && ev.unit === id && ev.scenarios.indexOf(scenarioId) > -1 && (t = Math.max(t, ev.turn));
+  return t;
+}
+// The units arriving at the start of this side's turn that are not on the map yet
+function arrivalsDue(turn, side) {
+  return unitEventsAt("arrive", turn, side).filter(function (ev) {
+    const u = unitById(ev.unit);
+    return u && !u.position;
+  });
+}
+// A scenario that begins on 2 October: a Russian unit not on the map that never arrives in it is out of it (absent)
+function markAbsentUnits() {
+  for (const u of b4mUnits) (u.absent = !u.position && "soviet" === u.army && !arrivalTurnOf(u.id)), delete u.title, delete u.arrived;
+}
+// The name of the unit or of the event, in the language of the page
+function eventUnitName(ev) {
+  return ev.name ? L(ev.name.en, ev.name.zh) : unitName(unitById(ev.unit));
+}
+function eventPlace(ev) {
+  return ev.place ? L(ev.place.en, ev.place.zh) : "";
+}
+// Where an arriving unit may be put: its entry hexes that hold no unit, are not a city held by the enemy and are in the
+// game this turn (next to the enemy as well: the units came where they came). When none will do, the nearest hexes
+// that would take a replacement of its side: in communication, out of the enemy's zone of control (and, while the
+// Germans set up, not a black cross).
+function entryHexes(u) {
+  const usable = function (h) {
+      return (
+        h &&
+        "off" !== h.terrain &&
+        !lookupUnit(h) &&
+        !(h.city && "none" !== h.city && h.control && h.control !== u.army) &&
+        !("setup" === currentTurn.phase && h.germanStart)
+      );
+    },
+    own = (B4M_MAP.entries[u.id] || [])
+      .map(function (p) {
+        return grid.get({ x: p[0], y: p[1] });
+      })
+      .filter(usable);
+  if (own.length || !(B4M_MAP.entries[u.id] || []).length) return own;
+  const at = B4M_MAP.entries[u.id].map(function (p) {
+      return grid.get({ x: p[0], y: p[1] });
+    }),
+    far = function (h) {
+      return Math.min.apply(
+        null,
+        at.map(function (a) {
+          return a.distance(h);
+        }),
+      );
+    },
+    near = b4mGrid
+      .map(function (e) {
+        return grid.get({ x: e.x, y: e.y });
+      })
+      .filter(function (h) {
+        return usable(h) && !isEZOC(h, u.army);
+      })
+      .sort(function (a, b) {
+        return far(a) - far(b) || a.y - b.y || a.x - b.x;
+      }),
+    out = [];
+  for (const h of near) {
+    if (out.length && far(h) > far(out[0])) break;
+    isInCommunication(h, u.army) && out.push(h);
+  }
+  return out;
+}
+// An arriving unit takes the strength, fatigue and name of its arrival; it begins its turn with that fatigue
+// (processTurnFatigue leaves it as it is)
+function prepareArrival(ev) {
+  const u = unitById(ev.unit);
+  if (!u) return null;
+  ((u.absent = !1), (u.strength = ev.strength || "full"), (u.fatigue = ev.fatigue || 0), (u.ski = !1), (u.fought = !1), (u.moved = !1), (u.arrived = currentTurn.turn));
+  ev.name ? (u.title = ev.id) : delete u.title;
+  return u;
+}
+function placeUnitOn(u, h) {
+  const c = hexCenterPx(h);
+  ((u.position = { x: h.x, y: h.y }), drawUnit(board, u, c.x - 30, c.y - 30));
+}
+// A withdrawn unit leaves the map without a loss and stays out of the game (the dispatch says why)
+function withdrawUnit(u) {
+  if (u.position) {
+    const c = hexCenterPx(grid.get(u.position));
+    (clearUnit(board, u, c.x - 40, c.y - 40), countersHighlights.clearRect(c.x - 40, c.y - 40, 80, 80));
+  }
+  ((u.position = null), (u.absent = !0), (u.fought = !1), (u.moved = !1), delete u.arrived);
+}
+// At the start of a side's turn: the withdrawals, then the renamings; the Germans' arrivals are put on the map at once
+// (the Russians place theirs in the reinforcement step). One banner tells what changed; a withdrawal has its dispatch.
+// Done once: decisions.unitEvents[event id] = the turn.
+function unitEventsAtTurnStart(side) {
+  const turn = currentTurn.turn,
+    done = decisions.unitEvents || (decisions.unitEvents = {}),
+    fresh = function (ev) {
+      return !done[ev.id] && ((done[ev.id] = turn), !0);
+    },
+    lines = [],
+    gone = [];
+  for (const ev of unitEventsAt("withdraw", turn, side).filter(fresh)) {
+    const u = unitById(ev.unit);
+    if (!u || u.absent) continue;
+    const name = unitName(u),
+      was = !!u.position;
+    (withdrawUnit(u), gone.push({ ev: ev, name: name, onMap: was }), lines.push(L("Withdrawn: ", "撤下：") + name));
+  }
+  for (const ev of unitEventsAt("rename", turn, side).filter(fresh)) {
+    const u = unitById(ev.unit);
+    if (!u || u.absent) continue;
+    const before = unitName(u);
+    ((u.title = ev.id), lines.push(L("New designation: " + before + " → " + unitName(u), "番号变更：" + before + " → " + unitName(u))), redrawUnit(u));
+  }
+  for (const ev of arrivalsDue(turn, side).filter(fresh)) {
+    const u = prepareArrival(ev);
+    if (!u) continue;
+    if ("german" === side) {
+      const h = entryHexes(u)[0];
+      if (!h) continue;
+      placeUnitOn(u, h);
+    }
+    lines.push(arrivalLine(ev));
+  }
+  lines.length && unitEventsBanner(side, lines);
+  gone.length && showWithdrawalDispatches(side, gone);
+  return lines;
+}
+function arrivalLine(ev) {
+  const u = unitById(ev.unit),
+    p = eventPlace(ev);
+  return (
+    L("Arrives: ", "到达：") +
+    unitName(u) +
+    (p ? L(" at " + p, "，" + p) : "") +
+    L("full" === u.strength ? " (full strength" : " (reduced", "full" === u.strength ? "（满编" : "（减员") +
+    (u.fatigue ? L(", fatigue " + u.fatigue + ")", "，疲劳 " + u.fatigue + "）") : L(")", "）"))
+  );
+}
+// The banner of the changes in the order of battle, in the style of each side's staff
+function unitEventsBanner(side, lines) {
+  showEventBanner(
+    '<small class="banner_kicker">' +
+      ("soviet" === side ? "Изменения в боевом составе" : "Änderung der Kriegsgliederung") +
+      '</small><img src="img/' +
+      side +
+      '_marker.png" />' +
+      L("Changes in the order of battle", "战斗编成变更") +
+      "<span>" +
+      lines.join("<br>") +
+      "</span>",
+    9e3,
+  );
+}
+// The name a unit bore on a turn of this scenario (before that turn's events: "before"), in the language of the page
+function unitNameAt(id, turn, before) {
+  let ev = null;
+  for (const x of UNIT_EVENTS)
+    x.unit === id && x.name && (before ? x.turn < turn : x.turn <= turn) && x.scenarios.indexOf(scenarioId) > -1 && (!ev || x.turn >= ev.turn) && (ev = x);
+  return ev ? L(ev.name.en, ev.name.zh) : unitName(unitById(id), !0);
+}
+// The units arriving this turn, named for a dispatch ("the 10th Army and the Kostenko Operational Group")
+function arrivalsNamed(turn, side) {
+  const evs = arrivalsDue(turn, side),
+    list = function (names, comma, and) {
+      return names.length > 1 ? names.slice(0, -1).join(comma) + and + names[names.length - 1] : names[0] || "";
+    };
+  return L(
+    list(
+      evs.map(function (ev) {
+        return "the " + (ev.name ? ev.name.en : unitName(unitById(ev.unit)));
+      }),
+      ", ",
+      " and ",
+    ),
+    list(
+      evs.map(function (ev) {
+        return ev.name ? ev.name.zh : unitNameZh(unitById(ev.unit));
+      }),
+      "、",
+      "和",
+    ),
+  );
 }
 // Soviet party-history collections of the 1960s record detachments fighting behind the German lines since
 // the summer of 1941, among them the Klintsy detachment west of Bryansk (fighting since 20 August) and the
@@ -694,7 +947,7 @@ function stayBehindHex(key) {
         return grid.get({ x: e.x, y: e.y });
       })
       .filter(function (e) {
-        return "forest" === e.terrain && !lookupUnit(e) && !partisanAt(e) && !isEZOC(e, "soviet") && town.distance(e) <= 2;
+        return forestHex(e) && !lookupUnit(e) && !partisanAt(e) && !isEZOC(e, "soviet") && town.distance(e) <= 2;
       })
       .sort(function (e, t) {
         return town.distance(e) - town.distance(t);
@@ -730,7 +983,14 @@ function raiseStayBehind() {
   return notes;
 }
 function hasReinforcementStep(e) {
-  return !!SPECIAL_ARRIVALS[e] || partisans.length > 0 || stayBehindPending.length > 0;
+  return (
+    !!SPECIAL_ARRIVALS[e] ||
+    partisans.length > 0 ||
+    stayBehindPending.length > 0 ||
+    UNIT_EVENTS.some(function (ev) {
+      return ev.turn === e && "soviet" === ev.side && ev.scenarios.indexOf(scenarioId) > -1;
+    })
+  );
 }
 function hasPartisan(e) {
   return (
@@ -977,6 +1237,51 @@ function getCommTopology() {
     );
   return (commTopology = { hexes: e, neighbors: t });
 }
+// ---------------------------------------------------------------- The boundary of Army Group North
+// North-west of the map lay the sector of Army Group North; the boundary between the army groups moved during the
+// battle (js/mapdata.js, offTurns: the line of 2 October for turns 1-2, that of 17 October for turn 3, the line from
+// 29 October on), so a few hexes of the north edge are out of the game on some turns only. On a turn they are "off"
+// like the hexes beyond the edge of the map: no unit enters them, no line of communication runs through them; their
+// own terrain comes back when the boundary has moved away. (The hexes out of the game on every turn are "off" in the
+// map data itself.) The list of each turn only grows smaller, so no unit ever stands on a hex that goes out of play.
+const TURN_OFF = (B4M_MAP.offTurns || []).filter(function (o) {
+    return !o.record;
+  }),
+  TURN_OFF_LAND = new Map();
+for (const o of TURN_OFF)
+  for (const p of o.hexes) {
+    const k = p[0] + "," + p[1],
+      d = b4mGrid.find(function (h) {
+        return h.x === p[0] && h.y === p[1];
+      });
+    d && "off" !== d.terrain && TURN_OFF_LAND.set(k, { data: d, hex: grid.get({ x: p[0], y: p[1] }), land: d.terrain });
+  }
+let turnOffKey = null;
+// the "x,y" keys of the hexes out of the game on that turn only (turn 0, before a game, counts as turn 1)
+function turnOffHexes(turn) {
+  const t = Math.max(1, turn || 0),
+    s = new Set();
+  for (const o of TURN_OFF)
+    if (o.turns.indexOf(t) > -1)
+      for (const p of o.hexes) {
+        const k = p[0] + "," + p[1];
+        TURN_OFF_LAND.has(k) && s.add(k);
+      }
+  return s;
+}
+// puts the hexes of the boundary in or out of the game for the turn (called whenever the turn is set)
+function applyTurnOff(turn) {
+  const off = turnOffHexes(turn),
+    key = Array.from(off).sort().join(";");
+  if (key === turnOffKey) return;
+  turnOffKey = key;
+  for (const [k, e] of TURN_OFF_LAND) {
+    const t = off.has(k) ? "off" : e.land;
+    ((e.data.terrain = t), e.hex && (e.hex.terrain = t));
+  }
+  commTopology = null;
+}
+applyTurnOff(1);
 function communicationMap(e, t) {
   const n = "german" === e ? "soviet" : "german",
     { hexes: i, neighbors: o } = getCommTopology(),
@@ -1012,6 +1317,8 @@ function communicationMap(e, t) {
     for (const n of o.get(e)) c.has(n) || !s(n) || (c.set(n, t + 1), d.push(n));
   }
   return function (t) {
+    // a hex out of the game this turn (the sector of Army Group North) is in nobody's communication
+    if (!o.has(t.x + "," + t.y)) return !1;
     if (t[l]) return !0;
     const n = t.x + "," + t.y;
     if ("soviet" === e && a.has(n)) return !0;
@@ -1043,7 +1350,9 @@ function supplyContext() {
 // November. For Typhoon the army group laid in depots at Gomel, Roslavl, Smolensk and Vitebsk (K. Reinhardt,
 // Die Wende vor Moskau, 1972); to fill them it needed 27 trains a day in September and 29 in October, and got 22
 // at the end of September and in October, 20 in November. On the map Smolensk and Roslavl are railheads from the
-// start (Gomel and Vitebsk lie off it); the converted line was used as far as Vyazma from 23 October 1941. A German
+// start (Gomel and Vitebsk lie off it); the converted line was used as far as Vyazma from 23 October 1941, the 2nd
+// Army unloaded at Bryansk from 21 October, Orel was a forward base once the mud had frozen, and in December Kursk
+// was the only railhead of the 2nd Army (research/fullmap_railheads.md: turns 4, 4, 5 and 8). A German
 // unit too far from a railhead cannot recover fatigue; while Smolensk is lost or cut off, no German unit recovers
 // and the Germans get no replacements.
 // The railheads are the cities with a railhead in js/mapdata.js, in its order: the supply base (Smolensk), the depots
@@ -1127,13 +1436,65 @@ function moscowAirUmbrella(hex) {
   const m = grid.get(MOSCOW);
   return !moscowRuined() && "soviet" === m.control && m.distance(hex) <= 2;
 }
-// The cover a unit finds against the enemy aircraft: forests, towns and, for the Russians, the defence lines
-// hide it (1); major cities and, for the Russians, the air defence of Moscow within 2 hexes of it (the 6th
-// Fighter Corps and the guns) protect it better (2); the Russian garrison of Moscow is out of their reach
+// A hex with forest: a forest, or a fortified line in a forest (the map data keep the land under a line: under).
+// Out of combat such a line counts as forest for both sides: movement, cover from the aircraft, the partisans. In
+// combat it counts as forest for a German defender; a Russian one has the line itself, one column, not added to the
+// forest (DECISIONS 2026-11-29, plan B).
+function forestHex(hex) {
+  return !!hex && ("forest" === hex.terrain || ("fortification" === hex.terrain && "forest" === hex.under));
+}
+// ---------------------------------------------------------------- Water obstacles
+// An edge of a hex may be a narrow water obstacle (a river, the canal, a narrow reach of a reservoir: river), a wide
+// one (a reservoir or a lake more than 1 km wide: wide), a dam crossing (the road over a dam: dam, B4M_MAP.dams) or
+// part of an inundated sector (B4M_MAP.waterGroups). The dam events set the state of the dams and inundations:
+//   decisions.dams[id]                         the dam has been blown: its crossing is gone for good
+//   decisions.floods[group] = { from, to }     the sector is under water from turn "from" to turn "to"
+// With neither of them every dam stands and nothing is under water.
+// The columns a modifier of a battle moves the odds left; every one not named here moves them one column.
+const MODIFIER_COLUMNS = { wide: 2, flood: 2 };
+function damBlown(id) {
+  return !!(decisions && decisions.dams && decisions.dams[id]);
+}
+function floodedEdge(hex, dir) {
+  const f = decisions && decisions.floods,
+    groups = B4M_MAP.waterGroups || {};
+  if (!f) return !1;
+  for (const g in f) {
+    const s = f[g];
+    if (!s || !groups[g] || currentTurn.turn < s.from || currentTurn.turn > s.to) continue;
+    if (
+      groups[g].some(function (e) {
+        return e[0] === hex.x && e[1] === hex.y && e[2] === dir;
+      })
+    )
+      return !0;
+  }
+  return !1;
+}
+// the water an attack crosses on this edge of the defender's hex (dir: the side of the attacker):
+// "flood", "dam", "wide", "river" or null (no water)
+function waterKind(hex, dir) {
+  if (floodedEdge(hex, dir)) return "flood";
+  const id = hex.dam && hex.dam[dir],
+    dam = id && B4M_MAP.dams ? B4M_MAP.dams[id] : null;
+  // a dam crossing counts as narrow water; once the dam is blown, as the water it held back
+  if (dam && dam.passage) return damBlown(id) ? (dam.wide ? "wide" : "river") : "dam";
+  if (hex.wide && hex.wide.indexOf(dir) > -1) return "wide";
+  return hex.river && hex.river.indexOf(dir) > -1 ? "river" : null;
+}
+// the columns the odds move left for an attack across this edge: 0, 1 or 2
+function waterShift(hex, dir) {
+  const k = waterKind(hex, dir);
+  return k ? MODIFIER_COLUMNS[k] || 1 : 0;
+}
+// The cover a unit finds against the enemy aircraft: forests (a fortified line in a forest too), towns and, for
+// the Russians, the fortified lines hide it (1); major cities and, for the Russians, the air defence of Moscow
+// within 2 hexes of it (the 6th Fighter Corps and the guns) protect it better (2); the Russian garrison of Moscow
+// is out of their reach
 function airCover(army, hex) {
   if ("soviet" === army && "moscow" === hex.city && "soviet" === hex.control && !moscowRuined()) return 99;
   let c = 0;
-  ("forest" === hex.terrain || (hex.city && "none" !== hex.city) || ("soviet" === army && "fortification" === hex.terrain)) && (c = 1);
+  (forestHex(hex) || (hex.city && "none" !== hex.city) || ("soviet" === army && "fortification" === hex.terrain)) && (c = 1);
   isMajorCity(hex) && (c = 2);
   "soviet" === army && moscowAirUmbrella(hex) && (c = 2);
   return c;
@@ -1206,6 +1567,125 @@ function announceAirAttack(by, u, retreat) {
 }
 // The mark of a unit bombed in this phase: a burst with the falling bomb, and the marking of the
 // aircraft that dropped it (the black cross of the Luftwaffe or the red star of the Soviet air force)
+// ---------------------------------------------------------------- The marks of the dams (full-map talk 14)
+// The two corners of the edge of a hex on that side (flat-topped hexes: N and S edges are level)
+const EDGE_NORMALS = { N: [0, -1], NE: [0.866, -0.5], SE: [0.866, 0.5], S: [0, 1], SW: [-0.866, 0.5], NW: [-0.866, -0.5] };
+function edgePx(hex, dir) {
+  const v = EDGE_NORMALS[dir],
+    c = hexCenterPx(hex);
+  return hexCornersPx(hex)
+    .map(function (p) {
+      return { p: p, d: (p.x - c.x) * v[0] + (p.y - c.y) * v[1] };
+    })
+    .sort(function (a, b) {
+      return b.d - a.d;
+    })
+    .slice(0, 2)
+    .map(function (q) {
+      return q.p;
+    });
+}
+// one edge of each pair of hexes in a list of edges [x, y, side] (both sides of an edge are listed)
+function edgesOnce(edges) {
+  const seen = new Set();
+  return (edges || []).filter(function (e) {
+    const h = grid.get({ x: e[0], y: e[1] });
+    if (!h) return !1;
+    const m = edgePx(h, e[2]),
+      k = Math.round((m[0].x + m[1].x) / 4) + "," + Math.round((m[0].y + m[1].y) / 4);
+    return !seen.has(k) && (seen.add(k), !0);
+  });
+}
+// the sectors under water this turn, and the dams blown
+function damMarks() {
+  const out = { floods: [], dams: [] },
+    groups = B4M_MAP.waterGroups || {},
+    f = (decisions && decisions.floods) || {};
+  for (const g in f) f[g] && groups[g] && currentTurn.turn >= f[g].from && currentTurn.turn <= f[g].to && (out.floods = out.floods.concat(edgesOnce(groups[g])));
+  for (const id in (decisions && decisions.dams) || {}) {
+    const D = (B4M_MAP.dams || {})[id];
+    D && D.passage && D.edges && damBlown(id) && (out.dams = out.dams.concat(edgesOnce(D.edges)));
+  }
+  return out;
+}
+function drawDamMarks(ctx) {
+  const m = damMarks();
+  for (const e of m.floods) {
+    const h = grid.get({ x: e[0], y: e[1] });
+    drawFloodEdge(ctx, edgePx(h, e[2]));
+  }
+  for (const e of m.dams) {
+    const h = grid.get({ x: e[0], y: e[1] });
+    drawBlownDamEdge(ctx, edgePx(h, e[2]));
+  }
+}
+// The marks are drawn in red and blue pencil, as on a staff map of 1941 (style B, chosen by the user on 1 December
+// 2026): no regulation sign of the Red Army for a blown dam or an inundation has been found, only the post-war rule
+// that inundations are blue whoever made them (research: 兵棋素材/fullmap/shots_14/symbol_research)
+function edgeFrame(ends) {
+  const a = ends[0],
+    b = ends[1],
+    len = Math.hypot(b.x - a.x, b.y - a.y),
+    ux = (b.x - a.x) / len,
+    uy = (b.y - a.y) / len;
+  return { a: a, len: len, ux: ux, uy: uy, nx: -uy, ny: ux, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+}
+// a word written in pencil beside a mark (Russian, as on the map whatever the language)
+function pencilNote(ctx, text, x, y, colour) {
+  ctx.save();
+  ctx.font = "italic bold 13px 'Times New Roman', serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+  ctx.strokeText(text, x, y);
+  ctx.fillStyle = colour;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+// an inundated edge: three wavy lines of blue pencil along it, and "затопл." (inundated)
+function drawFloodEdge(ctx, ends) {
+  const g = edgeFrame(ends);
+  ctx.save();
+  ctx.strokeStyle = "rgba(30, 70, 170, 0.9)";
+  ctx.lineWidth = 1.8;
+  ctx.lineCap = "round";
+  for (const o of [-8, 0, 8]) {
+    ctx.beginPath();
+    for (let t = 0.08; t <= 0.92; t += 0.01) {
+      const d = t * g.len,
+        w = Math.sin(d / 3.2) * 2.6,
+        x = g.a.x + g.ux * d + g.nx * (o + w),
+        y = g.a.y + g.uy * d + g.ny * (o + w);
+      t < 0.085 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+  pencilNote(ctx, "затопл.", g.mx + g.nx * 20, g.my + g.ny * 20, "#1e46aa");
+}
+// a blown dam: a cross of red pencil on the middle of the edge, and "взорв." (blown)
+function drawBlownDamEdge(ctx, ends) {
+  const g = edgeFrame(ends),
+    r = 10;
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(200, 16, 46, 0.92)";
+  for (const [w, j] of [
+    [3.2, 0],
+    [1.4, 1.2],
+  ]) {
+    ctx.lineWidth = w;
+    ctx.beginPath();
+    ctx.moveTo(g.mx - r + j, g.my - r);
+    ctx.lineTo(g.mx + r, g.my + r - j);
+    ctx.moveTo(g.mx + r - j, g.my - r);
+    ctx.lineTo(g.mx - r, g.my + r + j);
+    ctx.stroke();
+  }
+  ctx.restore();
+  pencilNote(ctx, "взорв.", g.mx - g.ux * 24, g.my - g.uy * 24, "#c8102e");
+}
 function drawBombedIcon(c, x, y, by) {
   (c.save(), c.translate(x, y), c.beginPath());
   for (let k = 0; k < 16; k++) {
@@ -1253,8 +1733,8 @@ function refreshAirInfo() {
           ? L("Air: Soviet superiority", "制空权：苏军")
           : L("Air: contested", "制空权：双方争夺")) + L(" (" + g + " to " + s + ")", "（" + g + " 对 " + s + "）")),
     (e.title = L(
-      "Air strength: Luftwaffe " + g + ", Soviet air force " + s + ". In the movement phases (rail and panzer movement included) and in its retreats after combat, each unit that moves is bombed on a die roll up to the enemy strength less the cover of the most exposed hex of its march, and gains 2 fatigue at once. Cover: forest, town and, for the Russians, a defence line 1; major city and, for the Russians, within 2 hexes of Moscow 2; the Russian garrison of Moscow is never bombed. Once Moscow has fallen it is an ordinary town, without air defence.",
-      "空中力量：德国空军 " + g + "，苏联空军 " + s + "。在移动阶段（包括铁路机动和装甲部队特别移动）以及战斗后的撤退中，每支移动的部队按它这次行军中最暴露的一格计算：掷骰点数不超过“敌方空中力量减对空防护”就被炸，当场 +2 疲劳。对空防护：森林、城镇、苏军在防线上为 1；大城市、苏军在莫斯科 2 格内为 2；莫斯科城里的苏军不会被炸。莫斯科一旦陷落就只算普通城镇，没有防空。",
+      "Air strength: Luftwaffe " + g + ", Soviet air force " + s + ". In the movement phases (rail and panzer movement included) and in its retreats after combat, each unit that moves is bombed on a die roll up to the enemy strength less the cover of the most exposed hex of its march, and gains 2 fatigue at once. Cover: forest (a fortified line in a forest too), town and, for the Russians, a fortified line 1; major city and, for the Russians, within 2 hexes of Moscow 2; the Russian garrison of Moscow is never bombed. Once Moscow has fallen it is an ordinary town, without air defence.",
+      "空中力量：德国空军 " + g + "，苏联空军 " + s + "。在移动阶段（包括铁路机动和装甲部队特别移动）以及战斗后的撤退中，每支移动的部队按它这次行军中最暴露的一格计算：掷骰点数不超过“敌方空中力量减对空防护”就被炸，当场 +2 疲劳。对空防护：森林（含底下是森林的筑垒地带）、城镇、苏军在筑垒地带里为 1；大城市、苏军在莫斯科 2 格内为 2；莫斯科城里的苏军不会被炸。莫斯科一旦陷落就只算普通城镇，没有防空。",
     )));
 }
 // Moscow, Tula and Smolensk: the cities that defend as major cities (Moscow only until it has fallen)
@@ -1268,8 +1748,9 @@ function smolenskBaseLost(ctx) {
   const h = grid.get(SMOLENSK);
   return "german" !== h.control || !(ctx || supplyContext()).german(h);
 }
-// The railheads in use: Smolensk; Roslavl, the depot behind the southern half of the front; and Vyazma from turn 4
-// (RAILHEADS); each while it is German-held and in communication (for Smolensk: while the base is not lost)
+// The railheads in use (RAILHEADS): Smolensk; Roslavl, the depot behind the southern half of the front; from turn 4
+// Vyazma and Bryansk, from turn 5 Orel, from turn 8 Kursk (research/fullmap_railheads.md); each while it is
+// German-held and in communication (for Smolensk: while the base is not lost)
 function germanRailheads(ctx) {
   ctx = ctx || supplyContext();
   const heads = [];
@@ -1279,7 +1760,7 @@ function germanRailheads(ctx) {
   }
   return heads;
 }
-// the railheads in words, for the charts: "Smolensk, Roslavl, from turn 4 Vyazma"
+// the railheads in words, for the charts: "Smolensk, Roslavl, from turn 4 Bryansk, Vyazma, from turn 5 Orel …"
 function railheadsFirst(zh) {
   return RAILHEADS.filter(function (r) {
     return r.from <= 1;
@@ -1290,13 +1771,17 @@ function railheadsFirst(zh) {
     .join(zh ? "、" : ", ");
 }
 function railheadsText(zh) {
+  // the later railheads grouped by the turn they open on, in the order of the turns
+  const later = {};
+  for (const r of RAILHEADS) r.from > 1 && (later[r.from] = later[r.from] || []).push(CITIES[r.id].name[zh ? "zh" : "en"]);
   return (
     railheadsFirst(zh) +
-    RAILHEADS.filter(function (r) {
-      return r.from > 1;
-    })
-      .map(function (r) {
-        return zh ? "，第 " + r.from + " 回合起加" + CITIES[r.id].name.zh : ", from turn " + r.from + " " + CITIES[r.id].name.en;
+    Object.keys(later)
+      .sort(function (a, b) {
+        return a - b;
+      })
+      .map(function (t) {
+        return zh ? "，第 " + t + " 回合起加" + later[t].join("、") : ", from turn " + t + " " + later[t].join(", ");
       })
       .join("")
   );
@@ -1310,7 +1795,10 @@ function unitSupplyStatus(e, t) {
   if (!e || !e.position) return null;
   t = t || supplyContext();
   const n = grid.get(e.position),
-    i = "soviet" === e.army ? "the red-bordered east map edge" : "the west map edge";
+    // the edges of the full map (js/mapdata.js, sovietReplacement, germanReplacement): the Russians the north edge east of
+    // Lake Seliger, the east edge and the south edge east of Glukhov; the Germans the west edge and the south edge round Glukhov
+    i = "soviet" === e.army ? "the red-bordered north, east and south map edges" : "the west map edge and the west end of the south edge",
+    iZh = "soviet" === e.army ? "红边标出的北、东、南三面地图边缘" : "西侧地图边缘和南缘西段";
   if (t[e.army](n) && "german" === e.army) {
     // in communication, but out of reach of the truck columns from the railhead
     const d = railheadDistance(n, germanRailheads(t));
@@ -1333,10 +1821,12 @@ function unitSupplyStatus(e, t) {
         ),
       };
   }
+  // (a Russian unit in or next to a band's hex that would be cut off without it: knowledge base 9.5.3; the supply
+  // layer labels it)
   if (t[e.army](n))
     return "soviet" === e.army && nearPartisans(n) && !t.sovietNoPartisans(n)
-      ? { ok: !0, text: "Supplied by the partisans" }
-      : { ok: !0, text: "In communication with " + i };
+      ? { ok: !0, partisan: !0, text: L("Supplied by the partisans", "由游击队补给") }
+      : { ok: !0, text: L("In communication with " + i, "与" + iZh + "保持交通线") };
   const o = cityStock(n, e.army),
     r = isFullyRinged(n, e.army);
   return o && o.value > 0
@@ -1344,17 +1834,19 @@ function unitSupplyStatus(e, t) {
         ok: !1,
         siege: !0,
         ringed: r,
-        text: "Besieged: living on the city's stocks (" + o.value + "/" + CITY_STOCK_CAP[n.x + "," + n.y] + ")",
+        text: L(
+          "Besieged: living on the city's stocks (" + o.value + "/" + CITY_STOCK_CAP[n.x + "," + n.y] + ")",
+          "被围：靠城市储备维持（" + o.value + "/" + CITY_STOCK_CAP[n.x + "," + n.y] + "）",
+        ),
       }
     : {
         ok: !1,
         ringed: r,
-        text:
-          "Cut off from " +
-          i +
-          (r ? ", completely surrounded" : "") +
-          ("german" === e.army && t.germanNoPartisans(n) ? " (partisans block the way)" : ""),
-        effect: "While cut off it cannot be restored to full strength.",
+        text: L(
+          "Cut off from " + i + (r ? ", completely surrounded" : "") + ("german" === e.army && t.germanNoPartisans(n) ? " (partisans block the way)" : ""),
+          "与" + iZh + "的交通线被切断" + (r ? "，已被完全包围" : "") + ("german" === e.army && t.germanNoPartisans(n) ? "（游击队挡住了交通线）" : ""),
+        ),
+        effect: L("While cut off it cannot be restored to full strength.", "交通线被切断期间不能补充到满编。"),
       };
 }
 function strokeRoundRect(e, t, n, i, o, r) {
@@ -1391,6 +1883,14 @@ function refreshStatusMarkers() {
     for (const t of b4mUnits) {
       if (!t.position) continue;
       const o = unitSupplyStatus(t, i);
+      if (o && o.partisan) {
+        // in communication through a partisan band (knowledge base 9.5.3): a green label under the counter
+        const r = hexCenterPx(shownHex(t));
+        (n.save(), (n.font = "bold 11px Arial, sans-serif"), (n.textAlign = "center"), (n.textBaseline = "middle"));
+        const s = n.measureText(o.text).width + 10;
+        ((n.fillStyle = "rgba(0, 0, 0, 0.7)"), n.fillRect(r.x - s / 2, r.y + 36, s, 14), (n.fillStyle = "#9fe0a0"), n.fillText(o.text, r.x, r.y + 43), n.restore());
+        continue;
+      }
       if (!o || (o.ok && !o.stretched)) continue;
       if (o.ok) {
         // out of reach of the railhead: a gold dashed frame
@@ -1501,6 +2001,8 @@ function refreshStatusMarkers() {
         n.fillText(o, i.x, i.y - 36),
         n.restore());
     }
+  // the dams blown and the sectors under water (full-map talk 14)
+  drawDamMarks(n);
   // Units bombed from the air in this phase (the mark goes when the phase ends)
   for (const e of b4mUnits)
     if ((e.position || unitDisplayPos[e.id]) && e.bombed && e.bombed.turn === currentTurn.turn && e.bombed.army === currentTurn.army && e.bombed.phase === currentTurn.phase) {
@@ -1625,7 +2127,7 @@ window.addEventListener("load", function () {
 });
 // ---------------------------------------------------------------- Fatigue and liberated cities
 // Fatigue is counted in points; every FATIGUE.perLevel points is one level:
-// 0 fresh, 1 tired, 2 exhausted, 3 broken. A turn is one to two weeks: a unit attacking every turn is
+// 0 fresh, 1 tired, 2 exhausted, 3 spent. A turn is one to two weeks: a unit attacking every turn is
 // tired after 4 turns and exhausted after 8, like the Typhoon divisions by December. All the numbers are here.
 const FATIGUE = {
     perLevel: 4,
@@ -1670,8 +2172,25 @@ function markFought(e) {
   const t = e && b4mUnits[b4mUnitsIndex(e)];
   t && (t.fought = !0);
 }
-function unitName(e) {
-  if (isZh()) return unitNameZh(e);
+// The name a unit bears: that of its last arrival or renaming (unit.title), else its own (unit.name: the operational
+// groups, the Higher Commands, the XLIII Corps), else the designation made from its number. An army that took in the
+// NKVD brigade is named by its number.
+function unitTitle(e, bare) {
+  const u = (e && unitById(e.id)) || e;
+  if (!u || u.nkvd) return null;
+  const ev =
+    !bare &&
+    u.title &&
+    UNIT_EVENTS.find(function (x) {
+      return x.id === u.title;
+    });
+  return (ev && ev.name) || u.name || null;
+}
+// (bare: the unit's own name, not the one it bears now)
+function unitName(e, bare) {
+  const own = unitTitle(e, bare);
+  if (own) return isZh() ? own.zh : own.en;
+  if (isZh()) return unitNameZh(e, bare);
   const t = parseInt(e.id.replace(/\D/g, ""), 10),
     n = t % 100,
     i = t + (n >= 11 && n <= 13 ? "th" : ["th", "st", "nd", "rd"][t % 10] || "th");
@@ -1736,8 +2255,9 @@ function processTurnFatigue(e) {
     opening = scenarioOpening(e);
   for (const n of b4mUnits) {
     if (n.army !== e) continue;
-    // a unit off the map (eliminated) starts afresh when it comes back
-    if (!n.position || opening) {
+    // a unit off the map (eliminated) starts afresh when it comes back; one arriving this turn has the fatigue of its
+    // arrival (the march or the trains that brought it)
+    if (!n.position || opening || n.arrived === currentTurn.turn) {
       ((n.fought = !1), (n.moved = !1));
       continue;
     }
@@ -1776,15 +2296,17 @@ function processTurnFatigue(e) {
   }
   scheduleStatusRefresh();
 }
-// Fatigue in a battle, just before its result is applied. Returns the result to apply
-// (a broken defender turns DR into DRL) and a note for the battle log.
+// Fatigue in a battle, just before its result is applied. Returns the result to apply and a note for the battle log.
+// The state of the defender before this battle is kept: a spent one (fatigue level 3) and a routed one cannot stand
+// fast, and a retreat routs a spent one (routDefenderIfDue). (The second edition of the table: a spent defender no
+// longer turns a DR into a DRL.)
 function applyBattleFatigue(e) {
   let t = e,
     n = "";
-  if ("DR" === t && 3 === fatigueLevel(b4mUnits[b4mUnitsIndex(currentBattle.defendingUnit)]))
-    ((t = "DRL"), (n += "The defender is broken by fatigue: its retreat costs it a step. "));
+  const live = b4mUnits[b4mUnitsIndex(currentBattle.defendingUnit)];
+  ((currentBattle.defenderSpent = 3 === fatigueLevel(live)), (currentBattle.defenderRouted = !!(live && live.routed)));
   // the Russian garrison of Moscow does not retreat: a DR has no effect
-  else if ("DR" === t && moscowGarrison())
+  if ("DR" === t && moscowGarrison())
     ((t = "NE"), (n += L("The garrison of Moscow holds its ground: the DR has no effect. ", "莫斯科守军寸步不退：DR 无效。")));
   if ("DE" === t || "DRL" === t) {
     const e = currentBattle.attackingUnits
@@ -1829,9 +2351,129 @@ function applyBattleFatigue(e) {
 function attackFatigueFactor(e) {
   return [1, 1, 0.5, 0.5][fatigueLevel(e)];
 }
-// Defending, tired and exhausted troops still hold their positions; a broken unit falls apart (half)
+// Defending, tired and exhausted troops still hold their positions; a spent unit falls apart (half)
 function fatigueFactor(e) {
   return [1, 1, 1, 0.5][fatigueLevel(e)];
+}
+// A defender at half: spent, or routed (once, not twice)
+function defenceFactor(e) {
+  return isRouted(e) ? 0.5 : fatigueFactor(e);
+}
+// ---------------------------------------------------------------- Rout (DECISIONS 2026-12-01; research/combat_table_v2.md 5)
+// A defender is routed when it really retreats (DR or DRL) on a starred result (the DRL of the 4:1 and 6:1 columns), or
+// when it was spent (fatigue level 3) before the battle. Those that stand fast do not retreat and are not routed. While
+// routed (unit.routed, kept in the saved games) a unit has no zone of control, cannot attack, defends at half like a
+// spent one, cannot stand fast, cannot retreat through an enemy zone of control, and makes no special or rail move. At
+// the end of its side's turn it rallies if it is in communication and not next to an enemy unit; replacements do not
+// rally it.
+function isRouted(u) {
+  const v = u && unitById(u.id);
+  return !!(v ? v.routed : u && u.routed);
+}
+// a unit that may join an attack: not spent, not routed
+function canAttack(u) {
+  return fatigueLevel(u) < 3 && !isRouted(u);
+}
+// the retreat of the defender is about to be made: rout it if the result or its state says so
+function routDefenderIfDue() {
+  const u = currentDefendingUnit && unitById(currentDefendingUnit.id);
+  if (!u || !(currentBattle.rout || currentBattle.defenderSpent || currentBattle.defenderRouted)) return;
+  const was = !!u.routed,
+    name = unitName(u),
+    d = document.querySelector(".table_battle div.battle_result"),
+    line = was
+      ? L("The " + name + " is still routed.", name + "仍在溃散中。")
+      : L(
+          "The " + name + " is routed: no zone of control, cannot attack; it rallies once out of contact and back in communication.",
+          name + "被击溃：没有控制区，不能进攻；脱离接触、接上交通线后收拢。",
+        );
+  ((u.routed = !0), (currentDefendingUnit.routed = !0));
+  d && d.insertAdjacentHTML("afterend", '<div class="battle_rout_note">' + line + "</div>");
+}
+// The rally at the end of a side's turn: its routed units in communication and not next to an enemy unit rally (a
+// banner names them); one off the map is no longer routed
+function rallyRouted(army) {
+  const ctx = supplyContext(),
+    back = [];
+  for (const u of b4mUnits) {
+    if (u.army !== army || !u.routed) continue;
+    if (!u.position) {
+      u.routed = !1;
+      continue;
+    }
+    const h = grid.get(u.position),
+      near = grid.neighborsOf(h).some(function (n) {
+        const o = n && lookupUnit(n);
+        return o && o.army !== army;
+      });
+    if (ctx[army](h) && !near) {
+      // (drawn again where it stands, without the mark; not put on the map again)
+      const c = hexCenterPx(h),
+        p = { x: h.x, y: h.y };
+      ((u.routed = !1), clearUnit(board, u, c.x - 40, c.y - 40), (u.position = p), drawUnit(board, u, c.x - 30, c.y - 30), back.push(unitName(u)));
+    }
+  }
+  back.length &&
+    showEventBanner(
+      L(
+        back.map(function (n) {
+          return "The " + n + " has rallied.";
+        }).join(" "),
+        back.map(function (n) {
+          return n + "已收拢建制。";
+        }).join(""),
+      ),
+    );
+  return back;
+}
+// The note under the pointer on a routed counter
+window.addEventListener("load", function () {
+  const cv = document.getElementById("counters_highlights");
+  cv &&
+    cv.addEventListener("pointermove", function (e) {
+      const h = grid.get(pickHex(e)),
+        u = h && lookupUnit(h),
+        t =
+          u && u.routed
+            ? L(
+                "The " + unitName(u) + " is routed: no zone of control, cannot attack, defends at half. It rallies at the end of its side's turn, in communication and not next to an enemy.",
+                unitName(u) + "：溃散。没有控制区，不能进攻，防守减半。本方回合结束时，在交通线上、不与敌军相邻就收拢建制。",
+              )
+            : "";
+      cv.title !== t && (cv.title = t);
+    });
+});
+// The mark of a routed unit on its counter, in one of three manners (the player has not chosen yet): A a red stamp
+// struck across it ("溃", "ROUTED" in English), B its frame broken into dashes, C red hatching over it
+const ROUT_MARK_STYLE = "B"; // the user chose style B, a broken red border (2026-12-01)
+function drawRoutMark(ctx, x, y, style) {
+  style = style || ROUT_MARK_STYLE;
+  // (the counters have rounded corners: the marks keep within them)
+  const edge = function (inset) {
+    (ctx.beginPath(), ctx.roundRect(x + inset, y + inset, 60 - 2 * inset, 60 - 2 * inset, 6 - inset / 2));
+  };
+  ctx.save();
+  if ("B" === style) {
+    // the frame broken: pale gaps cut into the edge, a red dashed line along it
+    ((ctx.lineWidth = 3.4), (ctx.strokeStyle = "rgba(246, 240, 226, 0.95)"), ctx.setLineDash([6, 5]), edge(1.7), ctx.stroke());
+    ((ctx.lineWidth = 1.8), (ctx.strokeStyle = "#c0281e"), (ctx.lineDashOffset = 5.5), edge(1.7), ctx.stroke());
+  } else if ("C" === style) {
+    // hatching at an angle over the whole counter: red strokes with a pale edge, seen on the red counters too
+    (edge(0.5), ctx.clip(), ctx.beginPath());
+    for (let k = -60; k < 60; k += 12) (ctx.moveTo(x + k, y + 60), ctx.lineTo(x + k + 60, y));
+    ((ctx.strokeStyle = "rgba(255, 236, 222, 0.38)"), (ctx.lineWidth = 4.2), ctx.stroke(), (ctx.strokeStyle = "rgba(176, 18, 12, 0.55)"), (ctx.lineWidth = 2.2), ctx.stroke());
+  } else {
+    // a rubber stamp struck askew across the counter, in the red ink of the staff stamps, above the strength figures
+    const zh = isZh(),
+      w = zh ? 25 : 50,
+      h = zh ? 25 : 15;
+    (ctx.translate(x + 30, y + (zh ? 24 : 27)), ctx.rotate(-0.26), (ctx.fillStyle = "rgba(255, 248, 236, 0.75)"), ctx.fillRect(-w / 2, -h / 2, w, h));
+    ((ctx.lineWidth = 2), (ctx.strokeStyle = "rgba(186, 26, 20, 0.92)"), ctx.strokeRect(-w / 2, -h / 2, w, h));
+    ((ctx.lineWidth = 0.8), ctx.strokeRect(-w / 2 + 2.5, -h / 2 + 2.5, w - 5, h - 5));
+    ((ctx.fillStyle = "rgba(186, 26, 20, 0.95)"), (ctx.textAlign = "center"), (ctx.textBaseline = "middle"));
+    ((ctx.font = zh ? "bold 16px 'SimHei', 'Microsoft YaHei', 'PingFang SC', sans-serif" : "bold 9.5px 'Arial Narrow', 'Bahnschrift SemiBold Condensed', Arial, sans-serif"), ctx.fillText(zh ? "溃" : "ROUTED", 0, zh ? 1 : 0.5));
+  }
+  ctx.restore();
 }
 function fmtStrength(e) {
   return String(Math.round(10 * e) / 10);
@@ -1848,8 +2490,8 @@ function strengthHtml(army, strength, lost) {
         fmtStrength(strength + lost) +
         '</s> <span class="tired_strength" title="' +
         L(
-          "Weakened by fatigue: an exhausted unit (level 2) attacks at half its strength, a broken one (level 3) defends at half of it; tired and exhausted units still defend at full strength. The odds are worked out with this reduced strength. An exhausted attacker also loses a step on a DE or DRL result, a broken unit cannot attack, and a broken defender turns a DR into a DRL.",
-          "因疲劳而削弱：疲惫（2 级）的部队进攻时只有一半兵力，崩溃（3 级）的部队防守时只有一半兵力；疲劳和疲惫的部队防守时仍是满兵力。兵力比按削弱后的兵力计算。疲惫的进攻部队在 DE 或 DRL 结果时还要损失 1 级，崩溃的部队不能进攻，崩溃的防守部队遇到 DR 时变成 DRL。",
+          "Weakened: an exhausted unit (fatigue level 2) attacks at half its strength; a spent one (level 3) or a routed one defends at half of it, once. Tired and exhausted units still defend at full strength. The ratio is worked out with this reduced strength. An exhausted attacker also loses a step on a DE or DRL result; spent and routed units cannot attack; a spent defender that retreats is routed.",
+          "被削弱：疲惫（疲劳 2 级）的部队进攻只有一半战斗力；力竭（3 级）或溃散的部队防守只有一半（只减半一次）。疲劳和疲惫的部队防守照旧。战斗力比按削弱后的数字计算。疲惫的进攻部队遇 DE、DRL 还要损失 1 级；力竭和溃散的部队不能进攻；力竭的守方一撤退就被击溃。",
         ) +
         '">' +
         fmtStrength(strength) +
@@ -1864,16 +2506,45 @@ function defenderStrengthOf(e) {
       ? e.defendingUnit.combatFull
       : e.defendingUnit.combatReduced;
 }
-// the terrain of a battle, drawn as the hex looks on the map in use (its style and season)
+// the terrain of a battle, drawn as the hex looks on the map in use (its style and season): cut from the map by
+// tools/markers.js (full-map talk 19). An inundated sector counts as wide water and shows its marker.
+const TERRAIN_MARKERS = ["forest", "fortification", "river", "major", "wide", "dam"];
 function terrainMarkerSrc(n) {
-  return ["forest", "fortification", "river", "major"].indexOf(n) > -1
-    ? "img/markers/" + mapArtStyle() + "_" + mapArtSeason() + "_" + n + ".png"
-    : "img/" + n + "_marker.png";
+  "flood" === n && (n = "wide");
+  return TERRAIN_MARKERS.indexOf(n) > -1 ? "img/markers/" + mapArtStyle() + "_" + mapArtSeason() + "_" + n + ".png" : "img/" + n + "_marker.png";
 }
+// the water a battle is fought across: its marker, and what it does when the mouse rests on it
+const WATER_BADGES = {
+  wide: [
+    "Wide water obstacle −2",
+    "宽水障碍 −2",
+    "Every attacker is across a wide water obstacle: a reservoir or a lake more than 1 km wide, or the site of a blown dam. The odds move two columns left.",
+    "全部进攻部队都隔着宽水障碍：宽 1 公里以上的水库、湖泊，或已被爆破的坝址。战斗力比左移 2 栏。",
+  ],
+  dam: [
+    "Dam crossing −1",
+    "坝上通道 −1",
+    "The attack goes over a dam crossing, the road on the crest or the bridge of a dam: one column left, as a narrow water obstacle. Once the dam is blown, two.",
+    "经坝上通道（坝顶或坝桥上的道路）进攻：按窄水障碍左移 1 栏。坝被爆破后左移 2 栏。",
+  ],
+  flood: [
+    "Inundated sector −2",
+    "淹没地段 −2",
+    "Water has been let out over this edge (the flood plains along the canal, or the Istra reservoir and the Istra below its dam): while it lasts it counts as a wide water obstacle, two columns left.",
+    "这条格边已放水淹没（运河一带的河漫滩，或伊斯特拉水库和坝下的伊斯特拉河）：淹没期间按宽水障碍，战斗力比左移 2 栏。",
+  ],
+};
 function modifiersHtml(e) {
   let t = "";
-  for (const n of e.modifiers) "fatigue" !== n && (t += '<img src="' + terrainMarkerSrc(n) + '" /> ');
+  for (const n of e.modifiers)
+    "fatigue" !== n &&
+      (WATER_BADGES[n]
+        ? (t += '<img src="' + terrainMarkerSrc(n) + '" alt="' + L(WATER_BADGES[n][0], WATER_BADGES[n][1]) + '" title="' + L(WATER_BADGES[n][0] + ". ", WATER_BADGES[n][1] + "。") + L(WATER_BADGES[n][2], WATER_BADGES[n][3]) + '" /> ')
+        : (t += '<img src="' + terrainMarkerSrc(n) + '" /> '));
   return (
+    e.offensivePower &&
+      1 !== e.offensivePower &&
+      (t += '<span class="modifier_badge offensive" title="' + offensivePowerTip() + '">' + L("Offensive power ", "攻势力 ") + offensivePowerText() + "</span> "),
     e.partisanBonus &&
       (t += '<span class="modifier_badge partisan" title="Partisans guide the attack">Partisans +1</span> '),
     e.moscowDefence &&
@@ -1881,7 +2552,7 @@ function modifiersHtml(e) {
         '<span class="modifier_badge moscow" title="' +
         L(
           "The defences of the capital: the defence lines on its approaches and in the city, barricades, the workers' battalions and the state of siege of 19 October 1941. An attack on the Russian garrison of Moscow loses a second odds column, and the garrison never retreats.",
-          "首都的防御：城郊和城内的防线、街垒、工人营，以及 1941 年 10 月 19 日宣布的戒严。进攻莫斯科的苏军守军时兵力比再左移 1 栏，而且守军决不后退。",
+          "首都的防御：城郊和城内的防线、街垒、工人营，以及 1941 年 10 月 19 日宣布的戒严。进攻莫斯科的苏军守军时战斗力比再左移 1 栏，而且守军决不后退。",
         ) +
         '">' +
         L("Moscow \u22121", "莫斯科 \u22121") +
@@ -2165,6 +2836,11 @@ const DEPOT_LOSS_FATIGUE = 2,
     smolensk: { en: "[[the main supply base of the German army group]] before Moscow", zh: "[[德军集团军群在莫斯科方向的主要补给基地]]" },
     roslavl: { en: "[[the depot]] from which the enemy supplied his southern wing", zh: "敌人南翼的[[补给仓库]]" },
     vyazma: { en: "[[the railhead]] of the line the enemy had converted to his gauge", zh: "敌人改轨铁路的[[卸载站]]" },
+    // the end of the standard-gauge main line Warsaw-Gomel-Bryansk; Orel, the forward base of the 2nd Panzer Army;
+    // Kursk, in December the only railhead of the German 2nd Army (research/fullmap_railheads.md)
+    bryansk: { en: "[[the railhead]] at the end of the enemy's standard-gauge line from Gomel", zh: "敌人经戈梅利而来的标准轨铁路终点的[[卸载站]]" },
+    orel: { en: "[[the forward supply base]] of Guderian's tank army", zh: "古德里安坦克集团军的[[前进补给基地]]" },
+    kursk: { en: "[[the only railhead]] of the enemy's 2nd Army", zh: "敌第 2 集团军唯一的[[卸载站]]" },
   },
   // ru: the name in the Soviet dispatches (its English form), de: in the German ones
   DEPOTS = RAILHEADS.map(function (r) {
@@ -2791,6 +3467,254 @@ function shockArmyEvent() {
           history: "军列夜间卸载；拂晓前，火炮已进入发射阵地，并用雪伪装。炮手们等着命令，[[命令一定会来]]。",
         },
       };
+}
+// -------- a unit withdrawn by its high command (unitEventsAtTurnStart): a dispatch to its side, after any dispatch on
+// the screen is closed. Its text: WITHDRAWAL_DOCS[the event id](date, still on the map when withdrawn).
+function whenNoDispatch(fn) {
+  const o = document.getElementById("decision_overlay");
+  o && "block" === o.style.display
+    ? setTimeout(function () {
+        whenNoDispatch(fn);
+      }, 700)
+    : fn();
+}
+function showWithdrawalDispatches(side, gone) {
+  setTimeout(function () {
+    whenNoDispatch(function () {
+      showSideDispatches(
+        function () {
+          return withdrawalEvent(side, gone);
+        },
+        [side],
+      );
+    });
+  }, 1200);
+}
+// The dispatches of the withdrawals, by the id of the event: a function of "on the map when withdrawn" that returns the
+// dispatch (its date is that of the document, not of the turn: the decision may be older than the turn it takes effect)
+const WITHDRAWAL_DOCS = {
+  // the 31st Army: its divisions had passed to other armies by 9 October; on 12 October the army came under the 29th
+  // Army; on 15 October its staff moved back north-east of Torzhok. The war diary of the troops of the Western Front,
+  // October 1941 (ЦАМО ф.208; transcription pribfront.ru/5567.html). The Vatutin Operational Group comes in the same
+  // turn with the same counter; the Stavka directive of 17 October (ЦАМО ф.213 оп.2002 д.1 л.7) does not name the 31st Army
+  s31_withdraw_t3: function (onMap) {
+    return {
+      kind: "order",
+      office: "Штаб Западного фронта",
+      officeEn: "Western Front headquarters",
+      stamp: "Совершенно секретно",
+      slogan: { original: "Наше дело правое. Враг будет разбит. Победа будет за нами!", en: "Our cause is just. The enemy will be beaten. Victory will be ours!", zh: "我们的事业是正义的。敌人一定会被击溃。胜利一定属于我们！" },
+      from: "War diary of the troops of the Western Front",
+      date: "9–15 October 1941",
+      title: "The 31st Army has handed over its divisions",
+      text: [
+        "1. [[All the divisions of the 31st Army]] have been handed over to other armies: the 119th Rifle Division to the 29th Army, the 249th to the 22nd; the 110th has another task by order of the Chief of the General Staff. The army staff at Rzhev helps the staff of the 29th Army to organise the defence there (9 October).",
+        "2. The 31st Army comes under the command of the 29th Army (12 October).",
+        "3. The army staff moves from Medukovo to Ramushki, 45 km north-east of Torzhok (15 October).",
+      ],
+      quotes: [
+        {
+          original: "Поскольку все дивизии из 31 Армии переданы в другие армии, штарм последней помогает Штарму 29 организовать оборону в районе РЖЕВ.",
+          translation: "As [[all the divisions of the 31st Army have been handed over to other armies]], its staff helps the staff of the 29th Army to organise the defence in the Rzhev area.",
+          source: "War diary of the troops of the Western Front, 9 October 1941",
+        },
+        { original: "31 армия вошла в подчинение 29 армии.", translation: "The 31st Army has come under the command of the 29th Army.", source: "The same, 12 October 1941" },
+      ],
+      ordersTitle: ["Your note", "你的批示"],
+      initialStamp: "Принято к сведению",
+      options: [
+        {
+          id: "ok",
+          label: "Принято к сведению · Noted",
+          order: "The army staff goes into the reserve.",
+          effects: [
+            onMap ? "The 31st Army leaves the map: [[not a loss]]." : "The 31st Army, destroyed before, is not rebuilt.",
+            "This turn the [[Vatutin Operational Group]] comes in at Mednoye with the same counter (reduced, fatigue 0); next turn it becomes the 31st Army.",
+          ],
+        },
+      ],
+      outcomeTitle: ["What happens next", "接下来发生了什么"],
+      history:
+        "On 17 October the Stavka forms the Kalinin Front (Colonel General I. S. Konev). The group of Lieutenant General N. F. Vatutin from the North-Western Front, three rifle divisions, two cavalry divisions, a tank brigade and a motorcycle regiment, [[strikes at the Germans breaking through to Torzhok]], at Mednoye. Then the field command of the 31st Army is set up again.",
+      historyQuote: {
+        original: "В состав войск Калининского фронта включить 22, 29 и 30 А Зап. фр., 183, 185 и 246 сд, 46 и 54 кд, 46 мотоциклетный полк и 8 тбр Сев.-Зап. фронта.",
+        translation: "To include in the Kalinin Front the 22nd, 29th and 30th Armies of the Western Front, and [[the 183rd, 185th and 246th Rifle Divisions, the 46th and 54th Cavalry Divisions, the 46th Motorcycle Regiment and the 8th Tank Brigade]] of the North-Western Front.",
+        source: "Directive of the Stavka forming the Kalinin Front, 17 October 1941, 18.30 (ЦАМО ф.213 оп.2002 д.1 л.7; «На правом фланге Московской битвы», Tver 1991, pp. 28–29)",
+      },
+      zh: {
+        officeEn: "西方面军司令部",
+        from: "西方面军作战日志",
+        date: "1941 年 10 月 9 日至 15 日",
+        title: "第 31 集团军所属各师已全部转隶",
+        text: [
+          "一、第 31 集团军[[所属各师均已转隶其他集团军]]：步兵第 119 师转隶第 29 集团军，步兵第 249 师转隶第 22 集团军；步兵第 110 师按总参谋长命令另有任务。集团军司令部在勒热夫，协助第 29 集团军司令部组织该地域防御（10 月 9 日）。",
+          "二、第 31 集团军转归第 29 集团军指挥（10 月 12 日）。",
+          "三、集团军司令部由梅杜科沃移驻托尔若克东北 45 公里的拉穆什基地域（10 月 15 日）。",
+        ],
+        quotes: [
+          { translation: "由于第 31 集团军[[各师均已转隶其他集团军]]，该集团军司令部协助第 29 集团军司令部组织勒热夫地域的防御。", source: "西方面军作战日志，1941 年 10 月 9 日" },
+          { translation: "第 31 集团军已转归第 29 集团军指挥。", source: "同上，1941 年 10 月 12 日" },
+        ],
+        options: {
+          ok: {
+            label: "Принято к сведению · 已阅",
+            order: "集团军领率机关撤入预备队。",
+            effects: [
+              onMap ? "第 31 集团军离开地图：[[不算损失]]。" : "第 31 集团军此前已被消灭，不再重建。",
+              "本回合[[瓦图京战役集群]]用同一个棋子在梅德诺耶到达（减员，疲劳 0），下回合改编为第 31 集团军。",
+            ],
+          },
+        },
+        history: "10 月 17 日，大本营组建加里宁方面军（司令员伊·斯·科涅夫上将）。西北方面军尼·费·瓦图京中将的战役集群（步兵师 3 个、骑兵师 2 个、坦克旅 1 个、摩托车团 1 个）在梅德诺耶[[截击向托尔若克突破的德军]]。随后，第 31 集团军野战领率机关重新组建。",
+        historyQuote: {
+          translation: "将西方面军第 22、29、30 集团军和西北方面军[[步兵第 183、185、246 师，骑兵第 46、54 师，摩托车第 46 团，坦克第 8 旅]]编入加里宁方面军。",
+          source: "大本营组建加里宁方面军的指令，1941 年 10 月 17 日 18 时 30 分（ЦАМО ф.213 оп.2002 д.1 л.7；《莫斯科会战的右翼》，特维尔 1991，第 28—29 页）",
+        },
+      },
+    };
+  },
+  // the Yermakov Operational Group (Bryansk Front): the Stavka's decision of 17 October, carried out when the 13th Army
+  // had broken out on 22 October (research/fullmap_oob_south.md 2.2, verification K15: the chronicle «Битва под
+  // Москвой. Хроника, факты, люди», 17, 18 and 22 October)
+  sErm_withdraw_t4: function (onMap) {
+    return {
+      kind: "order",
+      office: "Ставка Верховного Главнокомандования",
+      officeEn: "Stavka of the Supreme High Command",
+      stamp: "Совершенно секретно",
+      slogan: { original: "Наше дело правое. Враг будет разбит. Победа будет за нами!", en: "Our cause is just. The enemy will be beaten. Victory will be ours!", zh: "我们的事业是正义的。敌人一定会被击溃。胜利一定属于我们！" },
+      to: "The Commander of the Bryansk Front",
+      place: "Moscow",
+      date: "17 October 1941",
+      title: "The Yermakov Operational Group is disbanded",
+      quotes: [
+        {
+          original: "…с выходом из окружения 13-й армии Брянского фронта группу генерал-майора А.Н. Ермакова ликвидировать…",
+          translation: "…when the 13th Army of the Bryansk Front has come out of the encirclement, [[to disband the group of Major General A. N. Yermakov]]…",
+          source: "The Stavka's decision of 17 October 1941, as the chronicle «Московская битва в хронике фактов и событий» (Moscow 2004, p. 180) gives it from the register of the Stavka's directives (ЦАМО ф.48а оп.3408 д.4 л.414)",
+        },
+      ],
+      text: [
+        "1. [[When the 13th Army has broken out]] of the encirclement, the operational group of Major General A. N. Yermakov is to be disbanded.",
+        "2. Its formations pass to the commander of the 13th Army, Major General A. M. Gorodnyansky.",
+      ],
+      options: [
+        {
+          id: "ok",
+          label: "Есть! Understood",
+          order: "Disband the group once the 13th Army is out.",
+          effects: [
+            onMap
+              ? "The Yermakov Operational Group leaves the map: [[not a loss]], and it [[cannot be rebuilt]]."
+              : "The Yermakov Operational Group, destroyed before, [[can no longer be rebuilt]].",
+          ],
+        },
+      ],
+      outcomeTitle: ["What happens next", "接下来发生了什么"],
+      history:
+        "The group, a Guards and two rifle divisions, two cavalry divisions and two tank brigades, had some 33,500 men at the end of September. On 18 October it and the 13th Army struck towards each other and broke the ring. On 22 October the 13th Army was out: [[some 10,000 men, every one with his rifle]]. The same day Major General Yermakov took command of the 50th Army (one biography gives 13 October).",
+      zh: {
+        officeEn: "最高统帅部大本营",
+        to: "布良斯克方面军司令员",
+        place: "莫斯科",
+        date: "1941 年 10 月 17 日",
+        title: "撤销叶尔马科夫战役集群",
+        quotes: [
+          {
+            translation: "……布良斯克方面军第 13 集团军突出合围以后，[[撤销阿·尼·叶尔马科夫少将集群]]……",
+            source: "大本营 1941 年 10 月 17 日的决定，据《莫斯科会战大事记》（莫斯科，2004，第 180 页）按大本营指令登记簿转述（ЦАМО ф.48а оп.3408 д.4 л.414）",
+          },
+        ],
+        text: [
+          "一、[[第 13 集团军突出合围以后]]，撤销阿·尼·叶尔马科夫少将的战役集群。",
+          "二、所属兵团转隶第 13 集团军司令员阿·米·戈罗德尼扬斯基少将。",
+        ],
+        options: {
+          ok: {
+            label: "Есть！遵命",
+            order: "第 13 集团军出围后撤销该集群。",
+            effects: [onMap ? "叶尔马科夫战役集群离开地图：[[不算损失]]，以后[[不能重建]]。" : "叶尔马科夫战役集群此前已被消灭，[[不能再重建]]。"],
+          },
+        },
+        history: "该集群辖近卫步兵师 1 个、步兵师 2 个、骑兵师 2 个、坦克旅 2 个，9 月底约 3.35 万人。10 月 18 日，它与第 13 集团军相向突击，打开了合围圈。10 月 22 日第 13 集团军突出合围：[[约 1 万人，人人带着步枪]]。同日，叶尔马科夫少将调任第 50 集团军司令员（一部人物辞典作 10 月 13 日）。",
+      },
+    };
+  },
+  // the VIII Corps: withdrawn from the front in November 1941 and sent to Army Group D in France; in December it is in
+  // Paris under the 1st Army; the 8th and 28th Divisions go with it to become light divisions, the 87th left in October
+  // (Lexikon der Wehrmacht, VIIIKorps-R, 28ID-R; German Wikipedia «VIII. Armeekorps»)
+  g8_withdraw_t5: function (onMap) {
+    return {
+      kind: "order",
+      office: "Oberkommando des Heeres",
+      officeEn: "German Army High Command",
+      stamp: "Geheime Kommandosache",
+      to: "Army Group Centre (Field Marshal von Bock)",
+      place: "Mauerwald, East Prussia (headquarters of the OKH)",
+      date: "November 1941",
+      title: "The VIII Army Corps leaves the front",
+      text: [
+        "1. The headquarters of the VIII Army Corps is withdrawn from the front and goes to France, to [[Army Group D]].",
+        "2. The 8th and 28th Infantry Divisions also go to France, to be reformed there as [[light divisions]]. The 87th Infantry Division left the corps in October.",
+      ],
+      ordersTitle: ["Your minute", "你的批示"],
+      initialStamp: "Gesehen",
+      options: [
+        {
+          id: "ok",
+          label: "Gesehen · Seen",
+          order: "Carry it out.",
+          effects: [onMap ? "The VIII Corps leaves the map: [[not a loss]], and it [[cannot be rebuilt]]." : "The VIII Corps, destroyed before, [[can no longer be rebuilt]]."],
+        },
+      ],
+      outcomeTitle: ["What happens next", "接下来发生了什么"],
+      history: "In December the corps headquarters is in Paris, under the 1st Army. Before Moscow the army group goes into its last attack [[one corps weaker]].",
+      zh: {
+        officeEn: "陆军总司令部",
+        to: "中央集团军群司令部（冯·博克元帅）",
+        place: "东普鲁士毛尔森林（陆军总司令部驻地）",
+        date: "1941 年 11 月",
+        title: "第 8 军撤出前线",
+        text: [
+          "一、第 8 军军部撤出前线，调往法国，归 [[D 集团军群]]指挥。",
+          "二、第 8、第 28 步兵师同样调往法国，改编为[[轻步兵师]]。第 87 步兵师已于 10 月脱离本军。",
+        ],
+        options: {
+          ok: {
+            label: "Gesehen · 已阅",
+            order: "照此执行。",
+            effects: [onMap ? "第 8 军离开地图：[[不算损失]]，以后[[不能重建]]。" : "第 8 军此前已被消灭，[[不能再重建]]。"],
+          },
+        },
+        history: "12 月，第 8 军军部在巴黎，隶属第 1 集团军。中央集团军群在莫斯科城下的最后一次进攻里[[少了一个军]]。",
+      },
+    };
+  },
+};
+function withdrawalEvent(side, gone) {
+  const docs = gone.map(function (g) {
+      return WITHDRAWAL_DOCS[g.ev.id](g.onMap);
+    }),
+    d = docs[0];
+  // (one withdrawal a turn on each side so far; several would share the first one's dispatch)
+  return Object.assign({}, d, {
+    id: "withdrawal",
+    army: side,
+    text: [].concat.apply(
+      [],
+      docs.map(function (x) {
+        return x.text;
+      }),
+    ),
+    zh: Object.assign({}, d.zh, {
+      text: [].concat.apply(
+        [],
+        docs.map(function (x) {
+          return x.zh.text;
+        }),
+      ),
+    }),
+  });
 }
 // -------- the "European crusade against Bolshevism": at the start of the German turn 6 (23 November) the French
 // Legion of volunteers against Bolshevism (Infantry Regiment 638) comes up to the front west of Moscow (the Spanish
@@ -3605,7 +4529,7 @@ function partisanRefuge(band) {
         return grid.get({ x: e.x, y: e.y });
       })
       .filter(function (e) {
-        return "forest" === e.terrain && !lookupUnit(e) && !partisanAt(e) && !isEZOC(e, "soviet") && n.distance(e) <= 2;
+        return forestHex(e) && !lookupUnit(e) && !partisanAt(e) && !isEZOC(e, "soviet") && n.distance(e) <= 2;
       })
       .sort(function (e, t) {
         return n.distance(e) - n.distance(t);
@@ -3614,7 +4538,7 @@ function partisanRefuge(band) {
 }
 function fatigueLevelName(points) {
   const k = fatigueLevel({ fatigue: points });
-  return L(["fresh", "tired", "exhausted", "broken"][k], ["精力充沛", "疲劳", "疲惫", "崩溃"][k]);
+  return L(["fresh", "tired", "exhausted", "spent"][k], ["精力充沛", "疲劳", "疲惫", "力竭"][k]);
 }
 function sweepFatigue(unit, band, mode) {
   const u = b4mUnits[b4mUnitsIndex(unit)],
@@ -4654,7 +5578,10 @@ let casualties = { german: 0, soviet: 0 },
   phaseLossStart = { german: 0, soviet: 0 },
   battleSnapshot = null,
   lossesTimer = null;
+// a unit with a figure of its own from the sources (unit.men: the Yermakov and Kostenko Operational Groups) has it
 function unitMen(e) {
+  const own = e && (unitById(e.id) || e).men;
+  if (own) return own;
   return "soviet" === e.army
     ? "shock" === e.type
       ? MEN.shock
@@ -4834,6 +5761,8 @@ function applyMapArt() {
 // They stand to the right of the map in two sheets: terrain and combat; air power, fatigue and the turns.
 // (js/mapdata.js: boardSplit is where the hexes end and the charts begin, chartTop where the charts begin)
 const CHART_W = 1120,
+  // the height of a chart sheet as drawn (most of it shows below the top of the charts, CHART_A.y)
+  CHART_SHEET_H = 1400,
   CHART_A = { x: B4M_MAP.boardSplit + 12, y: B4M_MAP.chartTop },
   CHART_B = { x: CHART_A.x + CHART_W + 18, y: B4M_MAP.chartTop },
   BOARD_WIDTH = CHART_B.x + CHART_W + 20;
@@ -4842,9 +5771,100 @@ const CHART_W = 1120,
 function screenScale() {
   return Math.max(1, Math.min(3, window.devicePixelRatio || 1));
 }
+// The map is large (js/mapdata.js, image; the board canvas also holds the charts beside it), so the resolution of its
+// canvases is capped by area: no canvas may pass 16 777 216 pixels (4096 × 4096, the limit of iOS Safari) and all the
+// canvases of the map together (the board, six layers of the map's size, the two chart sheets) stay within
+// CANVAS_BUDGET_PIXELS, about 256 MB of memory (iOS Safari gives the canvases of a page a quarter of the device's
+// memory). One scale for all of them: the screen's, lowered only as far as these limits require (tools/geo/canvas_check.js).
+const CANVAS_MAX_PIXELS = 16777216,
+  CANVAS_BUDGET_PIXELS = 67e6,
+  MAP_LAYER_CANVASES = 6;
+function mapCanvasAreas() {
+  const W = Math.max(window.innerWidth || 0, B4M_MAP.image.w, BOARD_WIDTH),
+    w = B4M_MAP.image.w,
+    h = B4M_MAP.image.h,
+    a = [W * h, CHART_W * CHART_SHEET_H, CHART_W * CHART_SHEET_H];
+  for (let i = 0; i < MAP_LAYER_CANVASES; i++) a.push(w * h);
+  return a;
+}
+function canvasScale() {
+  const a = mapCanvasAreas(),
+    total = a.reduce(function (s, x) {
+      return s + x;
+    }, 0),
+    r = Math.min(screenScale(), Math.sqrt(CANVAS_MAX_PIXELS / Math.max.apply(null, a)), Math.sqrt(CANVAS_BUDGET_PIXELS / total));
+  // three decimals, cut down: the rounding of the canvas sizes then never takes a canvas over the limit
+  return Math.floor(1000 * r) / 1000;
+}
 function sizeCanvas(c, w, h) {
-  const r = screenScale();
+  const r = canvasScale();
   return ((c.width = Math.round(w * r)), (c.height = Math.round(h * r)), (c.style.width = w + "px"), (c.style.height = h + "px"), c.getContext("2d").setTransform(r, 0, 0, r, 0, 0), c);
+}
+// ---------------------------------------------------------------- The combat results table (second edition)
+// (research/combat_table_v2.md, DECISIONS 2026-12-01, second draft.) One table for the whole game: the chart beside the
+// map, the slip of the battle panel and the resolution all read it. The columns are the ratio of combat strength
+// (attack ÷ defence) after the shifts, the rows the die from 1 to 6: the higher the roll, the better for the attacker.
+// "*": the defender is routed as well, if it retreats.
+const CRT_COLUMNS = ["1:2", "1:1", "3:2", "2:1", "3:1", "4:1", "6:1"],
+  // the least ratio of each column; the last two (9:1, 12:1) are beyond the table and only offset shifts to the left
+  CRT_THRESHOLDS = [0.5, 1, 1.5, 2, 3, 4, 6, 9, 12],
+  // by column, the results of the die 1 to 6
+  CRT_RESULTS = [
+    ["AL", "AL", "AL", "NE", "NE", "DR"],
+    ["AL", "NE", "NE", "EX", "DR", "DR"],
+    ["AL", "NE", "EX", "DR", "DR", "DRL"],
+    ["NE", "EX", "EX", "DR", "DR", "DRL"],
+    ["EX", "DR", "DR", "DRL", "DRL", "DRL"],
+    ["DR", "DRL*", "DRL*", "DRL*", "DRL*", "DE"],
+    ["DRL*", "DRL*", "DRL*", "DRL*", "DE", "DE"],
+  ];
+function crtResult(column, die) {
+  return CRT_RESULTS[column][die - 1];
+}
+// the column of a battle by its name ("3:2"), or "—" when it cannot be fought (below 1:2)
+function oddsName(b) {
+  return b && b.oddsColumn >= 0 ? CRT_COLUMNS[b.oddsColumn] : "—";
+}
+function oddsCellHtml(b) {
+  return b && b.oddsColumn >= 0
+    ? oddsName(b)
+    : '<span class="odds_none" title="' + L("Below 1:2: this attack cannot be made.", "不到 1:2：不能进攻。") + '">&lt;1:2</span>';
+}
+// a result as printed in a table: the star of a rout raised
+function crtCodeHtml(r) {
+  return /\*$/.test(r) ? r.slice(0, -1) + '<span class="crt_star">*</span>' : r;
+}
+// The look of the table: the staff table of the Red Army (style A) when playing the Russians, the printed table of the
+// German army with a typed file heading (style C) when playing the Germans; for two players, the neutral chart
+function crtLook() {
+  return chartStyle();
+}
+// The slip of the battle panel: the table with the column of the battle and the row of the die marked, the cell of the
+// result circled in pencil (red on the Russian table, blue on the German one)
+function crtSlipHtml(column, die) {
+  const look = crtLook(),
+    head =
+      "soviet" === look
+        ? '<div class="crt_slip_top"><span>СОВ. СЕКРЕТНО</span><span>Прил. № 3</span></div><div class="crt_slip_head"><div><div class="crt_slip_title">ТАБЛИЦА РЕЗУЛЬТАТОВ БОЯ</div><div class="crt_slip_sub">' +
+          L("combat results", "战斗结果表") +
+          '</div></div><img class="die_roll" src="img/' + die + '.png" alt="' + die + '" /></div>'
+        : "german" === look
+          ? '<div class="crt_slip_top"><span>Anlage 3 zum KTB</span><span class="crt_stamp">Geheime Kommandosache</span></div><div class="crt_slip_head"><div><div class="crt_slip_title">Kampfergebnistafel</div><div class="crt_slip_sub">' +
+            L("combat results", "战斗结果表") +
+            '</div></div><img class="die_roll" src="img/' + die + '.png" alt="' + die + '" /></div>'
+          : '<div class="crt_slip_head"><div class="crt_slip_title">' + L("Combat results", "战斗结果表") + '</div><img class="die_roll" src="img/' + die + '.png" alt="' + die + '" /></div>';
+  let rows = '<tr><th class="crt_die_head">' + L("Die", "骰点") + "</th>";
+  CRT_COLUMNS.forEach(function (c, k) {
+    rows += "<th" + (k === column ? ' class="crt_col"' : "") + ">" + c + "</th>";
+  });
+  rows += "</tr>";
+  for (let d = 1; d <= 6; d++) {
+    rows += "<tr" + (d === die ? ' class="crt_row"' : "") + '><td class="crt_die">' + d + "</td>";
+    for (let k = 0; k < CRT_COLUMNS.length; k++)
+      rows += '<td class="' + (k === column ? "crt_col" : "") + (k === column && d === die ? " crt_hit" : "") + '">' + crtCodeHtml(crtResult(k, d)) + "</td>";
+    rows += "</tr>";
+  }
+  return '<div class="crt_slip crt_' + look + '">' + head + '<table class="table_battle_odds">' + rows + "</table></div>";
 }
 function chartStyle() {
   return "german" === playAIAs ? "soviet" : "soviet" === playAIAs ? "german" : "nato";
@@ -4960,16 +5980,40 @@ function chartTable(ctx, look, x, y, widths, header, rows, size, minH) {
   });
   return yy;
 }
-// a hex of the map in use, as a sample of its terrain
-function chartHexSample(ctx, x, y, w, hx, hy, marks) {
+// the sample of a wide water obstacle or of a dam crossing for the chart: the hex the map data name (chartSamples.wide,
+// .dam, from full-map talk 19 on), else the first hex in play on every turn that has such an edge (no town on it)
+function waterSample(kind) {
+  const CS = B4M_MAP.chartSamples;
+  if (CS[kind]) return CS[kind];
+  const h = b4mGrid.find(function (e) {
+    return (
+      "off" !== e.terrain &&
+      !TURN_OFF_LAND.has(e.x + "," + e.y) &&
+      !e.cityId &&
+      ("dam" === kind ? !!e.dam : !!e.wide && e.wide.length > 0 && !e.dam)
+    );
+  });
+  return h ? [h.x, h.y] : CS.river;
+}
+// the way from the centre of a hex to the middle of each side (flat-topped hexes, js/mapdata.js hex)
+function hexSideMid(side) {
+  const w = B4M_MAP.hex.w,
+    h = B4M_MAP.hex.h;
+  return { N: [0, -h / 2], S: [0, h / 2], NE: [(3 * w) / 8, -h / 4], SE: [(3 * w) / 8, h / 4], SW: [(-3 * w) / 8, h / 4], NW: [(-3 * w) / 8, -h / 4] }[side];
+}
+// a hex of the map in use, as a sample of its terrain; with a side, the window moves 0.6 of the way towards it, to show
+// what lies on that side (wide water, a dam crossing: chartSamples [x, y, side], as tools/markers.js "x,y+side*0.6")
+function chartHexSample(ctx, x, y, w, hx, hy, marks, side) {
   const map = document.getElementById("map"),
     h = grid.get([hx, hy]);
   if (!map || !map.naturalWidth || !h) return;
-  const c = hexCenterPx(h),
+  const m = side && hexSideMid(side),
+    c0 = hexCenterPx(h),
+    c = m ? { x: c0.x + 0.6 * m[0], y: c0.y + 0.6 * m[1] } : c0,
     k = w / B4M_MAP.hex.w;
   (ctx.save(), ctx.translate(x, y), ctx.scale(k, k), ctx.beginPath());
   hexCornersPx(h).forEach(function (p, i) {
-    i ? ctx.lineTo(p.x - c.x, p.y - c.y) : ctx.moveTo(p.x - c.x, p.y - c.y);
+    i ? ctx.lineTo(p.x - c0.x, p.y - c0.y) : ctx.moveTo(p.x - c0.x, p.y - c0.y);
   });
   (ctx.closePath(), ctx.save(), ctx.clip(), ctx.drawImage(map, c.x + B4M_MAP.ox - 60, c.y - 55, 120, 110, -60, -55, 120, 110));
   if (marks) {
@@ -4984,11 +6028,225 @@ function chartHexSample(ctx, x, y, w, hx, hy, marks) {
   }
   (ctx.restore(), (ctx.lineWidth = 2.4), (ctx.strokeStyle = "rgba(30,26,22,0.8)"), ctx.stroke(), ctx.restore());
 }
+// The combat results table of chart A, in the look of the side played (research/combat_table_v2.md 6; the samples in
+// 兵棋素材\design\combat_table_samples): playing the Russians, the staff table of the Red Army, typed on thin buff paper
+// with a red pencil (style A, after the table of forces of the Western Front's "Counter-blow before Moscow", ЦАМО ф.208
+// оп.2511 д.1039 л.88); playing the Germans, a printed table of the German army under a typed file heading (style C,
+// after the printed tables of the Army High Command and the heading of Directive No. 25, BArch RW 4/530); two players,
+// the chart's own table. The block is drawn at x, y, w wide; returns its bottom.
+function renderCrtChart(ctx, look, style, x, y, w) {
+  const legend = [
+      ["NE", L("No effect.", "无效果。")],
+      ["AL", L("One attacking unit loses 1 step.", "攻方一支部队损失 1 级。")],
+      ["EX", L("The defender loses 1 step and holds its ground; the attackers lose at least as much strength.", "守方损失 1 级、原地不退；攻方至少损失同等战斗力。")],
+      ["DR", L("The defender retreats 1 hex.", "守方后撤 1 格。")],
+      ["DRL", L("The defender loses 1 step and retreats 2 hexes.", "守方损失 1 级，后撤 2 格。")],
+      ["DE", L("The defender is destroyed.", "守方被歼灭。")],
+      ["*", L("The defender is routed as well.", "守方同时被击溃。")],
+    ],
+    sections = [
+      [
+        L("How to read", "怎样查"),
+        !0,
+        [
+          L("Ratio = attack ÷ defence. Take the column it reaches, not the next.", "战斗力比 = 攻方 ÷ 守方。取不超过它的那一栏。"),
+          // the German offensive power (OFFENSIVE_POWER): on the turns it is not ×1
+          offensiveTurnsText() ? L("German attacks on " + offensiveTurnsText() + ": the ratio " + offensivePowerText(1) + " (German offensive power).", offensiveTurnsText(!0) + "德军进攻：战斗力比 " + offensivePowerText(1) + "（德军攻势力）。") : null,
+          L("Below 1:2: no attack.", "不到 1:2：不能进攻。"),
+          L("Shift first, then cap: from 9:1 count one column beyond 6:1, from 12:1 two. After the shifts, at most 6:1.", "先移栏，再封顶：9:1 以上算 6:1 右边一栏，12:1 以上算两栏。移完最高 6:1。"),
+          L("Left 1 column each: forest, major city, a fortified line held by the Russians, narrow water. Left 2: wide water, a blown dam, an inundated sector. Moscow's garrison: 1 more.", "左移 1 栏：森林、大城市、苏军守的筑垒地带、窄水障碍。左移 2 栏：宽水障碍、被爆破的坝、淹没地段。莫斯科守军：再左移 1 栏。"),
+          L("Right 1 column: partisans guiding a Russian attack.", "右移 1 栏：游击队为苏军进攻带路。"),
+          L("Water counts only if every attacker is across it; the least of them counts.", "全部攻方都隔水才算；隔的水不一样时按最少的算。"),
+        ],
+      ],
+      [
+        L("Rout", "击溃"),
+        !1,
+        [
+          L("Routed: by a starred result, or a spent defender that retreats.", "被击溃：表里带 * 的结果，或力竭的守方撤退。"),
+          L("No zone of control. Cannot attack. Defends at half.", "没有控制区。不能进攻。防守减半。"),
+          L("Rallies at the end of its side's turn: in communication and not next to an enemy.", "本方回合结束时收拢：在交通线上、不与敌军相邻。"),
+        ],
+      ],
+      [
+        L("Fatigue and losses", "疲劳与损失"),
+        !1,
+        [
+          L("An exhausted attacker fights at half. A spent unit cannot attack and defends at half.", "疲惫的攻方减半。力竭的部队不能进攻，防守减半。"),
+          L("On DE or DRL the most exhausted attacker loses 1 step.", "DE、DRL 时，最疲惫的一支攻方损失 1 级。"),
+          L("Every battle: +" + FATIGUE.attack + " fatigue to each attacker, +" + FATIGUE.defend + " to the defender (not on NE).", "每次战斗：每支攻方 +" + FATIGUE.attack + " 疲劳，守方 +" + FATIGUE.defend + "（NE 除外）。"),
+          L("Germans retreating through or into a partisan hex cannot sweep it: one die per band hex, a roll up to the band's strength costs 1 step. Ending there, they retreat as many more hexes as the band's strength.", "德军撤退经过或停进游击队格时不能清剿：每个游击队格掷 1 骰，点数 ≤ 游击队力量就损失 1 级。停在那里还要再撤退，格数 = 游击队力量。"),
+        ],
+      ],
+    ];
+  // for two players: the table of the chart, in its own look
+  if ("soviet" !== style && "german" !== style) {
+    let yc = chartHead(ctx, look, x, y, w, "combat");
+    const cell = function (r) {
+      return { text: r, bold: /^(DE|DRL)/.test(r), color: "EX" === r || "AL" === r ? look.red : look.ink, align: "center" };
+    };
+    const rows = [];
+    for (let d = 1; d <= 6; d++)
+      rows.push(
+        [{ text: String(d), bold: !0, align: "center" }].concat(
+          CRT_COLUMNS.map(function (c, k) {
+            return cell(crtResult(k, d));
+          }),
+        ),
+      );
+    yc = chartTable(ctx, look, x, yc, [45, 50, 50, 50, 50, 50, 50, 50], [L("Die", "骰点")].concat(CRT_COLUMNS), rows, 15, 28) + 8;
+    for (const [k, t] of legend) {
+      ((ctx.font = "bold 15px " + look.font), (ctx.fillStyle = "EX" === k || "AL" === k ? look.red : look.ink), (ctx.textAlign = "left"), (ctx.textBaseline = "top"), ctx.fillText(k, x + 7, yc));
+      yc += Math.max(18, chartText(ctx, look, t, x + 51, yc, w - 59, 14)) + 4;
+    }
+    for (const [title, numbered, lines] of sections) {
+      yc += 6;
+      yc += chartText(ctx, look, title, x + 7, yc, w - 14, 14, { bold: !0 }) + 3;
+      lines.filter(Boolean).forEach(function (t, i) {
+        yc += chartText(ctx, look, (numbered ? i + 1 + ". " : "• ") + t, x + 7, yc, w - 14, 14) + 4;
+      });
+    }
+    return yc;
+  }
+  // the staff paper: drawn apart, then laid on the sheet with a shadow
+  const A = "soviet" === style,
+    k = canvasScale(),
+    H = 1300,
+    pc = document.createElement("canvas");
+  ((pc.width = Math.round(w * k)), (pc.height = Math.round(H * k)));
+  const c = pc.getContext("2d");
+  c.scale(k, k);
+  const paper = A ? "#d8d1b3" : "#ece4d3",
+    ink = A ? "#2a2723" : "#111111",
+    TYPE = "'Courier New', Courier, 'Liberation Mono', 'Nimbus Mono PS'",
+    PENCIL = "'Segoe Print', 'Ink Free', 'Bradley Hand', 'Comic Sans MS', cursive",
+    // the face of the table: the typewriter (A), the sans-serif of the German printed tables (C)
+    face = A ? TYPE + ", FangSong, STFangsong, 'FangSong_GB2312', 'Songti SC', serif" : "'Century Gothic', Futura, 'Avenir Next', 'Trebuchet MS', Arial, 'Microsoft YaHei', 'PingFang SC', sans-serif",
+    // the explanations: typed (A), set in a plain sans-serif (C)
+    P = Object.assign({}, look, { font: A ? face : "'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', Arial, sans-serif", ink: ink }),
+    put = function (t, px, py, font, align, color) {
+      ((c.font = font), (c.fillStyle = color || ink), (c.textAlign = align || "left"), (c.textBaseline = "top"), c.fillText(t, px, py));
+      return c.measureText(t).width;
+    },
+    // a result: the star of a rout raised and smaller
+    code = function (r, cx, cy, size, bold) {
+      const star = /\*$/.test(r),
+        t = star ? r.slice(0, -1) : r,
+        f = (bold ? "bold " : "") + size + "px " + face;
+      ((c.font = f), (c.fillStyle = ink), (c.textAlign = "left"), (c.textBaseline = "middle"));
+      const tw = c.measureText(t).width,
+        sw = star ? 0.75 * c.measureText("*").width : 0,
+        x0 = cx - (tw + sw) / 2;
+      c.fillText(t, x0, cy);
+      star && ((c.font = (bold ? "bold " : "") + Math.round(0.8 * size) + "px " + face), c.fillText("*", x0 + tw, cy - 0.3 * size));
+    },
+    line = function (x1, y1, x2, y2, width, dash) {
+      (c.beginPath(), (c.lineWidth = width), (c.strokeStyle = ink), c.setLineDash(dash || []), c.moveTo(x1, y1), c.lineTo(x2, y2), c.stroke(), c.setLineDash([]));
+    };
+  ((c.fillStyle = paper), c.fillRect(0, 0, w, H));
+  let yy;
+  if (A) {
+    // the punch holes of the file
+    c.fillStyle = "#3b3a36";
+    for (const hy of [70, 330]) (c.beginPath(), c.arc(8, hy, 3.5, 0, 2 * Math.PI), c.fill());
+    put("СОВЕРШЕННО СЕКРЕТНО", 18, 12, "11px " + TYPE);
+    put("Экз. № 2", 18, 25, "11px " + TYPE);
+    put("Приложение № ", w - 26, 12, "11px " + TYPE, "right");
+    put("3", w - 24, 8, "16px " + PENCIL, "left", "#4a4a52");
+    const tw = put("ТАБЛИЦА РЕЗУЛЬТАТОВ БОЯ", w / 2, 50, "bold 16px " + TYPE, "center");
+    c.fillRect(w / 2 - tw / 2, 69, tw, 1.2);
+    put("по соотношению сил и броску кости", w / 2, 76, "12px " + TYPE, "center");
+    put(L("(combat results table)", "（战斗结果表）"), w / 2, 92, "13px " + face, "center");
+    yy = 114;
+  } else {
+    put("Anlage 3 zum KTB", 14, 10, "11px " + TYPE);
+    put("F.H.Qu., den 5.12.41", w - 14, 10, "11px " + TYPE, "right");
+    // the stamp, struck askew
+    (c.save(), c.translate(w - 108, 40), c.rotate((-7 * Math.PI) / 180));
+    c.font = "15px 'Old English Text MT', 'UnifrakturMaguntia', 'Times New Roman', serif";
+    const sw = c.measureText("Geheime Kommandosache").width;
+    ((c.lineWidth = 2), (c.strokeStyle = "rgba(150, 30, 25, 0.75)"), c.strokeRect(-sw / 2 - 7, -11, sw + 14, 22));
+    ((c.fillStyle = "rgba(150, 30, 25, 0.8)"), (c.textAlign = "center"), (c.textBaseline = "middle"), c.fillText("Geheime Kommandosache", 0, 1), c.restore());
+    put("Kampfergebnistafel", w / 2, 64, "bold 20px " + face, "center");
+    put("(nach Kräfteverhältnis und Würfelwurf)", w / 2, 89, "bold 12.5px " + face, "center");
+    put(L("Combat results table", "战斗结果表"), w / 2, 106, "12.5px " + P.font, "center");
+    yy = 128;
+  }
+  // the table: the die down the left, the columns of the ratio across
+  const dieW = A ? 40 : 52,
+    colW = A ? 48 : 46,
+    tW = dieW + 7 * colW,
+    tx = Math.round((w - tW) / 2) + (A ? 4 : 0),
+    h1 = A ? 22 : 26,
+    h2 = 22,
+    rh = 26,
+    top = yy,
+    bottom = top + h1 + h2 + 6 * rh;
+  A && ((c.shadowColor = "rgba(40, 35, 30, 0.6)"), (c.shadowBlur = 0.6));
+  if (A) {
+    put("С о о т н о ш е н и е   с и л", tx + dieW + (7 * colW) / 2, top + 5, "11.5px " + TYPE, "center");
+    put(L("Die", "骰点"), tx + dieW / 2, top + (h1 + h2) / 2 - 7, "12px " + face, "center");
+  } else {
+    const gx = tx + dieW + (7 * colW) / 2,
+      a = put("Kräfteverhältnis ", 0, -50, "bold 11.5px " + face),
+      b = put(L("ratio", "战斗力比"), 0, -50, "10px " + P.font);
+    (put("Kräfteverhältnis ", gx - (a + b) / 2, top + 7, "bold 11.5px " + face), put(L("ratio", "战斗力比"), gx - (a + b) / 2 + a, top + 8, "10px " + P.font));
+    (put("Wurf", tx + 4, top + 12, "bold 11.5px " + face), put(L("die", "骰点"), tx + 4, top + 27, "10px " + P.font));
+  }
+  CRT_COLUMNS.forEach(function (n, j) {
+    put(n, tx + dieW + j * colW + colW / 2, top + h1 + 4, (A ? "13px " : "bold 12px ") + face, "center");
+  });
+  for (let d = 1; d <= 6; d++) {
+    const cy = top + h1 + h2 + (d - 1) * rh + rh / 2;
+    ((c.font = "bold 14px " + face), (c.fillStyle = ink), (c.textAlign = "center"), (c.textBaseline = "middle"), c.fillText(String(d), tx + dieW / 2, cy));
+    for (let j = 0; j < 7; j++) code(crtResult(j, d), tx + dieW + j * colW + colW / 2, cy, 15, !A && /^(DE|DRL)/.test(crtResult(j, d)));
+  }
+  ((c.shadowColor = "transparent"), (c.shadowBlur = 0));
+  // the rules of the table
+  if (A) {
+    (c.lineWidth = 1.2), (c.strokeStyle = ink), c.strokeRect(tx, top, tW, bottom - top);
+    line(tx + dieW, top, tx + dieW, bottom, 1);
+    for (let j = 1; j < 7; j++) line(tx + dieW + j * colW, top + h1, tx + dieW + j * colW, bottom, 1);
+    line(tx + dieW, top + h1, tx + tW, top + h1, 1, [4, 3]);
+    line(tx, top + h1 + h2, tx + tW, top + h1 + h2, 1.2);
+    for (let d = 1; d < 6; d++) line(tx, top + h1 + h2 + d * rh, tx + tW, top + h1 + h2 + d * rh, 1, [1, 2.5]);
+  } else {
+    line(tx + dieW, top, tx + dieW, bottom, 0.8);
+    for (let j = 1; j < 7; j++) line(tx + dieW + j * colW, top + h1, tx + dieW + j * colW, bottom, 0.8);
+    line(tx + dieW, top + h1, tx + tW, top + h1, 0.8);
+    for (let d = 0; d < 6; d++) line(tx, top + h1 + h2 + d * rh, tx + tW, top + h1 + h2 + d * rh, 0.8);
+    ((c.lineWidth = 1.8), (c.strokeStyle = ink), c.strokeRect(tx, top, tW, bottom - top));
+  }
+  yy = bottom + 12;
+  // the notes: what the results mean
+  if (A) (put("ПРИМЕЧАНИЯ:", 18, yy, "12px " + TYPE), (yy += 18));
+  legend.forEach(function (l, i) {
+    const lead = A ? i + 1 + ". " + l[0] + " — " : l[0],
+      lw = A ? put(lead, 18, yy, "bold 13px " + face) : (put(lead, 16, yy, "bold 13px " + face), 44);
+    yy += Math.max(17, chartText(c, P, l[1], (A ? 18 : 16) + lw, yy, w - (A ? 30 : 28) - lw, 13.5)) + 3;
+  });
+  // how to read it, the rout, fatigue and losses
+  for (const [title, numbered, lines] of sections) {
+    yy += 8;
+    put(title, A ? 18 : 16, yy, "bold 13.5px " + P.font);
+    yy += 19;
+    lines.filter(Boolean).forEach(function (t, i) {
+      yy += chartText(c, P, (numbered ? i + 1 + ". " : "• ") + t, A ? 18 : 16, yy, w - (A ? 30 : 28), 13.5) + 3;
+    });
+  }
+  // the foot of the page
+  yy += 10;
+  A ? (put("Отп. 3 экз.", 18, yy, "10.5px " + TYPE, "left", "#3c3933"), put("78", w - 20, yy - 3, "13px " + PENCIL, "right", "#4a4a52")) : put("3 Ausfertigungen  ·  2. Ausfertigung", 16, yy, "10.5px " + TYPE);
+  const h = Math.min(H, Math.ceil(yy + 22));
+  (ctx.save(), (ctx.shadowColor = "rgba(0, 0, 0, 0.35)"), (ctx.shadowBlur = 6), (ctx.shadowOffsetY = 2), (ctx.fillStyle = paper), ctx.fillRect(x, y, w, h), ctx.restore());
+  ctx.drawImage(pc, 0, 0, Math.round(w * k), Math.round(h * k), x, y, w, h);
+  return y + h;
+}
 // Sheet A: the terrain effects and the combat results
 function renderChartSheetA(look) {
   const cv = document.createElement("canvas"),
-    k = screenScale();
-  ((cv.width = CHART_W * k), (cv.height = 1400 * k));
+    k = canvasScale();
+  ((cv.width = Math.round(CHART_W * k)), (cv.height = Math.round(CHART_SHEET_H * k)));
   const ctx = cv.getContext("2d");
   ctx.scale(k, k);
   ((ctx.fillStyle = look.paper), ctx.fillRect(0, 0, cv.width, cv.height));
@@ -4999,7 +6257,22 @@ function renderChartSheetA(look) {
       return {
         h: 50,
         draw: function (x, y, w, h) {
-          chartHexSample(ctx, x + w / 2, y + h / 2, 48, at[0], at[1], marks);
+          chartHexSample(ctx, x + w / 2, y + h / 2, 48, at[0], at[1], marks, at[2]);
+        },
+      };
+    },
+    // a blown dam or an inundated edge, as in a map legend: a stretch of water with the pencil mark on it
+    markIcon = function (kind) {
+      return {
+        h: 50,
+        draw: function (x, y, w, h) {
+          (ctx.save(), ctx.translate(x + w / 2, y + h / 2 + ("flood" === kind ? -6 : 4)), ctx.scale(0.8, 0.8));
+          ((ctx.strokeStyle = "#4a7fc8"), (ctx.lineWidth = 3), ctx.beginPath(), ctx.moveTo(-30, 0), ctx.lineTo(30, 0), ctx.stroke());
+          // (pixels of the chart, not hexes)
+          const ends = [-30, 30].map(function (px) {
+            return { x: px, y: 0 };
+          });
+          ("flood" === kind ? drawFloodEdge(ctx, ends) : drawBlownDamEdge(ctx, ends), ctx.restore());
         },
       };
     },
@@ -5017,52 +6290,22 @@ function renderChartSheetA(look) {
     [icon(CS.open), { text: L("Open", "开阔地"), bold: !0 }, none, none, "—"],
     [icon(CS.forest), { text: L("Forest", "森林"), bold: !0 }, L("Counts as 2 hexes (1 in Russian rail movement)", "算 2 格（苏军铁路机动算 1 格）"), L("1 column left (none against ski troops in winter)", "左移 1 栏（冬季对滑雪部队无效）"), L("Cover 1 from aircraft", "对空防护 1")],
     [icon(CS.town), { text: L("Town", "城镇"), bold: !0 }, none, none, L("Replacements come in here. Recovers " + FATIGUE.city + " fatigue a turn; air cover 1; 1 VP", "补充兵员进入地。每回合恢复 " + FATIGUE.city + " 点疲劳；对空防护 1；1 胜利点")],
-    [icon(CS.major), { text: L("Major city (Tula, Smolensk)", "大城市（图拉、斯摩棱斯克）"), bold: !0 }, none, L("1 column left; a full-strength defender takes a step loss instead of a DR", "左移 1 栏；满编守军遇 DR 改为损失 1 级、不撤退"), L("Recovers " + FATIGUE.majorCity + "; air cover 2; 3 VP. Smolensk is the German supply base", "恢复 " + FATIGUE.majorCity + "；对空防护 2；3 胜利点。斯摩棱斯克是德军补给基地")],
+    [icon(CS.major), { text: L("Major city (Tula, Smolensk)", "大城市（图拉、斯摩棱斯克）"), bold: !0 }, none, L("1 column left; a full-strength defender takes a step loss instead of a DR (not a spent or routed one)", "左移 1 栏；满编守军遇 DR 改为损失 1 级、不撤退（力竭或溃散的除外）"), L("Recovers " + FATIGUE.majorCity + "; air cover 2; 3 VP. Smolensk is the German supply base", "恢复 " + FATIGUE.majorCity + "；对空防护 2；3 胜利点。斯摩棱斯克是德军补给基地")],
     [icon(CS.moscow), { text: L("Moscow", "莫斯科"), bold: !0 }, none, L("2 columns left against the Soviet garrison; a DR has no effect on it. Once taken: an ordinary town, for both sides", "攻击苏军守军左移 2 栏；DR 对守军无效。一旦被攻占：双方都只按普通城镇算"), L("Garrison safe from aircraft, Soviet cover 2 within 2 hexes. Recovers " + FATIGUE.moscow + "; 5 VP. If the Germans take it, it is a ruin for good (no air defence, stocks or depots), and every Soviet unit gains " + FATIGUE.moscowLost + " fatigue a turn until it is retaken", "守军不受空袭，周围 2 格苏军对空防护 2。恢复 " + FATIGUE.moscow + "；5 胜利点。被德军攻占后永久成为废墟（没有防空、储备和仓库），夺回之前苏军全军每回合 +" + FATIGUE.moscowLost + " 疲劳")],
-    [icon(CS.line), { text: L("Defence line", "防线"), bold: !0 }, none, L("1 column left for Soviet defenders only", "仅苏军防守时左移 1 栏"), L("Cover 1 for Soviet units", "苏军对空防护 1")],
-    [icon(CS.river), { text: L("River", "河流"), bold: !0 }, none, L("1 column left if all the attackers are across it", "所有进攻部队都隔河时左移 1 栏"), "—"],
+    [icon(CS.line), { text: L("Fortified line", "筑垒地带"), bold: !0 }, L("In a forest: as forest", "底下是森林的：按森林"), L("Soviet defender: 1 column left (not added to a forest). German defender: as the land under it (in a forest 1 column left, none against ski troops in winter)", "苏军守：左移 1 栏（不再叠加森林）。德军守：按底下的地形（森林左移 1 栏，冬季对滑雪部队无效；开阔地不移）"), L("Soviet cover 1. In a forest: cover 1 for both sides; partisans may go in", "苏军对空防护 1。底下是森林的：双方对空防护 1；游击队可以进入")],
+    [icon(CS.river), { text: L("Narrow water obstacle", "窄水障碍"), bold: !0 }, none, L("1 column left if all the attackers are across it", "所有进攻部队都隔水时左移 1 栏"), L("Rivers, the canal, reaches of reservoirs under 1 km wide", "河流、运河、宽不到 1 公里的水库段")],
+    [icon(waterSample("wide")), { text: L("Wide water obstacle", "宽水障碍"), bold: !0 }, none, L("2 columns left if all the attackers are across it", "所有进攻部队都隔水时左移 2 栏"), L("Reservoirs and lakes over 1 km wide: the Istra reservoir, the Moscow Sea, the Upper Volga lakes", "宽 1 公里以上的水库、湖泊：伊斯特拉水库、莫斯科海、上伏尔加诸湖")],
+    [icon(waterSample("dam")), { text: L("Dam crossing", "坝上通道"), bold: !0 }, none, L("Across the dam: 1 column left, as narrow water; 2 once the dam is blown", "经坝上进攻：按窄水障碍左移 1 栏；坝被爆破后左移 2 栏"), L("The road over the Upper Volga, Ivankovo and Istra dams", "上伏尔加闸坝、伊万科沃坝、伊斯特拉坝上的道路")],
+    [markIcon("dam"), { text: L("Dam blown", "被爆破的坝"), bold: !0 }, none, L("Across the dam: 2 columns left, as wide water", "经坝上进攻：按宽水障碍左移 2 栏"), L("The crossing is destroyed for good, for both sides. When the enemy comes near, the side holding the dam may blow it (a dispatch asks)", "坝上通道永久毁坏，双方都不能用。敌军接近时，守坝一方可以爆破（文书请示）")],
+    [markIcon("flood"), { text: L("Inundated sector", "淹没地段"), bold: !0 }, none, L("2 columns left if all the attackers are across it, while it lasts", "淹没期间，所有进攻部队都隔水时左移 2 栏"), L("Water let out: the canal and the Sestra and Yakhroma plains (Russians, that turn and the next), the Istra reservoir and the Istra below its dam (Germans, in December, that turn)", "放水淹没：运河和谢斯特拉河、亚赫罗马河河漫滩（苏方，当回合和下一回合），伊斯特拉水库和坝下的伊斯特拉河（德方 12 月，当回合）")],
     [icon(CS.rail), { text: L("Railway", "铁路"), bold: !0 }, L("Russian rail movement phase: any number of units", "苏军铁路机动阶段：支数不限"), none, L("German supply: within " + RAILHEAD_RANGE + " hexes of a railhead (" + RAILHEAD_RANGE_MUD + " in the mud): " + railheadsText(), "德军补给：距铁路卸载站 " + RAILHEAD_RANGE + " 格内（泥泞时 " + RAILHEAD_RANGE_MUD + " 格）：" + railheadsText(!0))],
     [icon(CS.marks, !0), { text: L("Star or cross", "红星或十字"), bold: !0 }, none, none, L("Set-up hexes: Russian (star), German (cross)", "初始部署位置：苏军（红星）、德军（十字）")],
     [badge("3–4"), { text: L("Mud", "泥泞"), bold: !0 }, L("1 hex per move outside the rail phase", "铁路机动以外每次只能走 1 格"), L("Panzer attack strength halved", "装甲部队进攻力减半"), L("Game turns 3 and 4", "第 3、4 回合")],
-    [badge(WINTER_START + "–9"), { text: L("Winter", "冬季"), bold: !0 }, L("Ski troops cross forests at no extra cost", "滑雪部队穿越森林不额外消耗移动力"), L("Forests give no shift against ski troops", "森林对滑雪部队不左移"), L("Germans without winter clothing: +" + FATIGUE.winterOutsideCity + " fatigue a turn outside towns, where rest does not offset it, +" + FATIGUE.winterInTown + " in towns, none in major cities", "德军若无冬装：城外每回合 +" + FATIGUE.winterOutsideCity + " 疲劳，且休整不能抵消；城镇里 +" + FATIGUE.winterInTown + "，大城市里不加")],
+    [badge(WINTER_START + "–9"), { text: L("Winter", "冬季"), bold: !0 }, L("Ski troops cross forests (fortified lines in a forest too) at no extra cost", "滑雪部队穿越森林（含底下是森林的筑垒地带）不额外消耗移动力"), L("Forests, and German-held fortified lines in a forest, give no shift against ski troops", "森林、德军守的林中筑垒地带对滑雪部队不左移"), L("Germans without winter clothing: +" + FATIGUE.winterOutsideCity + " fatigue a turn outside towns, where rest does not offset it, +" + FATIGUE.winterInTown + " in towns, none in major cities", "德军若无冬装：城外每回合 +" + FATIGUE.winterOutsideCity + " 疲劳，且休整不能抵消；城镇里 +" + FATIGUE.winterInTown + "，大城市里不加")],
   ];
   y = chartTable(ctx, look, 0, y, [62, 108, 160, 190, 180], [L("Symbol", "图示"), L("Terrain", "地形"), L("Movement", "移动"), L("Combat", "战斗"), L("Notes", "说明")], rows, 14, 54);
-  // combat results
-  let yc = chartHead(ctx, look, 715, 0, 405, "combat");
-  const CRT = [
-      ["DR", "DR", "DR", "DR", "DR", "DRL"],
-      ["EX", "DR", "DR", "DR", "DRL", "DRL"],
-      ["EX", "EX", "DR", "EX", "DRL", "DE"],
-      ["NE", "EX", "EX", "DRL", "DRL", "DE"],
-      ["NE", "NE", "EX", "DRL", "DE", "DE"],
-      ["AL", "NE", "DRL", "DE", "DE", "DE"],
-    ],
-    resCell = function (r) {
-      return { text: r, bold: "DE" === r || "DRL" === r, color: "EX" === r || "AL" === r ? look.red : look.ink, align: "center" };
-    };
-  yc = chartTable(ctx, look, 715, yc, [45, 60, 60, 60, 60, 60, 60], [L("Die", "骰点"), "1:1", "2:1", "3:1", "4:1", "5:1", "6:1"], CRT.map((r, i) => [{ text: String(i + 1), bold: !0, align: "center" }].concat(r.map(resCell))), 16, 30);
-  yc += 8;
-  const legend = [
-    ["NE", L("No effect.", "无效果。")],
-    ["DR", L("The defender retreats 2 hexes.", "守方后撤 2 格。")],
-    ["DRL", L("The defender loses 1 step and retreats 2 hexes.", "守方损失 1 级并后撤 2 格。")],
-    ["DE", L("The defender is eliminated.", "守方被歼灭。")],
-    ["EX", L("Exchange: the defender loses 1 step, the attacker at least as much strength; then the defender retreats 2 hexes.", "交换：守方损失 1 级，攻方至少损失同等战斗力；然后守方后撤 2 格。")],
-    ["AL", L("One attacking unit loses 1 step.", "一支进攻部队损失 1 级。")],
-  ];
-  for (const [k, t] of legend) {
-    ((ctx.font = "bold 15px " + look.font), (ctx.fillStyle = "EX" === k || "AL" === k ? look.red : look.ink), (ctx.textAlign = "left"), (ctx.textBaseline = "top"), ctx.fillText(k, 722, yc));
-    yc += Math.max(18, chartText(ctx, look, t, 766, yc, 346, 14)) + 4;
-  }
-  yc += 6;
-  const rules = [
-    L("Odds: attack ÷ defence, rounded down, at most 6:1.", "兵力比：进攻力 ÷ 防御力，向下取整，最高 6:1。"),
-    L("Each terrain effect moves the odds one column left; partisans guiding a Soviet attack move them one column right.", "每种地形效果左移一栏；游击队为苏军进攻带路时右移一栏。"),
-    L("Fatigue: exhausted and broken attackers fight at half strength, a broken defender at half and its DR becomes DRL. When a battle ends in DE or DRL, the most exhausted attacker loses a step.", "疲劳：疲惫和崩溃的进攻部队只发挥一半战斗力，崩溃的守军只剩一半，且 DR 变为 DRL。战斗结果为 DE 或 DRL 时，最疲惫的一支进攻部队损失 1 级。"),
-    L("Every battle: +" + FATIGUE.attack + " fatigue to each attacker, +" + FATIGUE.defend + " to the defender (unless NE).", "每次战斗：每支进攻部队 +" + FATIGUE.attack + " 疲劳，守方 +" + FATIGUE.defend + "（NE 除外）。"),
-    L("Germans retreating through or into a partisan hex cannot sweep it: one die per band hex, a roll up to the band's strength costs 1 step. Ending there, they retreat as many more hexes as the band's strength.", "德军撤退经过或停进游击队格时不能清剿：每个游击队格掷 1 骰，点数 ≤ 游击队力量就损失 1 级。停在那里还要再撤退，格数 = 游击队力量。"),
-  ];
-  for (const t of rules) yc += chartText(ctx, look, "• " + t, 722, yc, 392, 14) + 6;
+  // combat results: the one table of the game, in the look of the side played
+  let yc = renderCrtChart(ctx, look, chartStyle(), 715, 0, 405);
   const used = Math.max(y, yc) + 10;
   const out = document.createElement("canvas");
   ((out.width = CHART_W * k), (out.height = used * k), out.getContext("2d").drawImage(cv, 0, 0));
@@ -5076,8 +6319,8 @@ function renderChartSheetA(look) {
 // Sheet B: air power, fatigue and the turns
 function renderChartSheetB(look) {
   const cv = document.createElement("canvas"),
-    k = screenScale();
-  ((cv.width = CHART_W * k), (cv.height = 1400 * k));
+    k = canvasScale();
+  ((cv.width = Math.round(CHART_W * k)), (cv.height = Math.round(CHART_SHEET_H * k)));
   const ctx = cv.getContext("2d");
   ctx.scale(k, k);
   ((ctx.fillStyle = look.paper), ctx.fillRect(0, 0, cv.width, cv.height));
@@ -5094,7 +6337,7 @@ function renderChartSheetB(look) {
   const airRules = [
     L("A unit that moves in a movement phase (rail and panzer moves too), or retreats after a battle, is bombed on a die roll up to the enemy air strength less its cover. The cover is that of the most exposed hex of its march.", "在移动阶段移动（含铁路和装甲机动）或战后撤退的部队，掷骰点数不超过“敌方空中力量 − 对空防护”即被空袭。对空防护按其行军路线上最暴露的一格计算。"),
     L("Bombed: +" + INTERDICTION_FATIGUE + " fatigue at once.", "被空袭：立即 +" + INTERDICTION_FATIGUE + " 疲劳。"),
-    L("Cover 1: forest, town; for the Russians also the defence lines. Cover 2: major city; Russians within 2 hexes of a Soviet Moscow. The Soviet garrison of Moscow cannot be bombed. Once Moscow has fallen it is an ordinary town: cover 1, no air defence around it.", "对空防护 1：森林、城镇；苏军在防线上也算。对空防护 2：大城市；在苏军控制的莫斯科周围 2 格内的苏军。莫斯科的苏军守军不会被空袭。莫斯科一旦陷落就只算普通城镇：对空防护 1，周围不再有防空。"),
+    L("Cover 1: forest (a fortified line in a forest too), town; for the Russians also the fortified lines. Cover 2: major city; Russians within 2 hexes of a Soviet Moscow. The Soviet garrison of Moscow cannot be bombed. Once Moscow has fallen it is an ordinary town: cover 1, no air defence around it.", "对空防护 1：森林（含底下是森林的筑垒地带）、城镇；苏军在筑垒地带里也算。对空防护 2：大城市；在苏军控制的莫斯科周围 2 格内的苏军。莫斯科的苏军守军不会被空袭。莫斯科一旦陷落就只算普通城镇：对空防护 1，周围不再有防空。"),
     L("An advance after combat is not exposed.", "战后推进不会遭空袭。"),
   ];
   for (const t of airRules) ya += chartText(ctx, look, "• " + t, 6, ya, 350, 14) + 6;
@@ -5105,7 +6348,7 @@ function renderChartSheetB(look) {
       [0 + "–" + (P - 1), L("Fresh", "精力充沛"), L("Full", "全额"), L("Full", "全额")],
       [P + "–" + (2 * P - 1), L("Tired", "疲劳"), L("Full", "全额"), L("Full", "全额")],
       [2 * P + "–" + (3 * P - 1), L("Exhausted", "疲惫"), L("Half", "一半"), L("Full", "全额")],
-      [String(FATIGUE.max), L("Broken", "崩溃"), L("Cannot attack", "不能进攻"), L("Half; DR → DRL", "一半；DR → DRL")],
+      [String(FATIGUE.max), L("Spent", "力竭"), L("Cannot attack", "不能进攻"), L("Half; a retreat routs it", "一半；撤退则溃散")],
     ];
   yf = chartTable(ctx, look, 375, yf, [70, 100, 105, 105], [L("Points", "点数"), L("State", "状态"), L("Attack", "进攻"), L("Defence", "防御")], lv.map((r) => r.map((t, i) => ({ text: t, align: "center", bold: 1 === i }))), 14, 26);
   yf += 8;
@@ -5119,27 +6362,52 @@ function renderChartSheetB(look) {
   let yt = chartHead(ctx, look, 770, 0, 350, "turns");
   const DATES_EN = ["", "2 Oct", "10 Oct", "17 Oct", "1 Nov", "16 Nov", "23 Nov", "1 Dec", "5 Dec", "15 Dec"],
     MUD = L("MUD: 1 hex a move (rail phase apart); panzer attack halved; German supply within " + RAILHEAD_RANGE_MUD + " hexes of a railhead", "泥泞：铁路机动以外每次只走 1 格；装甲部队进攻力减半；德军补给范围缩到铁路卸载站 " + RAILHEAD_RANGE_MUD + " 格内"),
-    WINTER = L("WINTER: Germans without winter clothing +" + FATIGUE.winterOutsideCity + " fatigue a turn outside towns (rest does not offset it), +" + FATIGUE.winterInTown + " in towns; ski armies enter a forest for 1 hex, no forest shift against them", "冬季：没有冬装的德军城外每回合疲劳 +" + FATIGUE.winterOutsideCity + "（休整不能抵消），城镇里 +" + FATIGUE.winterInTown + "；滑雪集团军进森林只算 1 格，森林对它不左移"),
+    WINTER = L("WINTER: Germans without winter clothing +" + FATIGUE.winterOutsideCity + " fatigue a turn outside towns (rest does not offset it), +" + FATIGUE.winterInTown + " in towns; ski armies enter a forest (a fortified line in a forest too) for 1 hex, and a forest or a German-held line in a forest gives no shift against them", "冬季：没有冬装的德军城外每回合疲劳 +" + FATIGUE.winterOutsideCity + "（休整不能抵消），城镇里 +" + FATIGUE.winterInTown + "；滑雪集团军进森林（含林中筑垒地带）只算 1 格，森林和德军守的林中筑垒地带对它不左移"),
     // [weather in a word, what the turn changes in the game]
     TURNS = {
       1: [L("Dry", "干燥"), L("Typhoon begins. German railheads: " + railheadsFirst(), "“台风”开始。德军铁路卸载站：" + railheadsFirst(!0))],
       2: [L("First snow", "初雪"), L("Last turn before the mud; the pockets of Vyazma and Bryansk are reckoned when it begins", "泥泞前最后一回合；泥泞开始时检查维亚济马、布良斯克包围圈")],
       3: [L("Mud", "泥泞"), MUD],
-      4: [L("Mud", "泥泞"), MUD + L(". 1st Shock Army", "。突击第 1 集团军到达")],
+      4: [L("Mud", "泥泞"), MUD],
       5: [L("Frozen ground", "地面冻硬"), L("The mud is over: Typhoon resumes. German decision: winter clothing or ammunition", "泥泞结束，“台风”恢复进攻。德军决策：冬装还是弹药")],
-      6: [L("Snow", "积雪"), L("Winter map only: no change to the rules", "只换冬季地图，规则不变")],
+      6: [L("Snow", "积雪"), L("Winter map. Russian decisions when the enemy comes near: blow the Istra dam, let the canal out over the flood plains", "换冬季地图。敌军接近时苏军决策：爆破伊斯特拉坝、运河放水淹没河漫滩")],
       7: [L("Hard frost", "严寒"), L("Soviet decision: commit the Stavka reserves or keep them", "苏军决策：大本营预备队现在投入还是留给反攻")],
-      8: [L("Deep frost", "酷寒深雪"), WINTER + L(". Counter-offensive: Guards cavalry, ski battalions, partisans", "。苏军反攻：近卫骑兵、滑雪营、游击队")],
+      8: [L("Deep frost", "酷寒深雪"), WINTER + L(". Counter-offensive: ski battalions, partisans. The Germans may blow the Istra dam", "。苏军反攻：滑雪营、游击队。德军可爆破伊斯特拉坝")],
       9: [L("Deep snow", "深雪"), WINTER + L(". German decision: Hitler's halt order. Last turn", "。德军决策：希特勒的死守令。最后一回合")],
     },
     // the introductory scenario of Vyazma and Bryansk ends with turn 2
     _scenarioEnd = 2 === LAST_TURN && (TURNS[2] = [L("First snow", "初雪"), L("Last turn of the scenario: the result is judged against the line of 17 October 1941", "剧本最后一回合：回合结束时对照 1941 年 10 月 17 日的战线评定结果")]),
     // the introductory scenario of 5 December begins with the Russian turn 8, the cavalry already in the line
-    _scenarioStart = "counter" === scenarioId && (TURNS[8] = [L("Deep frost", "酷寒深雪"), WINTER + L(". The scenario begins with the Russian turn: there is no German turn 8. Ski battalions, partisans", "。剧本从苏方回合开始，德方第 8 回合不打。滑雪营、游击队到达")]),
+    _scenarioStart = "counter" === scenarioId && (TURNS[8] = [L("Deep frost", "酷寒深雪"), WINTER + L(". The scenario begins with the Russian turn: there is no German turn 8. Ski battalions, partisans. The Germans may blow the Istra dam", "。剧本从苏方回合开始，德方第 8 回合不打。滑雪营、游击队到达。德军可爆破伊斯特拉坝")]),
     // the railheads opened on a later turn (RAILHEADS): "; Vyazma a railhead" on turn 4
     _railheads = RAILHEADS.forEach(function (r) {
       r.from > 1 && TURNS[r.from] && (TURNS[r.from] = [TURNS[r.from][0], TURNS[r.from][1] + L("; " + CITIES[r.id].name.en + " a railhead", "；" + CITIES[r.id].name.zh + "成为铁路卸载站")]);
     }),
+    // the withdrawals, arrivals and new designations of this scenario (js/mapdata.js, unitEvents)
+    _units = (function () {
+      for (let t = 1; t <= LAST_TURN; t++) {
+        const part = function (kind, label, name) {
+            const evs = unitEventsAt(kind, t);
+            return evs.length ? L("; " + label[0] + ": ", "；" + label[1] + "：") + evs.map(name).join(L(", ", "、")) : "";
+          },
+          add =
+            part("withdraw", ["withdrawn", "撤下"], function (ev) {
+              return unitNameAt(ev.unit, t, !0);
+            }) +
+            part("arrive", ["arrive", "到达"], function (ev) {
+              return unitNameAt(ev.unit, t);
+            }) +
+            part("rename", ["new designation", "番号变更"], function (ev) {
+              return unitNameAt(ev.unit, t, !0) + " → " + L(ev.name.en, ev.name.zh);
+            });
+        add && TURNS[t] && (TURNS[t] = [TURNS[t][0], TURNS[t][1] + add]);
+      }
+    })(),
+    // the German offensive power of a turn other than ×1 opens its line (OFFENSIVE_POWER)
+    _power = (function () {
+      for (let t = 1; t <= LAST_TURN; t++)
+        TURNS[t] && 1 !== offensivePower(t) && (TURNS[t] = [TURNS[t][0], L("German offensive power " + offensivePowerText(t) + ". ", "德军攻势力 " + offensivePowerText(t) + "。") + TURNS[t][1]]);
+    })(),
     MUD_BG = "rgba(139, 94, 52, 0.22)",
     WINTER_BG = "rgba(70, 120, 185, 0.2)",
     rowsT = [];
@@ -5176,12 +6444,12 @@ function drawBoardCharts() {
     b = renderChartSheetB(look);
   if ("undefined" != typeof board && board) {
     board.clearRect(B4M_MAP.boardSplit, B4M_MAP.chartTop - 10, BOARD_WIDTH - B4M_MAP.boardSplit, B4M_MAP.image.h - (B4M_MAP.chartTop - 10));
-    const k = screenScale();
+    const k = canvasScale();
     board.drawImage(a, CHART_A.x, CHART_A.y, a.width / k, a.height / k);
     board.drawImage(b, CHART_B.x, CHART_B.y, b.width / k, b.height / k);
   }
   const pieces = function (sheet) {
-      const k = screenScale();
+      const k = canvasScale();
       return sheet.sections
         .map(function (s) {
           const c = document.createElement("canvas");
@@ -5217,6 +6485,39 @@ function drawSeason() {
     ctx.fillStyle = "rgba(110, 80, 40, 0.18)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
+  // the hexes of the sector of Army Group North out of the game this turn: grey and hatched, as on a staff map
+  // the neighbouring army group's sector
+  const off = turnOffHexes(currentTurn.turn);
+  if (!off.size) return;
+  ctx.save();
+  for (const k of off) {
+    const c = k.split(","),
+      pts = hexCornersPx(grid.get({ x: +c[0], y: +c[1] }));
+    ctx.beginPath();
+    pts.forEach(function (p, i) {
+      i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y);
+    });
+    ctx.closePath();
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = "rgba(70, 70, 70, 0.42)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const xs = pts.map(function (p) {
+        return p.x;
+      }),
+      ys = pts.map(function (p) {
+        return p.y;
+      }),
+      x0 = Math.min.apply(null, xs),
+      x1 = Math.max.apply(null, xs),
+      y0 = Math.min.apply(null, ys),
+      y1 = Math.max.apply(null, ys);
+    ((ctx.strokeStyle = "rgba(30, 30, 30, 0.55)"), (ctx.lineWidth = 1.5), ctx.beginPath());
+    for (let d = x0 - (y1 - y0); d < x1; d += 9) (ctx.moveTo(d, y1), ctx.lineTo(d + (y1 - y0), y0));
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
 }
 // ---------------------------------------------------------------- Command decisions
 // At key moments of 1941 the player stands in for the Stavka, the General Staff or the OKH and settles
@@ -5238,8 +6539,9 @@ function namesOf(units) {
 // Half-strength Russian infantry armies in communication can take in the NKVD brigade
 function nkvdCandidates() {
   const ctx = supplyContext();
+  // an army: not an operational group (those have a name of their own)
   return unitsOf("soviet").filter(function (unit) {
-    return "infantry" === unit.type && "reduced" === unit.strength && ctx.soviet(grid.get(unit.position));
+    return "infantry" === unit.type && "reduced" === unit.strength && !unitTitle(unit) && ctx.soviet(grid.get(unit.position));
   });
 }
 function nkvdDone() {
@@ -5375,7 +6677,7 @@ const HISTORY_EVENTS = [
         order: "The detachments cross the front into the forests: make conditions unbearable for the enemy and all his accomplices.",
         effects: function () {
           return [
-            "2 partisan bands of strength 2 form now on forest hexes behind the German lines (you place them). They act from your next turn.",
+            "2 partisan bands of strength 2 form now on forest hexes (fortified lines in a forest too) behind the German lines (you place them). They act from your next turn.",
             "German lines of communication cannot pass through a band's hex (a band has no zone of control).",
             "Partisan bands on the map now: " + partisans.length + " (at most " + MAX_PARTISANS + ").",
           ];
@@ -5616,15 +6918,16 @@ const HISTORY_EVENTS = [
         label: "Вперёд! Attack",
         order: "The counteroffensive begins: forward, to the rout of the enemy!",
         effects: function () {
-          const plan = SPECIAL_ARRIVALS[WINTER_START];
+          const plan = SPECIAL_ARRIVALS[WINTER_START],
+            named = arrivalsNamed(WINTER_START, "soviet");
           return [
             "Arriving this turn: " +
-              (cavalryStillToArrive() ? "[[the 1st and 2nd Guards Cavalry Corps (4-6)]], " : "") +
+              (named ? "[[" + named + "]], " : "") +
               plan.ski +
               " ski battalions and " +
               plan.partisans +
               " partisan bands.",
-            "Winter: Russian ski armies cross forests at 1 MP; " +
+            "Winter: Russian ski armies cross forests (fortified lines in a forest too) at 1 MP; " +
               ("clothing" === decisions.trains
                 ? "the Germans got their winter clothing."
                 : "German units without winter clothing tire fast outside the towns."),
@@ -5675,7 +6978,7 @@ const HISTORY_EVENTS = [
             return "full" === unit.strength && "none" !== grid.get(unit.position).city;
           });
           return [
-            "German units at full strength defending in any city turn a DR result into a step loss and do not retreat.",
+            "German units at full strength defending in any city turn a DR result into a step loss and do not retreat (not when spent or routed).",
             "German units at full strength in a city now: " + held.length + ".",
           ];
         },
@@ -5789,40 +7092,50 @@ function applyDecision(event, optionId, deferred) {
   });
   decisions[event.id] = optionId;
   // a decision taken before a Replacement Phase takes effect after the fatigue of the turn start
-  if (deferred && option.apply) return ((decisions._pending = event.id), { option: option, outcome: "" });
+  // (a list: two decisions of one check point both wait; an old save keeps a single id)
+  if (deferred && option.apply) {
+    const p = decisions._pending;
+    decisions._pending = (Array.isArray(p) ? p : p ? [p] : []).concat(event.id);
+    return { option: option, outcome: "" };
+  }
   const outcome = option.apply ? option.apply() : "";
   (drawPositionedUnits(), scheduleStatusRefresh());
   return { option: option, outcome: "string" == typeof outcome ? outcome : "" };
 }
 function runPendingDecision() {
-  const id = decisions._pending;
-  if (!id) return;
+  const ids = decisions._pending;
+  if (!ids) return;
   delete decisions._pending;
-  const event = HISTORY_EVENTS.find(function (e) {
-      return e.id === id;
-    }),
-    option =
-      event &&
-      event.options.find(function (o) {
-        return o.id === decisions[id];
-      });
-  (option && option.apply && option.apply(), drawPositionedUnits(), scheduleStatusRefresh());
+  for (const id of [].concat(ids)) {
+    const event = HISTORY_EVENTS.find(function (e) {
+        return e.id === id;
+      }),
+      option =
+        event &&
+        event.options.find(function (o) {
+          return o.id === decisions[id];
+        });
+    option && option.apply && option.apply();
+  }
+  (drawPositionedUnits(), scheduleStatusRefresh());
 }
-// The computer's decision is announced in a banner
+// The computer's decision is announced in a banner (several at one check point share it)
 function showDecisionResult(event, result) {
-  showEventBanner(
+  showEventBanner(decisionResultHtml(event, result), 15000);
+}
+function decisionResultHtml(event, result) {
+  return (
     '<img src="img/' +
       event.army +
       '_marker.png" />' +
       (event.options.length > 1
-        ? L("Enemy decision: ", "敌方决定：") + optionText(event, result.option, "label")
+        ? L("Enemy decision: ", "敌方决定：") + (event.damEvent ? ev(event, "title") + L(": ", "：") : "") + optionText(event, result.option, "label")
         : ev(event, "title")) +
       "<span>" +
       (result.outcome ? result.outcome + " " : "") +
       L("In 1941: ", "1941 年：") +
       plainText(ev(event, "history")) +
-      "</span>",
-    15000,
+      "</span>"
   );
 }
 function quoteHtml(quote) {
@@ -6055,7 +7368,7 @@ const DISPATCH_ZH = {
         order: "各分队越过战线进入敌后森林：要造成使敌人及其所有走狗无法安身的条件。",
         effects: function () {
           return [
-            "立即在德军后方的森林格里组建 [[2 支力量为 2 的游击队]]（由你放置），从你的下一回合起行动。",
+            "立即在德军后方的森林格（含林中筑垒地带）里组建 [[2 支力量为 2 的游击队]]（由你放置），从你的下一回合起行动。",
             "德军的补给线不能穿过游击队所在的格子（游击队没有控制区）。",
             "地图上现有游击队：" + partisans.length + " 支（最多 " + MAX_PARTISANS + " 支）。",
           ];
@@ -6201,10 +7514,11 @@ const DISPATCH_ZH = {
         label: "Вперёд！进攻",
         order: "反攻开始：前进，粉碎敌人！",
         effects: function () {
-          const plan = SPECIAL_ARRIVALS[WINTER_START];
+          const plan = SPECIAL_ARRIVALS[WINTER_START],
+            named = arrivalsNamed(WINTER_START, "soviet");
           return [
-            "本回合到达：" + (cavalryStillToArrive() ? "[[近卫骑兵第 1、第 2 军（4-6）]]、" : "") + plan.ski + " 个滑雪营和 " + plan.partisans + " 支游击队。",
-            "冬季：苏军滑雪集团军穿越森林只需 1 点移动力；" +
+            "本回合到达：" + (named ? "[[" + named + "]]、" : "") + plan.ski + " 个滑雪营和 " + plan.partisans + " 支游击队。",
+            "冬季：苏军滑雪集团军穿越森林（含林中筑垒地带）只需 1 点移动力；" +
               ("clothing" === decisions.trains ? "德军已经拿到冬装。" : "没有冬装的德军在城镇外很快就会疲劳。"),
             "keep" === decisions.reserves ? "你留下的大本营预备队：本回合 +2 级补充兵员。" : "",
           ];
@@ -6243,7 +7557,7 @@ const DISPATCH_ZH = {
           const held = unitsOf("german").filter(function (unit) {
             return "full" === unit.strength && "none" !== grid.get(unit.position).city;
           });
-          return ["满编德军在任何城市防守时，[[DR 结果改为损失一级、不撤退]]。", "现在城市里的满编德军：" + held.length + " 支。"];
+          return ["满编德军在任何城市防守时，[[DR 结果改为损失一级、不撤退]]（力竭或溃散的除外）。", "现在城市里的满编德军：" + held.length + " 支。"];
         },
       },
       elastic: {
@@ -6314,10 +7628,582 @@ function decisionReplacements(turn, army) {
     steps
   );
 }
+// ---------------------------------------------------------------- Dams: demolitions and inundations
+// Full-map talk 14 (research/fullmap_dams.md, verified report §2–3; DECISIONS 2026-11-29). These events change the
+// rules: the user asked for them, the one exception to "the events only dress the game". The side that holds a dam may
+// blow it, or let water out over a flood plain, when the enemy comes near; the computer takes the choice of 1941.
+// Two check points: when the chooser's turn starts, and when the enemy's combat phase starts (after its special
+// movement, before it announces its battles). An order to hold is asked again at the next check point while the
+// conditions hold, and no more once the turns of the event are over. Two more events are dispatches only.
+// State, in decisions (saved with the game): dams[dam] and floods[group] (the water obstacles, above); [event id]:
+// "blow" once done, or the turn a dispatch was read; damAsked[event id]: the check point it was last asked at;
+// damCrossed[dam]: the turn a German unit first stood on the Russian side of the dam.
+//   near     a unit of the enemy in this zone of the map (B4M_MAP.zones) ...
+//   contact  ... and next to a unit of the chooser
+//   guard    the chooser still holds the dam: not blown, no enemy on its side of the dam, none has stood there
+//   stand    a unit of the chooser stands on its side of the dam
+//   flood    the inundated sector (B4M_MAP.waterGroups) under water for "turns" turns, this one included
+//   doc      a dispatch only, to these sides
+const DAM_EVENTS = [
+  // the Upper Volga dam (Selizharovo), blown in October 1941
+  { id: "damUpperVolga", army: "soviet", dam: "dam_upper_volga", from: 2, to: 3, near: "trig_upper_volga_german", guard: !0, ai: "blow" },
+  // the bridge section of the Ivankovo dam: prepared for demolition on the Stavka's order of 18 November, never blown
+  { id: "damIvankovo", army: "soviet", dam: "dam_ivankovo", from: 1, to: 9, near: "trig_ivankovo_german", guard: !0, ai: "hold" },
+  // the Istra dam, 25 November: its crest and piers blown by the sappers of the 16th Army
+  { id: "damIstraNov", army: "soviet", dam: "dam_istra", from: 6, to: 9, near: "trig_istra_west", guard: !0, ai: "blow" },
+  // the Moscow–Volga Canal let out over the flood plains of the Sestra and the Yakhroma, 23–28 November
+  { id: "canalFlood", army: "soviet", flood: "canal_flood", turns: 2, from: 6, to: 7, near: "trig_canal_west_rogachevo", ai: "blow" },
+  // the Istra dam blown by the Germans falling back across the reservoir, 11–12 December
+  { id: "damIstraDec", army: "german", dam: "dam_istra", flood: "istra_dec_flood", turns: 1, from: 8, to: 9, near: "trig_istra_east", stand: !0, ai: "blow" },
+  // dispatches only: the Ivankovo reservoir let out to break its ice (20 November); the Shat dam at Petrovo (11 December)
+  { id: "volgaRelease", army: "soviet", doc: ["soviet"], from: 5, to: 7, near: "trig_volga_reservoir" },
+  { id: "shatDam", army: "german", doc: ["german", "soviet"], from: 8, to: 9, near: "trig_shat_line", contact: !0 },
+];
+function unitOn(p, army) {
+  const u = lookupUnit(grid.get({ x: p[0], y: p[1] }));
+  return !!u && u.army === army;
+}
+// a German unit placed on the Russian side of a dam that stands has crossed it (drawUnit)
+function noteDamCrossing(hex) {
+  const dams = B4M_MAP.dams || {};
+  for (const id in dams) {
+    const s = dams[id].sides;
+    if (!s || !s.soviet || damBlown(id) || (decisions.damCrossed && decisions.damCrossed[id])) continue;
+    s.soviet.some(function (p) {
+      return p[0] === hex.x && p[1] === hex.y;
+    }) && ((decisions.damCrossed || (decisions.damCrossed = {}))[id] = currentTurn.turn || 1);
+  }
+}
+function damEventDue(def, turn) {
+  if (turn < def.from || turn > def.to || decisions[def.id] || !B4M_MAP.zones[def.near]) return !1;
+  const foe = "german" === def.army ? "soviet" : "german",
+    D = def.dam ? (B4M_MAP.dams || {})[def.dam] : null;
+  if (def.dam && !(D && D.sides)) return !1;
+  const near = unitsOf(foe).some(function (u) {
+    return (
+      inZone(def.near, u.position) &&
+      (!def.contact ||
+        grid.neighborsOf(grid.get(u.position)).some(function (h) {
+          const o = h && lookupUnit(h);
+          return !!o && o.army === def.army;
+        }))
+    );
+  });
+  if (!near) return !1;
+  if (def.guard) {
+    if (damBlown(def.dam) || (decisions.damCrossed && decisions.damCrossed[def.dam])) return !1;
+    if (
+      (D.sides[def.army] || []).some(function (p) {
+        return unitOn(p, foe);
+      })
+    )
+      return !1;
+  }
+  return (
+    !def.stand ||
+    (D.sides[def.army] || []).some(function (p) {
+      return unitOn(p, def.army);
+    })
+  );
+}
+// The check point of the dam events: "start" (the chooser's turn starts) or "combat" (the enemy's combat phase
+// starts). True if the phase must wait for the player: next() is called again when the dispatch is closed.
+function gateDamEvents(point, turn, army, next) {
+  const asked = decisions.damAsked || (decisions.damAsked = {}),
+    key = turn + "/" + army + "/" + point,
+    // the dams the computer blows at this check point, in one banner
+    blown = [],
+    banner = function () {
+      blown.length && showEventBanner(blown.join("<br />"), 15000 + 5000 * (blown.length - 1));
+    };
+  for (const def of DAM_EVENTS) {
+    if (def.army !== army || asked[def.id] === key || !damEventDue(def, turn)) continue;
+    asked[def.id] = key;
+    if (def.doc) {
+      decisions[def.id] = turn;
+      const readers = def.doc.filter(function (side) {
+        return "" === playAIAs || playAIAs !== side;
+      });
+      if (!readers.length) continue;
+      banner();
+      showDispatchChain(
+        readers.map(function (side) {
+          return damDispatch(def, side, turn);
+        }),
+        next,
+      );
+      return !0;
+    }
+    const event = damDispatch(def, army, turn);
+    if ("" !== playAIAs && playAIAs === army) {
+      // the computer: the choice of 1941; the enemy sees a dam blown, not one left standing
+      const result = applyDamDecision(def, event, def.ai, turn);
+      "blow" === def.ai && blown.push(decisionResultHtml(event, result));
+      continue;
+    }
+    showDispatch(
+      event,
+      function (optionId) {
+        return applyDamDecision(def, event, optionId, turn);
+      },
+      next,
+    );
+    return !0;
+  }
+  banner();
+  return !1;
+}
+function showDispatchChain(events, next) {
+  const step = function (k) {
+    k < events.length
+      ? showDispatch(
+          events[k],
+          function () {
+            return { outcome: "" };
+          },
+          function () {
+            step(k + 1);
+          },
+        )
+      : next();
+  };
+  step(0);
+}
+function applyDamDecision(def, event, optionId, turn) {
+  const option = event.options.find(function (o) {
+    return o.id === optionId;
+  });
+  if ("blow" === optionId) {
+    decisions[def.id] = "blow";
+    def.dam && !damBlown(def.dam) && ((decisions.dams || (decisions.dams = {}))[def.dam] = { turn: turn, by: def.army });
+    def.flood && ((decisions.floods || (decisions.floods = {}))[def.flood] = { from: turn, to: turn + def.turns - 1 });
+  }
+  (refreshStatusMarkers(), scheduleStatusRefresh());
+  return { option: option, outcome: "" };
+}
+// What an order does, for the box of effects of the dispatch (zh: in Chinese)
+function damEffects(def, turn, zh) {
+  const D = def.dam ? B4M_MAP.dams[def.dam] : null,
+    lines = [];
+  D &&
+    !damBlown(def.dam) &&
+    lines.push(
+      zh ? "坝上通道[[永久毁坏，双方都不能再用]]。" : "The road over the dam is destroyed [[for good, for both sides]].",
+      D.wide
+        ? zh
+          ? "经坝上进攻改按宽水障碍：[[左移 2 栏]]（原来按窄水障碍左移 1 栏）。"
+          : "An attack across the dam counts as across a wide water obstacle: [[2 columns left]] instead of 1."
+        : zh
+          ? "经坝上进攻仍按窄水障碍左移 1 栏。"
+          : "An attack across the dam still counts as across narrow water: 1 column left.",
+    );
+  if (def.flood) {
+    const to = turn + def.turns - 1,
+      when = zh ? (to > turn ? "第 " + turn + "、" + to + " 回合" : "本回合（第 " + turn + " 回合）") : to > turn ? "Turns " + turn + " and " + to : "This turn (turn " + turn + ")",
+      sector =
+        "canal_flood" === def.flood
+          ? zh
+            ? "德米特罗夫以北的运河、谢斯特拉河和亚赫罗马河河漫滩"
+            : "the canal north of Dmitrov and the flood plains of the Sestra and the Yakhroma"
+          : zh
+            ? "伊斯特拉水库和坝下的伊斯特拉河"
+            : "the Istra reservoir and the Istra below the dam";
+    lines.push(
+      zh
+        ? when + "：" + sector + "成为[[淹没地段]]，按宽水障碍算：全部进攻部队都隔着淹没地段时，战斗力比[[左移 2 栏]]。"
+        : when + ": " + sector + " become [[an inundated sector]], a wide water obstacle: [[2 columns left]] if all the attackers are across it.",
+      zh ? "有一支进攻部队不隔水，就不左移。" : "If one attacker is not across the water, there is no shift.",
+    );
+  }
+  return lines;
+}
+function damHoldEffects(def, zh) {
+  const D = def.dam ? B4M_MAP.dams[def.dam] : null,
+    lines = [];
+  def.flood && !D
+    ? lines.push(zh ? "不放水：河漫滩不淹没。" : "No water let out: the flood plains stay dry.")
+    : D && !damBlown(def.dam)
+      ? lines.push(zh ? "坝上通道保留：经坝上进攻按窄水障碍左移 1 栏。" : "The crossing stays: an attack across the dam counts as narrow water, 1 column left.")
+      : lines.push(zh ? "不爆破：不淹没。" : "No demolition: nothing is flooded.");
+  lines.push(
+    zh
+      ? "敌军仍在附近时，下一个请示时机（本方回合开始、敌方战斗阶段开始）再请示" + (def.to < 9 ? "，到第 " + def.to + " 回合为止" : "") + "。"
+      : "While the enemy stays near, you are asked again at the next check point (your turn starts, the enemy's combat phase starts)" + (def.to < 9 ? ", until turn " + def.to : "") + ".",
+  );
+  return lines;
+}
+// The dispatch of a dam event, for this side and turn
+function damDispatch(def, side, turn) {
+  const date = { en: MOSCOW_FALL_DATES[turn] + " 1941", zh: TURN_DATES_ZH[turn] },
+    stavkaOrder = {
+      original:
+        "В целях создания противотанковых и противопехотных препятствий в направлении Завидово, Конаково, Кимры Ставка ВГК приказала: подготовить мостовую часть Иваньковской плотины к взрыву, а поймы рек Сестра и Яхрома — к затоплению.",
+      translation:
+        "To create anti-tank and anti-personnel obstacles in the direction of Zavidovo, Konakovo and Kimry the Stavka of the Supreme High Command ordered: [[prepare the bridge section of the Ivankovo dam for demolition]], and the flood plains of the Sestra and the Yakhroma for inundation.",
+      source: "Order of the Stavka, 18 November 1941 (as summarised in «Московская битва в хронике фактов и событий», 2004, p. 209)",
+    },
+    stavkaOrderZh = {
+      translation: "为在扎维多沃、科纳科沃、基姆雷方向设置防坦克和防步兵障碍，最高统帅部大本营命令：[[伊万科沃坝的桥段准备爆破]]，谢斯特拉河、亚赫罗马河河漫滩准备淹没。",
+      source: "1941 年 11 月 18 日大本营命令（据《莫斯科会战史实编年》2004 年版第 209 页的转述）",
+    },
+    blow = function (label, order, labelZh, orderZh) {
+      return {
+        en: { id: "blow", label: label, order: order, effects: damEffects(def, turn) },
+        zh: { label: labelZh, order: orderZh, effects: damEffects(def, turn, !0) },
+      };
+    },
+    hold = function (label, order, labelZh, orderZh) {
+      return {
+        en: { id: "hold", label: label, order: order, effects: damHoldEffects(def) },
+        zh: { label: labelZh, order: orderZh, effects: damHoldEffects(def, !0) },
+      };
+    },
+    // an event of two orders: the English text with its Chinese twin
+    make = function (en, zh, b, h) {
+      return Object.assign(en, { id: def.id, damEvent: !0, options: [b.en, h.en], ai: def.ai, zh: Object.assign(zh, { options: { blow: b.zh, hold: h.zh } }) });
+    };
+  if ("damUpperVolga" === def.id)
+    return make(
+      {
+        army: "soviet",
+        office: "249-я стрелковая дивизия",
+        officeEn: "249th Rifle Division",
+        stamp: "Секретно",
+        slogan: { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "消灭德国占领军！" },
+        to: "Commander of the 417th Independent Sapper Battalion",
+        place: "The upper Volga, Selizharovo district",
+        date: date.en,
+        title: "The Upper Volga dam",
+        text: [
+          "1. The enemy has come within reach of [[the Upper Volga dam]].",
+          "2. The dam is of timber on a stone foundation. [[Its crest is a road across the upper Volga]].",
+          "3. Blown, the crossing is lost to the enemy, and to us.",
+        ],
+        history:
+          "In October 1941 the dam was [[blown by units of the Red Army]], by one account the 417th Sapper Battalion of the 249th Rifle Division, so that the enemy could not cross there. From 20 October the Germans held Selizharovo, some 10 km downstream. The dam was rebuilt only in 1943.",
+      },
+      {
+        officeEn: "步兵第 249 师",
+        to: "独立工兵第 417 营营长",
+        place: "伏尔加河上游，谢利扎罗沃地区",
+        date: date.zh,
+        title: "上伏尔加闸坝",
+        text: ["一、敌已接近[[上伏尔加闸坝]]。", "二、闸坝为石基木坝，[[坝顶是横越伏尔加河上游的通道]]。", "三、闸坝一经爆破，敌我都失去这处通道。"],
+        history:
+          "1941 年 10 月，闸坝被[[红军部队爆破]]，据一种记载是步兵第 249 师独立工兵第 417 营所为，目的是使敌人无法在此渡河。自 10 月 20 日起，下游约 10 公里的谢利扎罗沃被德军占领。闸坝直到 1943 年才修复。",
+      },
+      blow("Взорвать! Blow the dam", "Blow the dam: the enemy shall not cross the Volga here.", "Взорвать！爆破闸坝", "爆破闸坝，不让敌人在此渡过伏尔加河。"),
+      hold("Keep the crossing", "Keep the charges laid; blow the dam on a further order.", "保留通道", "装药待命，接到下一道命令再爆破。"),
+    );
+  if ("damIvankovo" === def.id)
+    return make(
+      {
+        army: "soviet",
+        office: "Ставка Верховного Главнокомандования",
+        officeEn: "Stavka of the Supreme High Command",
+        stamp: "Совершенно секретно",
+        slogan: { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "消灭德国占领军！" },
+        // the 30th Army, on the reservoir, went over from the Kalinin Front to the Western Front on 17 November
+        to: turn >= 3 && turn < 5 ? "Commander of the Kalinin Front" : "Commander of the Western Front",
+        place: "Moscow",
+        date: date.en,
+        title: "The Ivankovo dam",
+        text: [
+          "1. Enemy units have come within reach of [[the Ivankovo dam]] on the Volga reservoir.",
+          "2. The road over the dam is [[our own crossing of the Volga]].",
+          "3. Only the bridge section is to be blown. The reservoir is not to be drained.",
+        ],
+        quotes: turn >= 6 ? [stavkaOrder] : [],
+        history:
+          "The bridge section was [[mined by the 114th Independent Motorised Engineer Battalion]] and a special platoon. The Germans came no nearer than Zavidovo, 30 to 40 km away, and the dam was [[never blown]]: its road stayed the crossing of the 30th Army.",
+        historyQuote: {
+          original: "…30-я армия удерживала плацдарм на западном берегу канала Москва — Волга от Иваньковской переправы, у Волжского водохранилища, до Дмитрова включительно.",
+          translation: "…the 30th Army held a bridgehead on the western bank of the Moscow–Volga Canal [[from the Ivankovo crossing]], at the Volga reservoir, to Dmitrov inclusive.",
+          source: "D. D. Lelyushenko, commander of the 30th Army, as quoted by A. M. Samsonov, «Крах фашистской агрессии 1939–1945», p. 236",
+        },
+      },
+      {
+        officeEn: "最高统帅部大本营",
+        to: turn >= 3 && turn < 5 ? "加里宁方面军司令员" : "西方面军司令员",
+        place: "莫斯科",
+        date: date.zh,
+        title: "伊万科沃坝",
+        text: ["一、敌部队已接近伏尔加水库上的[[伊万科沃坝]]。", "二、坝上道路是[[我军横越伏尔加河的渡场]]。", "三、只准爆破桥段，不准放空水库。"],
+        quotes: turn >= 6 ? [stavkaOrderZh] : [],
+        history: "坝的桥段由[[独立摩托化工兵第 114 营]]和一个特种排装好了炸药。德军最远只到扎维多沃，离坝 30 至 40 公里，伊万科沃坝[[始终没有爆破]]：坝上的道路一直是第 30 集团军的渡场。",
+        historyQuote: {
+          translation: "……第 30 集团军守住了莫斯科—伏尔加运河西岸的登陆场，[[从伏尔加水库旁的伊万科沃渡场]]一直到德米特罗夫（含）。",
+          source: "第 30 集团军司令员德·达·列柳申科，据亚·米·萨姆索诺夫《法西斯侵略的破产》第 236 页的引文",
+        },
+      },
+      blow("Взорвать! Blow the bridge section", "Blow the bridge section of the dam.", "Взорвать！爆破桥段", "爆破伊万科沃坝的桥段。"),
+      hold("Keep our crossing", "Keep the charges laid; blow only if the enemy breaks through to the dam.", "保留渡场", "装药待命，敌人突到坝前再爆破。"),
+    );
+  if ("damIstraNov" === def.id)
+    return make(
+      {
+        army: "soviet",
+        office: "16-я армия",
+        officeEn: "16th Army",
+        stamp: "Секретно",
+        slogan: { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "消灭德国占领军！" },
+        to: "Demolition party at the Istra dam (61st Independent Pontoon-Bridge Battalion)",
+        place: "The Istra sector",
+        date: date.en,
+        title: "The Istra dam",
+        text: [
+          "1. The enemy has reached [[the western shore of the Istra reservoir]].",
+          "2. The dam is ready for demolition. [[Its crest is a road across the reservoir]].",
+          "3. Blown, the crossing is lost to the enemy, and to us when we go forward again.",
+        ],
+        quotes: [
+          {
+            original: "Чтобы задержать гитлеровцев, командование армии распорядилось открыть водоспуски плотины Истринского водохранилища.",
+            translation: "To hold up the Hitlerites, [[the army command ordered the sluices of the Istra reservoir dam to be opened]].",
+            source: "«Московская битва в хронике фактов и событий», 2004, p. 217 (25 November 1941)",
+          },
+        ],
+        history:
+          "On 25 November, about 15:00, Captain T. Cherevik of the 61st Independent Pontoon-Bridge Battalion, [[cut off from the front and waiting in vain for the signal]], blew the dam himself. The crest and four piers were wrecked; most of the charge did not go off, and the dam held. A German battle group reported some water running out, but no danger of flooding. The Germans took an intact bridge 3 km downstream and crossed the Istra on 26 November.",
+        historyQuote: {
+          original: "Немецкое командование на несколько часов отложило форсирование Истры.",
+          translation: "The German command [[put off the crossing of the Istra for a few hours]].",
+          source: "«Московская битва в хронике фактов и событий», 2004, p. 217 (from a captured German document)",
+        },
+      },
+      {
+        officeEn: "第 16 集团军",
+        to: "伊斯特拉坝爆破组（独立舟桥第 61 营）",
+        place: "伊斯特拉地段",
+        date: date.zh,
+        title: "伊斯特拉坝",
+        text: ["一、敌已进抵[[伊斯特拉水库西岸]]。", "二、水坝已做好爆破准备。[[坝顶是横越水库的道路]]。", "三、水坝一经爆破，敌人失去这处通道，我军再度前进时也无法使用。"],
+        quotes: [
+          {
+            translation: "为了迟滞希特勒匪徒，[[集团军首长下令打开伊斯特拉水库大坝的泄水闸]]。",
+            source: "《莫斯科会战史实编年》，2004 年，第 217 页（1941 年 11 月 25 日）",
+          },
+        ],
+        history:
+          "11 月 25 日约 15 时，独立舟桥第 61 营的季·切列维克上尉[[与方面军失去联络、等不到信号]]，自行起爆。坝顶和四个闸墩被毁；大部分炸药没有起爆，坝体没有垮塌。德军一个战斗群报告：有些水流出，但没有淹没的危险。德军夺取了下游 3 公里处一座完好的桥，26 日渡过伊斯特拉河。",
+        historyQuote: {
+          translation: "德军指挥部把强渡伊斯特拉河的时间[[推迟了几个小时]]。",
+          source: "《莫斯科会战史实编年》，2004 年，第 217 页（据缴获的德军文件）",
+        },
+      },
+      blow("Взорвать! Blow the dam", "Blow the dam: hold the enemy on the Istra.", "Взорвать！爆破水坝", "爆破水坝，把敌人阻止在伊斯特拉河一线。"),
+      hold("Keep the crossing", "Keep the charges laid; blow the dam on the signal.", "保留通道", "装药待命，等信号再起爆。"),
+    );
+  if ("canalFlood" === def.id)
+    return make(
+      {
+        army: "soviet",
+        office: "Командующий войсками Западного фронта",
+        officeEn: "Commander of the Western Front",
+        stamp: "Совершенно секретно",
+        slogan: { original: "Наше дело правое. Враг будет разбит. Победа будет за нами!", en: "Our cause is just. The enemy will be beaten. Victory will be ours!", zh: "我们的事业是正义的。敌人一定会被击溃。胜利一定属于我们！" },
+        to: "Administration of the Moscow–Volga Canal",
+        place: "Perkhushkovo (headquarters of the Western Front)",
+        date: date.en,
+        title: "Inundate the flood plains of the Sestra and the Yakhroma",
+        text: [
+          "1. The enemy has come up to [[the Moscow–Volga Canal north of Dmitrov]].",
+          "2. Let the water out of the canal into the Sestra and the Yakhroma: [[their flood plains go under water]] in front of the canal.",
+          "3. The canal south of Dmitrov and Yakhroma stay as they are.",
+        ],
+        quotes: [stavkaOrder],
+        history:
+          "From 23 November the canal staff let water into the Sestra, and from 26 November into the Yakhroma, through outlets No. 51 and 52: [[the Sestra rose 6 m]] and the Yakhroma about 4 m, over a plain 5 to 8 km wide and some 16 km long. North of Dmitrov the canal was sealed off. The Germans crossed it south of the flood, by the bridge at Yakhroma, on 28 November, and were thrown back the next day.",
+        historyQuote: {
+          original: "…пойма реки Яхрома северо-западнее Дмитрова затоплена водой.",
+          translation: "…[[the flood plain of the Yakhroma north-west of Dmitrov is under water]].",
+          source: "Report of Army Group Centre, 1 December 1941 (Russian translation in «Московская битва в хронике фактов и событий», 2004, p. 228)",
+        },
+      },
+      {
+        officeEn: "西方面军司令员",
+        to: "莫斯科—伏尔加运河管理局",
+        place: "佩尔胡什科沃（西方面军司令部驻地）",
+        date: date.zh,
+        title: "淹没谢斯特拉河、亚赫罗马河河漫滩",
+        text: ["一、敌已进抵[[德米特罗夫以北的莫斯科—伏尔加运河]]。", "二、从运河向谢斯特拉河、亚赫罗马河放水，[[淹没运河前方的河漫滩]]。", "三、德米特罗夫以南的运河和亚赫罗马不放水。"],
+        quotes: [stavkaOrderZh],
+        history:
+          "自 11 月 23 日起，运河人员向谢斯特拉河放水，26 日起经第 51、52 号泄水口向亚赫罗马河放水：[[谢斯特拉河水位上涨 6 米]]，亚赫罗马河上涨约 4 米，淹没区宽 5 至 8 公里、长约 16 公里。德米特罗夫以北的运河一线被封住。德军在淹没区以南经亚赫罗马的桥梁于 11 月 28 日渡过运河，次日即被击退。",
+        historyQuote: {
+          translation: "……德米特罗夫西北的[[亚赫罗马河河漫滩已被水淹没]]。",
+          source: "中央集团军群 1941 年 12 月 1 日报告（俄译见《莫斯科会战史实编年》2004 年版第 228 页）",
+        },
+      },
+      blow("Затопить! Let the water out", "Inundate the flood plains of the Sestra and the Yakhroma.", "Затопить！放水淹没", "淹没谢斯特拉河、亚赫罗马河河漫滩。"),
+      hold("Hold the water back", "Keep the outlets closed for now.", "暂不放水", "泄水口暂不打开。"),
+    );
+  if ("damIstraDec" === def.id)
+    return make(
+      {
+        army: "german",
+        musicSrc: "audio/erika.webm",
+        office: "Panzergruppe 4",
+        officeEn: "4th Panzer Group, operations section",
+        stamp: "Geheime Kommandosache",
+        date: date.en,
+        title: "Blowing the Istra dam",
+        text: [
+          "1. Enemy: the Russians have reached [[the eastern shore of the Istra reservoir]].",
+          "2. Own troops: the divisions fall back to the western shore of the reservoir and of the Istra. All crossings are to be destroyed.",
+          "3. The Istra dam can be blown: [[the reservoir will pour down the Istra below it]].",
+        ],
+        history:
+          "The dam was blown as the Germans fell back across the reservoir, about 11 to 12 December. [[An icy torrent]] ran down the Istra: near Trusovo it was 50 m wide and up to 4 m deep. The whole western shore was mined. On 13 December two Russian rifle divisions forced the reservoir head-on and were thrown back; the mobile groups went round it, and on 15 December the Germans pulled back.",
+        historyQuote: {
+          original: "При отходе на западный берег Истры и Истринского водохранилища противник уничтожил все переправы, взорвал дамбу водохранилища, и из него хлынул ледяной поток воды, создав огромные трудности для переправы.",
+          translation: "Falling back to the western bank of the Istra and the Istra reservoir, the enemy destroyed all the crossings and [[blew up the dam of the reservoir]], and an icy torrent poured out of it, creating enormous difficulties for the crossing.",
+          source: "A. M. Samsonov, «Крах фашистской агрессии 1939–1945», p. 243",
+        },
+      },
+      {
+        officeEn: "第 4 装甲集群作战处",
+        date: date.zh,
+        title: "爆破伊斯特拉坝",
+        text: ["一、敌情：俄国人已进抵[[伊斯特拉水库东岸]]。", "二、我军：各师退至水库和伊斯特拉河西岸，全部渡场予以破坏。", "三、可以爆破伊斯特拉坝：[[库水将沿坝下的伊斯特拉河奔泻而下]]。"],
+        history:
+          "德军退过水库时，约在 12 月 11 日至 12 日爆破了水坝。[[一股冰冷的急流]]沿伊斯特拉河奔泻而下：在特鲁索沃附近河宽 50 米、深达 4 米。整个西岸都布了雷。12 月 13 日，苏军两个步兵师正面强渡水库，被打回东岸；快速集群从两翼迂回，德军 15 日开始后撤。",
+        historyQuote: {
+          translation: "敌人退往伊斯特拉河和伊斯特拉水库西岸时，破坏了所有渡场，[[爆破了水库的大坝]]，冰冷的水流从库中奔涌而出，给渡河造成了极大的困难。",
+          source: "亚·米·萨姆索诺夫《法西斯侵略的破产（1939—1945）》，第 243 页",
+        },
+      },
+      blow("Sprengen! Blow the dam", "Blow the dam as the last troops cross.", "Sprengen！爆破水坝", "最后的部队过河后爆破水坝。"),
+      hold("Leave the dam", "Do not blow the dam for now.", "暂不爆破", "暂不爆破水坝。"),
+    );
+  // the dispatches only: one order, nothing in the game changes
+  if ("volgaRelease" === def.id)
+    return {
+      id: def.id,
+      army: "soviet",
+      office: "Штаб Западного фронта",
+      officeEn: "Western Front headquarters",
+      stamp: "Совершенно секретно",
+      slogan: { original: "Наше дело правое. Враг будет разбит. Победа будет за нами!", en: "Our cause is just. The enemy will be beaten. Victory will be ours!", zh: "我们的事业是正义的。敌人一定会被击溃。胜利一定属于我们！" },
+      to: "Administration of the Moscow–Volga Canal",
+      place: "Perkhushkovo",
+      date: date.en,
+      title: "Break the ice on the Volga reservoir",
+      text: [
+        "1. The enemy, attacking from Kalinin, is trying to [[force the Volga reservoir]].",
+        "2. The reservoir is under ice. Let the water out through the Ivankovo dam to [[break the ice cover]].",
+      ],
+      quotes: [
+        {
+          original: "Командование Западного фронта поставило вопрос о необходимости нарушить прочность ледяного покрова на водохранилище.",
+          translation: "The command of the Western Front raised the need [[to break the strength of the ice cover]] on the reservoir.",
+          source: "Report of the canal administration «Использование сооружений канала для затопления в период военных действий», 1945 (as quoted at moskva-volga.ru, 2015)",
+        },
+      ],
+      options: [{ id: "ok", label: "Исполнить! Carry out", order: "Let the water out of the Ivankovo reservoir.", effects: [] }],
+      history:
+        "The water was let out on 20 November, from morning to midnight, at up to 2,000 cubic metres a second. In those days the German 27th Corps tried again and again to cross the Volga reach east of Kalinin: [[every attempt failed]].",
+      zh: {
+        officeEn: "西方面军司令部",
+        to: "莫斯科—伏尔加运河管理局",
+        place: "佩尔胡什科沃",
+        date: date.zh,
+        title: "破坏伏尔加水库的冰层",
+        text: ["一、敌从加里宁方向进攻，企图[[强渡伏尔加水库]]。", "二、水库已经封冻。经伊万科沃坝放水，[[破坏冰层]]。"],
+        quotes: [
+          {
+            translation: "西方面军首长提出，必须[[破坏水库冰层的承载力]]。",
+            source: "运河管理局报告《战时利用运河设施实施淹没》，1945 年（据 moskva-volga.ru 2015 年的转引）",
+          },
+        ],
+        options: { ok: { label: "Исполнить！执行", order: "从伊万科沃水库放水。", effects: [] } },
+        history: "11 月 20 日从早上放水到午夜，最大流量达每秒 2000 立方米。这几天，德军第 27 军一再企图在加里宁以东的伏尔加河段强渡，[[全部失败]]。",
+      },
+    };
+  // the Shat dam at Petrovo, blown by the Germans falling back (11 December): a report up, a summary on the other side
+  return "german" === side
+    ? {
+        id: def.id,
+        army: "german",
+        musicSrc: "audio/erika.webm",
+        office: "Panzerarmeeoberkommando 2",
+        officeEn: "2nd Panzer Army, operations section",
+        stamp: "Geheime Kommandosache",
+        to: "Army Group Centre",
+        date: date.en,
+        title: "The Shat dam at Petrovo blown",
+        text: [
+          "1. Enemy: cavalry and infantry are pressing on [[the Shat between Stalinogorsk and Bolokhovo]].",
+          "2. Own troops: the army falls back to the line of the Upa and the Shat.",
+          "3. To cover the withdrawal, [[the dam on the Shat at Petrovo has been blown]].",
+        ],
+        ordersTitle: ["Your minute", "你的批示"],
+        initialStamp: "Gesehen",
+        options: [{ id: "seen", label: "Gesehen · Seen", order: "Noted.", effects: [] }],
+        outcomeTitle: ["What happens next", "接下来发生了什么"],
+        history: "It did not hold the Russians long: by the end of 12 December General Belov's group was [[across the Shat]] with part of its forces, at Maslovka north-west of Stalinogorsk.",
+        zh: {
+          officeEn: "第 2 装甲集团军作战处",
+          to: "中央集团军群",
+          date: date.zh,
+          title: "彼得罗沃附近的沙特河水坝已爆破",
+          text: ["一、敌情：敌骑兵和步兵正向[[斯大林诺戈尔斯克至博洛霍沃间的沙特河]]进逼。", "二、我军：本集团军退至乌帕河、沙特河一线。", "三、为掩护撤退，[[彼得罗沃附近的沙特河水坝已经爆破]]。"],
+          options: { seen: { label: "Gesehen · 已阅", order: "知悉。", effects: [] } },
+          history: "这没能长时间挡住俄国人：12 月 12 日日终，别洛夫将军的集群已有一部[[渡过沙特河]]，到达斯大林诺戈尔斯克西北的马斯洛夫卡。",
+        },
+      }
+    : {
+        id: def.id,
+        army: "soviet",
+        office: "Штаб Западного фронта",
+        officeEn: "Western Front headquarters, operational summary",
+        stamp: "Секретно",
+        slogan: { original: "Смерть немецким оккупантам!", en: "Death to the German occupiers!", zh: "消灭德国占领军！" },
+        place: "Perkhushkovo",
+        date: date.en,
+        title: "The enemy has blown the dam on the Shat",
+        text: [
+          "1. Falling back under the blows of our troops, the enemy has [[blown the dam on the Shat at Petrovo]], 12 km east of Bolokhovo.",
+          "2. General Belov's group is forcing the Shat towards Stalinogorsk.",
+        ],
+        quotes: [
+          {
+            original: "…взорвал плотину на р. Шат (Шать) в районе Петрово (12 км восточнее Болохово). Однако это ему не помогло.",
+            translation: "…blew up the dam on the Shat at Petrovo (12 km east of Bolokhovo). [[But this did not help him]].",
+            source: "V. D. Sokolovsky (ed.), «Разгром немецко-фашистских войск под Москвой», 1964, pp. 235–236",
+          },
+        ],
+        options: [{ id: "onward", label: "Вперёд! Onward", order: "Force the Shat and keep advancing.", effects: [] }],
+        outcomeTitle: ["What happens next", "接下来发生了什么"],
+        history: "By the end of 12 December General Belov's group was [[across to the south bank]] with part of its forces and took Maslovka, north-west of Stalinogorsk.",
+        zh: {
+          officeEn: "西方面军司令部，作战概报",
+          place: "佩尔胡什科沃",
+          date: date.zh,
+          title: "敌人爆破了沙特河上的水坝",
+          text: ["一、敌在我军打击下退却时，[[爆破了博洛霍沃以东 12 公里彼得罗沃附近的沙特河水坝]]。", "二、别洛夫将军的集群正向斯大林诺戈尔斯克方向强渡沙特河。"],
+          quotes: [
+            {
+              translation: "……爆破了彼得罗沃附近（博洛霍沃以东 12 公里）沙特河上的水坝。[[但这并没有帮上他的忙]]。",
+              source: "瓦·达·索科洛夫斯基主编《莫斯科城下德国法西斯军队的覆灭》，1964 年，第 235—236 页",
+            },
+          ],
+          options: { onward: { label: "Вперёд！前进", order: "强渡沙特河，继续进攻。", effects: [] } },
+          history: "12 月 12 日日终，别洛夫将军的集群已有一部[[渡到南岸]]，攻占斯大林诺戈尔斯克西北的马斯洛夫卡。",
+        },
+      };
+}
+// The command decisions taken, at the end: the dispatches with a choice, the dams blown and the plains inundated
 function decisionsHtml() {
   const taken = HISTORY_EVENTS.filter(function (e) {
     return decisions[e.id] && e.options.length > 1;
-  });
+  }).concat(
+    DAM_EVENTS.filter(function (d) {
+      return !d.doc && "blow" === decisions[d.id];
+    }).map(function (d) {
+      return damDispatch(d, d.army, currentTurn.turn || 1);
+    }),
+  );
   return taken.length
     ? '<div style="text-align: left;">- ' +
         L("Command decisions: ", "指挥决策：") +
@@ -6368,6 +8254,8 @@ function cleanAndSaveBeforeNewPhase(e) {
     refreshLossesDisplay());
   (e &&
     ((b4mSave = {}),
+    // the grid the game was played on: a save of another map cannot be continued (savedGameUsable)
+    (b4mSave.grid = B4M_MAP.id),
     (b4mSave.units = b4mUnits),
     (b4mSave.cities = []),
     grid.forEach(function (e) {
@@ -6487,6 +8375,7 @@ function drawUnit(e, t, n, i) {
         b4mUnits[e].position = { x: t.position.x, y: t.position.y };
         "shock" === b4mUnits[e].type && "setup" !== currentTurn.phase && shockArmyAppears();
         let n = grid.get(t.position);
+        "german" === t.army && n && noteDamCrossing(n);
         n &&
           n.city &&
           "none" !== n.city &&
@@ -6499,16 +8388,56 @@ function drawUnit(e, t, n, i) {
           "german" === t.army && partisanTowns.length > 0 && drawPartisans());
         break;
       }
-  const o = t.sheet
-      ? document.getElementById(t.sheet)
-      : "soviet" === t.army
-        ? document.getElementById("soviets")
-        : document.getElementById("germans"),
+  const o = counterArt(t),
     r = "full" === t.strength ? 0 : 120;
-  (e.drawImage(o, 120 * t.pos, r, 120, 120, n, i, 60, 60),
+  const live = unitById(t.id);
+  (e.drawImage(o.img, 120 * o.pos, r, 120, 120, n, i, 60, 60),
+    drawArrivalDisc(e, t, n, i),
     t.ski && drawSkiBadge(e, n, i),
     t.nkvd && drawNkvdMarks(e, n, i, t.strength),
+    // (a unit off the map, waiting to be rebuilt, is not routed)
+    live && live.routed && t.position && drawRoutMark(e, n, i),
     scheduleStatusRefresh());
+}
+// The picture of a counter on the counter sheets (img/counters_*.png): the unit's own (sheet, pos), or, after an
+// arrival or a renaming that gave it a name of its own (u.title), the picture of that name. tools/counters_render.mjs
+// draws the sheets from b4mUnits and this table.
+const TITLE_ART = {
+  s31_vatutin_t3: { sheet: "soviets_groups", pos: 1 },
+  s2gc_arrive_t2: { sheet: "soviets_groups", pos: 3 },
+  s1gc_arrive_t4: { sheet: "soviets_groups", pos: 4 },
+  s2gc_rename_t6: { sheet: "soviets_groups", pos: 5 },
+};
+function counterArt(t) {
+  const u = unitById(t.id) || t,
+    a = (u.title && TITLE_ART[u.title]) || u;
+  return { img: document.getElementById(a.sheet || ("soviet" === u.army ? "soviets" : "germans")), pos: a.pos };
+}
+// The turn of arrival in a small yellow disc at the top left (as on the counters of the reinforcements): drawn by the
+// game, as the turn differs with the scenario. On a unit that arrives in this scenario while it waits off the map, and
+// on one that has arrived in this game (u.arrived).
+function drawArrivalDisc(ctx, t, x, y) {
+  const u = unitById(t.id) || t,
+    turn = u.arrived || (!u.position && !u.absent && arrivalTurnOf(u.id));
+  if (!turn) return;
+  (ctx.save(),
+    ctx.beginPath(),
+    ctx.arc(x + 7.5, y + 7.5, 4.5, 0, 2 * Math.PI),
+    (ctx.fillStyle = "#f6d24a"),
+    ctx.fill(),
+    (ctx.fillStyle = "#222222"),
+    (ctx.font = "bold 6.5px Arial, sans-serif"),
+    (ctx.textAlign = "center"),
+    (ctx.textBaseline = "middle"),
+    ctx.fillText(String(turn), x + 7.5, y + 7.75),
+    ctx.restore());
+}
+// Draw a unit again where it stands (a new name, a new strength)
+function redrawUnit(u) {
+  if (!u.position) return;
+  const h = grid.get(u.position),
+    c = hexCenterPx(h);
+  (clearUnit(board, u, c.x - 40, c.y - 40), placeUnitOn(u, h));
 }
 function clearUnit(e, t, n, i) {
   for (let e = 0; e < b4mUnits.length; e++)
@@ -6640,15 +8569,20 @@ function lookupUnit(e) {
           ski: t.ski,
           fatigue: t.fatigue,
           nkvd: t.nkvd,
+          routed: !!t.routed,
         };
         return (t.position && (e.position = { x: t.position.x, y: t.position.y }), e);
       }
   return null;
 }
+// In an enemy zone of control: next to an enemy unit. A routed unit has none: the enemy may move and trace its lines of
+// communication past it, and retreat next to it.
 function isEZOC(e, t) {
   const n = "soviet" === t ? "german" : "soviet";
-  for (const t of grid.neighborsOf(e))
-    if (((neighborUnit = lookupUnit(t)), neighborUnit && neighborUnit.army === n)) return !0;
+  for (const t of grid.neighborsOf(e)) {
+    const u = lookupUnit(t);
+    if (u && u.army === n && !u.routed) return !0;
+  }
   return !1;
 }
 function drawPositionedUnits() {
@@ -6686,33 +8620,92 @@ function drawAvailableUnits(e, t) {
     ((e.width = 300), (e.height = 80), e.getContext("2d").clearRect(0, 0, e.width, e.height));
   }
 }
+// ---------------------------------------------------------------- German offensive power (DECISIONS 2026-12-02)
+// research/german_offensive_power_1941.md. For Typhoon Army Group Centre laid in one issue of ammunition and fuel for
+// some 300 km of advance, and its panzer groups had been brought back to 50 to 100 per cent of their tanks; within the
+// first week the stocks ran down (Panzer Group 3 stood still for want of fuel on 4-5 October), and when the weather
+// broke on 9-11 October the supply columns hardly got through. So the opening blow is the strongest: a German attack
+// on a turn that begins before 9 October 1941 multiplies its ratio by the power of that period; later, ×1 (the user's
+// minimal version, 2 December: "the first turn ×1.5, even ×2, and then always 1"). The periods go by date, not by turn
+// number: if the turns are given other dates, the turns follow by themselves. The counters keep their strength and the
+// defence is not touched; it is not the fatigue (the wear of the troops) nor the mud (the roads).
+// [the first day after the period, its power, why]
+const OFFENSIVE_POWER = [
+  { before: [1941, 10, 9], p: 2, en: "stocks built up before Typhoon (one issue of ammunition, fuel for some 300 km of advance, the panzer groups refitted)", zh: "“台风”战役发起前的物资储备（弹药一个基数、可供推进约 300 公里的油料，各装甲集群补充了坦克）" },
+];
+// the day a turn begins, from the dates of the turns in words (MOSCOW_FALL_DATES: "2 October")
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function turnStartDate(turn) {
+  const m = /^(\d+) (\w+)/.exec(MOSCOW_FALL_DATES[turn] || "");
+  return m ? new Date(1941, MONTH_NAMES.indexOf(m[2]), +m[1]) : null;
+}
+function dateOf(ymd) {
+  return new Date(ymd[0], ymd[1] - 1, ymd[2]);
+}
+// the period of the offensive power a turn falls in (null: ×1)
+function offensivePeriod(turn) {
+  const d = turnStartDate(turn || currentTurn.turn);
+  return (
+    (d &&
+      OFFENSIVE_POWER.find(function (o) {
+        return d < dateOf(o.before);
+      })) ||
+    null
+  );
+}
+function offensivePower(turn) {
+  const o = offensivePeriod(turn);
+  return o ? o.p : 1;
+}
+// the turns of this scenario with a power other than ×1, in words: "turn 1" / "第 1 回合" (none: "")
+function offensiveTurnsText(zh) {
+  const ts = [];
+  for (let t = 1; t <= LAST_TURN; t++) 1 !== offensivePower(t) && ts.push(t);
+  return ts.length ? (zh ? "第 " + ts.join("、") + " 回合" : (ts.length > 1 ? "turns " : "turn ") + ts.join(", ")) : "";
+}
+// "×1.5" (the power as printed: ×0.75, never ×.75)
+function offensivePowerText(turn) {
+  return "×" + offensivePower(turn);
+}
+// the badge of a German attack in the battle panel, and its tooltip
+function offensivePowerTip(turn) {
+  const o = offensivePeriod(turn);
+  return L(
+    "German offensive power " + offensivePowerText(turn) + (o ? ", " + o.en : "") + ". A German attack multiplies its ratio by it; the counters keep their strength and the defence is not affected.",
+    "德军攻势力 " + offensivePowerText(turn) + (o ? "：" + o.zh : "") + "。德军进攻时，战斗力比乘以这个数；算子战斗力不变，防守不受影响。",
+  );
+}
 function computeBattleOdds() {
   if (battle) {
     let e = grid.get(battle.defendingUnit.position),
       t = [];
-    ((("fortification" === e.terrain && "soviet" === battle.defendingUnit.army) ||
-      ("forest" === e.terrain &&
-        !(
-          isWinterTurn() &&
-          battle.attackingUnits.some(function (e) {
-            return e.ski;
-          })
-        ))) &&
-      t.push(e.terrain),
-      !isMajorCity(e) || t.push("major"));
-    let n = !0;
-    for (const t of battle.attackingUnits)
-      if (-1 === e.river.indexOf(t.attackFrom)) {
-        n = !1;
-        break;
-      }
-    n && t.push("river");
+    const skiAttack =
+      isWinterTurn() &&
+      battle.attackingUnits.some(function (e) {
+        return e.ski;
+      });
+    // a fortified line: one column for a Russian defender, not added to the forest under it; a German defender
+    // has the land under the line (DECISIONS 2026-11-29, plan B). A forest: one column, none against ski troops
+    // in winter, a German-held line in a forest as well.
+    "fortification" === e.terrain && "soviet" === battle.defendingUnit.army
+      ? t.push("fortification")
+      : forestHex(e) && !skiAttack && t.push("forest");
+    isMajorCity(e) && t.push("major");
+    // water: every attacker must be across it, and the one with the least water counts (one not across: none)
+    let water = null,
+      waterCols = 3;
+    for (const a of battle.attackingUnits) {
+      const k = waterKind(e, a.attackFrom),
+        c = k ? MODIFIER_COLUMNS[k] || 1 : 0;
+      c < waterCols && ((waterCols = c), (water = k));
+    }
+    water && t.push(water);
     let i = 0,
       f = 0;
     for (const e of battle.attackingUnits) {
       let t = "full" === e.strength ? e.combatFull : e.combatReduced;
       (3 !== currentTurn.turn && 4 !== currentTurn.turn) || "tank" !== e.type || (t /= 2);
-      // attacking, a merely tired unit still fights at full strength; exhausted and broken ones at half
+      // attacking, a merely tired unit still fights at full strength; an exhausted one at half (a spent one cannot attack)
       const n = t * attackFatigueFactor(e);
       ((f += t - n), (i += n));
     }
@@ -6720,7 +8713,8 @@ function computeBattleOdds() {
         "full" === battle.defendingUnit.strength
           ? battle.defendingUnit.combatFull
           : battle.defendingUnit.combatReduced,
-      d = s * fatigueFactor(battle.defendingUnit);
+      // a spent or a routed defender at half (once, not twice)
+      d = s * defenceFactor(battle.defendingUnit);
     // partisans guiding the Red Army around the defender give one column
     battle.partisanBonus =
       battle.attackingUnits.length > 0 &&
@@ -6730,8 +8724,16 @@ function computeBattleOdds() {
       })
         ? 1
         : 0;
-    let o = Math.floor(i / d);
-    (o > 6 && (o = 6),
+    // German attackers fight with the offensive power of the turn (offensivePower): the strength stays that of the
+    // counters, the ratio is multiplied
+    battle.offensivePower = battle.attackingUnits.length > 0 && "german" === battle.attackingUnits[0].army ? offensivePower() : 1;
+    // the ratio of combat strength, and the column it reaches (not more): 0 is 1:2 … 6 is 6:1, 7 and 8 the columns
+    // beyond the table (9:1, 12:1); -1 below 1:2
+    const ratio = d > 0 ? (i * battle.offensivePower) / d : 99;
+    let o = -1;
+    for (let k = 0; k < CRT_THRESHOLDS.length; k++) ratio + 1e-9 >= CRT_THRESHOLDS[k] && (o = k);
+    ((battle.ratio = ratio),
+      (battle.rawColumn = o),
       (battle.attackingStrength = i),
       (battle.defendingStrength = d),
       (battle.attackFatigueLoss = f),
@@ -6739,7 +8741,12 @@ function computeBattleOdds() {
       (battle.modifiers = t),
       // the defences of the capital: an attack on the Russian garrison of Moscow loses a second column
       (battle.moscowDefence = "moscow" === e.city && "soviet" === battle.defendingUnit.army && !moscowRuined() ? 1 : 0),
-      (battle.battleOdds = Math.min(6, o - t.length + battle.partisanBonus - battle.moscowDefence)));
+      (battle.modifierColumns = t.reduce(function (s, m) {
+        return s + (MODIFIER_COLUMNS[m] || 1);
+      }, 0)));
+    // the shifts first, then the cap at 6:1; below 1:2 (the ratio itself, or after the shifts) no attack
+    const shifted = o - battle.modifierColumns + battle.partisanBonus - battle.moscowDefence;
+    battle.oddsColumn = o < 0 || shifted < 0 ? -1 : Math.min(CRT_COLUMNS.length - 1, shifted);
   }
 }
 function refreshBattles() {
@@ -6814,7 +8821,7 @@ function updateDashboardCombat() {
       let o = '<td class="cell_modifiers">';
       o += modifiersHtml(battles[e]);
       ((o += "</td>"),
-        (t.innerHTML = n + i + o + '<td class="cell_odds">' + battles[e].battleOdds + ":1</td>"));
+        (t.innerHTML = n + i + o + '<td class="cell_odds">' + oddsCellHtml(battles[e]) + "</td>"));
       let r = document.createElement("td");
       if (
         (r.setAttribute("class", "cell_action"), "" === playAIAs || playAIAs !== currentTurn.army)
@@ -6871,7 +8878,7 @@ function updateDashboardCombat() {
       let o = '<td class="cell_modifiers">';
       o += modifiersHtml(battle);
       ((o += "</td>"),
-        (t.innerHTML = n + i + o + '<td class="cell_odds">' + battle.battleOdds + ":1</td>"));
+        (t.innerHTML = n + i + o + '<td class="cell_odds">' + oddsCellHtml(battle) + "</td>"));
       let r = document.createElement("td");
       if (
         (r.setAttribute("class", "cell_action"), "" === playAIAs || playAIAs !== currentTurn.army)
@@ -6884,7 +8891,7 @@ function updateDashboardCombat() {
           r.appendChild(e),
           r.addEventListener("click", function (e) {
             (e.stopPropagation(),
-              battle.battleOdds > 0 && (battles.push(battle), (battle = null), refreshBattles()));
+              battle.oddsColumn >= 0 && (battles.push(battle), (battle = null), refreshBattles()));
           }));
       }
       (t.appendChild(r),
@@ -6911,6 +8918,8 @@ function updateDashboardCombat() {
 }
 let currentTurn = { turn: 0, army: "german", phase: "", subphase: "" };
 function setTurnInfo() {
+  // the hexes of the sector of Army Group North out of the game on this turn (before drawSeason shades them)
+  applyTurnOff(currentTurn.turn);
   let e = "";
   switch (currentTurn.turn) {
     case 1:
@@ -6962,9 +8971,23 @@ function turn1GermanSetupPhase() {
         : "The German army sets up one full-strength unit on each hex containing a black cross."),
     (document.getElementById("step_0").style.display = "block"),
     drawPartisans());
+  // One unit on each black cross: the German units on the map on 2 October. Those that arrive (js/mapdata.js,
+  // unitEvents) come on their entry hexes: the XLVIII Motorised Corps now, from Rylsk on the southern edge (it is
+  // put there for the player and for the computer alike), Higher Command XXXIV on turn 2. A Russian unit that never
+  // arrives in this scenario is out of it.
+  markAbsentUnits();
+  const later = function (u) {
+    return "german" === u.army && arrivalTurnOf(u.id) > 0;
+  };
+  unitEventsAtTurnStart("german");
+  for (const ev of unitEventsAt("arrive", 1, "german"))
+    document.getElementById("step_0_tip").innerText += L(
+      " The " + eventUnitName(ev) + " is already on the map: it comes in on its arrival hex" + (ev.place ? ", at " + ev.place.en : "") + ".",
+      eventUnitName(ev) + "已经在图上：它在自己的到达格入场" + (ev.place ? "（" + ev.place.zh + "一带）" : "") + "。",
+    );
   let e = document.getElementById("canvas_step_0"),
     t = b4mUnits.filter(function (e) {
-      return "german" === e.army;
+      return "german" === e.army && !later(e);
     });
   (drawAvailableUnits(e, t),
     (handleStep0 = function (n, unit) {
@@ -7178,8 +9201,14 @@ let battles = [],
   battleResult = "",
   currentBattle = null;
 function combatAnnouncePhase(e) {
-  (e && e.stopPropagation(),
-    cleanAndSaveBeforeNewPhase("combatAnnouncePhase"),
+  e && e.stopPropagation();
+  // before the battles are announced, the defender may blow a dam (full-map talk 14); in a tournament the German turn
+  // follows the Russian redeployment. A computer turn waits here for a human defender.
+  {
+    const attacker = tournamentMode && "soviet" === currentTurn.army && "redeployment" === currentTurn.phase ? "german" : currentTurn.army;
+    if (gateDamEvents("combat", currentTurn.turn, "german" === attacker ? "soviet" : "german", combatAnnouncePhase)) return;
+  }
+  (cleanAndSaveBeforeNewPhase("combatAnnouncePhase"),
     tournamentMode &&
       "soviet" === currentTurn.army &&
       "redeployment" === currentTurn.phase &&
@@ -7229,13 +9258,13 @@ function combatAnnouncePhase(e) {
             o &&
               o.army !== n &&
               !t(o, battles) &&
-              fatigueLevel(o) < 3 &&
+              canAttack(o) &&
               ((o.attackFrom = toNeighborsDirections[i]), e.push(o));
           }
           (e.length > 0 && (battle = { attackingUnits: e, defendingUnit: o }), refreshBattles());
         }
       } else {
-        if (o && o.army !== n && battle && !t(o, battles) && fatigueLevel(o) < 3)
+        if (o && o.army !== n && battle && !t(o, battles) && canAttack(o))
           if (battle.attackingUnits.filter((e) => e.id === o.id).length > 0)
             ((battle.attackingUnits = battle.attackingUnits.filter((e) => e.id !== o.id)),
               0 === battle.attackingUnits.length && (battle = null));
@@ -7269,18 +9298,20 @@ function combatAnnouncePhase(e) {
       let r = [];
       for (let i = 0; i < o.length; i++) {
         let a = lookupUnit(o[i]);
-        a && a.army !== e && !t(a, n) && fatigueLevel(a) < 3 && ((a.attackFrom = toNeighborsDirections[i]), r.push(a));
+        a && a.army !== e && !t(a, n) && canAttack(a) && ((a.attackFrom = toNeighborsDirections[i]), r.push(a));
       }
+      // the computer attacks at 2:1 or better (CRT_COLUMNS 3), at 1:1 or better (1) on Moscow and Tula, and within 2
+      // hexes of Moscow with two or more attackers; never at 1:2
       (r.length > 0 &&
         ((battle = { attackingUnits: r, defendingUnit: i }),
         computeBattleOdds(),
         (((atCity(i.position, "moscow") ||
           atCity(i.position, "tula")) &&
-          battle.battleOdds >= 1) ||
+          battle.oddsColumn >= 1) ||
           (Hex(i.position).distance(spotHex("moscow")) <= 2 &&
-            battle.battleOdds >= 1 &&
+            battle.oddsColumn >= 1 &&
             r.length > 1) ||
-          battle.battleOdds >= 2) &&
+          battle.oddsColumn >= 3) &&
           n.push(battle)),
         (battle = null));
     };
@@ -7327,17 +9358,24 @@ function combatAnnouncePhase(e) {
       for (let t = 0; t < e.length; t++)
         setTimeout(
           function () {
+            // (full-map talk 20) a click on the defender takes every free attacker next to it, so an earlier battle of
+            // the list may have taken all the units the computer meant for this one: then there is no battle here (a
+            // null in the list stopped the turn: the panel failed and no arrow came)
             (scrollToHex(grid.get(e[t])),
               n(e[t]),
-              battles.push(battle),
+              battle && battles.push(battle),
               (battle = null),
               refreshBattles(),
               t === e.length - 1 &&
-                ((document.getElementById("step_combat_tip").innerText =
-                  "The enemy has announced all the battles for this turn. Click below to highlight each battle or proceed to the resolution."),
-                (document.getElementById("next_step_resolve_battles").style.display = "block"),
-                (document.getElementById("next_step_resolve_battles").onclick =
-                  combatResolvePhase)));
+                (battles.length > 0
+                  ? ((document.getElementById("step_combat_tip").innerText =
+                      "The enemy has announced all the battles for this turn. Click below to highlight each battle or proceed to the resolution."),
+                    (document.getElementById("next_step_resolve_battles").style.display = "block"),
+                    (document.getElementById("next_step_resolve_battles").onclick = combatResolvePhase))
+                  : ((document.getElementById("step_combat_tip").innerText =
+                      "The enemy doesn't announce any battle for this turn and goes straight to the movement phase."),
+                    (document.getElementById("next_step_combat").style.display = "block"),
+                    (document.getElementById("next_step_combat").onclick = movementPhase))));
           },
           1500 * (t + 1),
         );
@@ -7386,7 +9424,10 @@ function handleRetreatSelection(e) {
 function handleRetreatSelectionClick(e) {
   handleRetreatSelection(pickHex(e));
 }
-function findRetreat(e) {
+// The retreat of the defender, of hexes (a DR 1, a DRL 2); every hex further from where it stood, and one more where it
+// would end in an enemy zone of control or on a unit of its own. Then e() goes on with the battle.
+function findRetreat(e, hexes) {
+  hexes = hexes || 2;
   const t = grid.get(currentDefendingUnit.position);
   let n = hexCenterPx(t),
     i = document.querySelector(".table_battle div.battle_result");
@@ -7397,13 +9438,16 @@ function findRetreat(e) {
     });
   for (const e of r) {
     let n = Hex(e);
-    (isEZOC(n, currentDefendingUnit.army) ? (n.cost = 1) : (n.cost = 0), identifyRetreat(t, n, 1));
+    (isEZOC(n, currentDefendingUnit.army) ? (n.cost = 1) : (n.cost = 0), (n.dist = 1), (n.from = []));
+    1 === hexes && !lookupUnit(n) && !isEZOC(n, currentDefendingUnit.army) ? validRetreat.push(n) : identifyRetreat(t, n, 1);
   }
   validRetreat.sort(function (e, t) {
     return e.cost - t.cost || e.dist - t.dist;
   });
-  const a = "reduced" === currentDefendingUnit.strength ? 0 : 1;
+  // a reduced defender, and one routed before this battle, cannot retreat through an enemy zone of control
+  const a = "reduced" === currentDefendingUnit.strength || currentBattle.defenderRouted ? 0 : 1;
   if (validRetreat.length > 0 && validRetreat[0].cost <= a) {
+    routDefenderIfDue();
     validRetreat[0].cost > 0 &&
       ((currentDefendingUnit.strength = "reduced"),
       (b4mUnits[b4mUnitsIndex(currentDefendingUnit)].strength = "reduced"),
@@ -7429,7 +9473,8 @@ function findRetreat(e) {
             (hexHighlights.lineWidth = 7),
             hexHighlights.beginPath());
           const i = hexCenterPx(t);
-          let o;
+          // (a retreat of 1 hex goes straight from the battle hex)
+          let o = i;
           hexHighlights.moveTo(i.x, i.y);
           for (const t of e.from)
             ((o = hexCenterPx(Hex(t))), hexHighlights.lineTo(o.x, o.y));
@@ -7470,6 +9515,7 @@ function findRetreat(e) {
     }
   } else
     ((i.innerText += " But there is no valid retreat so it is eliminated."),
+      unitById(currentDefendingUnit.id) && (unitById(currentDefendingUnit.id).routed = !1),
       clearUnit(board, currentDefendingUnit, n.x - 40, n.y - 40),
       clearHex(hexHighlights, t),
       e());
@@ -7509,8 +9555,27 @@ function handleAdvanceAfterCombat(e) {
 function handleAdvanceAfterCombatClick(e) {
   handleAdvanceAfterCombat(pickHex(e));
 }
+// After the losses of an exchange: only a defender destroyed by it leaves its hex, to be advanced into (and a Russian
+// town it held is Russian again even if the attackers are all gone: knowledge base review, items 4 and 5)
+function exchangeDone() {
+  const d = currentDefendingUnit && unitById(currentDefendingUnit.id);
+  // (full-map talk 20) the losses are matched: the request to pick attackers goes (it stayed on the panel, and the
+  // tutorial, reading it, went on asking for a loss already taken)
+  document.querySelector(".table_battle div.battle_result_action").innerHTML = "";
+  d && d.position && d.position.x === initialDefendingUnitPosition.x && d.position.y === initialDefendingUnitPosition.y
+    ? (document.querySelector(".table_battle div.next_battle_button").style.display = "inline-block")
+    : advanceAfterCombat();
+}
 function advanceAfterCombat() {
   takeVacatedCity();
+  // no attacker left to advance
+  if (
+    !currentBattle.attackingUnits.some(function (u) {
+      const v = unitById(u.id);
+      return v && v.position;
+    })
+  )
+    return void (document.querySelector(".table_battle div.next_battle_button").style.display = "inline-block");
   if ("" === playAIAs || playAIAs !== currentTurn.army)
     ((document.querySelector(".table_battle div.battle_result_action").innerHTML =
       "<strong>Use the option to advance</strong> into the vacated hex by clicking on the attacking unit, <strong>or continue without</strong>..."),
@@ -7573,7 +9638,7 @@ function handleMatchLoss(e) {
     if (totalMatchedLoss >= matchLossValue)
       ((matchLossValue = 0),
         (totalMatchedLoss = 0),
-        advanceAfterCombat(),
+        exchangeDone(),
         document.removeEventListener("click", handleMatchLossClick));
     else {
       let e = matchLossValue - totalMatchedLoss > 1 ? "s" : "";
@@ -7600,14 +9665,12 @@ function matchLoss() {
       "reduced" === currentBattle.attackingUnits[0].strength ||
       currentBattle.attackingUnits[0].combatFull - currentBattle.attackingUnits[0].combatReduced <
         matchLossValue
-        ? ((e.innerText += " The attacking unit is eliminated during the exchange."),
-          (document.querySelector(".table_battle div.next_battle_button").style.display =
-            "inline-block"))
+        ? ((e.innerText += " The attacking unit is eliminated during the exchange."), exchangeDone())
         : ((currentBattle.attackingUnits[0].strength = "reduced"),
           (b4mUnits[b4mUnitsIndex(currentBattle.attackingUnits[0])].strength = "reduced"),
           drawUnit(board, currentBattle.attackingUnits[0], t.x - 30, t.y - 30),
           (e.innerText += " The attacking unit loses 1 step during the exchange."),
-          advanceAfterCombat()));
+          exchangeDone()));
   } else if ("" === playAIAs || playAIAs !== currentTurn.army)
     ((document.querySelector(".table_battle div.battle_result_action").innerHTML =
       "<strong>Select the attacking unit(s) to match the defending unit's loss</strong> (at least " +
@@ -7644,6 +9707,8 @@ function handleAttackingUnitLoss(e) {
         : ((n[0].strength = "reduced"),
           (b4mUnits[b4mUnitsIndex(n[0])].strength = "reduced"),
           drawUnit(board, n[0], t.x - 30, t.y - 30)),
+      // (full-map talk 20) the loss is taken: the request to pick an attacker goes (see exchangeDone)
+      (document.querySelector(".table_battle div.battle_result_action").innerHTML = ""),
       (document.querySelector(".table_battle div.next_battle_button").style.display =
         "inline-block"),
       document.removeEventListener("click", handleAttackingUnitLossClick));
@@ -7682,47 +9747,29 @@ function resolveNextBattle(e) {
     let i = hexCenterPx(t);
     scrollToHex(t);
     const o = Math.floor(6 * Math.random()) + 1;
+    // (a battle announced before the second edition of the table, in a saved game: its column again)
+    if (void 0 === currentBattle.oddsColumn) {
+      const keep = battle;
+      ((battle = currentBattle), computeBattleOdds(), (battle = keep), currentBattle.oddsColumn < 0 && (currentBattle.oddsColumn = 0));
+    }
     let r = document.createElement("tr");
     ((r.innerHTML =
-      '<td colspan="5" style="padding-bottom: 20px;"><img class="die_roll" src="img/' +
-      o +
-      '.png" /><table class="table_battle_odds"><tr><td>1:1</td><td>2:1</td><td>3:1</td><td>4:1</td><td>5:1</td><td>6:1</td></tr><tr><td>DR</td><td>DR</td><td>DR</td><td>DR</td><td>DR</td><td>DRL</td></tr><tr><td>EX</td><td>DR</td><td>DR</td><td>DR</td><td>DRL</td><td>DRL</td></tr><tr><td>EX</td><td>EX</td><td>DR</td><td>EX</td><td>DRL</td><td>DE</td></tr><tr><td>NE</td><td>EX</td><td>EX</td><td>DRL</td><td>DRL</td><td>DE</td></tr><tr><td>NE</td><td>NE</td><td>EX</td><td>DRL</td><td>DE</td><td>DE</td></tr><tr><td>AL</td><td>NE</td><td>DRL</td><td>DE</td><td>DE</td><td>DE</td></tr></table><div class="battle_result"></div><div class="battle_result_action"></div><div class="next_battle_button" style="display:none;" onclick="resolveNextBattle(event);">Next <i class="fa fa-arrow-circle-o-right" aria-hidden="true"></i></div></td>'),
+      '<td colspan="5" style="padding-bottom: 20px;">' +
+      crtSlipHtml(currentBattle.oddsColumn, o) +
+      '<div class="battle_result"></div><div class="battle_result_action"></div><div class="next_battle_button" style="display:none;" onclick="resolveNextBattle(event);">Next <i class="fa fa-arrow-circle-o-right" aria-hidden="true"></i></div></td>'),
       n.length > 1
         ? document.querySelector(".table_battle").insertBefore(r, n[1])
         : document.querySelector(".table_battle").appendChild(r));
-    let a = document.querySelectorAll(
-      ".table_battle_odds td:nth-child(" + currentBattle.battleOdds + ")",
-    );
-    const l = "solid thin lightgray";
-    for (let e of a) ((e.style.borderLeft = l), (e.style.borderRight = l));
-    ((document.querySelector(
-      ".table_battle_odds tr:nth-child(1) td:nth-child(" + currentBattle.battleOdds + ")",
-    ).style.borderTop = l),
-      (document.querySelector(
-        ".table_battle_odds tr:last-child td:nth-child(" + currentBattle.battleOdds + ")",
-      ).style.borderBottom = l),
-      (document.querySelector(".table_battle_odds tr:nth-child(" + (o + 1) + ")").style.border = l),
-      (document.querySelector(
-        ".table_battle_odds tr:nth-child(" +
-          (o + 1) +
-          ") td:nth-child(" +
-          currentBattle.battleOdds +
-          ")",
-      ).style.fontWeight = "bold"));
     let s = hexBoxPx(t),
       c = document.createElement("div");
     (c.setAttribute("class", "explosion"),
       (c.style.display = "block"),
       (c.style.top = s.y - 10 + "px"),
       (c.style.left = s.x - 10 + "px"),
-      document.body.appendChild(c),
-      (battleResult = document.querySelector(
-        ".table_battle_odds tr:nth-child(" +
-          (o + 1) +
-          ") td:nth-child(" +
-          currentBattle.battleOdds +
-          ")",
-      ).innerText));
+      document.body.appendChild(c));
+    // the result in the table; a star: the defender is routed as well, if it retreats
+    const printed = crtResult(currentBattle.oddsColumn, o);
+    ((currentBattle.rout = /\*$/.test(printed)), (battleResult = printed.replace("*", "")));
     soundBattle(currentBattle);
     const fatigueOutcome = applyBattleFatigue(battleResult);
     battleResult = fatigueOutcome.result;
@@ -7736,9 +9783,12 @@ function resolveNextBattle(e) {
             "inline-block"));
         break;
       case "DR":
-        ((d.innerText = "The defending unit needs to retreat 2 hexes."),
+        // a spent or a routed defender cannot stand fast: it retreats
+        ((d.innerText = L("The defending unit retreats 1 hex.", "守方后撤 1 格。")),
           !(
             "full" === currentDefendingUnit.strength &&
+            !currentBattle.defenderSpent &&
+            !currentBattle.defenderRouted &&
             (isMajorCity(t) ||
               (currentTurn.turn >= HALT_ORDER_TURN &&
                 "elastic" !== decisions.haltOrder &&
@@ -7746,7 +9796,7 @@ function resolveNextBattle(e) {
                 t.city &&
                 "none" !== t.city))
           )
-            ? findRetreat(advanceAfterCombat)
+            ? findRetreat(advanceAfterCombat, 1)
             : ((currentDefendingUnit.strength = "reduced"),
               (b4mUnits[b4mUnitsIndex(currentDefendingUnit)].strength = "reduced"),
               clearUnit(board, currentDefendingUnit, i.x - 40, i.y - 40),
@@ -7772,7 +9822,7 @@ function resolveNextBattle(e) {
               moscowGarrison()
                 ? ((d.innerText += L(" But the garrison of Moscow does not retreat.", "但莫斯科守军不撤退。")),
                   (document.querySelector(".table_battle div.next_battle_button").style.display = "inline-block"))
-                : findRetreat(advanceAfterCombat)));
+                : findRetreat(advanceAfterCombat, 2)));
         break;
       case "DE":
         ((d.innerText = "The defending unit is eliminated."),
@@ -7781,7 +9831,9 @@ function resolveNextBattle(e) {
           advanceAfterCombat());
         break;
       case "EX":
-        ((d.innerText = "Exchange!"),
+        // the defender loses a step and holds its hex; the attackers lose at least as much strength. Only a defender
+        // destroyed by it leaves its hex (to advance into)
+        ((d.innerText = L("Exchange!", "交换！")),
           "reduced" === currentDefendingUnit.strength
             ? ((d.innerText +=
                 " The defending unit strength is already reduced so it is eliminated."),
@@ -7792,9 +9844,8 @@ function resolveNextBattle(e) {
               (b4mUnits[b4mUnitsIndex(currentDefendingUnit)].strength = "reduced"),
               clearUnit(board, currentDefendingUnit, i.x - 40, i.y - 40),
               drawUnit(board, currentDefendingUnit, i.x - 30, i.y - 30),
-              moscowGarrison()
-                ? ((d.innerText = L("Exchange! The garrison of Moscow does not retreat.", "交换！莫斯科守军不撤退。")), matchLoss())
-                : findRetreat(matchLoss)));
+              (d.innerText += L(" The defending unit loses 1 step and holds its ground.", "守方损失 1 级，原地不退。")),
+              matchLoss()));
         break;
       case "AL":
         if (
@@ -7867,7 +9918,7 @@ function getValidNormalDestinations(e, t, n, i = !0) {
       if (o && "off" !== o.terrain) {
         ((o.credit = e.credit - 1),
           (o.ezocUsed = e.ezocUsed),
-          "forest" === o.terrain &&
+          forestHex(o) &&
             3 !== currentTurn.turn &&
             4 !== currentTurn.turn &&
             !skiInWinter &&
@@ -7895,6 +9946,179 @@ function getValidNormalDestinations(e, t, n, i = !0) {
   }
   return s;
 }
+// The computer pulls its routed units out of contact where it can: to a hex it can reach, empty, not next to an enemy
+// unit and in communication (the nearest, then towards its own map edge), so that they rally at the end of the turn.
+// A routed unit in a town stays there and holds it. The moves go first in the plan (from, to), so the other moves of
+// the computer leave those hexes alone.
+function aiRoutedFallBack(plan) {
+  const army = currentTurn.army,
+    ctx = supplyContext(),
+    enemyNext = function (h) {
+      return grid.neighborsOf(h).some(function (n) {
+        const o = n && lookupUnit(n);
+        return o && o.army !== army;
+      });
+    };
+  for (const u of b4mUnits) {
+    if (u.army !== army || !u.routed || !u.position) continue;
+    const h = grid.get(u.position);
+    if (!h || (h.city && "none" !== h.city) || !enemyNext(h)) continue;
+    const to = getValidNormalDestinations(Hex(h), army, u.movement)
+      .filter(function (d) {
+        const g = grid.get(d);
+        return (
+          g &&
+          !lookupUnit(g) &&
+          !enemyNext(g) &&
+          ctx[army](g) &&
+          !plan.some(function (p) {
+            return p[1].x === d.x && p[1].y === d.y;
+          })
+        );
+      })
+      .sort(function (a, b) {
+        return h.distance(a) - h.distance(b) || ("soviet" === army ? b.x - a.x : a.x - b.x);
+      })[0];
+    to && plan.push([{ x: u.position.x, y: u.position.y }, { x: to.x, y: to.y }]);
+  }
+}
+// ---------------------------------------------------------------- The German computer deep in the Russian rear
+// (DECISIONS 2026-12-02 ②) Beyond the reach of its railheads, or cut off, a German unit recovers no fatigue. From the
+// mud on (a turn beginning on 17 October 1941 or later, AI_DEEP_FROM: by its first day, not a day inside it), the computer sends a unit there only where it does something: into a town
+// to take it, next to a Russian-held Moscow or Tula, round Moscow when its lines of communication can be cut, round a
+// town its fresh units can take; and only a fresh or tired unit (fatigue below 8). An exhausted unit out there doing
+// none of these falls back towards its railheads. (aiDeepGate is set while the German computer plans its moves.)
+let aiDeepGate = null;
+const AI_DEEP_FATIGUE = 2 * FATIGUE.perLevel,
+  AI_DEEP_FROM = [1941, 10, 17];
+function aiFreshGerman(u, type) {
+  return "german" === u.army && u.position && !u.routed && (u.fatigue || 0) < AI_DEEP_FATIGUE && (!type || type === u.type);
+}
+// The Russian lines of communication to Moscow if German units stood in every empty hex within 2 of it that a fresh
+// German unit (of that type) is near enough to reach: false when even that leaves Moscow in communication
+function aiMoscowCanBeCut(type) {
+  const { hexes, neighbors } = getCommTopology(),
+    m = grid.get(MOSCOW),
+    occ = new Map(),
+    g = new Set();
+  for (const u of b4mUnits) u.position && occ.set(u.position.x + "," + u.position.y, u.army);
+  for (const [k, a] of occ) "german" === a && g.add(k);
+  const fresh = b4mUnits.filter(function (u) {
+    return aiFreshGerman(u, type);
+  });
+  for (const h of grid.hexesInRange(m, 2)) {
+    const k = h && h.x + "," + h.y;
+    h && hexes.has(k) && !occ.has(k) &&
+      fresh.some(function (u) {
+        return Hex(u.position).distance(h) <= u.movement;
+      }) &&
+      g.add(k);
+  }
+  // as communicationMap: a hex is open when no German stands in it or next to it; the Russian map edges are the sources
+  const open = function (k) {
+      return !g.has(k) && !(neighbors.get(k) || []).some(function (n) {
+        return g.has(n);
+      });
+    },
+    seen = new Set(),
+    todo = [];
+  for (const [k, h] of hexes) h.sovietReplacement && open(k) && (seen.add(k), todo.push(k));
+  for (; todo.length > 0; )
+    for (const n of neighbors.get(todo.shift()) || []) seen.has(n) || !open(n) || (seen.add(n), todo.push(n));
+  const mk = m.x + "," + m.y;
+  return !(seen.has(mk) || (neighbors.get(mk) || []).some(function (n) {
+    return seen.has(n);
+  }));
+}
+// A Russian-held town its fresh German units within 4 hexes could take: empty, or a garrison they outnumber 2 to 1
+// (the computer attacks from 2:1), with this turn's offensive power
+function aiTownTakeable(town) {
+  const d = lookupUnit(town);
+  if (!d || "german" === d.army) return !0;
+  const def = ("full" === d.strength ? d.combatFull : d.combatReduced) * defenceFactor(d);
+  let att = 0;
+  for (const u of b4mUnits)
+    aiFreshGerman(u) && Hex(u.position).distance(town) <= 4 && (att += ("full" === u.strength ? u.combatFull : u.combatReduced) * attackFatigueFactor(u));
+  return att * offensivePower() >= 2 * def;
+}
+function aiDeepPlan(type) {
+  const ctx = supplyContext(),
+    heads = germanRailheads(ctx),
+    range = railheadRange(),
+    moscow = grid.get(MOSCOW),
+    cut = !ctx.soviet(moscow),
+    canCut = cut || aiMoscowCanBeCut(type),
+    taken = {},
+    deep = function (p) {
+      const h = grid.get(p);
+      return !!h && !(turnStartDate(currentTurn.turn) < dateOf(AI_DEEP_FROM)) && (!ctx.german(h) || railheadDistance(h, heads) > range);
+    },
+    town = function (h) {
+      return !!h && h.city && "none" !== h.city && "german" !== h.control;
+    },
+    besieging = function (h) {
+      return ["moscow", "tula"].some(function (id) {
+        const c = grid.get(spotHex(id));
+        return "soviet" === c.control && 1 === c.distance(h);
+      });
+    },
+    takeable = function (h) {
+      const k = h.x + "," + h.y;
+      return k in taken ? taken[k] : (taken[k] = aiTownTakeable(h));
+    };
+  return {
+    deep: deep,
+    railDistance: function (p) {
+      return railheadDistance(grid.get(p), heads);
+    },
+    // a hex the computer may send a unit to (focus: the hex it is gathering round)
+    target: function (p, focus) {
+      const h = grid.get(p);
+      if (!h || !deep(h)) return !0;
+      if ((town(h) && !lookupUnit(h)) || besieging(h)) return !0;
+      if (moscow.distance(h) <= 2) return canCut;
+      const f = focus && grid.get(focus);
+      return !!f && 1 === f.distance(h) && town(f) && takeable(f);
+    },
+    unitOk: function (u, p) {
+      return !deep(p) || ((u.fatigue || 0) < AI_DEEP_FATIGUE && !u.routed);
+    },
+    // out there, the unit is doing something: holding a town, next to Moscow or Tula, in the ring of a Moscow cut off
+    useful: function (p) {
+      const h = grid.get(p);
+      return (h.city && "none" !== h.city) || besieging(h) || (moscow.distance(h) <= 2 && canCut);
+    },
+  };
+}
+// exhausted German units deep in the Russian rear doing nothing there fall back towards their railheads (first in the plan)
+function aiDeepFallBack(plan) {
+  const gate = aiDeepGate;
+  if (!gate) return;
+  for (const u of b4mUnits) {
+    if ("german" !== u.army || !u.position || u.routed || (u.fatigue || 0) < AI_DEEP_FATIGUE) continue;
+    const h = grid.get(u.position);
+    if (!gate.deep(h) || gate.useful(h)) continue;
+    if (plan.some(function (p) {
+        return p[0].x === h.x && p[0].y === h.y;
+      }))
+      continue;
+    const now = gate.railDistance(h),
+      to = getValidNormalDestinations(Hex(h), "german", u.movement)
+        .filter(function (d) {
+          return (
+            !lookupUnit(d) &&
+            gate.railDistance(d) < now &&
+            !plan.some(function (p) {
+              return p[1].x === d.x && p[1].y === d.y;
+            })
+          );
+        })
+        .sort(function (a, b) {
+          return gate.deep(a) - gate.deep(b) || gate.railDistance(a) - gate.railDistance(b) || h.distance(a) - h.distance(b);
+        })[0];
+    to && plan.push([{ x: h.x, y: h.y }, { x: to.x, y: to.y }]);
+  }
+}
 let hexSelected = null,
   available = [],
   hasMoved = [];
@@ -7920,6 +10144,8 @@ function handleMovement(e, t) {
   } else {
     let e = !1;
     for (const t of hasMoved) n && i && t.id === i.id && (e = !0);
+    // a routed unit makes no special move (panzer or rail): only the ordinary movement
+    i && i.routed && "special movement" === currentTurn.phase && (e = !0);
     if (!n || !i || i.army !== currentTurn.army || e)
       return (
         (hexSelected = null),
@@ -7955,6 +10181,8 @@ function aiSelectMovesToFocus(e, t, n, i) {
     });
   for (const [r, a] of o.entries()) {
     if (a[1] && a[1].army !== currentTurn.army) continue;
+    // the German computer deep in the Russian rear only where it does something (aiDeepPlan)
+    if (aiDeepGate && !aiDeepGate.target(a[0], e)) continue;
     if (
       n.filter(function (e) {
         return a[0].x === e[1].x && a[0].y === e[1].y;
@@ -7962,7 +10190,7 @@ function aiSelectMovesToFocus(e, t, n, i) {
     )
       continue;
     let r = "soviet" === currentTurn.army ? 4 : 6;
-    a[0] && "forest" === a[0].terrain && r--;
+    a[0] && forestHex(a[0]) && r--;
     let l = getValidNormalDestinations(a[0], currentTurn.army, r, !1);
     if ("soviet" === currentTurn.army && a[0].rail.length > 0) {
       let e = getValidRailDestinations(a[0], "soviet", 4),
@@ -7990,7 +10218,8 @@ function aiSelectMovesToFocus(e, t, n, i) {
               Hex(n.position).distance(spotHex("ryazan")) > 1) &&
             (e.equals(spotHex("tula")) || Hex(n.position).distance(spotHex("tula")) > 1)
           ) &&
-          (!i || i === n.type)
+          (!i || i === n.type) &&
+          (!aiDeepGate || aiDeepGate.unitOk(n, a[0]))
         );
       })
       .map(function (e) {
@@ -8026,6 +10255,7 @@ function aiSelectMovesToFocus(e, t, n, i) {
             return (
               !lookupUnit(i) &&
               i.distance(e) > t &&
+              (!aiDeepGate || (aiDeepGate.target(i) && aiDeepGate.unitOk(a[1], i))) &&
               0 ===
                 n.filter(function (e) {
                   return i.x === e[1].x && i.y === e[1].y;
@@ -8080,6 +10310,7 @@ function aiSelectMovesToFocus(e, t, n, i) {
             e.position &&
             e.army === currentTurn.army &&
             (!i || i === e.type) &&
+            (!aiDeepGate || aiDeepGate.unitOk(e, a[0])) &&
             0 ===
               n.filter(function (t) {
                 return e.position.x === t[0].x && e.position.y === t[0].y;
@@ -8187,6 +10418,10 @@ function movementPhase(e) {
       setTimeout(function () {
         const e = (function () {
           let e = [];
+          // first, the routed units out of contact (they rally at the end of the turn); then the exhausted Germans deep in
+          // the Russian rear doing nothing there (aiDeepPlan)
+          aiRoutedFallBack(e);
+          "german" === currentTurn.army && ((aiDeepGate = aiDeepPlan()), aiDeepFallBack(e));
           if ("soviet" === currentTurn.army) {
             aiSelectMovesToFocus(spotHex("moscow"), 1, e);
             const t = spotHex("tula"),
@@ -8197,6 +10432,9 @@ function movementPhase(e) {
                 ("full" === n.strength ? n.combatFull : n.combatReduced) <= 8)) &&
               aiSelectMovesToFocus(t, 1, e),
               aiSelectMovesToFocus(spotHex("ryazan"), 1, e),
+              // the full map: Kalinin and Torzhok, on the road to the north-west (AI plan A, 29 November 2026)
+              aiSelectMovesToFocus(spotHex("kalinin"), 0, e),
+              aiSelectMovesToFocus(spotHex("torzhok"), 0, e),
               aiSelectMovesToFocus(spotHex("ai_zaprudnya"), 0, e),
               aiSelectMovesToFocus(spotHex("ai_yegoryevsk"), 0, e),
               aiSelectMovesToFocus(spotHex("ai_orekhovo_zuyevo"), 0, e),
@@ -8217,6 +10455,10 @@ function movementPhase(e) {
             currentTurn.turn > 1 &&
               (aiSelectMovesToFocus(r, 1, e),
               (o && "german" === o.army) || aiSelectMovesToFocus(i, 1, e));
+            // the full map: Kalinin (taken on 14 October) from turn 2, Torzhok (beyond the boundary of Army Group North
+            // until 17 October) from turn 3 (AI plan A, 29 November 2026)
+            currentTurn.turn > 1 && aiSelectMovesToFocus(spotHex("kalinin"), 0, e);
+            currentTurn.turn > 2 && aiSelectMovesToFocus(spotHex("torzhok"), 0, e);
             for (const n of b4mUnits
               .filter(function (t) {
                 return (
@@ -8238,6 +10480,7 @@ function movementPhase(e) {
                 .filter(function (t) {
                   return (
                     t.x > i.x &&
+                    (!aiDeepGate || (aiDeepGate.target(t) && aiDeepGate.unitOk(n, t))) &&
                     (!lookupUnit(t) ||
                       (lookupUnit(t) &&
                         e.filter(function (e) {
@@ -8298,12 +10541,14 @@ function movementPhase(e) {
             .sort(function (e, t) {
               return t.position.x - e.position.x;
             })) {
-            const n = grid.get(t.position);
+            const n = grid.get(t.position),
+              unit = t;
             let i = getValidNormalDestinations(n, currentTurn.army, t.movement)
               .filter(function (t) {
                 return (
                   t.x > n.x &&
                   westOfLine(t, "push_limit") &&
+                  (!aiDeepGate || (aiDeepGate.target(t) && aiDeepGate.unitOk(unit, t))) &&
                   (!lookupUnit(t) ||
                     (lookupUnit(t) &&
                       e.filter(function (e) {
@@ -8320,6 +10565,7 @@ function movementPhase(e) {
               });
             i.length > 0 && e.push([t.position, { x: i[0].x, y: i[0].y }]);
           }
+          aiDeepGate = null;
           return e;
         })();
         if (0 === e.length)
@@ -8358,12 +10604,15 @@ const PARTISAN_ACTIONS = [
   { id: "sabotage", label: "Sabotage rail", tip: "Cut the German supply line: blow up the railway in a hex within 1 hex. Only the Russians move by rail in this game, but the German armies lived on the railways for their ammunition, fuel and food. For the next two German turns, German units within 2 hexes of the cut gain +1 fatigue at the start of their turn and cannot recover." },
   { id: "guide", label: "Guide the army", tip: "This turn, Russian attacks on German units within 1 hex of the band gain one odds column." },
   { id: "seize", label: "Rise in a town", tip: "A German-held town within 2 hexes with no German unit in or next to it, if the bands within 2 hexes of it total 3 strength or more: roll a die; up to their total strength (at most 5) the town becomes Russian, otherwise every band taking part loses 1 strength." },
-  { id: "move", label: "Move", tip: "Slip through the forests to an empty forest hex within 2 hexes." },
+  { id: "move", label: "Move", tip: "Slip through the forests to an empty forest hex (a fortified line in a forest too) within 2 hexes." },
   { id: "recruit", label: "Recruit", tip: "+1 strength (at most 3), only with no German unit within 2 hexes." },
 ];
 function reinforcementPhase(e) {
   e && e.stopPropagation();
   if (gateHistoryEvent(reinforcementPhase, currentTurn.turn, "soviet")) return;
+  if (gateDamEvents("start", currentTurn.turn, "soviet", reinforcementPhase)) return;
+  // the German turn ends: its routed units out of contact and in communication rally
+  "movement" === currentTurn.phase && rallyRouted(currentTurn.army);
   (cleanAndSaveBeforeNewPhase("reinforcementPhase"),
     (currentTurn.army = "soviet"),
     (currentTurn.phase = "replacement"),
@@ -8389,9 +10638,14 @@ function reinforcementPhase(e) {
     return e.turn === currentTurn.turn;
   });
   raiseStayBehind();
-  let units = b4mUnits.filter(function (e) {
-      return (plan.units || []).indexOf(e.id) > -1 && !e.position;
-    }),
+  // the withdrawals and renamings of this turn, then the units arriving (js/mapdata.js, unitEvents)
+  unitEventsAtTurnStart("soviet");
+  const arriving = arrivalsDue(currentTurn.turn, "soviet");
+  let units = arriving
+      .map(function (ev) {
+        return unitById(ev.unit);
+      })
+      .filter(Boolean),
     skiLeft = plan.ski || 0,
     // the NKVD brigade dropped behind the lines forms 2 bands of strength 2
     nkvdDrop = 3 === currentTurn.turn && "drop" === decisions.nkvd,
@@ -8405,14 +10659,14 @@ function reinforcementPhase(e) {
         return grid.get({ x: e.x, y: e.y });
       });
     },
+    // the hexes the next arriving unit may be put on: its entry hexes, else the nearest that will do (entryHexes)
     unitHexes = function () {
-      return allHexes()
-        .filter(function (e) {
-          return e.sovietReplacement && !lookupUnit(e) && !isEZOC(e, "soviet") && !(e.city && "none" !== e.city && "german" === e.control);
-        })
-        .sort(function (e, t) {
-          return (t.rail ? t.rail.length : 0) - (e.rail ? e.rail.length : 0) || e.y - t.y;
-        });
+      // (a unit that no hex can take is left off the map: from the next turn it can be rebuilt)
+      for (; units.length; units.shift()) {
+        const h = entryHexes(units[0]);
+        if (h.length) return h;
+      }
+      return [];
     },
     skiCandidates = function () {
       return b4mUnits.filter(function (e) {
@@ -8436,7 +10690,7 @@ function reinforcementPhase(e) {
         );
       return allHexes().filter(function (e) {
         return (
-          "forest" === e.terrain &&
+          forestHex(e) &&
           !lookupUnit(e) &&
           !hasPartisan(e) &&
           !isEZOC(e, "soviet") &&
@@ -8481,7 +10735,7 @@ function reinforcementPhase(e) {
           : "move" === t
             ? allHexes().filter(function (e) {
                 return (
-                  "forest" === e.terrain &&
+                  forestHex(e) &&
                   !lookupUnit(e) &&
                   !partisanAt(e) &&
                   n.distance(e) >= 1 &&
@@ -8545,7 +10799,7 @@ function reinforcementPhase(e) {
             " \u2192 " +
             (i.fatigue || 0) +
             " (" +
-            ["fresh", "tired", "exhausted", "broken"][fatigueLevel(i)] +
+            ["fresh", "tired", "exhausted", "spent"][fatigueLevel(i)] +
             "), and it cannot rest next turn."));
       } else
         "sabotage" === t
@@ -8597,17 +10851,28 @@ function reinforcementPhase(e) {
       hexHighlights.clearRect(0, 0, canvasHexHighlights.width, canvasHexHighlights.height);
       const e = stage();
       let t = [];
-      if ("units" === e)
-        ((t = unitHexes()),
-          (tip.innerText = isHuman
-            ? isWinterTurn()
-              ? "The Stavka reserves are committed! Place the reinforcement units in the eligible area of the map (red-bordered edge)."
-              : "Place the reinforcement unit in the eligible area of the map."
-            : "The enemy places the reinforcement units in the eligible area of the map."),
+      if ("units" === e) {
+        t = unitHexes();
+        const u = units[0],
+          ev = arriving.find(function (x) {
+            return x.unit === u.id;
+          }),
+          p = ev ? eventPlace(ev) : "",
+          own = (B4M_MAP.entries[u.id] || []).some(function (q) {
+            return t.some(function (h) {
+              return h.x === q[0] && h.y === q[1];
+            });
+          });
+        ((tip.innerText = isHuman
+          ? L(
+              "Arriving: the " + unitName(u) + (p ? " at " + p : "") + ". Put it on a highlighted hex." + (own ? "" : " Its arrival hex cannot take it now: the nearest hexes that can are highlighted."),
+              "到达：" + unitName(u) + (p ? "，到达地点" + p : "") + "。把它放到亮起的格子上。" + (own ? "" : "它的到达格现在放不下，亮起的是离它最近、能放的格。"),
+            )
+          : L("The enemy's " + unitName(u) + " arrives" + (p ? " at " + p : "") + ".", "敌方" + unitName(u) + "到达" + p + "。")),
           (count.innerHTML = ""),
           drawAvailableUnits(canvas, units),
           (canvas.style.display = "block"));
-      else if ("nkvd" === e)
+      } else if ("nkvd" === e)
         ((t = nkvdCandidates().map(function (e) {
           return grid.get(e.position);
         })),
@@ -8621,7 +10886,7 @@ function reinforcementPhase(e) {
           return grid.get(e.position);
         })),
           (tip.innerText = isHuman
-            ? "Ski battalions arrive: select infantry armies in communication to reinforce them (optional). In winter, ski-reinforced armies move through forests at 1 MP per hex and ignore the forest shift when they attack."
+            ? "Ski battalions arrive: select infantry armies in communication to reinforce them (optional). In winter, ski-reinforced armies move through forests (fortified lines in a forest too) at 1 MP per hex and ignore the forest shift when they attack."
             : "The enemy reinforces infantry armies with ski battalions."),
           (count.innerHTML = "Ski battalions left: <strong>" + skiLeft + "</strong>"),
           drawReinforcementTokens(canvas, "ski", skiLeft));
@@ -8631,7 +10896,7 @@ function reinforcementPhase(e) {
             ? (nkvdDrop
                 ? "The NKVD detachments cross the front into the German rear: place them as partisan bands of strength 2"
                 : "New partisan bands form behind the German lines: place them") +
-              " on forest hexes behind the German lines, not next to German units (optional)."
+              " on forest hexes (fortified lines in a forest too) behind the German lines, not next to German units (optional)."
             : nkvdDrop
               ? "The NKVD detachments cross the front into the German rear."
               : "New partisan bands form behind the German lines."),
@@ -8674,8 +10939,7 @@ function reinforcementPhase(e) {
           })
         )
           return;
-        const i = units.shift();
-        ((i.position = { x: e.x, y: e.y }), drawUnit(board, i, n.x - 30, n.y - 30));
+        placeUnitOn(units.shift(), e);
       } else if ("nkvd" === t) {
         const t = lookupUnit(e);
         if (
@@ -8810,6 +11074,8 @@ function reinforcementPhase(e) {
 }
 const isInCommunication = function (e, t) {
   let n = Hex(grid.get(e));
+  // a hex out of the game this turn (the sector of Army Group North) is in nobody's communication
+  if ("off" === n.terrain) return !1;
   if ("soviet" === t ? n.sovietReplacement : n.germanReplacement) return !0;
   // Russian units in or next to a partisan hex are supplied by the partisans
   if ("soviet" === t && nearPartisans(n)) return !0;
@@ -8855,6 +11121,10 @@ function replacementPhase(e) {
   const nextArmy = "german" === currentTurn.army || followingReinforcement ? "soviet" : "german",
     nextTurn = "german" === currentTurn.army || followingReinforcement ? currentTurn.turn : currentTurn.turn + 1;
   if (gateHistoryEvent(replacementPhase, nextTurn, nextArmy, !0)) return;
+  // the dams the side about to move may blow (full-map talk 14)
+  if (gateDamEvents("start", nextTurn, nextArmy, replacementPhase)) return;
+  // the turn of the side that has just moved ends: its routed units out of contact and in communication rally
+  "movement" === currentTurn.phase && rallyRouted(currentTurn.army);
   (cleanAndSaveBeforeNewPhase("replacementPhase"),
     "german" === currentTurn.army
       ? (currentTurn.army = "soviet")
@@ -8864,6 +11134,8 @@ function replacementPhase(e) {
     (currentTurn.phase = "replacement"),
     (currentTurn.subphase = "standard"),
     processTurnFatigue(currentTurn.army),
+    // the German withdrawals and arrivals of this turn (the Russian ones come in the reinforcement step)
+    "german" === currentTurn.army && unitEventsAtTurnStart("german"),
     runPendingDecision(),
     (document.getElementById("step_replacement").style.display = "block"),
     (document.getElementById("next_step_reinforcement").style.display = "none"),
@@ -8952,13 +11224,18 @@ function replacementPhase(e) {
         );
       })
       .sort(function (e, t) {
+        // (equal strengths: the lower number first, the operational groups last)
+        const num = function (u) {
+          const n = parseInt(u.id.replace(/\D/g, ""), 10);
+          return isNaN(n) ? 999 : n;
+        };
         return ("infantry" === e.type && "tank" === t.type) || "shock" === t.type
           ? 1
           : ("tank" === e.type && "infantry" === t.type) || "shock" === e.type
             ? -1
-            : t.combatFull - e.combatFull;
+            : t.combatFull - e.combatFull || num(e) - num(t);
       });
-    return 0 === e.length ? null : ((e[0].strength = "reduced"), (e[0].ski = !1), (e[0].fatigue = 0), e[0]);
+    return 0 === e.length ? null : ((e[0].strength = "reduced"), (e[0].ski = !1), (e[0].fatigue = 0), (e[0].routed = !1), e[0]);
   };
   let o = [];
   i() &&
@@ -8966,6 +11243,8 @@ function replacementPhase(e) {
       .filter(function (e) {
         let t = grid.get({ x: e.x, y: e.y }),
           n = !1;
+        // (a hex out of the game this turn takes no unit)
+        if ("off" === t.terrain) return !1;
         return (
           !("soviet" === currentTurn.army ? t.sovietReplacement : t.germanReplacement) ||
           lookupUnit(t) ||
@@ -9172,7 +11451,9 @@ function replacementPhase(e) {
           atCity(p, "moscow") ||
           atCity(p, "tula") ||
           (currentTurn.turn > 1 && atCity(p, "ryazan")) ||
-          (currentTurn.turn < 4 && atCity(p, "mozhaisk"))
+          (currentTurn.turn < 4 && atCity(p, "mozhaisk")) ||
+          atCity(p, "kalinin") ||
+          atCity(p, "torzhok")
         )
           return !0;
       }),
@@ -9311,6 +11592,9 @@ function replacementPhase(e) {
 function getValidRailDestinations(e, t, n) {
   let i = Hex(e),
     o = [];
+  // a routed unit makes no rail move
+  const mover = lookupUnit(grid.get(e));
+  if (mover && mover.routed) return o;
   if (i.rail && i.rail.length > 0) {
     const e = "german" === t ? "soviet" : "german";
     ((i.credit = n), (i.path = []));
@@ -9346,7 +11630,7 @@ function getValidRailDestinations(e, t, n) {
 }
 function getValidPanzerDestinations(e, t, n) {
   const i = lookupUnit(e);
-  return i && "german" === i.army && "tank" === i.type ? getValidNormalDestinations(e, t, n) : [];
+  return i && "german" === i.army && "tank" === i.type && !i.routed ? getValidNormalDestinations(e, t, n) : [];
 }
 function specialMovementPhase(e) {
   (e && e.stopPropagation(),
@@ -9527,6 +11811,7 @@ function specialMovementPhase(e) {
                 let e = [],
                   t = spotHex("moscow"),
                   n = lookupUnit(t);
+                aiDeepGate = aiDeepPlan("tank");
                 (aiSelectMovesToFocus(t, n && "german" === n.army ? 1 : 2, e, "tank"),
                   aiSelectMovesToFocus(spotHex("tula"), 1, e, "tank"),
                   aiSelectMovesToFocus(spotHex("ryazan"), 1, e, "tank"));
@@ -9546,12 +11831,14 @@ function specialMovementPhase(e) {
                   .sort(function (e, t) {
                     return t.position.x - e.position.x;
                   })) {
-                  const n = grid.get(t.position);
+                  const n = grid.get(t.position),
+                    unit = t;
                   let i = getValidNormalDestinations(n, currentTurn.army, t.movement)
                     .filter(function (t) {
                       return (
                         t.x > n.x &&
                         westOfLine(t, "push_limit") &&
+                        (!aiDeepGate || (aiDeepGate.target(t) && aiDeepGate.unitOk(unit, t))) &&
                         (!lookupUnit(t) ||
                           (lookupUnit(t) &&
                             e.filter(function (e) {
@@ -9568,6 +11855,7 @@ function specialMovementPhase(e) {
                     });
                   i.length > 0 && e.push([t.position, { x: i[0].x, y: i[0].y }]);
                 }
+                aiDeepGate = null;
                 return e;
               })();
         if (0 === e.length)
@@ -9699,7 +11987,23 @@ const ENDING_TEXTS = {
         translation: ["On 6 December 1941 the troops of our Western Front, having worn the enemy down in the preceding battles, went over to the counter-offensive against his flank strike groups. As a result [[both these groups have been smashed]] and are hastily withdrawing, abandoning their equipment and arms and suffering enormous losses.", "1941 年 12 月 6 日，我西方面军部队在此前的战斗中消耗了敌人以后，向敌人的两翼突击集团转入反攻。反攻开始以后，[[这两个集团都被击溃了]]，正在丢下技术装备和武器仓皇后撤，遭受了巨大的损失。"],
         source: ["Soviet Information Bureau, «In the last hour», 12 December 1941", "苏联情报局《最新消息》，1941 年 12 月 12 日"],
       },
-      outlook: ["By early January 1942 Army Group Centre is thrown back 100 to 250 km from the capital; the Moscow and Tula regions, Kalinin and Kaluga are freed. Fascist Germany has suffered its first great defeat of the Second World War, and [[the plan of a “lightning” war is buried before Moscow]]; to fill the gaps the enemy must bring 39 divisions from other countries.", "到 1942 年 1 月初，“中央”集团军群被赶离首都 100 至 250 公里，莫斯科州和图拉州、加里宁和卡卢加获得解放。法西斯德国遭到了第二次世界大战中的第一次重大失败，[[“闪电战”计划被埋葬在莫斯科郊外]]；为了堵住缺口，敌人不得不从其他国家调来 39 个师。"],
+      // (the towns of Kalinin and Kaluga, freed on 16 and 30 December 1941, are named only if the enemy still holds them
+      // when this game ends: on the full map either may be in our hands already, or never have been lost)
+      outlook: function () {
+        const still = ["kalinin", "kaluga"].filter(function (id) {
+            return "soviet" !== grid.get(cityPos(id)).control;
+          }),
+          en = still.map(function (id) {
+            return CITIES[id].name.en;
+          }),
+          zh = still.map(function (id) {
+            return CITIES[id].name.zh;
+          });
+        return [
+          "By early January 1942 Army Group Centre is thrown back 100 to 250 km from the capital; the Moscow and Tula regions" + (en.length ? ", " + en.join(" and ") + (en.length > 1 ? " are" : " is") : " are") + " freed. Fascist Germany has suffered its first great defeat of the Second World War, and [[the plan of a “lightning” war is buried before Moscow]]; to fill the gaps the enemy must bring 39 divisions from other countries.",
+          "到 1942 年 1 月初，“中央”集团军群被赶离首都 100 至 250 公里，莫斯科州和图拉州" + (zh.length ? "、" + zh.join("和") : "") + "获得解放。法西斯德国遭到了第二次世界大战中的第一次重大失败，[[“闪电战”计划被埋葬在莫斯科郊外]]；为了堵住缺口，敌人不得不从其他国家调来 39 个师。",
+        ];
+      },
     },
     sovietWin: {
       title: ["The enemy has been routed", "敌人被击溃了"],
@@ -10029,25 +12333,30 @@ function scenarioOpening(army) {
   return !!o && o.turn === currentTurn.turn && o.army === army;
 }
 // ---- The introductory scenario of 5 December 1941
-// The positions: research/dec5_final.md, part B (one unit a hex: the 20th Army and the 2nd Guards Cavalry Corps
-// stand in the second line, g41 stands for the northern wing at Klin). Full or reduced strength and the fatigue at the
+// The positions: research/geo/units/counter_t8.json (the German positions read off the situation map of Army Group
+// Centre for 5 December, the Russian ones from the texts; research/dec5_final.md, part B), set on the hexes by
+// tools/geo/build_map.js. The 20th Army stands at Krasnaya Polyana, next to the XLVI and LVI Motorised Corps; the 2nd
+// Guards Cavalry Corps stands in the second line behind the 16th Army. Full or reduced strength and the fatigue at the
 // start of the Russian turn 8: research/dec5_strength.md (a unit is reduced only below a third of its strength; the
-// rest of the wear is fatigue). [x, y, strength, fatigue]. Not on the map, because they no longer existed, had left the
-// front or fought wholly off the map (Kalinin to the north, Kursk to the south): s19, s24, s29, s32, s40, g6, g8, g23,
-// g27, g48. Moscow, Tula and Ryazan are Russian, every other city German; Tula is half encircled, not cut off.
+// rest of the wear is fatigue). [x, y, strength, fatigue]. Not in the scenario, because they no longer existed or had
+// left the front: s19, s24, s32, g8, and the Yermakov Operational Group; the Kostenko Operational Group arrives on turn
+// 8. Moscow, Tula, Ryazan and Torzhok are Russian, every other city German; Tula is half encircled, not cut off.
 // js/mapdata.js, deploy.counter: units {id: [x, y, strength, fatigue]}, soviet [the ids of the cities in Russian hands]
 const COUNTER_START = B4M_MAP.deploy.counter;
 // The game of 5 December starts as a game saved at the end of the German turn 8: the Russian turn 8 begins with its
-// reinforcement step (the counteroffensive order, the ski battalions and the new partisan bands). The two bands
-// fighting since the summer are behind the German lines; the stay-behind groups of the towns lost in October are not
-// shown on their own. The 1st Shock Army has been in the line since November (its order is not shown again); the
-// Germans took no decision about winter clothing.
+// reinforcement step (the Kostenko Operational Group, the counteroffensive order, the ski battalions and the new
+// partisan bands). The two bands fighting since the summer are behind the German lines, on the forest hexes the map
+// gives them (deploy.partisans: the same two as on 2 October); the stay-behind groups of the towns lost in October are
+// not shown on their own. The 1st Shock Army has been in the line since late November (it came on turn 6; its order
+// is not shown again); the Germans took no decision about winter clothing.
 function startCounterScenario() {
   const units = JSON.parse(JSON.stringify(b4mDefaultUnits)).map(function (u) {
     const p = COUNTER_START.units[u.id];
-    return Object.assign(u, p ? { position: { x: p[0], y: p[1] }, strength: p[2], fatigue: p[3] } : { position: null, absent: !0 }, { fought: !1, moved: !1, ski: !1 });
+    // (a unit not set up is out of the scenario, unless it arrives in it: the Kostenko Operational Group on turn 8)
+    return Object.assign(u, p ? { position: { x: p[0], y: p[1] }, strength: p[2], fatigue: p[3] } : { position: null, absent: !arrivalTurnOf(u.id) }, { fought: !1, moved: !1, ski: !1 });
   });
   b4mSave = {
+    grid: B4M_MAP.id,
     units: units,
     cities: b4mGrid
       .filter(function (h) {
@@ -10066,7 +12375,17 @@ function startCounterScenario() {
       return { x: b.x, y: b.y, strength: b.strength, acted: !1 };
     }),
     liberationBonus: 0,
-    decisions: { shockArmy: 4 },
+    // the dams on 5 December: the Upper Volga dam blown in October, the Istra dam on 25 November, the canal let out
+    // on turns 6 and 7 (over); the Ivankovo dam stands, and the Germans may still blow the Istra dam (full-map talk 14)
+    decisions: {
+      shockArmy: 6,
+      dams: { dam_upper_volga: { turn: 3, by: "soviet" }, dam_istra: { turn: 6, by: "soviet" } },
+      floods: { canal_flood: { from: 6, to: 7 } },
+      damUpperVolga: "blow",
+      damIstraNov: "blow",
+      canalFlood: "blow",
+      volgaRelease: 5,
+    },
     casualties: { german: 0, soviet: 0 },
     railCuts: [],
     cityStocks: fullCityStocks(function (id) {
@@ -10111,7 +12430,7 @@ function showScenarioBriefing() {
           }).join("") +
           "</div>" + (B.situation ? '<div class="st_situation st_zh">' + T(B.situation) + "</div>" : "") +
           (B.note ? '<div class="st_note">' + T(B.note) + "</div>" : "") + '<div class="st_fill" style="flex: 1;"></div><div class="st_foot">' + next + skip + "</div></div>" +
-          '<div class="st_mapcol" style="width: ' + Math.min(600, Math.round(640 * briefMapAspect(B.map))) + 'px;"><div class="st_mapbox">' + briefMapSvg(B.map) + '</div><div class="st_legend st_zh">' + T(B.legend) + "</div></div></div>";
+          '<div class="st_mapcol"><div class="st_mapbox">' + briefMapSvg(B.map) + '</div><div class="st_legend st_zh">' + T(B.legend) + "</div></div></div>";
       else if (1 === page)
         body =
           '<div class="st_page st_col"><div class="st_h2 st_zh">' + L("NOTES", "须 知") + "<small>" + (su ? "Памятка" : "Merkblatt") + '</small></div><div class="st_zh">' +
@@ -10127,7 +12446,7 @@ function showScenarioBriefing() {
           }).join("") +
           '</div><div class="st_rules st_zh">' + T(B.rules) + '</div><div class="st_fill" style="flex: 1;"></div><div class="st_foot"><button type="button" class="st_act st_go" style="font-size: 26px;">' + L("To your orders", "开始作战") + "</button></div></div>";
       box.innerHTML =
-        '<div class="st_stage"><div class="st_order st_paper st_holes' + (su ? " su" : "") + '" role="dialog" aria-modal="true" aria-label="' + L(s.title[0], s.title[1]) + '"><div class="st_tabs">' +
+        '<div class="st_stage"><div class="st_order st_paper st_holes' + (su ? " su" : "") + (0 === page ? " st_p1" : "") + '" role="dialog" aria-modal="true" aria-label="' + L(s.title[0], s.title[1]) + '"><div class="st_tabs">' +
         tabs.map(function (t, i) {
           return '<button type="button" data-page="' + i + '" class="' + (i === page ? "on" : "") + '">' + (i + 1) + " " + t + "</button>";
         }).join("") +
@@ -10262,6 +12581,30 @@ function menuPrimary() {
   primary.insertAdjacentHTML("beforeend", '<svg class="st_loop" viewBox="0 0 230 66" aria-hidden="true"><path d="' + stHandLoop(112, 33, 106, 26, 4) + '" filter="url(#st_pencil)" style="fill: none; stroke: #b0302a; stroke-width: 2.6;"/></svg>');
 }
 // ---- the screens of the title
+// Two players at one screen is closed while it is reorganised for the new map (DECISIONS 2026-12-01): every entry to it
+// stays where it was, greyed, under a red stamp, with a line saying why; a click or the mouse resting on it says the same.
+// The game for two is all still there: to open it again, set HOTSEAT_CLOSED to false.
+const HOTSEAT_CLOSED = !0,
+  HOTSEAT_STAMP = ["Reorganising", "整编中"],
+  HOTSEAT_NOTE = ["Two-player games are being reorganised for the new map and are not open yet.", "双人对战正随新地图整编，暂不开放。"];
+// an entry of the contents of the file for two players: as it is, or closed
+function hotseatEntryHtml(button) {
+  if (!HOTSEAT_CLOSED) return button;
+  const note = L(HOTSEAT_NOTE[0], HOTSEAT_NOTE[1]);
+  return (
+    '<span class="hotseat_closed" title="' + note + '">' +
+    button.replace('scen_go"', 'scen_go closed" aria-disabled="true"') +
+    '<span class="st_stamp closed_stamp" aria-hidden="true">' + L(HOTSEAT_STAMP[0], HOTSEAT_STAMP[1]) + '</span><span class="closed_note">' + note + "</span></span>"
+  );
+}
+// a click on a closed entry: the line under it says again why
+function hotseatClosedHint(note) {
+  note && (note.classList.remove("flash"), void note.offsetWidth, note.classList.add("flash"));
+}
+// the button of the campaign for two players at one screen
+function hotseatEntry() {
+  HOTSEAT_CLOSED ? hotseatClosedHint(document.getElementById("next_solitaire_note")) : startGame();
+}
 let menuScreen = "";
 function menuText() {
   const set = function (id, text) {
@@ -10271,6 +12614,8 @@ function menuText() {
   (menuHeading(),
     (document.title = gameName(0) + (isZh() ? "：" : ": ") + gameName(1)),
     set("next_continue_button", L("Continue the game", "继续游戏")),
+    set("menu_old_save_head", L("The records of the old map cannot be continued.", "旧版地图的作战记录不能继续。")),
+    set("menu_old_save_do", L("Start a new game.", "请开新局。")),
     set("menu_new_button", L("New game", "新游戏")),
     set("achievements_button", L("Achievements", "成就")),
     set("menu_kb_button", L("Rules library", "规则知识库")),
@@ -10280,6 +12625,14 @@ function menuText() {
     set("menu_sound", L("Sound", "声音")),
     set("menu_newscap", MENU_DESK.newsCaption),
     set("menu_film_switch", L("Film", "影片")));
+  const solo = document.getElementById("next_solitaire_button");
+  HOTSEAT_CLOSED &&
+    solo &&
+    (solo.classList.add("closed"),
+    solo.setAttribute("aria-disabled", "true"),
+    (solo.title = L(HOTSEAT_NOTE[0], HOTSEAT_NOTE[1])),
+    solo.insertAdjacentHTML("beforeend", '<span class="st_stamp closed_stamp" aria-hidden="true">' + L(HOTSEAT_STAMP[0], HOTSEAT_STAMP[1]) + "</span>"),
+    set("next_solitaire_note", L(HOTSEAT_NOTE[0], HOTSEAT_NOTE[1])));
   for (const b of document.querySelectorAll(".menu_back")) b.textContent = L("← Back", "← 返回");
   const sound = document.getElementById("menu_sound");
   sound && sound.classList.toggle("on", soundOn);
@@ -10321,7 +12674,8 @@ function menuText() {
           : (ops =
               '<button type="button" class="st_act scen_go' + ("german" === s.side ? " blue" : "") + '" data-scen="' + s.id + '" data-mode="ai">' +
               L("german" === s.side ? "Play Germany against the computer" : "Play the Soviet Union against the computer", "german" === s.side ? "扮演德军（对战电脑）" : "扮演苏军（对战电脑）") +
-              '</button><button type="button" class="st_box scen_go" data-scen="' + s.id + '" data-mode="hotseat">' + L("Two players at one screen", "双人轮流") + "</button>")
+              "</button>" +
+              hotseatEntryHtml('<button type="button" class="st_box scen_go" data-scen="' + s.id + '" data-mode="hotseat">' + L("Two players at one screen", "双人轮流") + "</button>"))
         : (ops = '<div class="st_pending">' + L(s.pending[0], s.pending[1]) + "</div>");
       return (
         '<div class="st_entry">' + (0 === k ? '<div class="st_randstrich"></div><div class="st_randnote">' + L("Start<br>here", "新手<br>从这里<br>开始") + "</div>" : "") +
@@ -10390,7 +12744,9 @@ function initMenu() {
           ? showMenu("scenarios")
           : "menu_lang_button" === t.id
             ? showMenu("lang")
-            : startScenario(t.dataset.scen, t.dataset.mode);
+            : t.classList.contains("closed")
+              ? hotseatClosedHint(t.parentNode.querySelector(".closed_note"))
+              : startScenario(t.dataset.scen, t.dataset.mode);
   });
   let chosen = null;
   try {
@@ -10399,7 +12755,8 @@ function initMenu() {
   (menuText(), showMenu(chosen ? "main" : "lang"));
 }
 // The results of the introductory scenario Vyazma and Bryansk (turns 1 and 2). The grade is measured against what the
-// Russians held on 17 October 1941 (Moscow, Tula, Ryazan, Mozhaisk; the Germans broke into Mozhaisk on the 18th), but
+// Russians held on 17 October 1941 (Moscow, Tula, Ryazan, Mozhaisk, Klin, Yelets, Torzhok, Kursk: js/mapdata.js,
+// sovietAt; the Germans broke into Mozhaisk on the 18th), but
 // the paper of 17 October tells only what happened in the game (endingFacts), the line of the grade and what the result
 // brings for the war after it. In 1941 (Samsonov, ch. 7, pp. 218-219, 226): the armies surrounded at Vyazma tied down
 // 28 enemy divisions and won the time to man the Mozhaisk line; from 20 October Moscow was under a state of siege;
@@ -10552,9 +12909,14 @@ function endingFacts(paper, startSoviet, since, noLosses) {
     key = function (h) {
       return h.x + "," + h.y;
     },
+    // (in the order of the city table: Moscow, Tula, Ryazan first, the towns of the full map last)
+    order = Object.keys(CITIES),
     cities = b4mGrid
       .filter(function (h) {
         return h.city && "none" !== h.city;
+      })
+      .sort(function (a, b) {
+        return order.indexOf(a.cityId) - order.indexOf(b.cityId);
       })
       .map(function (h) {
         return grid.get({ x: h.x, y: h.y });
@@ -10671,6 +13033,8 @@ function endingCosts(paper) {
 // the enemy's cost, the decision of the high command with a document of the time, what it brings)
 function endingReportHtml(T, facts, paper) {
   const c = endingCosts(paper),
+    // (an outlook may depend on the towns held when the game ends)
+    outlook = "function" === typeof T.outlook ? T.outlook() : T.outlook,
     // the German player who pulled back as Guderian urged (the stand-fast decision of turn 9)
     elastic = !!T.elastic && "elastic" === decisions.haltOrder,
     p = function (a, b) {
@@ -10682,7 +13046,7 @@ function endingReportHtml(T, facts, paper) {
     p(c.theirs, T.theirs) +
     p(["", ""], elastic ? T.elastic : T.decision) +
     (T.quote && !elastic ? quoteHtml({ original: T.quote.original, translation: L(T.quote.translation[0], T.quote.translation[1]), source: L(T.quote.source[0], T.quote.source[1]) }) : "") +
-    '<p class="ending_outlook">' + richText(L(T.outlook[0], T.outlook[1])) + "</p>"
+    '<p class="ending_outlook">' + richText(L(outlook[0], outlook[1])) + "</p>"
   );
 }
 // the cities the Russians held when the scenario began: on 2 October 1941 (the data of the map) or on 5 December
@@ -10846,7 +13210,24 @@ function showClosingScene(paper) {
 function newGame() {
   (window.localStorage.removeItem("b4mSave"), window.location.reload(!0));
 }
+// A game saved on another map cannot be continued: its hexes are not those of this map (the saves of the old map of
+// 14 × 11 hexes have no "grid" at all). The save stays in the browser until a new game overwrites it; the title says
+// why there is no "Continue the game" (#menu_old_save).
+function savedGameState() {
+  let s = null;
+  try {
+    s = JSON.parse(window.localStorage.getItem("b4mSave"));
+  } catch (e) {}
+  return s ? (s.grid === B4M_MAP.id ? "usable" : "old") : "none";
+}
+function showSavedGameState() {
+  const st = savedGameState(),
+    cont = document.getElementById("next_continue_button"),
+    note = document.getElementById("menu_old_save");
+  (cont && (cont.style.display = "usable" === st ? "" : "none"), note && (note.style.display = "old" === st ? "" : "none"), menuPrimary());
+}
 function continueGame() {
+  if ("usable" !== savedGameState()) return showSavedGameState();
   ((b4mSave = JSON.parse(window.localStorage.getItem("b4mSave"))), setScenario(b4mSave.scenario || "campaign"), startGame());
 }
 function startGameVsSovietAI() {
@@ -10860,11 +13241,16 @@ function continueFromSave() {
   // a save keeps the figures of each unit; those of the Guards cavalry corps were lowered from 6-3 to 4-2 (v1.10.41),
   // so a saved cavalry corps takes the figures of the game as it is now (only they: an army that took in the NKVD
   // brigade changes its own figures in the game)
+  // The same for the figures changed by the full map (the VI Corps 6-3 and the XXVII Corps 7-3 from turn 1): every unit
+  // takes the figures, name and counter of the game as it is now, except an army that took in the NKVD brigade
   b4mUnits = b4mUnits.map(function (u) {
-    const d = "cavalry" === u.type && b4mDefaultUnits.find(function (e) {
+    const d = b4mDefaultUnits.find(function (e) {
       return e.id === u.id;
     });
-    return d ? Object.assign({}, u, { combatFull: d.combatFull, combatReduced: d.combatReduced, movement: d.movement }) : u;
+    if (!d) return u;
+    const k = Object.assign({}, u, { name: d.name, label: d.label, men: d.men, pos: d.pos, sheet: d.sheet });
+    for (const f of ["name", "label", "men", "sheet"]) void 0 === k[f] && delete k[f];
+    return u.nkvd ? k : Object.assign(k, { combatFull: d.combatFull, combatReduced: d.combatReduced, movement: d.movement });
   });
   for (const e of b4mDefaultUnits)
     b4mUnits.some(function (t) {
@@ -11063,6 +13449,8 @@ function startGame() {
   if (
     (document.body.removeChild(t),
     (canvasBoard = document.getElementById("board")),
+    // the panels at the top right stand beside the hexes, over the charts, on a window wide enough for that
+    (document.querySelector(".hud_content").style.maxWidth = B4M_MAP.boardSplit + 350 + "px"),
     sizeCanvas(canvasBoard, Math.max(window.innerWidth, document.getElementById("map").width, BOARD_WIDTH), document.getElementById("map").height),
     (board = canvasBoard.getContext("2d")),
     (canvasHexHighlights = document.getElementById("hex_highlights")),
@@ -11301,10 +13689,9 @@ window.addEventListener("load", function () {
   setTimeout(function () {
     scrollTo(0, 0);
   }, 100),
-    window.localStorage.getItem("b4mSave") &&
-      ((document.getElementById("next_continue_button").style.display = ""), menuPrimary()),
+    showSavedGameState(),
     document.getElementById("next_continue_button").addEventListener("click", continueGame, !0),
-    document.getElementById("next_solitaire_button").addEventListener("click", startGame, !0),
+    document.getElementById("next_solitaire_button").addEventListener("click", hotseatEntry, !0),
     document.getElementById("achievements_button").addEventListener("click", openAchievements, !0),
     document
       .getElementById("next_human_vs_soviet_button")
@@ -11361,7 +13748,9 @@ function turnTitleZh(turn) {
     (3 === turn || 4 === turn ? "（泥泞）" : turn >= WINTER_START ? "（冬季）" : "")
   );
 }
-function unitNameZh(e) {
+function unitNameZh(e, bare) {
+  const own = unitTitle(e, bare);
+  if (own) return own.zh;
   const t = parseInt(e.id.replace(/\D/g, ""), 10);
   return "soviet" === e.army
     ? e.nkvd
@@ -11468,7 +13857,6 @@ const ZH_PHRASES = [
   ["Select the attacking unit(s) to match the defending unit's loss", "选择进攻部队，抵消防守部队的损失"],
   [" The attacking unit strength is already reduced so it is eliminated.", "进攻部队已经减员，因此被消灭。"],
   ["The battle has no effect.", "这场战斗没有结果。"],
-  ["The defending unit needs to retreat 2 hexes.", "防守部队必须后撤 2 格。"],
   [" But it is in a major city, so it takes a step loss instead and doesn't retreat.", "但它在大城市里，因此改为损失 1 级，不撤退。"],
   [" But Hitler's stand-fast order holds it in the city: it takes a step loss instead and doesn't retreat.", "但希特勒的死守令把它钉在城里：改为损失 1 级，不撤退。"],
   ["The defending unit loses 1 step and is retreated 2 hexes.", "防守部队损失 1 级，并后撤 2 格。"],
@@ -11479,26 +13867,22 @@ const ZH_PHRASES = [
   ["Select the attacking unit", "选择受影响的进攻部队"],
   [" to be impacted...", "……"],
   ["All battles have been resolved.", "所有战斗都已结算。"],
-  ["The defender is broken by fatigue: its retreat costs it a step. ", "防守部队已疲劳崩溃：撤退让它损失 1 级。"],
   ["Select all the units you choose to move and their destination in order to conclude the turn.", "选择你要移动的部队和它们的目的地，以结束本回合。"],
   ["The enemy has chosen to complete the turn without moving any unit.", "敌方选择不移动任何部队，结束本回合。"],
   ["The enemy has selected units to move in order to complete this turn.", "敌方已选好要移动的部队，以结束本回合。"],
   ["Ambush the supply columns of a German unit within 2 hexes: it gains 2 fatigue points for each strength point of the band, and cannot recover any fatigue at the start of the next German turn.", "伏击 2 格内一支德军部队的补给车队：游击队每有 1 点力量，它就增加 2 点疲劳，并且在下一个德军回合开始时不能恢复疲劳。"],
   ["Cut the German supply line: blow up the railway in a hex within 1 hex. Only the Russians move by rail in this game, but the German armies lived on the railways for their ammunition, fuel and food. For the next two German turns, German units within 2 hexes of the cut gain +1 fatigue at the start of their turn and cannot recover.", "切断德军补给线：炸毁 1 格内某个格子的铁路。本游戏中只有苏军能沿铁路移动，但德军靠铁路运送弹药、燃料和口粮。在接下来的两个德军回合里，被炸点 2 格内的德军部队在回合开始时 +1 疲劳，并且不能恢复。"],
-  ["This turn, Russian attacks on German units within 1 hex of the band gain one odds column.", "本回合苏军进攻该游击队 1 格内的德军部队时，兵力比右移 1 栏。"],
+  ["This turn, Russian attacks on German units within 1 hex of the band gain one odds column.", "本回合苏军进攻该游击队 1 格内的德军部队时，战斗力比右移 1 栏。"],
   ["A German-held town within 2 hexes with no German unit in or next to it, if the bands within 2 hexes of it total 3 strength or more: roll a die; up to their total strength (at most 5) the town becomes Russian, otherwise every band taking part loses 1 strength.", "2 格内一座德军控制、城里及相邻格都没有德军的城镇，且该城 2 格内的游击队力量合计 3 点或以上时：掷一个骰子，点数不超过游击队总力量（最多算 5）时城镇变为苏军控制，否则每支参加的游击队损失 1 点力量。"],
-  ["Slip through the forests to an empty forest hex within 2 hexes.", "穿过森林，转移到 2 格内的空森林格。"],
+  ["Slip through the forests to an empty forest hex (a fortified line in a forest too) within 2 hexes.", "穿过森林，转移到 2 格内的空森林格（含林中筑垒地带）。"],
   ["+1 strength (at most 3), only with no German unit within 2 hexes.", "+1 力量（最多 3），只有 2 格内没有德军时才行。"],
   [" Click a highlighted hex.", "点击一个高亮的格子。"],
-  ["The Stavka reserves are committed! Place the reinforcement units in the eligible area of the map (red-bordered edge).", "大本营预备队投入战斗！把增援部队放到地图上的可放置区域（红边地图边缘）。"],
-  ["Place the reinforcement unit in the eligible area of the map.", "把增援部队放到地图上的可放置区域。"],
-  ["The enemy places the reinforcement units in the eligible area of the map.", "敌方把增援部队放到地图上的可放置区域。"],
   ["The NKVD brigade joins the line: click a half-strength infantry army in communication (highlighted). It becomes a shock army, 5-4 now and 10-4 once restored.", "NKVD 旅投入防线：点击一个有补给的减员步兵集团军（已高亮）。它变成突击集团军，现在是 5-4，补充至满编后是 10-4。"],
   ["The NKVD brigade joins an army in the line.", "NKVD 旅加入了前线的一个集团军。"],
-  ["Ski battalions arrive: select infantry armies in communication to reinforce them (optional). In winter, ski-reinforced armies move through forests at 1 MP per hex and ignore the forest shift when they attack.", "滑雪营到达：选择有补给的步兵集团军进行加强（可选）。冬季里，滑雪加强的集团军穿越森林每格只需 1 点移动力，进攻时森林不再使兵力比左移。"],
+  ["Ski battalions arrive: select infantry armies in communication to reinforce them (optional). In winter, ski-reinforced armies move through forests (fortified lines in a forest too) at 1 MP per hex and ignore the forest shift when they attack.", "滑雪营到达：选择有补给的步兵集团军进行加强（可选）。冬季里，滑雪加强的集团军穿越森林（含林中筑垒地带）每格只需 1 点移动力，进攻时森林不再使战斗力比左移。"],
   ["The enemy reinforces infantry armies with ski battalions.", "敌方用滑雪营加强了步兵集团军。"],
-  ["The NKVD detachments cross the front into the German rear: place them as partisan bands of strength 2 on forest hexes behind the German lines, not next to German units (optional).", "NKVD 分队越过战线进入德军后方：把它们作为力量 2 的游击队，放到德军后方、不与德军相邻的森林格里（可选）。"],
-  ["New partisan bands form behind the German lines: place them on forest hexes behind the German lines, not next to German units (optional).", "新的游击队在德军后方组建：把它们放到德军后方、不与德军相邻的森林格里（可选）。"],
+  ["The NKVD detachments cross the front into the German rear: place them as partisan bands of strength 2 on forest hexes (fortified lines in a forest too) behind the German lines, not next to German units (optional).", "NKVD 分队越过战线进入德军后方：把它们作为力量 2 的游击队，放到德军后方、不与德军相邻的森林格（含林中筑垒地带）里（可选）。"],
+  ["New partisan bands form behind the German lines: place them on forest hexes (fortified lines in a forest too) behind the German lines, not next to German units (optional).", "新的游击队在德军后方组建：把它们放到德军后方、不与德军相邻的森林格（含林中筑垒地带）里（可选）。"],
   ["The NKVD detachments cross the front into the German rear.", "NKVD 分队越过战线进入德军后方。"],
   ["New partisan bands form behind the German lines.", "新的游击队在德军后方组建。"],
   ["Partisan operations behind the German lines.", "游击队在德军后方行动。"],
@@ -11532,7 +13916,7 @@ const ZH_PHRASES = [
   ["- Victory points: ", "- 胜利点："],
 ];
 // Sentences with numbers and names
-const ZH_LEVELS = { fresh: "精力充沛", tired: "疲劳", exhausted: "疲惫", broken: "崩溃" };
+const ZH_LEVELS = { fresh: "精力充沛", tired: "疲劳", exhausted: "疲惫", spent: "力竭" };
 const ZH_PATTERNS = [
   [/You have <strong>(\d+)<\/strong> replacement steps? left to assign\./g, "你还有 <strong>$1</strong> 级补充兵员可以分配。"],
   [/The enemy has <strong>(\d+)<\/strong> replacement steps? left to assign\./g, "敌方还有 <strong>$1</strong> 级补充兵员可以分配。"],
@@ -11541,7 +13925,7 @@ const ZH_PATTERNS = [
   [/ \(at least (\d+) strength points\)\.\.\./g, "（至少 $1 点兵力）……"],
   [/ with (\d+) more points? to lose\.\.\./g, "，还要再损失 $1 点……"],
   [/Partisan band at (\d{4}) \(strength (\d)\): choose its action for this turn\. Click another band to give it its orders first; click Next when you are done\./g, "位于 $1 的游击队（力量 $2）：选择它本回合的行动。也可以先点击另一支游击队给它下令；完成后点下方按钮继续。"],
-  [/Partisans ambush the supply columns of the (.+?): fatigue (\d+) → (\d+) \((fresh|tired|exhausted|broken)\), and it cannot rest next turn\./g, function (m, u, a, b, l) { return "游击队伏击了" + u + "的补给车队：疲劳 " + a + " → " + b + "（" + ZH_LEVELS[l] + "），它下回合不能休整。"; }],
+  [/Partisans ambush the supply columns of the (.+?): fatigue (\d+) → (\d+) \((fresh|tired|exhausted|spent)\), and it cannot rest next turn\./g, function (m, u, a, b, l) { return "游击队伏击了" + u + "的补给车队：疲劳 " + a + " → " + b + "（" + ZH_LEVELS[l] + "），它下回合不能休整。"; }],
   [/Partisans blow up the railway at (\d{4})\./g, "游击队炸毁了 $1 的铁路。"],
   [/Partisans will guide the Red Army around (\d{4}) this turn\./g, "本回合游击队将在 $1 一带为红军带路。"],
   [/A partisan band moves to (\d{4})\./g, "一支游击队转移到 $1。"],
