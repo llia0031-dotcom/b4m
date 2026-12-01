@@ -12,7 +12,7 @@
 // quarter of a second and catches the clicks before the game does (a listener in the capture phase of the window).
 // Loaded after b4m.js (index.html); the save of the tutorial is in localStorage (b4mTutorial, b4mTutLessons).
 
-const TUT_FORMAT = 1; // the lesson saves of an older format are not offered again
+const TUT_FORMAT = 2; // the lesson saves of an older format are not offered again (2: the script of 1 December 2026)
 const TUT_ALWAYS_OPEN = "#tut_card, #layer_toolbar, #help_menu, #help_content, #turn_info, #achievements_menu, #achievements_panel, #decision_overlay, #sweep_choice, #scenario_briefing, #event_banner, .next_battle_button, [id^='undo_']";
 
 let tut = null, // the state of the tutorial (saved): { on, scen, lesson, step, seen, started, summary, done }
@@ -73,14 +73,18 @@ function tutLat(h) {
 function tutToMoscow(h) {
   return Hex(grid.get(h)).distance(Hex(cityHex("moscow")));
 }
-// the points of the towns, as the map data gives them: "Moscow 5, Tula and Smolensk 3, any other town 1"
-function tutPointsText() {
+// the points of the towns, as the map data gives them: "Moscow 5, Tula and Smolensk 3, any other town 1" (only the towns
+// army holds now, when it is given)
+function tutPointsText(army) {
   const by = {};
   for (const id of Object.keys(B4M_MAP.cities)) {
     const c = B4M_MAP.cities[id],
-      v = c.vp || 1;
+      v = c.vp || 1,
+      h = army && CITY_POS[id] ? cityHex(id) : null;
+    if (army && (!h || h.control !== army)) continue;
     v > 1 && (by[v] = by[v] || []).push(c.name);
   }
+  if (!Object.keys(by).length) return ["Every town 1 point.", "每座城 1 点。"];
   const vs = Object.keys(by)
       .map(Number)
       .sort(function (a, b) {
@@ -101,9 +105,6 @@ function tutPointsText() {
 // the points the Russians held at the end of the scenario in 1941 (the grade of the result is measured against them)
 function tutHistoricalPoints() {
   return historicalSovietVP(LAST_TURN);
-}
-function tutFigures(u) {
-  return ("full" === u.strength ? u.combatFull : u.combatReduced) + "-" + u.movement;
 }
 // the battle the active side could announce against an enemy unit now (the rules of combatAnnouncePhase), with its odds
 function tutTry(def) {
@@ -226,14 +227,6 @@ function tutTowardEnemy(hexes, own, n) {
       return { x: h.x, y: h.y };
     });
 }
-function tutClosestTo(hexes, to, n) {
-  return hexes
-    .slice()
-    .sort(function (a, b) {
-      return Hex(a).distance(Hex(to)) - Hex(b).distance(Hex(to));
-    })
-    .slice(0, n);
-}
 function tutLayer(id) {
   const e = document.getElementById(id);
   return !!e && e.checked;
@@ -251,76 +244,125 @@ function tutEls() {
   return r;
 }
 
-// ---- the lessons. A step: do (the order, one line), why (one line), rings (the target, red pencil), blue (the units
-// taking part), els (the buttons to press, framed), gate (true: only a click on a ring, or on gateHexes, reaches the
-// map), ack (a reading step: done when "Got it" is pressed), done(ctx), skip(ctx), enter(ctx), ctx (a step that says what
-// the game asks for now, once for each kind), watch (shown in the computer's turn too)
-const TUT_KB = function (zh, en) {
-  return [en, zh];
+// ---- the lessons (research/tutorial_script_v2.md, the script the user approved on 1 December 2026). A step: do (the
+// order or the result, one line), why (one line: the reason, how to play it), rings (the target, red pencil), blueRings
+// (the units taking part, or what the step is about), near (hexes the slip stands by, without a ring), els (the buttons
+// to press, framed), gate (true: only a click on a ring, or on gateHexes, reaches the map), wrong (what a wrong click is
+// told), ack (a reading step: done when "Got it" is pressed), done(ctx), skip(ctx), when() (wait, hidden, until it is
+// true), enter(ctx), exit(ctx), at ([from, to]: where the game must be), back (go back backSteps steps, to the click that
+// selected the unit, when the selection is dropped), ctx (a step that says what the game asks for now, once for each
+// kind), watch (shown in the computer's turn too). A lesson: intro (the aim, before lesson 1: no number, no replay, no
+// summary), noSummary, noReplay, when().
+// the motorised corps of each panzer group on 2 October 1941 and where the order of 26 September sent the group in
+// (the place is a key of BRIEF_PLACES, js/briefings.js: the briefing's own map of the order)
+const TUT_GROUPS = [
+  { place: "shostka", units: ["g24", "g47", "g48"], group: ["Panzer Group 2", "第 2 装甲集群"], wing: ["southern", "南翼"], from: ["Shostka", "绍斯特卡"] },
+  { place: "roslavl", units: ["g40", "g46", "g57"], group: ["Panzer Group 4", "第 4 装甲集群"], wing: ["central", "中央"], from: ["Roslavl", "罗斯拉夫利"] },
+  { place: "dukhovshchina", units: ["g41", "g56"], group: ["Panzer Group 3", "第 3 装甲集群"], wing: ["northern", "北翼"], from: ["Dukhovshchina", "杜霍夫希纳"] },
+];
+// the ends of the phases: first the box to tick, then the arrow it brings up
+const TUT_GO = {
+  movement: { box: "skip_movement", arrows: ["next_step_movement", "next_step_final"], tick: ["No more movement required", "不再移动"] },
+  special: { box: "skip_special_movement", arrows: ["next_step_special_movement"], tick: ["No more special movement needed", "不再进行特殊移动"] },
+  replacement: { box: "skip_replacement", arrows: ["next_step_replacement"], tick: ["No more replacement needed", "不再补充"] },
+  announce: { box: "skip_announce", arrows: ["next_step_resolve_battles"], tick: ["No more battle to announce", "不再宣布战斗"] },
 };
+const TUT_ARROW_NAMES = {
+  next_step_0_button: ["To Combat Phase", "进入战斗阶段"],
+  next_step_movement: ["To Other Player Turn", "进入对方回合"],
+  next_step_final: ["To Final Results", "查看最终结果"],
+  next_step_special_movement: ["To Combat Phase", "进入战斗阶段"],
+  next_step_replacement: ["To Special Movement Phase", "进入特殊移动阶段"],
+  next_step_resolve_battles: ["To Battles Resolution", "进入战斗结算"],
+  next_step_combat: ["To Movement Phase", "进入移动阶段"],
+  next_step_reinforcement: ["To Standard Replacement Phase", "进入常规补充阶段"],
+};
+function tutGoArrow(kind) {
+  return TUT_GO[kind].arrows.find(tutShown) || null;
+}
+function tutGoEls(kind) {
+  const a = tutGoArrow(kind);
+  return tutEls("#" + (a || TUT_GO[kind].box));
+}
+// the line of a step that ends a phase: "Tick ..." until the box is ticked, then "Press ..." (first: what to do before
+// the box is ticked, when there is something else to say)
+function tutGoDo(kind, first) {
+  const a = tutGoArrow(kind),
+    g = TUT_GO[kind];
+  return a
+    ? ["Press <b>" + TUT_ARROW_NAMES[a][0] + "</b>.", "按<b>" + TUT_ARROW_NAMES[a][1] + "</b>。"]
+    : first || ["Tick <b>" + g.tick[0] + "</b>.", "勾<b>" + g.tick[1] + "</b>。"];
+}
 const TUTORIALS = {
   typhoon: {
     side: "german",
     head: "MERKBLATT",
     lessons: [
       {
+        intro: !0,
+        noReplay: !0,
+        noSummary: !0,
+        title: ["Your aim", "本局目标"],
+        from: 100,
+        to: 100,
+        steps: [
+          {
+            ack: !0,
+            do: function () {
+              const n = tutHistoricalPoints() - 1;
+              return [
+                "<b>Your aim</b>: when turn " + LAST_TURN + " ends, the Soviet town points are down to <b>" + n + " or fewer</b>.",
+                "<b>本局目标</b>：第 " + LAST_TURN + " 回合结束时，苏军城市点数降到 <b>" + n + " 点或更少</b>。",
+              ];
+            },
+            why: [
+              "How: the motorised corps break in behind the Soviet armies and close the rings at Vyazma and Bryansk; the infantry follows, and entering a Soviet town takes it.",
+              "打法：摩托化军楔入苏军侧后，在维亚济马、布良斯克合围；步兵军跟进，开进苏军城市就夺取它。",
+            ],
+            rings: function () {
+              return tutCityRings(["vyazma", "bryansk"]);
+            },
+            els: function () {
+              return tutEls("#turn_info");
+            },
+          },
+        ],
+      },
+      {
         title: ["Setting up", "部署"],
         from: 100,
         to: 100,
         learned: [
-          ["The black crosses are the start line of 2 October.", "黑十字格是 10 月 2 日的出发阵地。"],
+          ["The motorised corps go to the three sectors of attack of the order.", "摩托化军集中在命令规定的三个突击地域。"],
           ["12-6 on a counter: combat strength 12, movement 6.", "算子上的 12-6：战斗力 12，移动力 6。"],
-          ["Placed one wrong? Click it to pick it up again.", "放错了就点它，拿起来重放。"],
+          ["Full strength on the front, reduced on the back.", "正面是满编，背面是减员。"],
         ],
         kb: "3.8",
         steps: [
-          {
-            enter: function (c) {
-              c.base = tutPlaced();
-            },
-            do: ["Click a <b>black cross</b> to set up your first corps.", "点一个<b>黑十字格</b>，放下第一个军。"],
-            why: ["The black crosses are your start line.", "黑十字格就是出发阵地。"],
-            rings: function () {
-              return tutEmptyCrosses().slice(0, 1);
-            },
-            gate: !0,
-            gateHexes: tutEmptyCrosses,
-            done: function (c) {
-              return tutPlaced() > c.base;
-            },
-          },
+          tutPlaceStep(!0),
           {
             enter: function (c) {
               c.unit = tutLastPlaced();
             },
             ack: !0,
             do: function (c) {
-              return c.unit
-                ? ["This is the <b>" + tutName(c.unit) + "</b>: " + tutFigures(c.unit) + ".", "这是<b>" + tutName(c.unit) + "</b>：" + tutFigures(c.unit) + "。"]
-                : ["The figures on a counter: strength and movement.", "算子上的数字：战斗力和移动力。"];
+              const u = c.unit,
+                f = u ? u.combatFull : 12,
+                m = u ? u.movement : 6;
+              return [
+                "<b>" + f + "-" + m + "</b>: combat strength " + f + ", movement " + m + " points (1 a hex in open ground, 2 in forest).",
+                "<b>" + f + "-" + m + "</b>：战斗力 " + f + "，移动力 " + m + " 点（开阔地每格 1 点，森林 2 点）。",
+              ];
             },
-            why: ["First figure: combat strength. Second: hexes it can move in a turn.", "前一个数是战斗力，后一个是每回合能走几格。"],
+            why: [
+              "The front of a counter is full strength; one <b>step</b> lost turns it over (reduced), another destroys it.",
+              "算子正面是满编；损失 1 <b>级</b>就翻到背面（减员），再损失就被消灭。",
+            ],
             rings: function (c) {
               return c.unit && tutOn(c.unit) ? [tutHexOf(c.unit)] : [];
             },
           },
-          {
-            enter: function (c) {
-              c.base = tutPlaced();
-            },
-            do: ["Set up <b>two more</b> corps.", "再放<b>两个</b>军。"],
-            why: ["Placed one wrong? Click it to pick it up again.", "放错了就点它，拿起来重放。"],
-            rings: function () {
-              return tutEmptyCrosses().slice(0, 2);
-            },
-            gate: !0,
-            gateHexes: function () {
-              return tutEmptyCrosses().concat(tutUnitsOf("german").map(tutHexOf));
-            },
-            done: function (c) {
-              return tutPlaced() >= Math.min(c.base + 2, tutCrosses().length);
-            },
-          },
+          tutPlaceStep(!1),
           {
             enter: function () {
               tutAutoButton(!0);
@@ -328,8 +370,11 @@ const TUTORIALS = {
             exit: function () {
               tutAutoButton(!1);
             },
-            do: ["Press <b>Set up the rest</b>.", "按<b>其余自动布置</b>。"],
-            why: ["The other corps go on the free crosses.", "其余的军放到空着的黑十字上。"],
+            do: ["Press <b>Set up the rest as ordered</b>.", "点<b>按命令布置其余部队</b>。"],
+            why: [
+              "The other motorised corps go to their groups' sectors, the infantry along the whole line; click a corps to pick it up again.",
+              "其余摩托化军进各自的突击地域，步兵军沿全线展开；放错的点它就能拿起来重放。",
+            ],
             els: function () {
               return tutEls("#tut_autodeploy");
             },
@@ -339,7 +384,10 @@ const TUTORIALS = {
           },
           {
             do: ["Press <b>To Combat Phase</b>.", "按<b>进入战斗阶段</b>。"],
-            why: ["In this game you fight first, then move.", "这个游戏先打仗，后移动。"],
+            why: [
+              "In turn 1 you fight straight after setting up: open the gaps first, then drive through them in the movement phase.",
+              "第 1 回合部署完直接战斗：先打开突破口，移动阶段再从突破口向纵深发展。",
+            ],
             els: function () {
               return tutEls("#next_step_0_button");
             },
@@ -349,28 +397,29 @@ const TUTORIALS = {
       tutAnnounceLesson(),
       tutResolveLesson(106),
       {
-        title: ["Movement", "移动"],
+        title: ["Movement and zones of control", "移动和控制区"],
         from: 107,
         to: 107,
         learned: [
-          ["The lit hexes are where a unit can go this turn.", "亮起的格子是部队这回合能到的地方。"],
-          ["Entering an enemy zone of control stops the unit.", "进入敌方控制区就要停下。"],
-          ["Undo starts the phase again.", "“撤销”让本阶段从头再来。"],
+          ["The lit hexes are where a unit can go.", "亮格是部队这回合能到的地方。"],
+          ["Entering an enemy zone of control stops a unit.", "进入敌方控制区必须停下。"],
+          ["Entering or passing through an enemy town takes it.", "开进或经过敌方城市就夺取它。"],
         ],
-        kb: "5.1",
+        kb: "4.2",
         steps: [
           {
             enter: function (c) {
-              // the motorised corps that can drive deepest: the one whose best destination is nearest to Moscow
-              const tanks = tutUnitsOf("german").filter(function (u) {
-                return "tank" === u.type && !tutMoved(u);
-              });
+              // the motorised corps with the most hexes behind the Soviet armies among its destinations, then the one
+              // that drives nearest to Moscow
               let best = null,
+                score = -1,
                 near = 1e9;
-              for (const u of tanks) {
+              for (const u of tutUnitsOf("german")) {
+                if ("tank" !== u.type || tutMoved(u)) continue;
                 const d = tutDestinations(u),
+                  b = tutBehind(d, "german").length,
                   f = Math.min.apply(null, [1e9].concat(d.map(tutToMoscow)));
-                f < near && ((near = f), (best = u));
+                (b > score || (b === score && f < near)) && ((best = u), (score = b), (near = f));
               }
               c.unit = best;
               tutMem().mover = best && best.id;
@@ -381,7 +430,7 @@ const TUTORIALS = {
             do: function (c) {
               return ["Click the <b>" + tutName(c.unit) + "</b>.", "点<b>" + tutName(c.unit) + "</b>。"];
             },
-            why: ["The hexes that light up are where it can go this turn.", "亮起的格子是它这回合能到的地方。"],
+            why: ["The lit hexes are where it can go this turn.", "亮格是它这回合能到的地方。"],
             rings: function (c) {
               return [tutHexOf(c.unit)];
             },
@@ -392,49 +441,27 @@ const TUTORIALS = {
           },
           {
             enter: function (c) {
-              c.unit = tutUnit(tutMem().mover);
-            },
-            do: ["Click a <b>lit hex</b> to drive into the gap.", "点一个<b>亮格</b>，把它开进缺口。"],
-            why: function (c) {
-              const m = c.unit ? c.unit.movement : 6;
-              return ["A motorised corps moves " + m + " hexes: go deep.", "摩托化军能走 " + m + " 格，往纵深插。"];
-            },
-            rings: function (c) {
-              return tutForward(c.unit, available, 3);
-            },
-            gate: !0,
-            gateHexes: function () {
-              return available.map(function (h) {
-                return { x: h.x, y: h.y };
-              });
-            },
-            done: function (c) {
-              return !!c.unit && tutMoved(c.unit);
-            },
-            back: function () {
-              return !hexSelected;
-            },
-          },
-          {
-            enter: function (c) {
-              // the Soviet army nearest to the corps just moved (where the player looks), else the middle one from west to east
-              const s = tutUnitsOf("soviet").sort(function (a, b) {
-                  return tutLon(a.position) - tutLon(b.position);
-                }),
-                m = tutUnit(tutMem().mover),
-                near = m && tutOn(m)
-                  ? s.slice().sort(function (a, b) {
+              // the Soviet unit nearest to the corps selected
+              const m = tutUnit(tutMem().mover);
+              c.unit =
+                m && tutOn(m)
+                  ? tutUnitsOf("soviet").sort(function (a, b) {
                       return Hex(grid.get(a.position)).distance(Hex(grid.get(m.position))) - Hex(grid.get(b.position)).distance(Hex(grid.get(m.position)));
                     })[0]
                   : null;
-              c.unit = near || s[Math.floor(s.length / 2)] || s[0];
             },
             skip: function (c) {
-              return !c.unit;
+              return !c.unit || !!tut.seen.zoc;
+            },
+            exit: function () {
+              tut.seen.zoc = 1;
             },
             ack: !0,
-            do: ["Round each Soviet army: its <b>zone of control</b>.", "每个苏军集团军周围 6 格是它的<b>控制区</b>。"],
-            why: ["A unit entering it must stop there.", "部队开进去就必须停下。"],
+            do: ["The lit hexes stop round the Soviet units: their <b>zones of control</b>.", "亮格到苏军周围就到头了：那是<b>控制区</b>。"],
+            why: [
+              "The 6 hexes round every unit are its zone of control; entering an enemy zone stops your unit.",
+              "每支部队周围 6 格是它的控制区；我军一进入敌方控制区就必须停下。",
+            ],
             rings: function (c) {
               return [tutHexOf(c.unit)];
             },
@@ -443,10 +470,54 @@ const TUTORIALS = {
             },
           },
           {
-            do: ["Move the others yourself. Then tick <b>No more movement required</b> and press the arrow.", "其他部队自己走。走完勾<b>不再移动</b>，再按箭头。"],
-            why: ["A wrong move? Undo starts the phase again.", "走错了按“撤销”，本阶段从头来。"],
+            enter: function (c) {
+              c.unit = tutUnit(tutMem().mover);
+            },
+            do: function (c) {
+              return c.behind
+                ? ["Click a lit hex in a red ring: break in <b>behind</b> the Soviet armies.", "点红圈里的亮格：楔入苏军<b>侧后</b>。"]
+                : ["Click a lit hex in a red ring: drive into the depth.", "点红圈里的亮格，向纵深突击。"];
+            },
+            why: function (c) {
+              return c.behind
+                ? ["There it cuts their <b>line of communication</b> (the supply line to their map edge).", "在这里切断苏军的<b>交通线</b>（到本方地图边缘的补给线）。"]
+                : ["Next turn, in the special movement, it gets behind them from here.", "下回合特殊移动时，再从这里插到苏军侧后。"];
+            },
+            rings: function (c) {
+              const a = tutAvailable(),
+                b = tutBehind(a, "german");
+              c.behind = b.length > 0;
+              return b.length ? tutDeepest(b, "german", 3) : tutForward(c.unit, a, 3);
+            },
+            gate: !0,
+            gateHexes: tutAvailable,
+            wrong: ["Not a lit hex: it cannot get there.", "这一格不在亮格里：它走不到。"],
+            done: function (c) {
+              return !!c.unit && tutMoved(c.unit);
+            },
+            back: function () {
+              return !hexSelected;
+            },
+            backSteps: 2,
+          },
+          {
+            do: function (c) {
+              return tutGoArrow("movement")
+                ? tutGoDo("movement")
+                : c.cities && c.cities.length
+                  ? ["Move the others as you see fit: <b>entering a Soviet town takes it</b>.", "其余部队自行调动：<b>开进苏军城市就夺取它</b>。"]
+                  : ["Move the others as you see fit: the infantry follows the motorised corps towards the towns.", "其余部队自行调动：步兵军跟进摩托化军，向苏军城市推进。"];
+            },
+            why: function () {
+              return tutGoArrow("movement")
+                ? ["The Soviet turn comes next.", "接下来是苏军回合。"]
+                : ["Then tick “No more movement required” and press the arrow; Undo starts the phase again.", "调动完毕勾“不再移动”，再按箭头；调错了按“撤销”重来。"];
+            },
+            rings: function (c) {
+              return (c.cities = tutReachableCities("german", 3, c));
+            },
             els: function () {
-              return tutEls(tutShown("next_step_movement") ? "#next_step_movement" : "#skip_movement");
+              return tutGoEls("movement");
             },
           },
         ],
@@ -454,18 +525,14 @@ const TUTORIALS = {
       {
         title: ["The Soviet turn", "苏军回合"],
         noReplay: !0,
+        noSummary: !0,
         from: 150,
         to: 199,
-        learned: [
-          ["The computer plays the Russians.", "电脑替苏军走。"],
-          ["Its attacks are rolled like yours.", "它的进攻也照样掷骰。"],
-        ],
-        kb: "3.2",
         steps: [
           {
             watch: !0,
-            do: ["The computer plays the <b>Soviet turn</b>. Watch.", "电脑替苏军走<b>苏军回合</b>。你看着就行。"],
-            why: ["When an arrow appears in the panel, press it to go on.", "面板出现箭头按钮时，点它往下走。"],
+            do: ["<b>The Soviet turn</b>: the computer commands the Russians; you only press the <b>arrow</b> in the panel.", "<b>苏军回合</b>：电脑指挥苏军，你只需按面板上的<b>箭头</b>。"],
+            why: ["It stops after each phase until you press it.", "电脑每走完一个阶段就停下，等你按箭头继续。"],
             els: tutArrows,
             done: function () {
               return !1;
@@ -478,59 +545,63 @@ const TUTORIALS = {
         from: 203,
         to: 204,
         learned: [
-          ["The Germans get 1 replacement step a turn.", "德军每回合 1 级补充兵员。"],
-          ["Special movement: only the motorised corps move.", "特殊移动：只有摩托化军能动。"],
-          ["Cut off from its map edge, a unit gains 3 fatigue a turn.", "断了交通线的部队每回合疲劳 +3。"],
+          ["Special movement: before combat, only the motorised corps move.", "特殊移动：战斗之前只有摩托化军能动。"],
+          ["Cut off: 3 fatigue a turn, 2 more if completely surrounded.", "断了交通线：每回合疲劳 +3，完全合围再 +2。"],
+          ["The supply layer frames the units cut off in red.", "补给图层用红框标出被切断的部队。"],
         ],
         kb: "5.3",
         steps: [
+          tutReplacementStep("german"),
           {
             at: [203, 203],
-            enter: function (c) {
-              c.base = tutReduced("german");
+            do: function () {
+              return tutGoDo("replacement");
             },
-            skip: function () {
-              return 0 === tutReduced("german");
+            why: ["Unused steps are lost.", "没用完的补充兵员作废。"],
+            els: function () {
+              return tutGoEls("replacement");
             },
-            do: ["Click a <b>lit reduced corps</b> to restore it.", "点一个亮着的<b>减员军</b>，把它补成满编。"],
-            why: ["The Germans get 1 step a turn.", "德军每回合只有 1 级补充兵员。"],
-            rings: function () {
-              return tutUnitsOf("german")
-                .filter(function (u) {
-                  return "reduced" === u.strength && isInCommunication(grid.get(u.position), "german");
-                })
-                .map(tutHexOf)
-                .slice(0, 3);
-            },
-            done: function (c) {
-              return tutReduced("german") < c.base;
-            },
-          },
-          {
-            at: [203, 203],
-            do: ["Press <b>To Special Movement Phase</b>.", "按<b>进入特殊移动阶段</b>。"],
-            why: ["Steps not spent are lost.", "没用完的补充兵员作废。"],
-            els: tutArrows,
           },
           {
             at: [204, 204],
             enter: function (c) {
-              c.tanks = tutUnitsOf("german").filter(function (u) {
-                return "tank" === u.type && !tutMoved(u);
-              });
+              // the motorised corps that can get behind the Soviet armies, the most hexes there first
+              c.tanks = tutUnitsOf("german")
+                .filter(function (u) {
+                  return "tank" === u.type && !tutMoved(u);
+                })
+                .map(function (u) {
+                  return { u: u, b: tutBehind(tutPanzerDestinations(u), "german").length };
+                })
+                .sort(function (a, b) {
+                  return b.b - a.b;
+                });
             },
             skip: function (c) {
               return !c.tanks.length;
             },
-            do: ["Only the <b>motorised corps</b> move now. Click one.", "现在只有<b>摩托化军</b>能动。点一个。"],
-            why: ["This is the special movement phase.", "这是特殊移动阶段。"],
+            do: ["<b>Special movement</b>: only the motorised corps move. Click one in a red ring.", "<b>特殊移动</b>：只有摩托化军能动。点红圈里的一个。"],
+            why: ["They move once more before combat: close the ring first, then fight.", "它在战斗之前多走一次：先合拢包围圈，再战斗。"],
             rings: function (c) {
-              return c.tanks.filter(function (u) {
-                return !tutMoved(u);
-              }).map(tutHexOf).slice(0, 4);
+              const best = c.tanks.filter(function (t) {
+                return t.b > 0 && !tutMoved(t.u);
+              });
+              return (best.length ? best : c.tanks).slice(0, 4).map(function (t) {
+                return tutHexOf(t.u);
+              });
             },
             gate: !0,
-            done: function (c) {
+            gateHexes: function (c) {
+              return c.tanks
+                .filter(function (t) {
+                  return !tutMoved(t.u);
+                })
+                .map(function (t) {
+                  return tutHexOf(t.u);
+                });
+            },
+            wrong: ["Only the motorised corps move now: click one in a red ring.", "现在只有摩托化军能动：点红圈里的一个。"],
+            done: function () {
               const u = hexSelected && lookupUnit(grid.get(hexSelected));
               return !!u && "tank" === u.type && ((tutMem().mover = u.id), !0);
             },
@@ -540,21 +611,19 @@ const TUTORIALS = {
             enter: function (c) {
               c.unit = tutUnit(tutMem().mover);
             },
-            do: ["Drive it <b>behind</b> the Soviet armies.", "把它开到苏军<b>背后</b>。"],
-            why: ["A unit cut off gains 3 fatigue a turn, 5 if surrounded.", "断了交通线的部队每回合疲劳 +3，被合围 +5。"],
+            do: ["Click a lit hex in a red ring: get <b>behind</b> the Soviet armies and close the ring.", "点红圈里的亮格：插到苏军<b>侧后</b>，合拢包围圈。"],
+            why: [
+              "Cut off, a unit gains 3 <b>fatigue</b> at the start of each of its turns, 2 more if completely surrounded; the higher, the weaker.",
+              "被切断交通线的部队，从它的下个回合开始每回合<b>疲劳</b> +3，完全合围再 +2；疲劳越高越打不动。",
+            ],
             rings: function () {
-              const a = available.map(function (h) {
-                  return { x: h.x, y: h.y };
-                }),
+              const a = tutAvailable(),
                 b = tutBehind(a, "german");
               return tutDeepest(b.length ? b : a, "german", 3);
             },
             gate: !0,
-            gateHexes: function () {
-              return available.map(function (h) {
-                return { x: h.x, y: h.y };
-              });
-            },
+            gateHexes: tutAvailable,
+            wrong: ["Not a lit hex: it cannot get there.", "这一格不在亮格里：它走不到。"],
             done: function (c) {
               return !!c.unit && tutMoved(c.unit);
             },
@@ -565,7 +634,7 @@ const TUTORIALS = {
           {
             at: [204, 204],
             do: ["Tick <b>Supply</b> in the layer bar (key S).", "勾上图层栏的<b>补给</b>（S 键）。"],
-            why: ["It shows the Soviet units cut off.", "它标出哪些苏军被切断了。"],
+            why: ["Units cut off are framed in red.", "被切断的部队会用红框标出。"],
             els: function () {
               const e = document.getElementById("layer_supply");
               return e ? [e.parentNode] : [];
@@ -576,35 +645,69 @@ const TUTORIALS = {
           },
           {
             at: [204, 204],
-            do: ["Move the other motorised corps yourself, then go on to combat.", "其余摩托化军自己走，然后进入战斗阶段。"],
-            why: ["Tick the box in the panel, then press the arrow.", "先勾面板里的选项，再按箭头。"],
+            enter: function (c) {
+              c.cut = tutCutOff("soviet");
+            },
+            ack: !0,
+            do: function (c) {
+              const n = c.cut.length;
+              return n
+                ? ["<b>" + n + "</b> Soviet unit" + (n > 1 ? "s" : "") + " in red frames " + (n > 1 ? "are" : "is") + " cut off.", "红框里的 <b>" + n + " 支</b>苏军已被切断。"]
+                : ["No Soviet unit is cut off yet: drive another motorised corps behind them.", "还没有苏军被切断：再调一个摩托化军插到它们侧后。"];
+            },
+            why: ["Dashed: cut off; solid: completely surrounded.", "虚线框：断了交通线；实线框：完全合围。"],
+            rings: function (c) {
+              return c.cut.slice(0, 4).map(tutHexOf);
+            },
+          },
+          {
+            at: [204, 204],
+            do: function () {
+              return tutGoDo("special", ["Move the other motorised corps; then tick <b>No more special movement needed</b>.", "其余摩托化军自行调动；完毕勾<b>不再进行特殊移动</b>。"]);
+            },
+            why: function () {
+              return tutGoArrow("special") ? ["Combat comes next.", "接下来是战斗。"] : ["The infantry cannot move in this phase.", "步兵军这个阶段不能动。"];
+            },
             els: function () {
-              return tutEls(tutShown("next_step_special_movement") ? "#next_step_special_movement" : "#skip_special_movement");
+              return tutGoEls("special");
             },
           },
         ],
       },
       {
-        title: ["Closing the ring", "合拢包围圈"],
+        title: ["Closing the ring and taking the towns", "合拢包围圈和占城"],
         from: 205,
         to: 99998,
         learned: [
-          ["Attack the armies cut off first.", "先打被切断的苏军。"],
-          ["The turn bar shows who holds the towns.", "回合栏能看城市归属和点数。"],
+          ["Attack the units inside the ring first.", "先打合围圈里的苏军。"],
+          ["Take the towns in the last move: the turn bar shows the points.", "最后一次移动占城；回合栏显示双方点数。"],
         ],
         kb: "14.1",
         steps: [
           {
-            do: ["Announce and fight this turn's battles <b>yourself</b>.", "这一回合的战斗<b>自己</b>宣布、结算。"],
-            why: ["Attack the armies cut off first.", "先打被切断的苏军。"],
-            els: tutArrows,
+            at: [205, 206],
+            do: ["Announce and fight this turn's battles yourself: first the Soviet units <b>inside the ring</b> (red rings).", "本回合的战斗自行宣布、结算：先打红圈里<b>合围圈中</b>的苏军。"],
+            why: [
+              "A unit completely surrounded must retreat through a zone of control: at full strength it loses one more step, reduced it is destroyed.",
+              "完全合围的部队撤退要穿过控制区：满编的多损 1 级，减员的就被消灭。",
+            ],
+            rings: function () {
+              return tutInRing().slice(0, 4).map(tutHexOf);
+            },
+            els: function () {
+              return tutGoArrow("announce") ? tutGoEls("announce") : tutArrows();
+            },
             done: function () {
               return tutPos() >= 207;
             },
           },
           {
-            do: ["Click the <b>turn bar</b> at the top.", "点上方的<b>回合栏</b>。"],
-            why: ["It shows the towns each side holds and their points.", "它列出双方各占哪些城市、多少点。"],
+            at: [207, 207],
+            do: ["Click the <b>turn bar</b> at the top to check the points.", "点上方的<b>回合栏</b>，核对双方点数。"],
+            why: function () {
+              const n = tutHistoricalPoints() - 1;
+              return ["Your aim: " + n + " Soviet points or fewer when turn " + LAST_TURN + " ends.", "目标：第 " + LAST_TURN + " 回合结束时苏军只剩 " + n + " 点或更少。"];
+            },
             els: function () {
               return tutEls("#turn_info");
             },
@@ -613,22 +716,42 @@ const TUTORIALS = {
             },
           },
           {
+            at: [207, 207],
             ack: !0,
-            // the grade: fewer Russian points than they held in 1941 at the end of the scenario is a German victory
             do: function () {
-              const n = tutHistoricalPoints() - 1;
-              return ["Leave the Russians <b>" + n + " points or fewer</b> when turn " + LAST_TURN + " ends, and you win.", "第 " + LAST_TURN + " 回合结束时苏军只剩 <b>" + n + " 点或更少</b>，你就赢。"];
+              const have = victoryPoints().soviet,
+                more = have - (tutHistoricalPoints() - 1);
+              return more > 0
+                ? ["The Russians hold <b>" + have + " points</b>: take <b>" + more + " more</b>.", "苏军现在 <b>" + have + " 点</b>：还要再夺取 <b>" + more + " 点</b>。"]
+                : ["The Russians hold <b>" + have + " points</b>: you have reached your aim. Hold these towns.", "苏军现在 <b>" + have + " 点</b>：已经达到目标，守住这些城市。"];
             },
-            why: tutPointsText,
+            why: function () {
+              return tutPointsText("soviet");
+            },
             els: function () {
               return tutEls("#turn_info");
             },
           },
           {
-            at: [205, 207],
-            do: ["Make your last moves, then end your turn.", "走完最后的移动，结束你的回合。"],
-            why: ["Then the Russians play their turn 2, and the result comes.", "然后苏军走第 2 回合，接着结算胜负。"],
-            els: tutArrows,
+            at: [207, 207],
+            do: function (c) {
+              return tutGoArrow("movement")
+                ? tutGoDo("movement")
+                : c.cities && c.cities.length
+                  ? ["<b>Take the towns</b>: move units into the Soviet towns in red rings.", "<b>占城</b>：把部队开进红圈里的苏军城市。"]
+                  : ["No Soviet town is within reach this turn: hold those you have taken.", "这回合够不着苏军城市：守住已经夺取的。"];
+            },
+            why: function () {
+              return tutGoArrow("movement")
+                ? ["Then the Russians play their turn 2, and the result comes.", "然后苏军走第 2 回合，接着结算胜负。"]
+                : ["This is your last move; then tick “No more movement required” and press the arrow.", "这是最后一次移动；完毕勾“不再移动”，再按箭头。"];
+            },
+            rings: function (c) {
+              return (c.cities = tutReachableCities("german", 3, c));
+            },
+            els: function () {
+              return tutGoEls("movement");
+            },
             done: function () {
               return !1;
             },
@@ -636,8 +759,8 @@ const TUTORIALS = {
           {
             watch: !0,
             at: [250, 99998],
-            do: ["The computer plays the last <b>Soviet turn</b>. Watch.", "电脑走最后的<b>苏军回合</b>。你看着就行。"],
-            why: ["When it ends, the result comes.", "它走完就结算胜负。"],
+            do: ["The last <b>Soviet turn</b>: the computer commands; you only press the arrow.", "最后的<b>苏军回合</b>：电脑指挥苏军，你只需按面板上的箭头。"],
+            why: ["The result comes when it ends.", "它走完就结算胜负。"],
             els: tutArrows,
             done: function () {
               return !1;
@@ -647,8 +770,8 @@ const TUTORIALS = {
       },
     ],
     end: [
-      ["You have learned set-up, combat, movement, the motorised drive and supply.", "你学会了部署、战斗、移动、摩托化军穿插和交通线。"],
-      ["Next: «The counter-blow before Moscow» (the Russians, winter and fatigue), or the whole battle.", "下一步：打“莫斯科城下的反突击”（苏方，教冬季和疲劳），或者完整会战。"],
+      ["You have learned set-up, announcing and resolving battles, zones of control, breaking in, encircling and taking towns.", "你学会了：部署、宣布战斗、结算、控制区、楔入侧后、合围、占城。"],
+      ["Next: the Soviet scenario «The counter-blow before Moscow» (winter, fatigue, partisans), or the whole battle.", "下一步：苏方入门剧本“莫斯科城下的反突击”（冬季、疲劳、游击队），或完整会战。"],
     ],
   },
   counter: {
@@ -656,27 +779,84 @@ const TUTORIALS = {
     head: "ПАМЯТКА",
     lessons: [
       {
+        intro: !0,
+        noReplay: !0,
+        noSummary: !0,
+        title: ["Your aim", "本局目标"],
+        from: 852,
+        to: 852,
+        when: function () {
+          return tutStage("ski") || tutStage("partisans");
+        },
+        steps: [
+          {
+            ack: !0,
+            do: [
+              "<b>Your aim</b>: hold Moscow, Tula and Ryazan and <b>retake</b> the towns the Germans hold.",
+              "<b>本局目标</b>：守住莫斯科、图拉、梁赞，再<b>收复</b>德军占领的城市。",
+            ],
+            why: function () {
+              const n = tutHistoricalPoints();
+              return [
+                n + " points when turn " + LAST_TURN + " ends equals history; every town retaken beyond it is a victory.",
+                "第 " + LAST_TURN + " 回合结束时 " + n + " 点和史实持平；每多收复一座城就是胜利。",
+              ];
+            },
+            rings: function () {
+              return tutNearestTowns("german", "soviet", 2);
+            },
+            els: function () {
+              return tutEls("#turn_info");
+            },
+          },
+          {
+            do: ["Tick <b>Fatigue</b> in the layer bar (key F): the Germans are worn out.", "勾上图层栏的<b>疲劳</b>（F 键）：德军已经疲惫。"],
+            why: [
+              "At fatigue 8–11 they attack at half strength but defend in full; at 12 they <b>break</b>: no attack, half strength in defence.",
+              "疲劳 8—11 点进攻减半、防守照旧；到 12 点<b>崩溃</b>：不能进攻，防守减半。",
+            ],
+            els: function () {
+              const e = document.getElementById("layer_fatigue");
+              return e ? [e.parentNode] : [];
+            },
+            done: function () {
+              return tutLayer("layer_fatigue");
+            },
+          },
+        ],
+      },
+      {
         title: ["Ski battalions and partisans", "滑雪营和游击队"],
         from: 852,
         to: 852,
         learned: [
-          ["Ski armies cross forests at 1 MP a hex in winter.", "滑雪集团军冬天穿林每格 1 点移动力。"],
-          ["Attacking a forest with skis: no shift.", "带滑雪营进攻森林不左移。"],
-          ["New bands go into the forests behind the German lines.", "新游击队放在德军后方的森林里。"],
+          ["Skis: no forest shift in the attack, 1 MP a forest hex in winter.", "滑雪营：进攻森林不左移，冬季穿林每格 1 点。"],
+          ["New bands go into the forests behind the German lines and raid from the next turn, within 2 hexes.", "新游击队放在德军后方的森林里，下回合起伏击 2 格以内的德军。"],
         ],
         kb: "12.8",
         steps: [
           {
             enter: function (c) {
               c.base = tutSki();
+              c.unit = tutSkiCandidates()[0] || null;
             },
-            skip: function () {
-              return !tutStage("ski");
+            skip: function (c) {
+              return !tutStage("ski") || !c.unit;
             },
-            do: ["Click a <b>lit infantry army</b> to give it a ski battalion.", "点一个亮着的<b>步兵集团军</b>，给它加强滑雪营。"],
-            why: ["In winter it crosses forests at 1 MP a hex.", "冬天穿林每格只要 1 点移动力。"],
-            rings: function () {
-              return tutSkiCandidates().slice(0, 1);
+            do: function (c) {
+              const u = c.unit && lookupUnit(grid.get(c.unit)),
+                n = tutName(u);
+              return tutFacesForest(c.unit)
+                ? ["Click the <b>" + n + "</b> to give it a ski battalion: the Germans facing it are in a forest.", "点<b>" + n + "</b>加强滑雪营：它当面的德军在森林里。"]
+                : ["Click the <b>" + n + "</b> to give it a ski battalion.", "点<b>" + n + "</b>加强滑雪营。"];
+            },
+            why: function (c) {
+              return tutFacesForest(c.unit)
+                ? ["A forest usually shifts the odds (attack against defence) <b>one column left</b>; with skis it does not.", "森林本来让兵力比（进攻力比防守力）在战果表上<b>左移一栏</b>；带滑雪营进攻就不左移。"]
+                : ["Skis: 1 MP a forest hex in winter, and no forest shift when attacking.", "滑雪营：冬季穿林每格 1 点移动力，进攻森林里的德军兵力比不左移。"];
+            },
+            rings: function (c) {
+              return [c.unit];
             },
             done: function (c) {
               return tutSki() > c.base;
@@ -686,8 +866,20 @@ const TUTORIALS = {
             skip: function () {
               return !tutStage("ski");
             },
-            do: ["Give the <b>other battalions</b> out the same way.", "把<b>其余滑雪营</b>照样分出去。"],
-            why: ["Attacking a forest, a ski army takes no shift.", "带滑雪营进攻森林，兵力比不左移。"],
+            do: function () {
+              const n = tutStageCount();
+              return [
+                "The other " + (n ? n + " " : "") + "battalions: to armies facing forests, the same way.",
+                "其余" + (n ? n + " 个" : "") + "滑雪营：同样加强给当面有森林的集团军。",
+              ];
+            },
+            why: [
+              "The 4 in “8-4” on a counter is its <b>movement</b> (points a turn); with skis a forest hex costs 1 in winter instead of 2.",
+              "算子上“8-4”的 4 是<b>移动力</b>（每回合能用的点数）；带滑雪营冬季穿林每格 1 点，平时 2 点。",
+            ],
+            rings: function () {
+              return tutSkiCandidates().slice(0, 2);
+            },
             done: function () {
               return !tutStage("ski");
             },
@@ -699,10 +891,13 @@ const TUTORIALS = {
             skip: function () {
               return !tutStage("partisans");
             },
-            do: ["Click a <b>lit forest hex</b> to place a new band.", "点一个亮着的<b>森林格</b>，放下新游击队。"],
-            why: ["Only behind the German lines, not next to a German unit.", "只能放在德军后方、不挨着德军的地方。"],
+            do: ["Click the forest hex in the red ring to place a new <b>partisan band</b>: next turn it raids from here.", "点红圈里的森林格，放下新<b>游击队</b>：下回合从这里伏击。"],
+            why: [
+              "Partisans ambush supply columns behind the lines and add fatigue at once; they reach Germans within 2 hexes.",
+              "游击队在德军后方伏击补给车队，当场给德军加疲劳；只能伏击 2 格以内的德军。",
+            ],
             rings: function (c) {
-              return c.lit || (c.lit = tutLit().slice(0, 1));
+              return c.lit || (c.lit = tutRaidSpots(tutLit()).slice(0, 1));
             },
             done: function (c) {
               return partisans.length > c.base || !tutStage("partisans");
@@ -712,8 +907,14 @@ const TUTORIALS = {
             skip: function () {
               return !tutStage("partisans");
             },
-            do: ["Place the <b>other band</b> too.", "把<b>另一支</b>也放下。"],
-            why: ["A new band acts from the next turn on.", "新游击队下回合才行动。"],
+            do: ["Place the other band too.", "把另一支也放下。"],
+            why: [
+              "New bands act from next turn; only in forests behind the German lines, not next to a German unit.",
+              "新游击队从下回合起行动；只能放在德军后方、不与德军相邻的森林里。",
+            ],
+            rings: function (c) {
+              return c.lit || (c.lit = tutRaidSpots(tutLit()).slice(0, 1));
+            },
             done: function () {
               return !tutStage("partisans");
             },
@@ -721,7 +922,7 @@ const TUTORIALS = {
         ],
       },
       {
-        title: ["Partisan operations", "游击队行动"],
+        title: ["The bands already behind the lines", "已有游击队的行动"],
         from: 852,
         to: 852,
         when: function () {
@@ -729,159 +930,69 @@ const TUTORIALS = {
         },
         learned: [
           ["Each band acts once a turn.", "每支游击队每回合行动一次。"],
-          ["A raid: +2 fatigue a strength point, and no rest next turn.", "伏击：每 1 点力量让德军疲劳 +2，下回合也不能恢复。"],
-          ["Hover over an action to read what it does.", "鼠标停在行动上能看它的作用。"],
+          ["Far from the Germans, recruit: a raid adds 2 fatigue per strength point.", "离德军远就扩编：伏击的威力是力量 × 2。"],
         ],
         kb: "9.5.4",
-        steps: [
+        steps: tutBandSteps(!1).concat([
           {
-            enter: function (c) {
-              c.act = ["raid", "sabotage", "guide"].find(function (id) {
-                const b = tutActionButton(id);
-                return b && !b.classList.contains("disabled");
-              });
-              c.base = tutActed();
-              tutMem().act = c.act;
-            },
-            skip: function (c) {
-              return !tutStage("actions") || !c.act;
-            },
-            do: function (c) {
-              return {
-                raid: ["Press <b>Raid</b>.", "按<b>伏击</b>。"],
-                sabotage: ["Press <b>Sabotage rail</b>.", "按<b>破坏铁路</b>。"],
-                guide: ["Press <b>Guide the army</b>.", "按<b>为大军带路</b>。"],
-              }[c.act];
-            },
-            why: function (c) {
-              return {
-                raid: ["The band ambushes a German corps' supply columns.", "游击队伏击德军一个军的补给车队。"],
-                sabotage: ["Blown rails: the Germans near them gain fatigue for two turns.", "炸断铁路：附近的德军两个回合里疲劳上升、不能恢复。"],
-                guide: ["This turn your attacks next to the band gain one odds column.", "本回合苏军进攻它旁边的德军，兵力比右移 1 栏。"],
-              }[c.act];
-            },
-            els: function (c) {
-              return tutEls(tutActionButton(c.act));
-            },
-            done: function (c) {
-              const b = tutActionButton(c.act);
-              return (!!b && b.classList.contains("chosen")) || tutActed() > c.base;
-            },
-          },
-          {
-            enter: function (c) {
-              c.base = tutActed();
-            },
-            skip: function (c) {
-              return !tutStage("actions") || "guide" === tutMem().act || !tutMem().act;
-            },
-            do: ["Click a <b>lit target</b>.", "点一个亮着的<b>目标</b>。"],
-            why: function () {
-              return "raid" === tutMem().act ? ["Each strength point of the band: +2 fatigue.", "游击队每 1 点力量让它疲劳 +2。"] : ["The railway in that hex is cut.", "那一格的铁路就被炸断。"];
-            },
-            rings: function (c) {
-              return (
-                c.lit ||
-                (c.lit = tutLit()
-                  .filter(function (h) {
-                    return !partisans.some(function (b) {
-                      return tutSame(b, h);
-                    });
-                  })
-                  .slice(0, 2))
-              );
-            },
-            done: function (c) {
-              return tutActed() > c.base || !tutStage("actions");
-            },
-          },
-          {
-            do: ["Give the <b>other bands</b> their orders, then press the arrow.", "<b>其余游击队</b>自己选，选完按箭头。"],
-            why: ["Hover over an action to read what it does.", "鼠标停在行动上能看它的作用。"],
+            do: ["Give the other bands their orders, then press <b>To Standard Replacement Phase</b>.", "其余游击队自行下令，然后按<b>进入常规补充阶段</b>。"],
+            why: ["Each band acts once a turn; pick an action and the panel says what it does.", "每支游击队每回合行动一次；点了行动，面板下方会写出它的作用。"],
             els: function () {
               return tutEls("#next_step_reinforcement");
             },
           },
-        ],
+        ]),
       },
       {
-        title: ["Replacements", "补充兵员"],
+        title: ["Replacements and rest", "补充兵员和休整"],
         from: 853,
         to: 853,
         learned: [
-          ["A step restores a reduced army or rests a tired full-strength unit.", "一级补充兵员补满一个减员集团军，或让一支疲劳的满编部队休整。"],
-          ["Either way its fatigue goes to 0.", "两样都让疲劳清零。"],
+          ["A step restores a reduced unit, or rests a tired full-strength one.", "1 级补回减员部队，或让疲劳的满编部队休整。"],
+          ["Either way its fatigue goes to 0; a unit cut off can have neither.", "两样都让疲劳清零；被切断的部队不能补、不能休整。"],
         ],
         kb: "12.3",
         steps: [
-          {
-            do: ["Tick <b>Fatigue</b> in the layer bar (key F).", "勾上图层栏的<b>疲劳</b>（F 键）。"],
-            why: ["Every unit shows its fatigue points.", "每支部队会显示疲劳点数。"],
-            els: function () {
-              const e = document.getElementById("layer_fatigue");
-              return e ? [e.parentNode] : [];
-            },
-            done: function () {
-              return tutLayer("layer_fatigue");
-            },
-          },
+          tutReplacementStep("soviet"),
           {
             enter: function (c) {
-              c.base = tutReduced("soviet");
-            },
-            skip: function () {
-              return 0 === tutReduced("soviet");
-            },
-            do: ["Click a <b>lit reduced army</b> to restore it.", "点一个亮着的<b>减员集团军</b>，把它补成满编。"],
-            why: ["Restored, its fatigue also goes to 0.", "补满的同时疲劳清零。"],
-            rings: function () {
-              return tutUnitsOf("soviet")
-                .filter(function (u) {
-                  return "reduced" === u.strength && isInCommunication(grid.get(u.position), "soviet");
-                })
-                .sort(function (a, b) {
-                  return (b.fatigue || 0) - (a.fatigue || 0);
-                })
-                .slice(0, 2)
-                .map(tutHexOf);
-            },
-            done: function (c) {
-              return tutReduced("soviet") < c.base;
-            },
-          },
-          {
-            enter: function (c) {
-              c.tired = tutTiredFull();
+              c.unit = tutRestCandidate("soviet");
+              c.f = c.unit ? c.unit.fatigue || 0 : 0;
             },
             skip: function (c) {
-              return !c.tired.length;
+              return !c.unit || !tutStageCount();
             },
-            do: ["Click an <b>orange</b> full-strength unit to rest it.", "点一个<b>橙色</b>的满编部队，让它休整。"],
-            why: ["Rest clears all its fatigue.", "休整清除它的全部疲劳。"],
+            do: function (c) {
+              return [
+                "Click the <b>" + tutName(c.unit) + "</b> (orange) to rest it: fatigue " + c.f + " → 0.",
+                "点<b>" + tutName(c.unit) + "</b>（橙色）休整：疲劳 " + c.f + " → 0。",
+              ];
+            },
+            why: function (c) {
+              return c.f >= 8
+                ? ["At 8 or more it attacks at half strength, and on a DE or DRL one exhausted attacker loses a step: rest the armies that will attack.", "疲劳 8 点以上进攻减半，打出 DE、DRL 时疲惫部队里还有一支要损失 1 级：主攻部队先休整。"]
+                : ["Each battle adds 1 fatigue: a few more fights take it to 8, exhausted, attacking at half strength. Rest the armies that will lead the attack.", "每打一仗疲劳 +1：再打几仗就到 8 点疲惫，进攻减半。主攻部队先休整。"];
+            },
             rings: function (c) {
-              return c.tired
-                .map(function (t) {
-                  return tutUnit(t.id);
-                })
-                .filter(function (u) {
-                  return u && tutOn(u) && (u.fatigue || 0) > 0;
-                })
-                .sort(function (a, b) {
-                  return (b.fatigue || 0) - (a.fatigue || 0);
-                })
-                .slice(0, 1)
-                .map(tutHexOf);
+              return c.unit && tutOn(c.unit) ? [tutHexOf(c.unit)] : [];
             },
             done: function (c) {
-              return c.tired.some(function (u) {
-                return 0 === (tutUnit(u.id).fatigue || 0);
-              });
+              const u = c.unit && tutUnit(c.unit.id);
+              return !u || 0 === (u.fatigue || 0);
             },
           },
           {
-            do: ["Spend the <b>other steps</b> yourself.", "<b>剩下的</b>补充兵员自己分。"],
-            why: ["Steps not spent are lost.", "没用完的作废。"],
-            els: tutArrows,
+            do: function () {
+              return tutGoDo("replacement", ["Assign the other steps as you see fit.", "剩下的补充兵员自行分配。"]);
+            },
+            why: function () {
+              return tutGoArrow("replacement")
+                ? ["Rail movement comes next.", "接下来是铁路机动。"]
+                : ["When they are spent, press the arrow; to stop early, tick “No more replacement needed” first. Unused steps are lost.", "用完就按箭头；不想用了，先勾“不再补充”再按箭头，没用完的作废。"];
+            },
+            els: function () {
+              return tutGoEls("replacement");
+            },
           },
         ],
       },
@@ -890,46 +1001,58 @@ const TUTORIALS = {
         from: 854,
         to: 854,
         learned: [
-          ["Only units on a rail line move, along the line.", "只有在铁路上的部队能沿铁路机动。"],
-          ["Use it to bring armies to the attack.", "用它把集团军运到突击方向上。"],
+          ["Only units on a rail line at the start of the phase move, along the line.", "只有阶段开始时在铁路上的部队能铁路机动。"],
+          ["It comes before combat: bring the armies up to the attack.", "它在战斗之前：用它把集团军输送到突击方向。"],
         ],
         kb: "5.4",
         steps: [
           {
             enter: function (c) {
-              c.base = hasMoved.length;
+              c.all = tutOnRail();
+              c.best = c.all.filter(function (u) {
+                return tutTowardEnemy(tutRailDestinations(u), "soviet", 1).some(function (h) {
+                  return tutNextToEnemy(h, "soviet");
+                });
+              });
             },
-            do: ["Click a unit <b>on a railway</b>.", "点一支<b>在铁路上</b>的部队。"],
-            why: ["Only these move now, along the line: 1 MP a hex, up to its movement.", "现在只有它们能动：沿铁路每格 1 点移动力，最多走满移动力。"],
-            rings: function () {
-              return tutOnRail().slice(0, 2).map(tutHexOf);
+            skip: function (c) {
+              return !c.all.length;
+            },
+            do: ["<b>Rail movement</b>: click a unit on a railway in a red ring.", "<b>铁路机动</b>：点红圈里在铁路上的部队。"],
+            why: ["The panel calls it the special movement phase: only units on a railway at its start move.", "面板上叫“特殊移动阶段”：只有阶段开始时在铁路上的部队能动。"],
+            rings: function (c) {
+              return (c.best.length ? c.best : c.all)
+                .filter(function (u) {
+                  return !tutMoved(u);
+                })
+                .slice(0, 2)
+                .map(tutHexOf);
             },
             gate: !0,
-            gateHexes: function () {
-              return tutOnRail().map(tutHexOf);
+            gateHexes: function (c) {
+              return c.all.map(tutHexOf);
             },
+            wrong: ["Only the units on a railway move now: click one in a red ring.", "现在只有铁路上的部队能动：点红圈里的一支。"],
             done: function () {
               return !!hexSelected;
-            },
-            skip: function () {
-              return !tutOnRail().length;
             },
           },
           {
             enter: function (c) {
               c.base = hasMoved.length;
             },
-            do: ["Click a <b>lit hex</b> to move it.", "点一个<b>亮格</b>，把它运过去。"],
-            why: ["Bring it towards the attack.", "运到突击方向上。"],
+            do: ["Click a lit hex in a red ring to bring it up to the Germans.", "点红圈里的亮格，输送到德军当面。"],
+            why: ["1 MP a hex along the line, up to its movement; it stops on entering an enemy zone of control.", "沿铁路每格 1 点移动力，最多走满移动力；进入敌方控制区就停。"],
             rings: function () {
-              return tutTowardEnemy(available, "soviet", 2);
+              const a = tutAvailable(),
+                n = a.filter(function (h) {
+                  return tutNextToEnemy(h, "soviet");
+                });
+              return n.length ? n.slice(0, 2) : tutTowardEnemy(a, "soviet", 2);
             },
             gate: !0,
-            gateHexes: function () {
-              return available.map(function (h) {
-                return { x: h.x, y: h.y };
-              });
-            },
+            gateHexes: tutAvailable,
+            wrong: ["Not a lit hex: it cannot get there by rail.", "这一格不在亮格里：沿铁路到不了。"],
             done: function (c) {
               return hasMoved.length > c.base;
             },
@@ -938,10 +1061,12 @@ const TUTORIALS = {
             },
           },
           {
-            do: ["Move the others or not; then go on to combat.", "其他部队调不调都行；然后进入战斗阶段。"],
-            why: ["Tick the box in the panel, then press the arrow.", "先勾面板里的选项，再按箭头。"],
+            do: function () {
+              return tutGoDo("special", ["Move the others by rail or not; then tick <b>No more special movement needed</b>.", "其余部队输送与否自行决定；完毕勾<b>不再进行特殊移动</b>。"]);
+            },
+            why: ["Combat comes next: units brought up to the Germans can attack this turn.", "先输送，下一阶段才战斗：运到德军跟前的部队本回合就能进攻。"],
             els: function () {
-              return tutEls(tutShown("next_step_special_movement") ? "#next_step_special_movement" : "#skip_special_movement");
+              return tutGoEls("special");
             },
           },
         ],
@@ -949,12 +1074,13 @@ const TUTORIALS = {
       tutAnnounceLesson(!0),
       tutResolveLesson(856),
       {
-        title: ["Cavalry", "骑兵"],
+        title: ["The cavalry raid and the towns", "骑兵穿插和收复城市"],
         from: 857,
         to: 857,
         learned: [
-          ["Guards cavalry passes one enemy zone of control.", "近卫骑兵能穿过一个敌方控制区格。"],
-          ["It stops in the second one.", "进入第二个才停。"],
+          ["Cavalry passes one enemy zone of control hex more.", "骑兵能多穿过一个控制区格。"],
+          ["Behind the enemy it cuts his line of communication.", "插到敌后切断交通线。"],
+          ["Entering a town the enemy holds retakes it.", "开进敌占城市就收复它。"],
         ],
         kb: "5.6",
         steps: [
@@ -971,7 +1097,10 @@ const TUTORIALS = {
             do: function (c) {
               return ["Click the <b>" + tutName(c.unit) + "</b>.", "点<b>" + tutName(c.unit) + "</b>。"];
             },
-            why: ["It may pass one German zone of control; it stops in the second.", "骑兵能穿过一个德军控制区格，进入第二个才停。"],
+            why: [
+              "Cavalry may pass one German <b>zone of control</b> hex (the 6 hexes round an enemy unit) and stops in the second: it reaches farther than infantry.",
+              "骑兵能穿过一个德军<b>控制区</b>格（敌军周围 6 格），到第二个才停：亮格比步兵多。",
+            ],
             rings: function (c) {
               return [tutHexOf(c.unit)];
             },
@@ -984,21 +1113,31 @@ const TUTORIALS = {
             enter: function (c) {
               c.unit = tutUnit(tutMem().mover);
             },
-            do: ["Click a <b>lit hex</b> behind the Germans.", "点一个德军<b>背后的亮格</b>。"],
-            why: ["Cut their roads back to the west.", "切断他们往西的退路。"],
-            rings: function () {
-              const a = available.map(function (h) {
-                  return { x: h.x, y: h.y };
-                }),
-                b = tutBehind(a, "soviet");
+            do: function (c) {
+              return c.town
+                ? ["Click <b>" + c.town[0] + "</b> in the red ring: the cavalry rides in and retakes it.", "点红圈里的<b>" + c.town[1] + "</b>：骑兵开进就收复它。"]
+                : ["Click a lit hex in a red ring: get <b>behind</b> the Germans.", "点红圈里的亮格：插到德军<b>侧后</b>。"];
+            },
+            why: function (c) {
+              return c.town
+                ? ["Every town retaken counts in the points.", "每收复一座城都算点数。"]
+                : ["It cuts their <b>line of communication</b> (the supply line to their western map edge): from their next turn they gain 3 fatigue a turn.", "切断德军<b>交通线</b>（到德方地图西缘的补给线）：从德方下个回合起每回合疲劳 +3。"];
+            },
+            rings: function (c) {
+              const a = tutAvailable(),
+                t = tutTownsIn(a, "german");
+              if (t.length) {
+                const h = grid.get(t[0]);
+                c.town = [CITY_NAMES[h.x + "," + h.y] || "the town", tutCityZh(h)];
+                return [t[0]];
+              }
+              c.town = null;
+              const b = tutBehind(a, "soviet");
               return tutDeepest(b.length ? b : a, "soviet", 3);
             },
             gate: !0,
-            gateHexes: function () {
-              return available.map(function (h) {
-                return { x: h.x, y: h.y };
-              });
-            },
+            gateHexes: tutAvailable,
+            wrong: ["Not a lit hex: it cannot get there.", "这一格不在亮格里：它走不到。"],
             done: function (c) {
               return !!c.unit && tutMoved(c.unit);
             },
@@ -1007,85 +1146,380 @@ const TUTORIALS = {
             },
           },
           {
-            do: ["Move the others yourself. Then tick <b>No more movement required</b> and press the arrow.", "其他部队自己走。走完勾<b>不再移动</b>，再按箭头。"],
-            why: ["The German turn 9 comes next.", "接下来是德方第 9 回合。"],
+            do: function (c) {
+              return tutGoArrow("movement")
+                ? tutGoDo("movement")
+                : c.cities && c.cities.length
+                  ? ["Move the others as you see fit: <b>entering a town the Germans hold retakes it</b>.", "其余部队自行调动：<b>开进德军占领的城市就收复它</b>。"]
+                  : ["Move the others as you see fit: close in on the towns the Germans hold, to retake them next turn.", "其余部队自行调动：向德军占领的城市推进，下回合收复。"];
+            },
+            why: function () {
+              return tutGoArrow("movement")
+                ? ["The German turn 9 comes next.", "接下来是德方第 9 回合。"]
+                : ["Then tick “No more movement required” and press the arrow; Undo starts the phase again.", "调动完毕勾“不再移动”，再按箭头；调错了按“撤销”重来。"];
+            },
+            rings: function (c) {
+              return (c.cities = tutReachableCities("soviet", 3, c));
+            },
             els: function () {
-              return tutEls(tutShown("next_step_movement") ? "#next_step_movement" : "#skip_movement");
+              return tutGoEls("movement");
             },
           },
         ],
       },
       {
-        title: ["Turn 9", "第 9 回合"],
+        title: ["Turn 9 and the raids", "第 9 回合和伏击"],
         noReplay: !0,
         from: 900,
         to: 99998,
-        learned: [["The result comes when turn 9 ends.", "第 9 回合结束就结算胜负。"]],
-        kb: "14.3",
+        learned: [
+          ["A raid adds 2 fatigue per strength point, at once.", "伏击：游击队力量 × 2 点疲劳，当场生效。"],
+          ["A broken German defends at half strength and cannot stand fast.", "崩溃的德军防守减半，也不能死守城市。"],
+        ],
+        kb: "9.5.4",
         steps: [
           {
             watch: !0,
             at: [900, 949],
-            do: ["The computer plays the <b>German turn</b>. Watch.", "电脑替德军走<b>德方回合</b>。你看着就行。"],
-            why: ["When an arrow appears in the panel, press it to go on.", "面板出现箭头按钮时，点它往下走。"],
+            do: ["<b>The German turn 9</b>: the computer commands; you only press the arrow.", "<b>德方第 9 回合</b>：电脑指挥德军，你只需按面板上的箭头。"],
+            why: ["Germans cut off now gain fatigue, and more of them break.", "被切断的德军这时开始加疲劳，更多德军会崩溃。"],
             els: tutArrows,
             done: function () {
               return !1;
             },
           },
           {
-            at: [950, 99998],
-            do: ["Click the <b>turn bar</b> at the top.", "点上方的<b>回合栏</b>。"],
-            why: ["It shows the towns each side holds and their points.", "它列出双方各占哪些城市、多少点。"],
-            els: function () {
-              return tutEls("#turn_info");
+            at: [952, 952],
+            when: function () {
+              return tutStage("partisans") || tutStage("ski");
+            },
+            do: ["Place this turn's new band: click a lit forest hex.", "放下本回合的新游击队：点一个亮着的森林格。"],
+            why: ["Near the Germans, so that it can raid next turn.", "放在德军附近，下回合就能伏击。"],
+            rings: function (c) {
+              return c.lit || (c.lit = tutRaidSpots(tutLit()).slice(0, 1));
             },
             done: function () {
-              return tutShown("turn_report");
+              return !tutStage("partisans") && !tutStage("ski");
             },
           },
-          {
-            at: [950, 99998],
-            ack: !0,
-            // the grade: as many Russian points as in 1941 at the end of the scenario is the historical result, more a victory
-            do: function () {
-              const n = tutHistoricalPoints();
-              return ["Hold <b>" + n + " points</b> and you equal history; every town you retake on top is a victory.", "守住 <b>" + n + " 点</b>就和史实持平；在这之外每收复一座城，就是红军的胜利。"];
+        ]
+          .concat(tutBandSteps(!0))
+          .concat([
+            {
+              at: [952, 952],
+              when: function () {
+                return tutStage("actions");
+              },
+              do: ["Give the other bands their orders, then press <b>To Standard Replacement Phase</b>.", "其余游击队自行下令，然后按<b>进入常规补充阶段</b>。"],
+              why: ["Each band acts once a turn.", "每支游击队每回合行动一次。"],
+              els: function () {
+                return tutEls("#next_step_reinforcement");
+              },
             },
-            why: tutPointsText,
-            els: function () {
-              return tutEls("#turn_info");
+            {
+              at: [952, 99998],
+              do: ["Click the <b>turn bar</b> at the top to check the points.", "点上方的<b>回合栏</b>，核对双方点数。"],
+              why: function () {
+                const n = tutHistoricalPoints();
+                return ["Your aim: hold " + n + " points; every town retaken beyond it is a victory.", "目标：守住 " + n + " 点；每多收复一座城就是胜利。"];
+              },
+              els: function () {
+                return tutEls("#turn_info");
+              },
+              done: function () {
+                return tutShown("turn_report");
+              },
             },
-          },
-          {
-            at: [950, 99998],
-            do: ["Play your turn 9 <b>yourself</b>.", "第 9 回合<b>自己</b>打。"],
-            why: ["The result comes when it ends.", "打完就结算胜负。"],
-            els: tutArrows,
-            done: function () {
-              return !1;
+            {
+              at: [952, 99998],
+              skip: function () {
+                return !tutStandFast();
+              },
+              ack: !0,
+              do: [
+                "<b>Stand fast</b>: from turn 9 a full-strength German garrison does not retreat on a DR; it loses a step instead.",
+                "<b>死守令</b>：从第 9 回合起，城里的满编德军遇 DR 不撤，改为损失 1 级。",
+              ],
+              why: ["To clear a town you need a DRL, DE or EX, or a reduced or broken garrison.", "要逐出守军：打出 DRL、DE、EX，或先把它打成减员、推到 12 点崩溃。"],
             },
-          },
-        ],
+            {
+              at: [952, 99998],
+              do: function () {
+                const u = tutUnit(tutMem().raided),
+                  broken = u && tutOn(u) && fatigueLevel(u) >= 3;
+                return broken
+                  ? ["Command turn 9 yourself: first the broken <b>" + tutName(u) + "</b>, then retake the towns.", "第 9 回合自行指挥：先打崩溃的<b>" + tutName(u) + "</b>，再收复城市。"]
+                  : ["Command turn 9 yourself: the most tired Germans first, then retake the towns.", "第 9 回合自行指挥：先打疲劳最高的德军，再收复城市。"];
+              },
+              why: ["The result comes when it ends.", "打完就结算胜负。"],
+              rings: function () {
+                const u = tutUnit(tutMem().raided);
+                return u && tutOn(u) && fatigueLevel(u) >= 3 ? [tutHexOf(u)] : [];
+              },
+              els: tutArrows,
+              done: function () {
+                return !1;
+              },
+            },
+          ]),
       },
     ],
     end: [
-      ["You have learned the winter rules: ski battalions, partisans, replacements, rail, fatigue and cavalry.", "你学会了冬季的打法：滑雪营、游击队、补充兵员、铁路机动、疲劳和骑兵。"],
+      ["You have learned ski battalions, partisan raids, replacements and rest, rail movement, attacking broken enemies, cavalry raids and retaking towns.", "你学会了：滑雪营、游击队伏击、补充和休整、铁路机动、打崩溃之敌、骑兵穿插、收复城市。"],
       ["Next: the whole battle, from 2 October to 15 December.", "下一步：完整会战，从 10 月 2 日打到 12 月 15 日。"],
     ],
   },
 };
+// ---- steps used more than once
+// set-up: the next corps (the motorised corps come first in the order of the units) into its panzer group's sector
+function tutPlaceStep(first) {
+  return {
+    enter: function (c) {
+      c.base = tutPlaced();
+      c.unit = tutNextToPlace();
+      c.group = tutGroupOf(c.unit);
+    },
+    skip: function (c) {
+      return !c.unit;
+    },
+    do: function (c) {
+      const n = tutName(c.unit),
+        g = c.group;
+      return first || !g
+        ? ["Click a black cross in a red ring to set up the <b>" + n + "</b>.", "点红圈里的黑十字，放下<b>" + n + "</b>。"]
+        : ["Now the <b>" + n + "</b>: in the " + g.wing[0] + " red ring.", "再放<b>" + n + "</b>：" + g.wing[1] + "红圈里。"];
+    },
+    why: function (c) {
+      const g = c.group;
+      return g
+        ? first
+          ? ["It belongs to " + g.group[0] + ": the order sends it in on the " + g.wing[0] + " wing, from " + g.from[0] + ".", "它属" + g.group[1] + "：按命令从" + g.wing[1] + g.from[1] + "方向突击。"]
+          : ["It belongs to " + g.group[0] + ", attacking from " + g.from[0] + ".", "它属" + g.group[1] + "，从" + g.from[1] + "方向突击。"]
+        : ["The motorised corps go where they can attack at once.", "摩托化军放在接敌的黑十字上。"];
+    },
+    rings: function (c) {
+      return tutGroupCrosses(c.group, 3);
+    },
+    els: function () {
+      return tutEls("#canvas_step_0");
+    },
+    gate: !0,
+    wrong: function (c) {
+      const n = tutName(c.unit),
+        g = c.group;
+      return g
+        ? ["The " + n + " goes into the " + g.wing[0] + " red ring.", n + "要放在" + g.wing[1] + "红圈里。"]
+        : ["Set it up on a cross in a red ring.", "放在红圈里的黑十字上。"];
+    },
+    done: function (c) {
+      return tutPlaced() > c.base;
+    },
+  };
+}
+// the replacement step of a side: restore a reduced unit (in supply, next to the enemy, the most tired first), or, when
+// none is reduced, rest a tired full-strength one
+function tutReplacementStep(army) {
+  const german = "german" === army;
+  return {
+    at: german ? [203, 203] : [853, 853],
+    enter: function (c) {
+      c.n = tutStageCount();
+      const r = tutUnitsOf(army)
+        .filter(function (u) {
+          return "reduced" === u.strength && isInCommunication(grid.get(u.position), army);
+        })
+        .sort(function (a, b) {
+          return tutNextToEnemy(tutHexOf(b), army) - tutNextToEnemy(tutHexOf(a), army) || (b.fatigue || 0) - (a.fatigue || 0);
+        });
+      c.unit = r[0] || null;
+      c.rest = !c.unit && german ? tutRestCandidate(army) : null;
+      c.base = tutReduced(army);
+      c.f = c.rest ? c.rest.fatigue || 0 : 0;
+    },
+    skip: function (c) {
+      return !c.n || (!c.unit && !c.rest);
+    },
+    do: function (c) {
+      const n = c.n,
+        head = german ? "" : "You have " + n + " replacement step" + (n > 1 ? "s" : "") + ". ",
+        headZh = german ? "" : "本回合 <b>" + n + " 级</b>补充兵员。";
+      return c.unit
+        ? [head + "Click the <b>" + tutName(c.unit) + "</b> to bring it back to full strength.", headZh + "点<b>" + tutName(c.unit) + "</b>补回满编。"]
+        : ["Click the <b>" + tutName(c.rest) + "</b> (orange) to rest it: fatigue " + c.f + " → 0.", "点<b>" + tutName(c.rest) + "</b>（橙色）休整：疲劳 " + c.f + " → 0。"];
+    },
+    why: function (c) {
+      return c.unit
+        ? german
+          ? ["The Germans get 1 step a turn: it turns a reduced unit back to its front, and its fatigue goes to 0.", "德军每回合只有 1 级补充兵员：把减员部队翻回正面（满编），疲劳同时清零。"]
+          : ["The front of a counter is full strength, the back reduced; one step turns it back and clears its fatigue.", "算子正面是满编、背面是减员；1 级补充兵员把它翻回正面，疲劳同时清零。"]
+        : ["No corps is reduced: a step can also rest a tired full-strength unit.", "这回合没有减员的军：1 级补充兵员也可以让疲劳的满编部队休整。"];
+    },
+    rings: function (c) {
+      const u = c.unit || c.rest;
+      return u && tutOn(u) ? [tutHexOf(u)] : [];
+    },
+    done: function (c) {
+      if (c.unit) return tutReduced(army) < c.base;
+      const u = c.rest && tutUnit(c.rest.id);
+      return !u || 0 === (u.fatigue || 0);
+    },
+  };
+}
+// the orders of a partisan band: in turn 8 the bands far behind the lines (recruit, or move closer), in turn 9 the
+// bands placed in turn 8 (raid, and push a German unit to breaking point)
+function tutBandSteps(raid) {
+  const at = raid ? [952, 952] : [852, 852],
+    when = function () {
+      return tutStage("actions");
+    },
+    LABEL = {
+      raid: ["Raid", "伏击"],
+      recruit: ["Recruit", "扩编"],
+      move: ["Move", "转移"],
+      sabotage: ["Sabotage rail", "破坏铁路"],
+      guide: ["Guide the army", "为大军带路"],
+    };
+  return [
+    // turn 9: a band that can reach a German unit, if the band acting first cannot
+    raid && {
+      at: at,
+      when: when,
+      enter: function (c) {
+        const a = tutActingBand();
+        c.band = a && !tutCanRaid(a) ? tutRaidBands()[0] || null : null;
+      },
+      skip: function (c) {
+        return !c.band;
+      },
+      do: ["Click the band in the red ring: it can raid.", "点红圈里的游击队：它能伏击。"],
+      why: ["The band you placed last turn is within 2 hexes of the Germans.", "上回合放下的游击队离德军不到 2 格。"],
+      rings: function (c) {
+        return [{ x: c.band.x, y: c.band.y }];
+      },
+      gate: !0,
+      done: function (c) {
+        return tutSame(tutActingBand(), c.band) || !!c.band.acted;
+      },
+    },
+    {
+      at: at,
+      when: when,
+      enter: function (c) {
+        c.band = tutActingBand();
+        c.act = (raid ? ["raid"] : ["raid", "recruit", "move", "sabotage", "guide"]).find(function (id) {
+          const b = tutActionButton(id);
+          return b && !b.classList.contains("disabled");
+        });
+        c.base = tutActed();
+        tutMem().act = c.act;
+      },
+      skip: function (c) {
+        return !c.act || !c.band;
+      },
+      do: function (c) {
+        const l = LABEL[c.act];
+        return c.act === (raid ? "raid" : "")
+          ? ["The band you placed last turn (blue ring): press <b>Raid</b>.", "上回合放下的游击队（蓝圈）：按<b>伏击</b>。"]
+          : {
+              raid: ["The band in the blue ring acts first: press <b>Raid</b>.", "蓝圈里这支游击队先行动：按<b>伏击</b>。"],
+              recruit: ["The band in the blue ring is too far from the Germans to raid: press <b>Recruit</b>.", "蓝圈里这支游击队离德军太远，伏击不到：按<b>扩编</b>。"],
+              move: ["The band in the blue ring is too far to raid: press <b>Move</b> to slip closer.", "蓝圈里这支游击队离德军太远：按<b>转移</b>，向德军靠近。"],
+              sabotage: ["Press <b>" + l[0] + "</b>.", "按<b>" + l[1] + "</b>。"],
+              guide: ["Press <b>" + l[0] + "</b>.", "按<b>" + l[1] + "</b>。"],
+            }[c.act];
+      },
+      why: function (c) {
+        const s = c.band ? c.band.strength || 1 : 1;
+        return {
+          raid: ["Strength " + s + ": the German unit it hits gains " + 2 * s + " fatigue at once and cannot recover next turn.", "力量 " + s + "：被伏击的德军当场疲劳 +" + 2 * s + "，下回合也不能恢复。"],
+          recruit: ["Strength " + s + " → " + (s + 1) + "; a raid adds 2 fatigue per strength point.", "力量 " + s + " → " + (s + 1) + "；伏击的威力是力量 × 2 点疲劳。"],
+          move: ["Through the forests to an empty forest hex within 2 hexes.", "穿过森林，移到 2 格内的空森林格。"],
+          sabotage: ["German units within 2 hexes of the cut gain 1 fatigue at the start of each of their next two turns, and cannot recover.", "炸点 2 格内的德军，之后两个德军回合开始时疲劳 +1、不能恢复。"],
+          guide: ["This turn, attacks on the Germans in or next to the band's hex shift one column right.", "本回合进攻这支游击队所在格及相邻格的德军，兵力比右移一栏。"],
+        }[c.act];
+      },
+      blueRings: function (c) {
+        return c.band ? [{ x: c.band.x, y: c.band.y }] : [];
+      },
+      els: function (c) {
+        return tutEls(tutActionButton(c.act));
+      },
+      done: function (c) {
+        const b = tutActionButton(c.act);
+        return (!!b && b.classList.contains("chosen")) || tutActed() > c.base;
+      },
+    },
+    {
+      at: at,
+      when: when,
+      enter: function (c) {
+        c.base = tutActed();
+      },
+      skip: function () {
+        const a = tutMem().act;
+        return !a || "recruit" === a || "guide" === a;
+      },
+      do: function (c) {
+        const a = tutMem().act;
+        if ("raid" === a) {
+          const t = tutRaidTarget(c);
+          return t && t.to >= FATIGUE.max
+            ? ["Click the <b>" + tutName(t.u) + "</b>: raided, its fatigue goes " + t.from + " → <b>" + FATIGUE.max + ", broken</b>.", "点<b>" + tutName(t.u) + "</b>：伏击后疲劳 " + t.from + " → <b>" + FATIGUE.max + "，崩溃</b>。"]
+            : t
+              ? ["Click the <b>" + tutName(t.u) + "</b>: the most tired (" + t.from + " → " + t.to + ").", "点<b>" + tutName(t.u) + "</b>：它疲劳最高（" + t.from + " → " + t.to + "）。"]
+              : ["Click a lit target.", "点一个亮着的目标。"];
+        }
+        return "move" === a ? ["Click the lit forest hex in the red ring.", "点红圈里的亮着的森林格。"] : ["Click the railway hex in the red ring.", "点红圈里的铁路格。"];
+      },
+      why: function (c) {
+        const a = tutMem().act,
+          t = "raid" === a ? tutRaidTarget(c) : null;
+        return "raid" === a
+          ? t && t.to >= FATIGUE.max
+            ? ["A broken unit defends at half strength, turns a DR into a DRL and cannot stand fast in a town: attack it this turn.", "崩溃的德军防守减半、DR 改为 DRL，也不能死守城市：这回合就打它。"]
+            : ["One point more and it breaks: no attack, half strength in defence.", "疲劳到 12 点就崩溃：不能进攻、防守减半。"]
+          : "move" === a
+            ? ["Closer to the Germans, it can raid them later.", "靠近德军，以后才能伏击。"]
+            : ["The stretch with the most Germans within 2 hexes.", "挑周围 2 格内德军最多的一段。"];
+      },
+      rings: function (c) {
+        const a = tutMem().act;
+        if ("raid" === a) {
+          const t = tutRaidTarget(c);
+          return t ? [tutHexOf(t.u)] : tutLit().slice(0, 2);
+        }
+        const lit = tutLit().filter(function (h) {
+          return !partisans.some(function (b) {
+            return tutSame(b, h);
+          });
+        });
+        return "move" === a ? tutRaidSpots(lit).slice(0, 1) : tutRailSpots(lit).slice(0, 1);
+      },
+      done: function (c) {
+        const r = tutActed() > c.base || !tutStage("actions");
+        if (r && "raid" === tutMem().act && c.target) tutMem().raided = c.target.u.id;
+        return r;
+      },
+    },
+  ].filter(Boolean);
+}
 // ---- the two lessons on combat, the same for both sides
 function tutAnnounceLesson(soviet) {
   return {
     title: ["Announcing the battles", "宣布战斗"],
     from: soviet ? 855 : 105,
     to: soviet ? 855 : 105,
-    learned: [
-      ["Click an enemy unit: your units next to it join in.", "点敌军，相邻的己方部队自动编入。"],
-      ["Odds: attack ÷ defence, rounded down, at most 6:1.", "兵力比：进攻力 ÷ 防守力，向下取整，最高 6:1。"],
-      ["Defender in forest, in a major city or (Russian) in a fortified line, or every attacker across a river: one column left.", "守方在森林、大城市或（苏军）筑垒地带里，或全部隔河进攻：左移一栏。"],
-    ],
+    learned: soviet
+      ? [
+          ["Click an enemy unit: your units next to it join in; what goes beyond 6:1 can fight elsewhere.", "点敌军，相邻我军自动编入；6:1 以外的兵力留给别的战斗。"],
+          ["Odds: attack ÷ defence, rounded down, at most 6:1; below 1:1 no attack.", "兵力比：进攻力 ÷ 防守力，向下取整，最高 6:1，不到 1:1 不能宣布。"],
+          ["Exhaustion weakens the attack only; a broken unit defends at half strength.", "疲惫只削弱进攻；崩溃才削弱防守。"],
+        ]
+      : [
+          ["Click an enemy unit: your units next to it join in; what goes beyond 6:1 can fight elsewhere.", "点敌军，相邻我军自动编入；6:1 以外的兵力留给别的战斗。"],
+          ["Odds: attack ÷ defence, rounded down, at most 6:1; below 1:1 no attack.", "兵力比：进攻力 ÷ 防守力，向下取整，最高 6:1，不到 1:1 不能宣布。"],
+          ["Defender in forest, in a major city or (Russian) in a fortified line, or every attacker across a river: one column left each.", "守方在森林、大城市、（苏军）筑垒地带里，或全部隔河进攻：各左移一栏。"],
+        ],
     kb: "6.2",
     steps: [
       {
@@ -1099,13 +1533,9 @@ function tutAnnounceLesson(soviet) {
           return !c.def;
         },
         do: function (c) {
-          return ["Click the <b>" + tutName(c.def) + "</b>.", "点<b>" + tutName(c.def) + "</b>。"];
+          return ["Click the <b>" + tutName(c.def) + "</b>: against it you get the best odds on the front.", "点<b>" + tutName(c.def) + "</b>：对它能打出全线最高的兵力比。"];
         },
-        why: function (c) {
-          return soviet && (c.def.fatigue || 0) >= 8
-            ? ["It is " + fatigueLevelName(c.def.fatigue) + ": fatigue " + c.def.fatigue + ".", "它已经" + fatigueLevelName(c.def.fatigue) + "：疲劳 " + c.def.fatigue + " 点。"]
-            : ["Your units next to it that can attack join in by themselves.", "相邻、能进攻的己方部队会自动编入。"];
-        },
+        why: ["Click an enemy unit: your units next to it that can attack join in (blue rings).", "点敌军，相邻、能进攻的我军各部自动编入（蓝圈）。"],
         rings: function (c) {
           return [tutHexOf(c.def)];
         },
@@ -1119,16 +1549,28 @@ function tutAnnounceLesson(soviet) {
         },
       },
       {
+        enter: function () {
+          const s = tutSpare(soviet);
+          tutMem().spare = s ? s.u.id : null;
+          tutMem().spareTired = !!s && s.tired;
+          tutMem().odds = battle ? battle.battleOdds : 0;
+        },
         ack: !0,
         skip: function () {
           return !battle;
         },
         do: function () {
           const a = Math.round(battle.attackingStrength * 10) / 10,
-            d = defenderStrengthOf(battle);
-          return ["Attack " + a + " against defence " + d + ": odds <b>" + battle.battleOdds + ":1</b>.", "进攻 " + a + " 对防守 " + d + "：兵力比 <b>" + battle.battleOdds + ":1</b>。"];
+            d = Math.round(defenderStrengthOf(battle) * 10) / 10,
+            n = battle.attackingUnits.length;
+          return [
+            n + " unit" + (n > 1 ? "s" : "") + " joined: odds <b>" + battle.battleOdds + ":1</b> (attack " + a + " against defence " + d + ").",
+            "编入 " + n + " 支：兵力比 <b>" + battle.battleOdds + ":1</b>（进攻 " + a + " 对防守 " + d + "）。",
+          ];
         },
-        why: ["Divided and rounded down, at most 6:1; a forest or a major city shifts it one column left.", "相除后向下取整，最高 6:1；守方在森林、大城市里，左移一栏。"],
+        why: function () {
+          return tutOddsWhy(soviet);
+        },
         els: function () {
           return tutEls(tutPendingCell("td.cell_odds"));
         },
@@ -1139,53 +1581,45 @@ function tutAnnounceLesson(soviet) {
           return battle ? [tutHexOf(battle.defendingUnit)] : [];
         },
       },
-      soviet && {
-        ack: !0,
-        skip: function () {
-          return !battle;
-        },
-        do: ["German fatigue <b>8 or more</b>: it attacks at half strength.", "德军疲劳 <b>8 点以上</b>：进攻只有一半兵力。"],
-        why: ["At 12 it is broken: no attack, and half strength in defence.", "到 12 点就崩溃：不能进攻，防守也减半。"],
-        els: function () {
-          const e = document.getElementById("layer_fatigue");
-          return e ? [e.parentNode] : [];
-        },
-        rings: function () {
-          return battle ? [tutHexOf(battle.defendingUnit)] : [];
-        },
-      },
       {
         enter: function (c) {
-          c.n = battle ? battle.attackingUnits.length : 0;
-          c.out = !1;
+          c.unit = tutUnit(tutMem().spare);
+          c.odds = tutMem().odds;
         },
         skip: function (c) {
-          return c.n < 2;
+          return !battle || !c.unit;
         },
         do: function (c) {
-          return c.out
-            ? ["Click it <b>again</b> to bring it back.", "<b>再点一次</b>，把它编回来。"]
-            : ["Click one of your <b>attacking units</b> to leave it out.", "点一个<b>编入的部队</b>，把它撤出。"];
+          const n = tutName(c.unit);
+          return tutMem().spareTired
+            ? ["Leave out the exhausted <b>" + n + "</b>: the odds stay " + c.odds + ":1.", "撤出疲惫的<b>" + n + "</b>：兵力比仍是 " + c.odds + ":1。"]
+            : ["The <b>" + n + "</b> is spare: click it out, the odds stay " + c.odds + ":1.", "<b>" + n + "</b>是多余的：点它撤出，兵力比仍是 " + c.odds + ":1。"];
         },
-        why: ["The odds change. Spare units can fight another battle.", "兵力比跟着变。多出来的部队可以打别的仗。"],
-        rings: function () {
-          const t = battle && tutTry(battle.defendingUnit);
-          return t ? t.atk.map(tutHexOf) : [];
+        why: function () {
+          return tutMem().spareTired
+            ? ["It attacks at half strength, and on a DE or DRL one exhausted attacker loses a step.", "它进攻只按一半算；打出 DE、DRL 时，疲惫部队里还有一支要损失 1 级。"]
+            : ["6:1 is the top; spare strength is wasted. Keep it for another battle.", "6:1 是顶，多出的兵力白费；把它留给下一场战斗。"];
+        },
+        rings: function (c) {
+          return c.unit && tutOn(c.unit) ? [tutHexOf(c.unit)] : [];
         },
         gate: !0,
-        gateHexes: function () {
-          const t = battle && tutTry(battle.defendingUnit);
-          return t ? t.atk.map(tutHexOf) : [];
+        wrong: function (c) {
+          return ["Leaving out another lowers the odds: click the " + tutName(c.unit) + " in the red ring.", "撤出别的会降低兵力比：点红圈里的" + tutName(c.unit) + "。"];
         },
         done: function (c) {
-          const n = battle ? battle.attackingUnits.length : 0;
-          n < c.n && (c.out = !0);
-          return c.out && n >= c.n;
+          return (
+            !battle ||
+            (!battle.attackingUnits.some(function (a) {
+              return a.id === c.unit.id;
+            }) &&
+              battle.battleOdds >= c.odds)
+          );
         },
       },
       {
-        do: ["Press <b>⊕</b> to add the battle to the list.", "按 <b>⊕</b>，把这场战斗加入列表。"],
-        why: ["Announce all the battles first; they are rolled afterwards.", "先宣布全部战斗，之后才逐场掷骰。"],
+        do: ["Press <b>⊕</b> to add the battle to this turn's list.", "按 <b>⊕</b>，把这场战斗列入本回合战斗。"],
+        why: ["Announce all the battles first; they are rolled one by one afterwards.", "先宣布本回合全部战斗，然后逐场掷骰结算。"],
         els: function () {
           const b = document.getElementById("add_battle_button");
           return b ? [b.parentNode] : [];
@@ -1200,19 +1634,31 @@ function tutAnnounceLesson(soviet) {
       {
         enter: function (c) {
           c.base = battles.length;
-          c.list = tutTargets();
+          const spare = tutUnit(tutMem().spare),
+            list = tutTargets();
+          // a target next to the unit kept back first
+          c.list = spare && tutOn(spare)
+            ? list.slice().sort(function (a, b) {
+                return tutNextTo(b.def, spare) - tutNextTo(a.def, spare);
+              })
+            : list;
+          c.spare = spare && tutOn(spare) && list.some(function (t) {
+            return tutNextTo(t.def, spare);
+          }) ? spare : null;
         },
         skip: function (c) {
           return !c.list.length;
         },
-        do: ["Announce <b>one more</b> battle yourself.", "自己再宣布<b>一场</b>。"],
+        do: ["Announce one more: click an enemy unit in a red ring.", "再宣布一场：点红圈里的一支敌军。"],
         why: function (c) {
           return soviet && tutForestTarget(c.list)
             ? ["A German corps in a forest: attack it with a ski army, and there is no shift.", "森林里的德军：用带滑雪营的集团军打，兵力比不左移。"]
-            : ["Pick a high odds battle: low odds often achieve nothing.", "挑兵力比高的打：兵力比低，常常没有结果。"];
+            : c.spare
+              ? ["The " + tutName(c.spare) + " you kept back can fight this one.", "刚撤出的" + tutName(c.spare) + "可以打这一场。"]
+              : ["Pick high odds: at 1:1 and 2:1 a third of the rolls do nothing.", "挑兵力比高的：1:1、2:1 时三分之一没有战果。"];
         },
         rings: function (c) {
-          return c.list.slice(0, 4).map(function (t) {
+          return c.list.slice(0, 3).map(function (t) {
             return tutHexOf(t.def);
           });
         },
@@ -1222,17 +1668,101 @@ function tutAnnounceLesson(soviet) {
       },
       {
         do: function () {
-          return tutShown("next_step_resolve_battles")
-            ? ["Press <b>To Battles Resolution</b>.", "按<b>进入战斗结算</b>。"]
-            : ["More battles, or tick <b>No more battle to announce</b>.", "还想打就接着宣布；打完勾<b>不再宣布战斗</b>。"];
+          return tutGoDo("announce", ["Announce more if you wish; then tick <b>No more battle to announce</b>.", "还想打就接着宣布；宣布完毕勾<b>不再宣布战斗</b>。"]);
         },
-        why: ["Then the dice decide, one battle after another.", "然后逐场掷骰。"],
+        why: function () {
+          return tutGoArrow("announce") ? ["The battles are then rolled one by one.", "然后逐场掷骰结算。"] : ["Each unit fights once a turn.", "每支部队每回合只参加一场战斗。"];
+        },
         els: function () {
-          return tutEls(tutShown("next_step_resolve_battles") ? "#next_step_resolve_battles" : "#skip_announce");
+          return tutGoEls("announce");
         },
       },
-    ].filter(Boolean),
+    ],
   };
+}
+// the second line of the odds: why they are what they are
+function tutOddsWhy(soviet) {
+  const def = battle.defendingUnit,
+    f = def.fatigue || 0,
+    lv = fatigueLevel(def),
+    mods = (battle.modifiers || []).slice(),
+    NAMES = { forest: ["in a forest", "在森林里"], fortification: ["in a fortified line", "在筑垒地带里"], major: ["in a major city", "在大城市里"], river: ["across a river from every attacker", "全部隔河进攻"] };
+  if (soviet && lv >= 3) return ["It is <b>broken</b>: it defends at half strength, and a DR becomes a DRL.", "它已<b>崩溃</b>：防守按一半算，DR 也改为 DRL。"];
+  if (soviet && lv >= 2)
+    return unitSupplyStatus(def) && !unitSupplyStatus(def).ok
+      ? ["Fatigue " + f + " and cut off: it defends in full; at the start of its turn it gains 3 more, and at 12 it breaks and defends at half.", "它疲劳 " + f + "、已被切断：防守照旧；德方回合开始时再 +3，到 12 就崩溃，防守减半。"]
+      : ["Fatigue " + f + ": it <b>defends in full</b>, only its attack is halved; it is weakened in defence only when broken at 12.", "它疲劳 " + f + "：<b>防守照旧</b>，只有进攻减半；到 12 点崩溃才削弱防守。"];
+  if (mods.length || battle.moscowDefence) {
+    const m = mods.filter(function (k) {
+        return NAMES[k];
+      }),
+      cols = mods.length + (battle.moscowDefence || 0);
+    return [
+      "The defender " + (m.length ? m.map((k) => NAMES[k][0]).join(" and ") : "holds Moscow") + ": " + cols + " column" + (cols > 1 ? "s" : "") + " <b>left</b> on the table.",
+      "守方" + (m.length ? m.map((k) => NAMES[k][1]).join("、") : "守莫斯科") + "：战果表<b>左移 " + cols + " 栏</b>。",
+    ];
+  }
+  if (!tutMem().spare && battle.attackingUnits.length > 1) {
+    const w = tutBestWithoutOne();
+    if (w < battle.battleOdds)
+      return [
+        "None can be spared: without any one of them the odds fall to " + w + ":1. To leave a unit out, click it.",
+        "每一支都不能少：撤出任何一支，兵力比就降到 " + w + ":1；不想让哪支参战，点它就撤出。",
+      ];
+  }
+  return ["Odds = attack ÷ defence, rounded down, at most 6:1; the higher, the better the result.", "兵力比 = 进攻力 ÷ 防守力，向下取整，最高 6:1；越高，战果越好。"];
+}
+// the odds of the battle being announced without one of its attackers
+function tutOddsOf(def, atk) {
+  if (!atk.length) return 0;
+  const keep = battle;
+  battle = { attackingUnits: atk, defendingUnit: def };
+  computeBattleOdds();
+  const r = battle.battleOdds || 0;
+  battle = keep;
+  return r;
+}
+function tutBestWithoutOne() {
+  const b = battle;
+  return Math.max.apply(
+    null,
+    [0].concat(
+      b.attackingUnits.map(function (u) {
+        return tutOddsOf(
+          b.defendingUnit,
+          b.attackingUnits.filter(function (a) {
+            return a.id !== u.id;
+          })
+        );
+      })
+    )
+  );
+}
+// an attacker the battle can do without: the odds stay as they are without it (an exhausted one first for the Russians,
+// else the strongest, to be used elsewhere)
+function tutSpare(soviet) {
+  const b = battle;
+  if (!b || b.attackingUnits.length < 2) return null;
+  const odds = b.battleOdds,
+    c = b.attackingUnits
+      .filter(function (u) {
+        return (
+          tutOddsOf(
+            b.defendingUnit,
+            b.attackingUnits.filter(function (a) {
+              return a.id !== u.id;
+            })
+          ) >= odds
+        );
+      })
+      .map(function (u) {
+        const v = tutUnit(u.id) || u;
+        return { u: v, tired: !!soviet && fatigueLevel(v) >= 2, s: "full" === v.strength ? v.combatFull : v.combatReduced };
+      })
+      .sort(function (a, b) {
+        return b.tired - a.tired || b.s - a.s;
+      });
+  return c[0] || null;
 }
 function tutResolveLesson(at) {
   return {
@@ -1240,32 +1770,28 @@ function tutResolveLesson(at) {
     from: at,
     to: at,
     learned: [
-      ["Column: the odds. Row: the die.", "战果表：列是兵力比，行是骰子点数。"],
-      ["You choose where the defender retreats, and who advances.", "守方退到哪一格、谁推进，由你来选。"],
+      ["The table: the column is the odds, the row the die.", "战果表：列是兵力比，行是骰点。"],
+      ["You choose where the defender retreats, and who advances.", "撤到哪一格、谁推进，由你来选。"],
+      ["Advancing costs no movement; into a town, it takes the town.", "推进不耗移动力，进城就占城。"],
     ],
     kb: "6.4",
     steps: [
       {
-        ack: !0,
-        skip: function () {
-          return !document.querySelector(".die_roll");
-        },
-        do: ["The <b>die</b> is rolled. Find your column and row.", "<b>骰子</b>已经掷了。找到你的那一栏、那一行。"],
-        why: ["Column: the odds. Row: the die. Where they meet is the result.", "列是兵力比，行是骰子点数，交叉处就是结果。"],
-        els: function () {
-          return tutEls(".die_roll", ".table_battle_odds");
-        },
-      },
-      {
         ctx: tutResolveContext,
         do: function () {
           return tutShown("next_step_combat")
-            ? ["All rolled. Press <b>To Movement Phase</b>.", "全部结算完。按<b>进入移动阶段</b>。"]
+            ? ["All rolled. Press <b>To Movement Phase</b>.", "全部结算完毕。按<b>进入移动阶段</b>。"]
             : tutNextBattle()
               ? ["Press <b>Next</b> for the next battle.", "按<b>下一场</b>，结算下一场战斗。"]
-              : ["The battles are rolled one after another.", "战斗逐场结算。"];
+              : ["Wait for this battle to finish.", "等这一场结算完。"];
         },
-        why: ["Each kind of result is explained the first time it comes.", "每种结果第一次出现时会解释。"],
+        why: function () {
+          return tutShown("next_step_combat")
+            ? "german" === TUTORIALS[tut.scen].side
+              ? ["Now drive through the gaps you opened.", "移动阶段：从打开的突破口向纵深发展。"]
+              : ["Then the movement: the pursuit.", "接下来是移动：追击。"]
+            : ["Battles are rolled in the order announced.", "战斗按宣布的先后逐场结算。"];
+        },
         els: function () {
           return tutShown("next_step_combat") ? tutEls("#next_step_combat") : tutNextBattle() ? [tutNextBattle()] : [];
         },
@@ -1273,41 +1799,118 @@ function tutResolveLesson(at) {
     ],
   };
 }
-// what the game asks for now in the resolution of a battle (each kind explained once in a game)
-// the result first, then what to do about it; each kind is explained once in a game
+// what the game asks for now in the resolution of a battle: the first battle (the die, the table and its result), the
+// result, then what to do about it; each kind is explained once in a game
 function tutResolveContext() {
   const act = document.querySelector(".table_battle div.battle_result_action"),
     t = act ? act.textContent : "",
     r = battleResult;
   if (!currentBattle || !r || !document.querySelector(".table_battle div.battle_result")) return [];
-  const atk = currentBattle.attackingUnits.filter(tutOn).map(tutHexOf),
-    out = [],
-    res = tutResultCard(r);
-  res && out.push(res);
-  /retreat|撤退到/i.test(t)
-    ? out.push({
-        key: "retreat",
-        do: ["Choose where the defender <b>retreats</b>: click a lit hex.", "选守方<b>退到哪一格</b>：点一个亮格。"],
-        why: ["Through your zone of control it loses one more step.", "退路穿过你的控制区，它还要再损失 1 级。"],
+  const german = "german" === TUTORIALS[tut.scen].side,
+    where = { x: initialDefendingUnitPosition.x, y: initialDefendingUnitPosition.y },
+    near = grid.get(where) ? [where] : [],
+    atk = currentBattle.attackingUnits
+      .filter(tutOn)
+      .sort(function (a, b) {
+        // who should advance: the motorised corps for the Germans, the cavalry and the ski armies for the Russians
+        const k = function (u) {
+          return german ? ("tank" === u.type ? 1 : 0) : "cavalry" === u.type || u.ski ? 1 : 0;
+        };
+        return k(b) - k(a);
       })
-    : /advance|推进/i.test(t)
-      ? !tutAdvanced() && out.push({
-          key: "advance",
-          do: ["<b>Advance</b>: click an attacking unit, or press Next.", "<b>推进</b>：点一支进攻部队；不推进就按“下一场”。"],
-          why: ["Advancing takes the hex and cuts the way back.", "推进能占格、切断退路。"],
-          rings: atk,
-          els: function () {
-            return tutEls(".table_battle div.next_battle_button");
-          },
-        })
-      : /match|抵消|impacted|受影响/i.test(t) &&
-        out.push({
-          key: "loss",
-          do: ["Choose the <b>attacking unit</b> that takes the loss.", "选一支<b>进攻部队</b>承受损失。"],
-          why: ["Pick the one you can spare most.", "挑最不要紧的那支。"],
-          rings: atk,
-        });
+      .map(tutHexOf),
+    out = [];
+  if (!tut.seen.dice) out.push(tutDiceCard(r, near));
+  else {
+    const res = tutResultCard(r);
+    res && ((res.near = near), out.push(res));
+  }
+  // a town back in Russian hands by the battle (its garrison destroyed or driven out)
+  const h = grid.get(where);
+  !german &&
+    h &&
+    h.city &&
+    "none" !== h.city &&
+    "soviet" === h.control &&
+    "german" === currentBattle.defendingUnit.army &&
+    out.push({
+      key: "liberated",
+      ack: !0,
+      near: near,
+      do: ["<b>" + (CITY_NAMES[where.x + "," + where.y] || "The town") + " is retaken</b>: its German garrison is gone, so the town is ours at once.", "<b>" + tutCityZh(h) + "收复</b>：城里的德军被消灭或赶走，城市立即回到我军手里。"],
+      why: ["It earns a replacement step next turn; a unit moving in also loses 4 fatigue.", "下回合多 1 级补充兵员；部队开进城还能疲劳 −4。"],
+    });
+  if (/retreat|撤退到/i.test(t)) {
+    const opts = "undefined" !== typeof singleValidRetreat ? singleValidRetreat : [];
+    out.push({
+      key: "retreat",
+      near: near,
+      do: ["Choose where the defender <b>retreats</b>: click a lit hex" + (opts.length > 1 ? " in a red ring" : "") + ".", "选守方<b>撤到哪一格</b>：点一个" + (opts.length > 1 ? "红圈里的" : "") + "亮格。"],
+      why: ["Where several retreats are equally good, you choose: push it out of the gap, or into your ring.", "几条退路一样好时由你选：挑让它让开突破口、或退进你包围圈的那格。"],
+      rings: opts.length > 1
+        ? opts.map(function (o) {
+            return { x: o.x, y: o.y };
+          })
+        : null,
+    });
+  } else if (/advance|推进/i.test(t)) {
+    if (!tutAdvanced()) {
+      const town = h && h.city && "none" !== h.city && h.control !== currentBattle.attackingUnits[0].army;
+      out.push({
+        key: "advance",
+        near: near,
+        do: ["<b>Advance</b>: click an attacker to take the empty hex, or press Next.", "<b>推进</b>：点一支进攻部队，进占空出的格子；不推进就按“下一场”。"],
+        why: german
+          ? ["Advancing costs no movement: push a motorised corps in, and it drives on from here in the movement phase" + (town ? "; it is a town: advancing into it takes it." : "."), "推进不耗移动力：推摩托化军，移动阶段它从这里继续突进" + (town ? "；这是城市：推进进去就夺取它。" : "。")]
+          : ["Advancing costs no movement: push the cavalry or a ski army in, and it pursues from here in the movement phase" + (town ? "; it is a town: advancing into it retakes it." : "."), "推进不耗移动力：推骑兵或滑雪集团军，移动阶段从这里继续追击" + (town ? "；这是城市：推进进去就收复它。" : "。")],
+        rings: atk,
+        els: function () {
+          return tutEls(".table_battle div.next_battle_button");
+        },
+      });
+    }
+  } else if (/match|抵消|impacted|受影响/i.test(t))
+    out.push({
+      key: "loss",
+      near: near,
+      do: ["Choose the <b>attacker</b> that takes the loss.", "选一支<b>进攻部队</b>承受损失。"],
+      why: german
+        ? ["Pick a full-strength infantry corps: it only turns over; a reduced unit would be destroyed, and the motorised corps are needed for the drive.", "挑满编的步兵军：只翻到减员面；减员的再损失就被消灭，摩托化军留着突进。"]
+        : ["Pick a full-strength army: it only turns over; a reduced unit would be destroyed.", "挑满编的集团军：只翻到减员面；减员的再损失就被消灭。"],
+      rings: atk,
+    });
   return out;
+}
+// the first battle: the die, the table and the result, on one slip
+function tutDiceCard(r, near) {
+  const img = document.querySelector(".table_battle img.die_roll"),
+    m = img && /(\d)\.png/.exec(img.getAttribute("src") || ""),
+    die = m ? +m[1] : 0,
+    odds = currentBattle.battleOdds,
+    cell = die ? document.querySelector(".table_battle_odds tr:nth-child(" + (die + 1) + ") td:nth-child(" + odds + ")") : null,
+    shown = cell ? cell.textContent.trim() : r,
+    NAME = {
+      DE: ["DE: the defender is destroyed", "DE：守方被消灭"],
+      DRL: ["DRL: the defender loses a step and retreats 2 hexes", "DRL：守方损失 1 级并撤退 2 格"],
+      DR: ["DR: the defender retreats 2 hexes", "DR：守方撤退 2 格"],
+      EX: ["EX: an exchange (the defender loses a step and retreats; you give up attackers too)", "EX：交换（守方损失 1 级并撤退，你也要拿进攻部队抵消）"],
+      AL: ["AL: the attack fails (an attacker of your choice loses a step)", "AL：进攻失利（你选一支进攻部队损失 1 级）"],
+      NE: ["NE: no effect", "NE：没有战果"],
+    }[r] || [r, r];
+  return {
+    key: "dice",
+    also: "r_" + r,
+    ack: !0,
+    near: near,
+    do:
+      shown !== r
+        ? ["You rolled <b>" + die + "</b>: the table says " + shown + ", but the defender is broken: <b>" + NAME[0] + "</b>.", "掷出 <b>" + die + "</b>：表上是 " + shown + "，守方崩溃改为 <b>" + NAME[1] + "</b>。"]
+        : ["You rolled <b>" + die + "</b>: column " + odds + ":1, row " + die + ", result <b>" + NAME[0] + "</b>.", "掷出 <b>" + die + "</b>：" + odds + ":1 栏第 " + die + " 行，战果 <b>" + NAME[1] + "</b>。"],
+    why: ["The table: the column is the odds, the row the die; the bold cell is the result.", "战果表：列是兵力比，行是骰点，加粗的交叉格就是战果。"],
+    els: function () {
+      return tutEls(".table_battle img.die_roll", ".table_battle_odds");
+    },
+  };
 }
 // an attacking unit already stands where the defender stood
 function tutAdvanced() {
@@ -1319,14 +1922,17 @@ function tutAdvanced() {
   );
 }
 function tutResultCard(r) {
-  const res = {
-    DE: ["The defender is <b>destroyed</b>.", "守方被<b>消灭</b>。", "Its hex is free to advance into.", "空出来的格子可以推进。"],
-    DRL: ["The defender loses a step and <b>retreats</b> 2 hexes.", "守方损失 1 级，并<b>后撤</b> 2 格。", "A reduced unit that loses again is destroyed.", "已经减员的部队再损失就被消灭。"],
-    DR: ["The defender <b>retreats</b> 2 hexes.", "守方<b>后撤</b> 2 格。", "A full-strength defender of a major city loses a step instead and stays.", "满编守方在大城市里改为损失 1 级、原地不动。"],
-    EX: ["<b>Exchange</b>: the defender loses a step and retreats.", "<b>交换</b>：守方损失 1 级并后撤。", "Your attackers lose at least the strength of its reduced side.", "你的进攻部队也要损失战斗力，至少等于守方减员一面的数值。"],
-    AL: ["The attack fails: an attacker <b>loses a step</b>.", "进攻失利：一支进攻部队<b>损失 1 级</b>。", "Low odds make it likelier.", "兵力比越低越容易出现。"],
-    NE: ["<b>No effect.</b>", "<b>没有结果。</b>", "Common at 1:1 and 2:1.", "兵力比 1:1、2:1 时常见。"],
-  }[r];
+  const standFast = "german" === (currentBattle && currentBattle.defendingUnit.army) && currentTurn.turn >= HALT_ORDER_TURN && "elastic" !== decisions.haltOrder,
+    res = {
+      DE: ["<b>DE</b>: the defender is destroyed.", "<b>DE</b>：守方被消灭。", "Its hex is free to advance into.", "格子空出来，可以推进。"],
+      DRL: ["<b>DRL</b>: the defender loses a step and retreats 2 hexes.", "<b>DRL</b>：守方损失 1 级，再撤退 2 格。", "A reduced defender is destroyed.", "已经减员的守方就被消灭。"],
+      DR: standFast
+        ? ["<b>DR</b>: the defender retreats 2 hexes.", "<b>DR</b>：守方撤退 2 格。", "From turn 9 a full-strength German garrison of a town stands fast and loses a step instead.", "从第 9 回合起，城里的满编德军死守不撤，改为损失 1 级。"]
+        : ["<b>DR</b>: the defender retreats 2 hexes.", "<b>DR</b>：守方撤退 2 格。", "A full-strength defender of a major city (Tula, Smolensk) stays and loses a step instead.", "满编守方在大城市（图拉、斯摩棱斯克）里不撤，改为损失 1 级。"],
+      EX: ["<b>EX</b>: the defender loses a step and retreats.", "<b>EX</b> 交换：守方损失 1 级并撤退。", "You give up attackers too, at least the strength of its reduced side.", "你也要挑进攻部队承受损失，至少抵消守方减员一面的战斗力。"],
+      AL: ["<b>AL</b>: an attacker of your choice loses a step.", "<b>AL</b> 进攻失利：选一支进攻部队损失 1 级。", "It only comes at 1:1 with a 6.", "只在 1:1 掷出 6 时出现。"],
+      NE: ["<b>NE</b>: no effect.", "<b>NE</b>：没有战果。", "A third of the rolls at 1:1 and 2:1.", "1:1、2:1 时三分之一是这样。"],
+    }[r];
   return res
     ? {
         key: "r_" + r,
@@ -1341,6 +1947,282 @@ function tutResultCard(r) {
 }
 
 // ---- small readers
+// the hexes a selected unit can go to (the game's lit hexes), as plain {x, y}
+function tutAvailable() {
+  return available.map(function (h) {
+    return { x: h.x, y: h.y };
+  });
+}
+// the towns by their id (js/mapdata.js), held by army
+function tutCityIds() {
+  return Object.keys(B4M_MAP.cities).filter(function (id) {
+    return !!CITY_POS[id] && !!cityHex(id);
+  });
+}
+function tutCityRings(ids) {
+  return ids
+    .filter(function (id) {
+      return !!CITY_POS[id];
+    })
+    .map(function (id) {
+      return { x: CITY_POS[id].x, y: CITY_POS[id].y };
+    });
+}
+function tutCityZh(h) {
+  const id = tutCityIds().find(function (k) {
+    return CITY_POS[k].x === h.x && CITY_POS[k].y === h.y;
+  });
+  return id ? B4M_MAP.cities[id].name.zh : "城市";
+}
+function tutTownsHeldBy(army) {
+  return tutCityIds()
+    .map(cityHex)
+    .filter(function (h) {
+      return h.control === army;
+    })
+    .map(function (h) {
+      return { x: h.x, y: h.y };
+    });
+}
+// the towns held by holder nearest to the units of near
+function tutNearestTowns(holder, near, n) {
+  const us = tutUnitsOf(near).map(function (u) {
+    return Hex(grid.get(u.position));
+  });
+  return tutTownsHeldBy(holder)
+    .map(function (h) {
+      const x = Hex(grid.get(h));
+      return { x: h.x, y: h.y, d: Math.min.apply(null, [99].concat(us.map((u) => x.distance(u)))) };
+    })
+    .sort(function (a, b) {
+      return a.d - b.d;
+    })
+    .slice(0, n)
+    .map(function (h) {
+      return { x: h.x, y: h.y };
+    });
+}
+// among hexes, the empty towns the enemy (holder) holds
+function tutTownsIn(hexes, holder) {
+  const towns = tutTownsHeldBy(holder);
+  return hexes.filter(function (h) {
+    return (
+      !lookupUnit(grid.get(h)) &&
+      towns.some(function (t) {
+        return tutSame(t, h);
+      })
+    );
+  });
+}
+// the enemy towns the units of army not moved yet can reach in this phase (cached until a unit moves)
+function tutReachableCities(army, n, c) {
+  const k = hasMoved.length + ":" + tutPos();
+  if (c && c.citiesKey === k) return c.citiesList;
+  const foe = "german" === army ? "soviet" : "german",
+    out = [];
+  if (tutTownsHeldBy(foe).length)
+    for (const u of tutUnitsOf(army)) {
+      if (tutMoved(u)) continue;
+      for (const t of tutTownsIn(tutDestinations(u), foe)) out.some((o) => tutSame(o, t)) || out.push({ x: t.x, y: t.y });
+    }
+  c && ((c.citiesKey = k), (c.citiesList = out.slice(0, n)));
+  return out.slice(0, n);
+}
+// a hex next to an enemy unit of own
+function tutNextToEnemy(h, own) {
+  const x = h && grid.get(h);
+  return (
+    !!x &&
+    grid.neighborsOf(x).some(function (n) {
+      const e = n && lookupUnit(n);
+      return !!e && e.army !== own;
+    })
+  );
+}
+function tutNextTo(a, b) {
+  return !!a && !!b && !!a.position && !!b.position && 1 === Hex(grid.get(a.position)).distance(Hex(grid.get(b.position)));
+}
+// the units of army cut off from their map edge, those completely surrounded first
+function tutCutOff(army) {
+  return tutUnitsOf(army)
+    .map(function (u) {
+      return { u: u, s: unitSupplyStatus(u) };
+    })
+    .filter(function (x) {
+      return x.s && !x.s.ok;
+    })
+    .sort(function (a, b) {
+      return !!b.s.ringed - !!a.s.ringed;
+    })
+    .map(function (x) {
+      return x.u;
+    });
+}
+// the Soviet units inside the ring the Germans can attack: completely surrounded first, then cut off
+function tutInRing() {
+  return tutCutOff("soviet").filter(function (u) {
+    return tutNextToEnemy(tutHexOf(u), "soviet");
+  });
+}
+// the destinations of a motorised corps in the special movement, and of a unit moving by rail
+function tutPanzerDestinations(u) {
+  return getValidPanzerDestinations(Hex(grid.get(u.position)), u.army, u.movement).filter(function (d) {
+    const o = lookupUnit(grid.get(d));
+    return !(o && o.army === u.army);
+  });
+}
+function tutRailDestinations(u) {
+  return getValidRailDestinations(Hex(grid.get(u.position)), u.army, u.movement).filter(function (d) {
+    const o = lookupUnit(grid.get(d));
+    return !(o && o.army === u.army);
+  });
+}
+// set-up: the panzer group of a motorised corps, the free black crosses next to the Russians (where the corps can attack
+// at once), the nearest of them to where the order sent its group in
+function tutGroupOf(u) {
+  return u
+    ? TUT_GROUPS.find(function (g) {
+        return g.units.indexOf(u.id) >= 0;
+      }) || null
+    : null;
+}
+function tutFrontCrosses() {
+  const e = tutEmptyCrosses(),
+    f = e.filter(function (h) {
+      return tutNextToEnemy(h, "german");
+    });
+  return f.length ? f : e;
+}
+function tutKm(h, ll) {
+  const x = grid.get(h);
+  if (!x || null == x.lat || !ll) return 0;
+  return Math.hypot((x.lon - ll[1]) * Math.cos((x.lat * Math.PI) / 180), x.lat - ll[0]);
+}
+function tutGroupCrosses(g, n) {
+  const ll = g && "undefined" !== typeof BRIEF_PLACES ? BRIEF_PLACES[g.place] : null,
+    cs = tutFrontCrosses();
+  return (ll
+    ? cs.slice().sort(function (a, b) {
+        return tutKm(a, ll) - tutKm(b, ll);
+      })
+    : cs
+  ).slice(0, n);
+}
+function tutNextToPlace() {
+  return (
+    b4mUnits.find(function (u) {
+      return "german" === u.army && !u.position;
+    }) || null
+  );
+}
+// "Set up the rest as ordered": each motorised corps to the nearest free front-line cross of its group, then the rest
+function tutDeployAsOrdered() {
+  for (const u of b4mUnits.filter((x) => "german" === x.army && !x.position && tutGroupOf(x))) {
+    const h = tutGroupCrosses(tutGroupOf(u), 1)[0];
+    h && handleStep0(h, u);
+  }
+  for (const u of b4mUnits.filter((x) => "german" === x.army && !x.position)) {
+    const h = tutEmptyCrosses()[0];
+    h && handleStep0(h, u);
+  }
+  for (const h of tutEmptyCrosses()) handleStep0(h);
+}
+// the Russian army that faces a German unit in a forest
+function tutFacesForest(h) {
+  const x = h && grid.get(h);
+  return (
+    !!x &&
+    grid.neighborsOf(x).some(function (n) {
+      const e = n && lookupUnit(n);
+      return !!e && "german" === e.army && "forest" === n.terrain;
+    })
+  );
+}
+// the number the panel gives for the step the game is in (replacement steps, ski battalions or bands left)
+function tutStageCount() {
+  const e = document.getElementById("step_replacement_count"),
+    m = e && /(\d+)/.exec(e.textContent || "");
+  return m ? +m[1] : 0;
+}
+// a full-strength unit in supply to rest: next to the enemy, the most tired first
+function tutRestCandidate(army) {
+  return (
+    tutUnitsOf(army)
+      .filter(function (u) {
+        return "full" === u.strength && (u.fatigue || 0) > 0 && isInCommunication(grid.get(u.position), army);
+      })
+      .sort(function (a, b) {
+        return tutNextToEnemy(tutHexOf(b), army) - tutNextToEnemy(tutHexOf(a), army) || (b.fatigue || 0) - (a.fatigue || 0);
+      })[0] || null
+  );
+}
+// partisans: the hexes from which a band can reach the most (and the most tired) Germans within 2 hexes; railways with the
+// most Germans within 2 hexes
+function tutGermansWithin(h, d) {
+  const x = Hex(grid.get(h));
+  return tutUnitsOf("german").filter(function (u) {
+    return x.distance(Hex(grid.get(u.position))) <= d;
+  });
+}
+function tutRaidSpots(hexes) {
+  const score = function (h) {
+    const g = tutGermansWithin(h, 2);
+    return g.length * 100 + Math.max.apply(null, [0].concat(g.map((u) => u.fatigue || 0)));
+  };
+  return hexes.slice().sort(function (a, b) {
+    return score(b) - score(a);
+  });
+}
+function tutRailSpots(hexes) {
+  return hexes.slice().sort(function (a, b) {
+    return tutGermansWithin(b, 2).length - tutGermansWithin(a, 2).length;
+  });
+}
+// the band whose orders the panel asks for ("Partisan band at 0109 ..."; the game keeps it to itself)
+function tutActingBand() {
+  if (!tutStage("actions")) return null;
+  const tip = (document.getElementById("step_replacement_tip") || {}).textContent || "",
+    m = /(\d{2})(\d{2})/.exec(tip);
+  if (!m) return null;
+  const x = +m[1] - 1,
+    y = +m[2] - 1;
+  return (
+    partisans.find(function (b) {
+      return b.x === x && b.y === y;
+    }) || null
+  );
+}
+function tutCanRaid(b) {
+  return !!b && !b.acted && tutGermansWithin(b, 2).length > 0;
+}
+function tutRaidBands() {
+  return partisans.filter(tutCanRaid);
+}
+// the German unit to raid among the lit targets: one the raid breaks (12) and the Russians can attack, else the most tired
+function tutRaidTarget(c) {
+  if (c.target && tutOn(c.target.u)) return c.target;
+  const band = tutActingBand(),
+    s = band ? band.strength || 1 : 1,
+    ts = tutLit()
+      .map(function (h) {
+        return lookupUnit(grid.get(h));
+      })
+      .filter(function (u) {
+        return !!u && "german" === u.army;
+      })
+      .map(function (u) {
+        const f = u.fatigue || 0;
+        return { u: tutUnit(u.id) || u, from: f, to: Math.min(FATIGUE.max, f + 2 * s), hit: tutNextToEnemy(tutHexOf(u), "german") };
+      })
+      .sort(function (a, b) {
+        return (b.to >= FATIGUE.max && b.hit) - (a.to >= FATIGUE.max && a.hit) || b.to - a.to;
+      });
+  return ts.length ? (c.target = ts[0]) : null;
+}
+// Hitler's stand-fast order holds the German garrisons this turn
+function tutStandFast() {
+  return currentTurn.turn >= HALT_ORDER_TURN && "elastic" !== decisions.haltOrder;
+}
 // the hexes the game has lit for the player (its highlights canvas), whatever rule lit them: the tutorial points at
 // them without knowing the rule
 function tutLit() {
@@ -1418,15 +2300,6 @@ function tutReduced(army) {
     return "reduced" === u.strength;
   }).length;
 }
-function tutTiredFull() {
-  return tutUnitsOf("soviet")
-    .filter(function (u) {
-      return "full" === u.strength && (u.fatigue || 0) > 0;
-    })
-    .map(function (u) {
-      return { id: u.id };
-    });
-}
 function tutSki() {
   return b4mUnits.filter(function (u) {
     return u.ski;
@@ -1495,7 +2368,8 @@ function tutMem() {
   return tutRun.mem || (tutRun.mem = {});
 }
 
-// ---- the "Set up the rest" button of the set-up lesson: the free crosses get the next units, as clicks on them would
+// ---- the "Set up the rest as ordered" button of the set-up lesson: the motorised corps to their groups' sectors, the
+// infantry on the other crosses, as clicks on them would (tutDeployAsOrdered)
 function tutAutoButton(show) {
   let b = document.getElementById("tut_autodeploy");
   if (!show) return void (b && b.remove());
@@ -1505,10 +2379,10 @@ function tutAutoButton(show) {
   b = document.createElement("div");
   b.id = "tut_autodeploy";
   b.className = "tut_btn st_typed";
-  b.textContent = L("Set up the rest", "其余自动布置");
+  b.textContent = L("Set up the rest as ordered", "按命令布置其余部队");
   b.addEventListener("click", function (e) {
     e.stopPropagation();
-    for (const h of tutEmptyCrosses()) handleStep0(h);
+    tutDeployAsOrdered();
   });
   panel.insertBefore(b, document.getElementById("next_step_0"));
 }
@@ -1546,8 +2420,9 @@ function tutLessonSaves() {
 function tutKeepLesson(i) {
   const L0 = TUTORIALS[tut.scen].lessons,
     save = localStorage.getItem("b4mSave");
-  // only a lesson that begins with its phase (the save is of that moment), and not one where the computer plays
-  if (!save || L0[i].noReplay || (i > 0 && L0[i - 1].from === L0[i].from)) return;
+  // only a lesson that begins with its phase (the save is of that moment; the aim before it changes nothing in the game),
+  // and not one where the computer plays
+  if (!save || L0[i].noReplay || (i > 0 && L0[i - 1].from === L0[i].from && !L0[i - 1].intro)) return;
   const s = tutLessonSaves();
   s[tut.scen] = s[tut.scen] || {};
   s[tut.scen][i] = save;
@@ -1625,8 +2500,9 @@ function tutCardHtml(s, c, lesson, li, si, n) {
   const T = TUTORIALS[tut.scen],
     zh = isZh(),
     canReplay = !!(tutLessonSaves()[tut.scen] || {})[li],
+    no = tutLessonNo(tut.scen, li),
     head =
-      '<div class="tut_head st_typed"><span>' + T.head + " · " + L("Tutorial", "教程") + "</span><span>" + L("Lesson " + (li + 1) + " ", "第 " + (li + 1) + " 课 ") + tutText(lesson.title) + (n > 1 ? " · " + (si + 1) + "/" + n : "") + "</span></div>",
+      '<div class="tut_head st_typed"><span>' + T.head + " · " + L("Tutorial", "教程") + "</span><span>" + (no ? L("Lesson " + no + " ", "第 " + no + " 课 ") : "") + tutText(lesson.title) + (n > 1 ? L(" · step " + si, " · 第 " + si + " 步") : "") + "</span></div>",
     clip = '<svg class="tut_clip" width="22" height="54" aria-hidden="true"><path d="M6 46 V8 a5 5 0 0 1 10 0 V40 a3 3 0 0 1 -6 0 V12" fill="none" stroke="#6d6a66" stroke-width="2.2"/></svg>',
     why = tutRun.wrong ? '<span class="tut_wrong">' + tutRun.wrong + "</span>" : tutText(s.why, c),
     ops =
@@ -1644,7 +2520,7 @@ function tutSummaryHtml(li) {
     kb = les.kb || "";
   return (
     '<svg class="tut_clip" width="22" height="54" aria-hidden="true"><path d="M6 46 V8 a5 5 0 0 1 10 0 V40 a3 3 0 0 1 -6 0 V12" fill="none" stroke="#6d6a66" stroke-width="2.2"/></svg>' +
-    '<div class="tut_head st_typed"><span>' + T.head + " · " + L("Tutorial", "教程") + "</span><span>" + L("Lesson " + (li + 1) + " done", "第 " + (li + 1) + " 课 完成") + "</span></div>" +
+    '<div class="tut_head st_typed"><span>' + T.head + " · " + L("Tutorial", "教程") + "</span><span>" + L("Lesson " + tutLessonNo(tut.scen, li) + " done", "第 " + tutLessonNo(tut.scen, li) + " 课 完成") + "</span></div>" +
     '<div class="tut_do st_zh">' + tutText(les.title) + '<span class="tut_stamp st_hand">' + L("done", "已学会") + "</span></div>" +
     '<ul class="tut_list st_zh">' + les.learned.map(function (t) {
       return "<li>" + tutText(t) + "</li>";
@@ -1704,8 +2580,14 @@ function tutCardClick(e) {
 function tutAck() {
   const s = tutRun.shown;
   if (!s) return;
-  s.key ? ((tut.seen[s.key] = 1), tutSave()) : (tutRun.ctx.acked = !0);
+  // a card of the battle seen (and the result it also explained), or a reading step done
+  s.key ? ((tut.seen[s.key] = 1), s.also && (tut.seen[s.also] = 1), tutSave()) : (tutRun.ctx.acked = !0);
   tutTick();
+}
+// the number a lesson shows: the aim before lesson 1 has none
+function tutLessonNo(scen, li) {
+  const ls = TUTORIALS[scen].lessons;
+  return ls[0] && ls[0].intro ? li : li + 1;
 }
 function tutHint() {
   const v = tutRun.view,
@@ -1728,7 +2610,14 @@ function tutWrong() {
   const v = tutRun.view;
   tutRun.errors++;
   tutPing();
-  tutRun.wrong = L("First click what the red pencil marks.", "先点红铅笔圈出的地方。");
+  // what this step says to a wrong click; else the name of the unit in the one red ring
+  const s = tutRun.shown || {},
+    one = s.rings && 1 === s.rings.length ? lookupUnit(grid.get(s.rings[0])) : null;
+  tutRun.wrong = s.wrong
+    ? tutText(s.wrong, tutRun.ctx)
+    : one
+      ? L("First click the " + tutName(one) + " in the red ring.", "先点红圈里的" + tutName(one) + "。")
+      : L("First click what the red pencil marks.", "先点红铅笔圈出的地方。");
   tutRun.card = "";
   v && (v.card.classList.remove("tut_shake"), void v.card.offsetWidth, v.card.classList.add("tut_shake"));
   tutTick();
@@ -1736,7 +2625,7 @@ function tutWrong() {
 }
 
 // ---- drawing a step: the slip near the target, the rings, the arrow from the slip to the target
-function tutDraw(html, rings, blue, els) {
+function tutDraw(html, rings, blue, els, near) {
   const v = tutView(),
     W = window.innerWidth,
     H = window.innerHeight,
@@ -1747,7 +2636,9 @@ function tutDraw(html, rings, blue, els) {
   v.svg.setAttribute("height", H);
   tutFrame(els);
   const R = rings.map(tutScreen),
-    B = blue.map(tutScreen);
+    B = blue.map(tutScreen),
+    // the slip stands by the first ring, else by the hex it is about (the battle), else by the first framed button
+    A = R.length ? R : (near || []).map(tutScreen);
   let g = "";
   B.forEach(function (p, i) {
     g += '<path d="' + tutWobble(p.x, p.y, p.r * 0.86, p.r * 0.78, 0.8 + i) + '" fill="none" stroke="#2b3a7a" stroke-width="2.4" stroke-dasharray="7 5" opacity="0.85"/>';
@@ -1775,8 +2666,8 @@ function tutDraw(html, rings, blue, els) {
   let x, y, tx, ty;
   v.card.style.width = cw + "px";
   if (narrow) ((x = 8), (y = H - ch - 8));
-  else if (R.length) {
-    const p = R[0];
+  else if (A.length) {
+    const p = A[0];
     tx = p.x;
     ty = p.y;
     x = p.x + p.r * 1.6 + 30;
@@ -1799,7 +2690,7 @@ function tutDraw(html, rings, blue, els) {
   if (null != tx && !narrow) {
     const sx = tx > x + cw / 2 ? x + cw - 6 : x + 6,
       sy = Math.max(y + 20, Math.min(ty, y + ch - 20)),
-      ex = tx > sx ? tx - (R.length ? R[0].r * 1.15 : 4) : tx + (R.length ? R[0].r * 1.15 : 4),
+      ex = tx > sx ? tx - (A.length ? A[0].r * 1.15 : 4) : tx + (A.length ? A[0].r * 1.15 : 4),
       mx = (sx + ex) / 2;
     g += '<path d="M' + sx.toFixed(1) + " " + sy.toFixed(1) + " C " + mx.toFixed(1) + " " + (sy + 8).toFixed(1) + " " + mx.toFixed(1) + " " + (ty - 6).toFixed(1) + " " + ex.toFixed(1) + " " + ty.toFixed(1) + '" fill="none" stroke="#b0302a" stroke-width="2.6" marker-end="url(#tut_ar)"/>';
   }
@@ -1838,7 +2729,8 @@ function tutTick() {
   if (99999 === p) return void (tutRun.shown = { end: !0 }, tutDraw(tutEndHtml(), [], [], []), tutExit());
   // the lessons the game has gone past
   for (; tut.lesson < T.lessons.length && T.lessons[tut.lesson].to < p; ) {
-    const was = tut.started[tut.lesson];
+    const was = tut.started[tut.lesson] && !T.lessons[tut.lesson].noSummary;
+    T.lessons[tut.lesson].intro && (tut.seen.intro = 1);
     tutLeaveStep();
     tut.lesson++;
     tut.step = 0;
@@ -1852,7 +2744,16 @@ function tutTick() {
   // the step: skip the ones that do not apply, pass the ones done
   for (;;) {
     const s = les.steps[tut.step];
-    if (!s) return void ((tut.summary = tut.lesson), tut.lesson++, (tut.step = 0), tutLeaveStep(), tutSave(), tutTick());
+    if (!s)
+      return void (
+        les.intro && (tut.seen.intro = 1),
+        (tut.summary = les.noSummary ? null : tut.lesson),
+        tut.lesson++,
+        (tut.step = 0),
+        tutLeaveStep(),
+        tutSave(),
+        tutTick()
+      );
     const at = s.at || [les.from, les.to];
     if (p > at[1]) {
       tutLeaveStep();
@@ -1860,6 +2761,18 @@ function tutTick() {
       continue;
     }
     if (p < at[0]) return void tutHide();
+    // a step waiting for its moment within the phase (the partisans act after the new bands are placed); one whose
+    // moment has passed with its work done goes on
+    if (s.when && !s.when()) {
+      let gone = !1;
+      try {
+        gone = !s.ack && !!s.done && !!s.done(tutRun.key === tut.scen + ":" + tut.lesson + ":" + tut.step ? tutRun.ctx : {});
+      } catch (e) {}
+      if (!gone) return void tutHide();
+      tutLeaveStep();
+      tut.step++;
+      continue;
+    }
     const key = tut.scen + ":" + tut.lesson + ":" + tut.step;
     if (tutRun.key !== key) {
       tutRun.key = key;
@@ -1897,10 +2810,11 @@ function tutTick() {
       tutSave();
       continue;
     }
-    // a step that needs its unit selected first goes back one step when the selection is dropped
-    if (s.back && s.back(c) && tut.step > 0 && les.steps[tut.step - 1].gate) {
+    // a step that needs its unit selected first goes back to the click that selected it when the selection is dropped
+    const back = tut.step - (s.backSteps || 1);
+    if (s.back && s.back(c) && back >= 0 && les.steps[back].gate) {
       tutLeaveStep();
-      tut.step--;
+      tut.step = back;
       continue;
     }
     if (tutAiTurn() && !s.watch) return void tutHide();
@@ -1932,8 +2846,11 @@ function tutShow(s, c, les, li, si, n) {
     tutRun.lastCtx && (!x || x.key !== tutRun.lastCtx) && !tutRun.lastAck && ((tut.seen[tutRun.lastCtx] = 1), tutSave());
     tutRun.lastCtx = x ? x.key : "";
     tutRun.lastAck = !!x && !!x.ack;
-    v = x || { do: s.do, why: s.why, els: s.els, rings: xs.length && !tutAdvanced() ? xs[xs.length - 1].rings : null };
+    v = x || { do: s.do, why: s.why, els: s.els, rings: xs.length && !tutAdvanced() ? xs[xs.length - 1].rings : null, near: xs.length ? xs[0].near : null };
   }
+  // the steps shown in this lesson, counted (the ones skipped are not)
+  (tutRun.noLesson !== li || tutRun.noScen !== tut.scen) && ((tutRun.noLesson = li), (tutRun.noScen = tut.scen), (tutRun.no = 0), (tutRun.noKey = ""));
+  tutRun.noKey !== tutRun.key && ((tutRun.noKey = tutRun.key), tutRun.no++);
   const val = function (f) {
       return "function" === typeof f ? f(c) || [] : f || [];
     },
@@ -1943,10 +2860,13 @@ function tutShow(s, c, les, li, si, n) {
     blue = val(v.blueRings).filter(function (h) {
       return h && grid.get(h);
     }),
-    els = val(v.els);
-  tutRun.shown = { key: v.key, rings: rings, els: els, ack: !!v.ack };
+    els = val(v.els),
+    near = val(v.near).filter(function (h) {
+      return h && grid.get(h);
+    });
+  tutRun.shown = { key: v.key, also: v.also, rings: rings, els: els, ack: !!v.ack, wrong: v.wrong };
   tutRun.gate = s.gate && !s.ctx ? (s.gateHexes ? s.gateHexes(c) : rings) : null;
-  tutDraw(tutCardHtml(v, c, les, li, si, s.ctx ? n : n), rings, blue, els);
+  tutDraw(tutCardHtml(v, c, les, li, tutRun.no, n), rings, blue, els, near);
 }
 // clicks: while a step waits for a hex, only that hex reaches the game
 function tutClick(e) {
@@ -1990,7 +2910,7 @@ function tutMenu() {
       (learned.length
         ? '<div class="tut_lessons st_typed">' + L("Play a lesson again: ", "重玩学过的课：") +
           learned.map(function (i) {
-            return '<button type="button" class="tut_lesson" data-scen="' + scen + '" data-lesson="' + i + '" title="' + tutText(TUTORIALS[scen].lessons[i].title) + '">' + (i + 1) + "</button>";
+            return '<button type="button" class="tut_lesson" data-scen="' + scen + '" data-lesson="' + i + '" title="' + tutText(TUTORIALS[scen].lessons[i].title) + '">' + tutLessonNo(scen, i) + "</button>";
           }).join("") + "</div>"
         : "");
     go.parentNode.appendChild(box);
@@ -2052,8 +2972,9 @@ function tutAfterLoad() {
   if (!tut || !tut.on || tut.scen !== scenarioId || !TUTORIALS[tut.scen]) return;
   const p = tutPos(),
     ls = TUTORIALS[tut.scen].lessons,
+    // the aim before lesson 1 is not read twice
     i = ls.findIndex(function (l) {
-      return l.from <= p && p <= l.to;
+      return l.from <= p && p <= l.to && !(l.intro && tut.seen.intro);
     });
   if (i < 0) return;
   tutLeaveStep();

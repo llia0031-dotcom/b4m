@@ -2,7 +2,7 @@
 // Handles offline caching and resource serving
 
 // Cache version - increment this to force cache refresh
-const CACHE_VERSION = 'b4m-v1.10.60';
+const CACHE_VERSION = 'b4m-v1.10.61';
 const CACHE_NAME = `battle-for-moscow-${CACHE_VERSION}`;
 
 // All resources to precache for offline functionality
@@ -237,7 +237,7 @@ const PRECACHE_URLS = [
 // FILE_HASH (written by tools/bump_version.py, never by hand): the first 16 hex digits of the SHA-256 of each listed
 // file, carriage returns left out of the text files
 const FILE_HASH = {
-  'index.html': '9363404fcc3a7fad',
+  'index.html': '5b80bb6a04996d92',
   'rules.html': 'f8fe928ab3943f1e',
   'manifest.json': '8dace953155bb36c',
   'css/b4m.css': '448fe7df760722f6',
@@ -246,7 +246,7 @@ const FILE_HASH = {
   'js/b4m.js': '27553cdfaeb9fda7',
   'js/mapdata.js': '9183912bff82de28',
   'js/briefings.js': 'dd5abf168fdc98c5',
-  'js/tutorial.js': '13fcb02ecd536f13',
+  'js/tutorial.js': '827cddbc7328c5cf',
   'js/honeycomb.min.js': '016f49717fe00108',
   'img/1.png': 'dad7148f8f8194a2',
   'img/2.png': 'af9c1e8dd6d5174a',
@@ -365,7 +365,7 @@ const FILE_HASH = {
   'kb/index.html': 'ed3382a6903b61d8',
   'kb/assets/kb.css': 'b785a98f6e7fe048',
   'kb/assets/kb.js': '1c5f5e2c15c1eef7',
-  'kb/assets/nav.js': '7fcc049aa5d46c7f',
+  'kb/assets/nav.js': '5591b49c1f7b833e',
   'kb/zh/00-howto.html': 'f12d87d5f0d2b81b',
   'kb/zh/01-start.html': '7eb685b1466f05a6',
   'kb/zh/02-map-units.html': '3b130fefc9520e0d',
@@ -381,14 +381,14 @@ const FILE_HASH = {
   'kb/zh/12-replacements.html': '0fedb7a873303711',
   'kb/zh/13-decisions-events.html': '75f27c63c6ff1aa3',
   'kb/zh/14-victory.html': 'ded7a850c92180c2',
-  'kb/zh/changelog.html': '3dd5cf6e2eeaef93',
+  'kb/zh/changelog.html': 'd07e237f8db4dfee',
   'kb/zh/design-notes.html': '938508ac5de1ba69',
   'kb/zh/faq.html': '1a5065d082faae9e',
   'kb/zh/glossary.html': '68a005bbcef681e6',
   'kb/zh/history.html': 'aef3349fac4ba65e',
-  'kb/zh/index.html': 'a6ccb168d2b93fd1',
+  'kb/zh/index.html': '9c841275ef46bfd5',
   'kb/zh/r-charts.html': '20712b2fb8f2789f',
-  'kb/zh/scenarios.html': '066fd4fe2e4a092c',
+  'kb/zh/scenarios.html': 'ff7a64b533c7d47a',
   'kb/zh/sources.html': '0d37d1b7f5c187d2',
   'kb/en/00-howto.html': 'fa5e0dc3d2f04dfd',
   'kb/en/01-start.html': '061dd84bb6b2bf85',
@@ -405,14 +405,14 @@ const FILE_HASH = {
   'kb/en/12-replacements.html': '71347cc43cd9770d',
   'kb/en/13-decisions-events.html': 'd35d91479733f53a',
   'kb/en/14-victory.html': 'f73a86c5d6930f17',
-  'kb/en/changelog.html': '4bdf67c1811ef500',
+  'kb/en/changelog.html': '94f228e31f35561d',
   'kb/en/design-notes.html': '2a7c1b62bf557ee5',
   'kb/en/faq.html': 'd7fe551403d0aa46',
   'kb/en/glossary.html': '6ba08460b947dcd1',
   'kb/en/history.html': 'be045387b407df9a',
-  'kb/en/index.html': 'c74d9fa545d46601',
+  'kb/en/index.html': '3cc864a433518fed',
   'kb/en/r-charts.html': '56af1969ff20de18',
-  'kb/en/scenarios.html': 'cb3e3ea6535004a4',
+  'kb/en/scenarios.html': '9c334d87d5d0a25e',
   'kb/en/sources.html': '02df0bbec7e3550b',
   'icons/icon-152x152.png': '34ac7eafb9412b17',
 };
