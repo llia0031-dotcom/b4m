@@ -2975,12 +2975,7 @@ function tutMenu() {
     box.className = "tut_pick";
     box.innerHTML =
       '<label class="st_typed"><input type="checkbox" class="tut_toggle" data-scen="' + scen + '"' + (off ? "" : " checked") + "> " + L("With the tutorial (recommended)", "带教程（推荐）") + "</label>" +
-      (learned.length
-        ? '<div class="tut_lessons st_typed">' + L("Play a lesson again: ", "重玩学过的课：") +
-          learned.map(function (i) {
-            return '<button type="button" class="tut_lesson" data-scen="' + scen + '" data-lesson="' + i + '" title="' + tutText(TUTORIALS[scen].lessons[i].title) + '">' + tutLessonNo(scen, i) + "</button>";
-          }).join("") + "</div>"
-        : "");
+      "";
     go.parentNode.appendChild(box);
   }
 }

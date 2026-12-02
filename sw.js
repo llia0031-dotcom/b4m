@@ -2,7 +2,7 @@
 // Handles offline caching and resource serving
 
 // Cache version - increment this to force cache refresh
-const CACHE_VERSION = 'b4m-v1.11.17';
+const CACHE_VERSION = 'b4m-v1.11.18';
 const CACHE_NAME = `battle-for-moscow-${CACHE_VERSION}`;
 
 // All resources to precache for offline functionality
@@ -252,16 +252,16 @@ const PRECACHE_URLS = [
 // FILE_HASH (written by tools/bump_version.py, never by hand): the first 16 hex digits of the SHA-256 of each listed
 // file, carriage returns left out of the text files
 const FILE_HASH = {
-  'index.html': 'f0282277af81f8ab',
+  'index.html': '9fe232e5a170198b',
   'rules.html': 'f8fe928ab3943f1e',
   'manifest.json': '8dace953155bb36c',
-  'css/b4m.css': 'f421dc25a9a72fd7',
+  'css/b4m.css': '268106b9ad8d54ba',
   'css/rules.css': '9bb2020e05423876',
   'css/explosion.png': '8c281a3704cb28d1',
   'js/b4m.js': 'f6fddab54ed66a5d',
   'js/mapdata.js': '4bee4719c60e9ac5',
   'js/briefings.js': '508b9485004560f3',
-  'js/tutorial.js': 'fc671ab6ed602b52',
+  'js/tutorial.js': 'fbcbf7b6d536f918',
   'js/honeycomb.min.js': '016f49717fe00108',
   'img/1.png': 'dad7148f8f8194a2',
   'img/2.png': 'af9c1e8dd6d5174a',

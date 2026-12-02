@@ -2116,20 +2116,27 @@ html[lang="en"] #cover_sub { font-size: 21px; letter-spacing: 0.12em; margin-lef
 #menu_sound:not(.on), #menu_film_switch:not(.on) { opacity: 0.6; }
 
 /* the scenarios: the inventory of the file, one entry to a scenario */
-.st_opis { position: absolute; left: 100px; top: 27px; width: 1240px; height: 846px; padding: 26px 60px 24px 96px; box-sizing: border-box; transform: rotate(-0.3deg); }
+.st_opis { position: absolute; left: 100px; top: 27px; width: 1240px; height: 846px; padding: 18px 60px 14px 96px; box-sizing: border-box; transform: rotate(-0.3deg); overflow-y: auto; scrollbar-width: thin; }
 .st_holes::before, .st_holes::after { content: ""; position: absolute; left: 34px; width: 22px; height: 22px; border-radius: 50%; background: #2a251d; box-shadow: inset 1px 1px 1px rgba(0, 0, 0, 0.6); }
 .st_holes::before { top: 34%; }
 .st_holes::after { top: 62%; }
 .st_opis_head { text-align: center; font-size: 26px; font-weight: 700; letter-spacing: 0.6em; -webkit-text-stroke: 0.4px currentColor; }
-.st_opis_sub { text-align: center; font-size: 13px; margin: 2px 0 14px; border-bottom: 3px double var(--st-ink); padding-bottom: 8px; }
-.st_entry { display: grid; grid-template-columns: 46px 1fr 220px; column-gap: 18px; position: relative; padding: 14px 0; border-bottom: 1px solid rgba(43, 40, 41, 0.55); }
+.st_opis_sub { text-align: center; font-size: 13px; margin: 2px 0 6px; border-bottom: 3px double var(--st-ink); padding-bottom: 8px; }
+.st_entry { display: grid; grid-template-columns: 46px 1fr 220px; column-gap: 18px; position: relative; padding: 9px 0; border-bottom: 1px solid rgba(43, 40, 41, 0.55); }
 .st_entry .st_no { font: 700 22px var(--st-typed); }
 .st_entry .st_t { font-size: 25px; letter-spacing: 0.22em; -webkit-text-stroke: 0.45px currentColor; }
 .st_entry .st_t img { height: 20px; margin-right: 10px; vertical-align: 2px; filter: sepia(0.5); }
 .st_entry .st_par { font-size: 15px; margin: 2px 0 6px; }
-.st_entry .st_text { font-size: 19px; line-height: 1.55; }
-.st_entry .st_learn { font-size: 15px; color: var(--st-ink-faded); margin-top: 4px; }
+.st_entry .st_text { font-size: 17.5px; line-height: 1.5; }
+.st_entry .st_learn { font-size: 15px; color: var(--st-ink-faded); margin-top: 2px; }
 .st_entry .st_ops { display: flex; align-items: center; flex-wrap: wrap; gap: 26px; margin-top: 10px; }
+/* wide screens: the stamp-button and the tutorial box in one column, the closed game for two beside them, so that the
+   three entries fit the sheet (2026-12-02: the last button was cut off at the foot of the sheet) */
+@media (min-width: 801px) {
+  .st_entry .st_ops { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: start; column-gap: 30px; row-gap: 4px; margin-top: 6px; }
+  .st_entry .st_ops .hotseat_closed { grid-row: span 2; }
+  .st_entry .st_ops .tut_pick { margin-top: 0; }
+}
 .st_entry .st_print { width: 210px; height: 140px; padding: 7px; box-sizing: border-box; background: #f4f0e4; box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35); transform: rotate(1.8deg); }
 .st_entry .st_print i { display: block; width: 100%; height: 100%; background-size: cover; background-position: center; filter: grayscale(1) sepia(0.25) contrast(1.08); }
 .st_entry .st_randstrich { position: absolute; left: -22px; top: 14px; bottom: 14px; width: 4px; background: var(--st-red); opacity: 0.8; filter: url(#st_pencil); }
